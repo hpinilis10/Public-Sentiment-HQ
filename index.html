@@ -2198,11 +2198,12 @@
         }
       }
 
-      async function loadFromGitHub() {
-        const repo = document.getElementById('gh-repo-input').value.trim();
+      async function loadFromGitHub(silent) {
+        const isSilent = silent === true;
+        const repo = (document.getElementById('gh-repo-input').value || localStorage.getItem(GH_REPO_KEY) || 'hpinilis10/Public-Sentiment-HQ').trim();
         const branch = document.getElementById('gh-branch-input').value.trim() || 'main';
-        const token = document.getElementById('gh-token-input').value.trim();
-        setGhStatus('info', 'Loading latest <code>agents.config.json</code> from GitHub…');
+        const token = (document.getElementById('gh-token-input').value || localStorage.getItem(GH_TOKEN_KEY) || '').trim();
+        if (!isSilent) setGhStatus('info', 'Loading latest <code>agents.config.json</code> from GitHub…');
 
         try {
           const headers = { 'Accept': 'application/vnd.github+json' };
@@ -2245,8 +2246,11 @@
           renderOrgTree();
           if (state.selectedAgentId) renderDrawer();
           addEvent('GitHub Sync', `Loaded ${state.agents.length} agents from ${repo}`);
-          setGhStatus('success', `Loaded <strong>${state.agents.length} agents</strong> from <code>${escapeHtml(repo)}</code>.`);
+          if (!isSilent) {
+            setGhStatus('success', `Loaded <strong>${state.agents.length} agents</strong> from <code>${escapeHtml(repo)}</code>.`);
+          }
         } catch (err) {
+          if (isSilent) return;
           const msg = String(err && err.message || err);
           if (/failed to fetch|network|cors|csp/i.test(msg)) {
             setGhStatus('error', `<strong>Direct connection blocked in this preview pane.</strong> Open your live dashboard link in Chrome/Safari to load straight from GitHub.`);
@@ -2615,6 +2619,9 @@ return [
       bindEvents();
       renderOrgTree();
       renderEventLog();
+      if (window.location.protocol.startsWith('http') && !state.dirtyGitHub) {
+        loadFromGitHub(true);
+      }
     })();
   </script>
 </body>
