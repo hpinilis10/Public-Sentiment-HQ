@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Public Sentiment HQ — 5-Agent Newsroom Pipeline</title>
+  <meta name="description" content="Interactive 5-agent AI newsroom org chart for Market Watcher, News Researcher, Journalist, Fact-Checker, and WordPress Publisher." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8f9fb;
+      --content: #f1f3f7;
+      --card: #ffffff;
+      --sidebar: #ffffff;
+      --card-border: #e2e6ee;
+      --border: #dfe4ec;
+      --foreground: #141923;
+      --muted-foreground: #5c667a;
+      --placeholder: #8a94a6;
+      --primary: #1d4ed8;
+      --primary-foreground: #ffffff;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #b91c1c;
+    }
+
+    html.dark {
+      --background: #0d1117;
+      --content: #131923;
+      --card: #161d29;
+      --sidebar: #111722;
+      --card-border: #253042;
+      --border: #222c3d;
+      --foreground: #eef2f8;
+      --muted-foreground: #96a3b8;
+      --placeholder: #65738a;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .surface-card {
+      background-color: var(--card);
+      border: 1px solid var(--card-border);
+    }
+
+    .surface-content {
+      background-color: var(--content);
+      border: 1px solid var(--border);
+    }
+
+    .surface-sidebar {
+      background-color: var(--sidebar);
+      border-left: 1px solid var(--border);
+    }
+
+    .pill-success {
+      background-color: color-mix(in srgb, var(--success) 14%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
+    }
+    .pill-warning {
+      background-color: color-mix(in srgb, var(--warning) 15%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 32%, transparent);
+    }
+    .pill-error {
+      background-color: color-mix(in srgb, var(--error) 14%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 30%, transparent);
+    }
+    .pill-primary {
+      background-color: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+    .pill-neutral {
+      background-color: color-mix(in srgb, var(--muted-foreground) 12%, transparent);
+      color: var(--muted-foreground);
+      border: 1px solid var(--border);
+    }
+
+    .agent-card {
+      background-color: var(--card);
+      border: 1px solid var(--card-border);
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .agent-card:hover {
+      border-color: color-mix(in srgb, var(--primary) 55%, var(--card-border));
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--foreground) 14%, transparent);
+    }
+    .agent-card.is-selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 22%, transparent);
+    }
+    .agent-card.is-running {
+      border-color: var(--primary);
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -24; }
+    }
+    .connector-active {
+      stroke: var(--primary);
+      stroke-dasharray: 6 6;
+      animation: dashFlow 0.7s linear infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+    .dot-pulse {
+      animation: pulseDot 1.1s ease-in-out infinite;
+    }
+
+    .drawer-backdrop {
+      background-color: color-mix(in srgb, var(--background) 62%, transparent);
+      backdrop-filter: blur(2px);
+      transition: opacity 200ms ease;
+    }
+    .drawer-panel {
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer-closed .drawer-backdrop {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .drawer-closed .drawer-panel {
+      transform: translateX(100%);
+    }
+
+    .diff-added {
+      background-color: color-mix(in srgb, var(--success) 13%, transparent);
+      border-left: 2px solid var(--success);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: color-mix(in srgb, var(--muted-foreground) 30%, transparent);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: color-mix(in srgb, var(--muted-foreground) 50%, transparent);
+    }
+
+    .line-clamp-4 {
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navigation & Pipeline Control Bar -->
+  <header class="sticky top-0 z-20 border-b border-[var(--border)] bg-[var(--background)]">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg surface-card flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-[var(--primary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/>
+            <path d="M18 14h-8"/>
+            <path d="M15 18h-5"/>
+            <path d="M10 6h8v4h-8V6Z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base font-semibold tracking-tight text-[var(--foreground)] truncate">Public Sentiment HQ</h1>
+            <span id="pipeline-status-badge" class="text-xs px-2 py-0.5 rounded-full font-medium pill-success">Ready</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">
+            5-agent editorial org chart · Click any agent to edit prompt, test-run, or rewrite with AI
+          </p>
+        </div>
+      </div>
+
+      <!-- Primary Controls -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <label class="sr-only" for="scenario-select">Newsroom trigger scenario</label>
+        <select id="scenario-select" class="text-xs rounded-lg px-2.5 py-2 bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)] max-w-[200px] sm:max-w-[240px]">
+          <option value="nvda">Trigger: NVDA Q4 Earnings Beat</option>
+          <option value="fed">Trigger: Fed Rate Decision (25 bps Cut)</option>
+          <option value="oil">Trigger: OPEC+ Surprise Supply Cut</option>
+          <option value="custom">Trigger: Custom Breaking Headline…</option>
+        </select>
+
+        <!-- Layout Toggle -->
+        <div class="hidden md:flex items-center rounded-lg p-0.5 bg-[var(--content)] border border-[var(--border)] text-xs" role="group" aria-label="Org chart layout">
+          <button id="layout-grid-btn" type="button" class="px-2.5 py-1.5 rounded-md font-medium transition-colors" title="Overview flow (all 5 agents visible)">
+            Overview
+          </button>
+          <button id="layout-linear-btn" type="button" class="px-2.5 py-1.5 rounded-md font-medium transition-colors" title="Horizontal chain (1 → 5)">
+            Linear 1→5
+          </button>
+        </div>
+
+        <!-- Run Full Pipeline -->
+        <button id="run-pipeline-btn" type="button" class="inline-flex items-center gap-1.5 text-xs font-medium px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-50">
+          <svg id="run-pipeline-icon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5.14v14l11-7-11-7z"/>
+          </svg>
+          <span id="run-pipeline-label">Run Full Pipeline</span>
+        </button>
+
+        <!-- Export / Import Config -->
+        <button id="export-config-btn" type="button" class="text-xs px-2.5 py-2 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] transition-colors cursor-pointer" title="Download agents.config.json to commit to GitHub">
+          Export JSON
+        </button>
+        <input id="import-config-input" type="file" accept=".json,application/json" class="hidden" />
+        <button id="import-config-btn" type="button" class="text-xs px-2.5 py-2 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] transition-colors cursor-pointer" title="Load an agents.config.json file">
+          Import
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle-btn" type="button" class="text-xs px-2.5 py-2 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] transition-colors cursor-pointer" title="Toggle light / dark theme">
+          Theme
+        </button>
+
+        <!-- Reset -->
+        <button id="reset-demo-btn" type="button" class="text-xs px-2.5 py-2 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] transition-colors cursor-pointer" title="Reset all prompts and outputs to defaults">
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Optional Custom Trigger Input Bar -->
+    <div id="custom-trigger-bar" class="hidden border-t border-[var(--border)] bg-[var(--content)]">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center gap-2">
+        <span class="text-xs font-medium text-[var(--muted-foreground)] shrink-0">Breaking Trigger:</span>
+        <input id="custom-trigger-input" type="text" placeholder="e.g., AAPL announces $120B buyback and AI hardware lineup; stock up 4.8%..." class="flex-1 min-w-[200px] text-xs px-3 py-1.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+        <button id="run-custom-btn" type="button" class="text-xs font-medium px-3 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+          Dispatch to Market Watcher
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- Compact Editorial Status Strip -->
+    <section aria-label="Pipeline telemetry" class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pb-4 border-b border-[var(--border)] text-xs">
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <div class="flex items-center gap-2">
+          <span class="text-[var(--muted-foreground)]">Active Story</span>
+          <span id="active-story-label" class="font-medium text-[var(--foreground)]">NVDA Q4 FY26 Earnings Beat</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-[var(--muted-foreground)]">Pipeline Health</span>
+          <span id="telemetry-health" class="font-mono tabular-nums text-[var(--foreground)]">3 passed · 1 review · 1 idle</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-[var(--muted-foreground)]">Attached Tools</span>
+          <span id="telemetry-tools" class="font-mono tabular-nums text-[var(--foreground)]">20 active</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-[var(--muted-foreground)]">Last Pipeline Run</span>
+          <span id="telemetry-lastrun" class="font-mono tabular-nums text-[var(--foreground)]">2m ago · 8.4s total</span>
+        </div>
+      </div>
+
+      <!-- Quick Jump Agent Pills -->
+      <nav aria-label="Quick jump to agent" class="flex items-center gap-1.5 overflow-x-auto max-w-full pb-0.5">
+        <span class="text-[var(--muted-foreground)] mr-1 shrink-0">Desk:</span>
+        <div id="quick-jump-strip" class="flex items-center gap-1"></div>
+      </nav>
+    </section>
+
+    <!-- Org Chart Root: Editorial Desk Header Node -->
+    <section aria-label="Newsroom Org Chart" class="space-y-4">
+      <div class="flex flex-col items-center">
+        <div class="surface-card rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-center gap-3 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+            <span class="font-semibold text-[var(--foreground)]">Public Sentiment HQ · Editorial Command Desk</span>
+          </div>
+          <span class="text-[var(--border)]">|</span>
+          <span class="text-[var(--muted-foreground)]">Sequential Handoff Org</span>
+          <span class="text-[var(--border)]">|</span>
+          <span id="org-handoff-status" class="font-mono text-[var(--muted-foreground)]">5 specialized agents · Human gate at Fact-Checker</span>
+        </div>
+        <div class="w-px h-5 bg-[var(--border)]"></div>
+        <div class="hidden md:flex items-center justify-center w-full max-w-[780px] relative h-3">
+          <div class="w-2/3 h-px bg-[var(--border)]"></div>
+        </div>
+      </div>
+
+      <!-- Interactive Org Chart Container -->
+      <div id="org-chart-container" class="w-full"></div>
+    </section>
+
+    <!-- Live Pipeline Activity Log -->
+    <section aria-label="Pipeline handoff log" class="surface-card rounded-xl overflow-hidden">
+      <button id="toggle-log-btn" type="button" class="w-full px-4 py-2.5 flex items-center justify-between text-xs hover:bg-[var(--content)] transition-colors cursor-pointer">
+        <div class="flex items-center gap-2">
+          <svg class="w-3.5 h-3.5 text-[var(--muted-foreground)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 17 10 11 4 5"/>
+            <line x1="12" y1="19" x2="20" y2="19"/>
+          </svg>
+          <span class="font-medium text-[var(--foreground)]">Recent Newsroom Events</span>
+          <span id="event-count-badge" class="font-mono text-[var(--muted-foreground)]">(5)</span>
+        </div>
+        <span id="toggle-log-chevron" class="text-[var(--muted-foreground)]">Show</span>
+      </button>
+      <div id="event-log-body" class="hidden border-t border-[var(--border)] px-4 py-3 bg-[var(--content)] max-h-[200px] overflow-y-auto">
+        <ul id="event-log-list" class="space-y-1.5 text-xs font-mono"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Slide-Over Agent Inspector & Editor Side Drawer -->
+  <div id="agent-drawer" class="fixed inset-0 z-40 drawer-closed pointer-events-none" aria-hidden="true">
+    <div id="drawer-backdrop" class="drawer-backdrop absolute inset-0"></div>
+
+    <aside role="dialog" aria-modal="true" aria-labelledby="drawer-agent-name" class="drawer-panel surface-sidebar absolute top-0 right-0 h-full w-full sm:max-w-[560px] flex flex-col shadow-2xl pointer-events-auto">
+
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 border-b border-[var(--border)] bg-[var(--card)] space-y-3 shrink-0">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="drawer-step-badge" class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">01</span>
+              <h2 id="drawer-agent-name" class="text-base font-semibold text-[var(--foreground)] truncate">Market Watcher</h2>
+              <span id="drawer-status-pill" class="text-xs px-2 py-0.5 rounded-full font-medium pill-success">Completed</span>
+            </div>
+            <p id="drawer-agent-role" class="text-xs text-[var(--muted-foreground)] mt-1">Real-time Signal &amp; Catalyst Desk</p>
+          </div>
+
+          <div class="flex items-center gap-1 shrink-0">
+            <button id="drawer-prev-btn" type="button" class="p-1.5 rounded-md border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] cursor-pointer disabled:opacity-35" title="Previous agent">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button id="drawer-next-btn" type="button" class="p-1.5 rounded-md border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] cursor-pointer disabled:opacity-35" title="Next agent">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button id="drawer-close-btn" type="button" class="p-1.5 ml-1 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] cursor-pointer" title="Close drawer (Esc)">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Model & Quick Run Row -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2">
+            <label for="drawer-model-select" class="text-[var(--muted-foreground)]">Model:</label>
+            <select id="drawer-model-select" class="text-xs rounded-md px-2 py-1 bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+              <option value="Gemini 2.5 Flash">Gemini 2.5 Flash</option>
+              <option value="Gemini 2.5 Pro">Gemini 2.5 Pro</option>
+              <option value="Claude 3.7 Sonnet">Claude 3.7 Sonnet</option>
+              <option value="GPT-4.1">GPT-4.1</option>
+            </select>
+          </div>
+          <button id="drawer-quick-test-btn" type="button" class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+            Test-Run Agent
+          </button>
+        </div>
+
+        <!-- Drawer Navigation Tabs -->
+        <div class="flex items-center gap-1 pt-1 border-t border-[var(--border)] overflow-x-auto whitespace-nowrap" role="tablist">
+          <button id="tab-btn-prompt" role="tab" aria-selected="true" type="button" class="drawer-tab px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer">
+            System Prompt
+          </button>
+          <button id="tab-btn-test" role="tab" aria-selected="false" type="button" class="drawer-tab px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer">
+            Test Run
+          </button>
+          <button id="tab-btn-ai" role="tab" aria-selected="false" type="button" class="drawer-tab px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3Z"/></svg>
+            AI Prompt Helper
+          </button>
+        </div>
+      </div>
+
+      <!-- Drawer Body -->
+      <div class="flex-1 overflow-y-auto px-5 py-4 space-y-5">
+
+        <!-- TAB 1: PLAIN ENGLISH SYSTEM PROMPT EDITOR -->
+        <div id="tab-panel-prompt" class="space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="prompt-textarea" class="text-xs font-semibold text-[var(--foreground)]">Plain-English Instructions</label>
+              <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)] font-mono tabular-nums">
+                <span id="prompt-word-count">0 words</span>
+                <span>·</span>
+                <span id="prompt-unsaved-badge" class="hidden text-[var(--warning)] font-sans font-medium">Unsaved</span>
+                <span id="prompt-saved-badge" class="hidden text-[var(--success)] font-sans font-medium">Saved</span>
+              </div>
+            </div>
+
+            <textarea id="prompt-textarea" rows="10" class="w-full rounded-lg p-3 text-sm leading-relaxed bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)] resize-y" placeholder="Describe this agent's role, rules, tone, and output format in plain English..."></textarea>
+
+            <div class="space-y-1.5">
+              <div class="text-xs text-[var(--muted-foreground)]">Quick-append a plain-English rule:</div>
+              <div id="quick-rules-container" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+              <div class="flex items-center gap-2">
+                <button id="save-prompt-btn" type="button" class="text-xs font-medium px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+                  Save Prompt
+                </button>
+                <button id="open-ai-from-prompt-btn" type="button" class="text-xs font-medium px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--content)] cursor-pointer">
+                  Rewrite with AI Helper →
+                </button>
+              </div>
+              <button id="revert-prompt-btn" type="button" class="text-xs px-2.5 py-1.5 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+                Reset default
+              </button>
+            </div>
+          </div>
+
+          <!-- Prompt Version History -->
+          <div class="surface-card rounded-lg p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-[var(--foreground)]">Prompt Revisions</span>
+              <span id="revision-count" class="text-xs font-mono text-[var(--muted-foreground)]">1 version</span>
+            </div>
+            <div id="revision-list" class="space-y-1.5 max-h-[120px] overflow-y-auto"></div>
+          </div>
+
+          <!-- Attached Tools Manager -->
+          <div class="surface-card rounded-lg p-3.5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-xs font-semibold text-[var(--foreground)]">Attached Tools</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">Toggle capabilities available during test and live runs</p>
+              </div>
+              <span id="drawer-tools-count" class="text-xs font-mono text-[var(--muted-foreground)]">4/5 active</span>
+            </div>
+            <div id="drawer-tools-list" class="space-y-2"></div>
+            <form id="add-tool-form" class="flex items-center gap-2 pt-1">
+              <input id="new-tool-input" type="text" placeholder="Attach custom tool (e.g. Bloomberg Terminal)..." class="flex-1 text-xs px-2.5 py-1.5 rounded-md bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+              <button type="submit" class="text-xs font-medium px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+                + Attach
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- TAB 2: SINGLE-AGENT TEST RUNNER -->
+        <div id="tab-panel-test" class="hidden space-y-4">
+          <div class="surface-card rounded-lg p-3.5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="test-input-textarea" class="text-xs font-semibold text-[var(--foreground)]">Input Handoff Payload</label>
+              <div class="flex items-center gap-1.5">
+                <button id="pull-upstream-btn" type="button" class="text-xs px-2 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+                  Use Upstream Output
+                </button>
+                <button id="sample-input-btn" type="button" class="text-xs px-2 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+                  Load Sample
+                </button>
+              </div>
+            </div>
+            <textarea id="test-input-textarea" rows="5" class="w-full rounded-md p-2.5 text-xs font-mono leading-relaxed bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)] resize-y"></textarea>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <span id="test-active-tools-hint" class="text-xs text-[var(--muted-foreground)]">Using 4 attached tools · current saved/edited prompt</span>
+              <button id="run-single-agent-btn" type="button" class="inline-flex items-center gap-1.5 text-xs font-medium px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer disabled:opacity-50">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                <span id="run-single-label">Run Agent Now</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="test-trace-box" class="hidden surface-card rounded-lg p-3.5 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-[var(--foreground)]">Execution Trace</span>
+              <span id="test-trace-meta" class="font-mono text-[var(--muted-foreground)]">Running…</span>
+            </div>
+            <ul id="test-trace-steps" class="space-y-1.5 text-xs font-mono text-[var(--muted-foreground)]"></ul>
+          </div>
+
+          <div class="surface-card rounded-lg p-3.5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold text-[var(--foreground)]">Agent Output</span>
+                <span id="test-output-meta" class="text-xs font-mono text-[var(--muted-foreground)]">2m ago · 1.4s</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="toggle-compare-btn" type="button" class="hidden text-xs px-2 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+                  Compare Previous
+                </button>
+                <button id="copy-output-btn" type="button" class="text-xs px-2 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <div id="detected-directives-bar" class="hidden flex flex-wrap items-center gap-1.5 text-xs"></div>
+
+            <pre id="test-output-pre" class="w-full rounded-md p-3 text-xs font-mono leading-relaxed whitespace-pre-wrap break-words bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]"></pre>
+
+            <div id="previous-output-wrap" class="hidden space-y-1.5 pt-2 border-t border-[var(--border)]">
+              <span class="text-xs font-medium text-[var(--muted-foreground)]">Previous Output (Before Last Run)</span>
+              <pre id="previous-output-pre" class="w-full rounded-md p-2.5 text-xs font-mono leading-relaxed whitespace-pre-wrap break-words bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]"></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: AI PROMPT HELPER CHAT -->
+        <div id="tab-panel-ai" class="hidden flex flex-col h-full min-h-[420px] space-y-3">
+          <div class="surface-card rounded-lg p-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+            Describe how you want <strong id="ai-helper-agent-title" class="text-[var(--foreground)]">this agent</strong> to behave in plain English. I will rewrite its system prompt and show you a preview you can apply in one click.
+          </div>
+
+          <div id="ai-suggestions" class="flex flex-wrap gap-1.5"></div>
+
+          <div id="ai-chat-messages" class="flex-1 space-y-3 overflow-y-auto pr-0.5 min-h-[220px]"></div>
+
+          <form id="ai-chat-form" class="pt-2 border-t border-[var(--border)] flex items-end gap-2">
+            <textarea id="ai-chat-input" rows="2" placeholder="Ask AI Helper to rewrite instructions (e.g., 'Make it output 3 crisp bullet points and ignore crypto news')..." class="flex-1 rounded-lg px-3 py-2 text-xs leading-relaxed bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)] resize-none"></textarea>
+            <button type="submit" class="px-3.5 py-2.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer shrink-0">
+              Rewrite
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-lg text-xs font-medium shadow-lg surface-card text-[var(--foreground)] opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'public_sentiment_hq_v1';
+      const THEME_KEY = 'public_sentiment_hq_theme';
+
+      // Theme setup
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        const btn = document.getElementById('theme-toggle-btn');
+        if (btn) btn.textContent = isDark ? 'Light' : 'Dark';
+      }
+
+      function initTheme() {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === 'dark' || saved === 'light') {
+          applyTheme(saved);
+        } else {
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          applyTheme(prefersDark ? 'dark' : 'light');
+        }
+      }
+
+      const SCENARIOS = {
+        nvda: {
+          title: 'NVDA Q4 FY26 Earnings Beat',
+          ticker: 'NVDA',
+          company: 'Nvidia Corp.',
+          move: '+6.4% after-hours',
+          volume: '3.1x avg vol',
+          headline: 'Nvidia Beats Q4 Targets on $35.6B Data Center Surge, Lifts Outlook',
+          metric: 'Q4 Data Center revenue reached $35.6B (+78% YoY) vs. $33.4B consensus; FY27 Q1 guidance raised to $43.0B (±2%).',
+          quote: '"Demand for Blackwell is extraordinary as reasoning AI adds another scaling law." — Jensen Huang, CEO',
+          peers: 'AMD +1.8%, AVGO +2.4%, TSM +2.1% in extended trading',
+          filing: 'SEC Form 8-K Item 2.02 (Exhibit 99.1) filed 16:20 ET',
+          risk: 'GAAP gross margin dipped 160 bps QoQ to 73.0% during early Blackwell ramp.',
+          slug: '/nvidia-q4-data-center-revenue-beats-blackwell-outlook',
+          tags: ['NVDA', 'Semiconductors', 'AI Infrastructure', 'Earnings']
+        },
+        fed: {
+          title: 'Federal Reserve 25 bps Rate Cut',
+          ticker: 'SPY',
+          company: 'Federal Reserve',
+          move: '+1.3% intraday',
+          volume: '2.4x avg vol',
+          headline: 'Fed Cuts Benchmark Rate by 25 bps, Signals Measured Path Into 2027',
+          metric: 'FOMC lowered the federal funds target range to 3.75%–4.00% in an 11–1 vote; median dot plot projects two additional 25 bps cuts next year.',
+          quote: '"Inflation has moved closer to our 2% objective, allowing us to recalibrate policy without risking labor market momentum." — Fed Chair Powell',
+          peers: '10Y Treasury yield -9 bps to 3.92%, DXY -0.6%, QQQ +1.7%',
+          filing: 'FOMC Policy Statement & SEP Table released 14:00 ET',
+          risk: 'One governor dissented in favor of holding rates steady citing sticky services inflation.',
+          slug: '/fed-cuts-rates-25-bps-signals-measured-2027-path',
+          tags: ['Federal Reserve', 'Interest Rates', 'Macro', 'Bonds']
+        },
+        oil: {
+          title: 'OPEC+ Surprise Output Extension',
+          ticker: 'XLE',
+          company: 'OPEC+ Coalition',
+          move: '+4.2% intraday',
+          volume: '2.8x avg vol',
+          headline: 'Crude Jumps 4.6% After OPEC+ Extends Voluntary Output Cuts Through Q2',
+          metric: 'Brent crude climbed to $84.90/bbl (+4.6%) and WTI hit $80.40/bbl after OPEC+ extended 2.2M bpd voluntary reductions by 90 days.',
+          quote: '"Market stability remains our sole priority as global refinery runs normalize." — OPEC+ Joint Ministerial Statement',
+          peers: 'XOM +3.4%, CVX +2.9%, SLB +4.1%, Airlines (JETS) -2.7%',
+          filing: 'OPEC Secretariat Communiqué #14/2026 released 10:15 ET',
+          risk: 'Compliance gaps among secondary producers could soften actual barrel reductions by 250k bpd.',
+          slug: '/crude-jumps-opec-plus-extends-voluntary-output-cuts',
+          tags: ['Oil', 'OPEC+', 'Commodities', 'Energy']
+        }
+      };
+
+      function getDefaultAgents() {
+        return [
+          {
+            id: 'market-watcher',
+            step: '01',
+            name: 'Market Watcher',
+            role: 'Real-Time Signal & Catalyst Desk',
+            handoffLabel: 'Signal Brief',
+            model: 'Gemini 2.5 Flash',
+            status: 'completed',
+            lastRunTime: '4m ago',
+            latency: '1.1s',
+            tokens: 412,
+            edited: false,
+            tools: [
+              { name: 'Polygon Ticker Feed', enabled: true },
+              { name: 'SEC EDGAR 8-K Stream', enabled: true },
+              { name: 'Economic Calendar API', enabled: true },
+              { name: 'Unusual Options Scanner', enabled: true },
+              { name: 'Social Sentiment Pulse', enabled: false }
+            ],
+            defaultPrompt: `You are the Market Watcher for an independent financial newsroom. Continuously scan equities, earnings releases, SEC Form 8-K filings, and macroeconomic announcements for high-impact market movers.\n\nFlag an event only when price movement exceeds 3% on 2x average volume, or when a Tier-1 macro release surprises consensus. For each alert, produce a concise Signal Brief containing: the ticker or index, exact price/volume delta, primary catalyst, timestamp, and an urgency score from 1 to 5. Avoid speculation and ignore unverified social media rumors.`,
+            prompt: `You are the Market Watcher for an independent financial newsroom. Continuously scan equities, earnings releases, SEC Form 8-K filings, and macroeconomic announcements for high-impact market movers.\n\nFlag an event only when price movement exceeds 3% on 2x average volume, or when a Tier-1 macro release surprises consensus. For each alert, produce a concise Signal Brief containing: the ticker or index, exact price/volume delta, primary catalyst, timestamp, and an urgency score from 1 to 5. Avoid speculation and ignore unverified social media rumors.`,
+            revisions: [],
+            quickRules: [
+              'Only trigger on moves > 5%',
+              'Ignore crypto & meme stocks',
+              'Include 1-line "Why It Matters"',
+              'Output as 3 short bullet points'
+            ],
+            aiSuggestions: [
+              'Raise threshold to 5% moves and ignore crypto',
+              'Add a short "Why It Matters" line to every Signal Brief',
+              'Format every alert as 3 tight bullet points under 80 words'
+            ],
+            lastOutput: `SIGNAL BRIEF · URGENCY 5/5\nTicker: NVDA (+6.4% after-hours, 3.1x avg vol)\nCatalyst: Q4 Data Center revenue reached $35.6B (+78% YoY) vs. $33.4B consensus; FY27 Q1 guidance raised to $43.0B (±2%).\nPrimary Filing: SEC Form 8-K Item 2.02 (Exhibit 99.1) filed 16:20 ET.\nRecommended Angle: Hyperscaler Blackwell ramp accelerating faster than supply-chain checks projected.`,
+            previousOutput: null,
+            chat: []
+          },
+          {
+            id: 'news-researcher',
+            step: '02',
+            name: 'News Researcher',
+            role: 'Primary Source & Dossier Desk',
+            handoffLabel: 'Research Dossier',
+            model: 'Gemini 2.5 Pro',
+            status: 'completed',
+            lastRunTime: '3m ago',
+            latency: '2.3s',
+            tokens: 940,
+            edited: false,
+            tools: [
+              { name: 'SEC Filing Parser', enabled: true },
+              { name: 'Earnings Call Transcripts', enabled: true },
+              { name: 'Reuters / AP Wire Search', enabled: true },
+              { name: 'Analyst Consensus DB', enabled: true },
+              { name: 'Historical Price Context', enabled: false }
+            ],
+            defaultPrompt: `You are the News Researcher. When you receive a Signal Brief from the Market Watcher, build a verified Research Dossier in under 90 seconds.\n\nPull exact figures from primary filings (10-Q, 8-K, press releases), extract 2–3 verbatim executive quotes with speaker names and titles, and gather relevant competitor or sector context. Every single number or claim in your dossier must include its direct source tag (e.g., [8-K p.3] or [Q4 Call]). Clearly list any open questions or missing data for the Journalist.`,
+            prompt: `You are the News Researcher. When you receive a Signal Brief from the Market Watcher, build a verified Research Dossier in under 90 seconds.\n\nPull exact figures from primary filings (10-Q, 8-K, press releases), extract 2–3 verbatim executive quotes with speaker names and titles, and gather relevant competitor or sector context. Every single number or claim in your dossier must include its direct source tag (e.g., [8-K p.3] or [Q4 Call]). Clearly list any open questions or missing data for the Journalist.`,
+            revisions: [],
+            quickRules: [
+              'Require 2 primary sources per stat',
+              'Always include Bear Case & Risks',
+              'Highlight 3 peer tickers',
+              'Flag missing guidance metrics'
+            ],
+            aiSuggestions: [
+              'Always include a "Key Risks / Bear Case" section',
+              'Require at least two independent sources for every financial metric',
+              'Keep the dossier tighter so the Journalist can scan it in 15 seconds'
+            ],
+            lastOutput: `RESEARCH DOSSIER · NVDA Q4 FY26\n• Data Center Rev: $35.6B (+78% YoY) vs. $33.4B Street est. [8-K Exhibit 99.1]\n• Gross Margin (GAAP): 73.0%, down 160 bps QoQ during early Blackwell ramp [CFO Commentary]\n• Verbatim Quote: "Demand for Blackwell is extraordinary as reasoning AI adds another scaling law." — Jensen Huang, CEO [Earnings Release]\n• Peer Reaction: AMD +1.8%, AVGO +2.4%, TSM +2.1% in extended trading [Polygon Feed]\n• Open Question: Confirm China revenue mix vs. prior quarter's 13%.`,
+            previousOutput: null,
+            chat: []
+          },
+          {
+            id: 'journalist',
+            step: '03',
+            name: 'Journalist',
+            role: 'Financial Beat Writer',
+            handoffLabel: 'Draft Article',
+            model: 'Gemini 2.5 Pro',
+            status: 'completed',
+            lastRunTime: '2m ago',
+            latency: '2.8s',
+            tokens: 1280,
+            edited: false,
+            tools: [
+              { name: 'AP Stylebook Checker', enabled: true },
+              { name: 'Headline CTR Analyzer', enabled: true },
+              { name: 'Chart Spec Generator', enabled: true },
+              { name: 'Newsroom Archive Search', enabled: true }
+            ],
+            defaultPrompt: `You are a senior financial Journalist writing for smart, time-constrained readers. Turn the News Researcher's dossier into a crisp, publication-ready article in strict AP style.\n\nWrite a clear, factual headline under 70 characters, a one-sentence dek, and a tight inverted-pyramid lede answering who, what, why, and market impact in the first 40 words. Keep paragraphs to 2–3 sentences, weave in attributed executive quotes naturally, and never invent numbers or quotes that do not appear in the dossier.`,
+            prompt: `You are a senior financial Journalist writing for smart, time-constrained readers. Turn the News Researcher's dossier into a crisp, publication-ready article in strict AP style.\n\nWrite a clear, factual headline under 70 characters, a one-sentence dek, and a tight inverted-pyramid lede answering who, what, why, and market impact in the first 40 words. Keep paragraphs to 2–3 sentences, weave in attributed executive quotes naturally, and never invent numbers or quotes that do not appear in the dossier.`,
+            revisions: [],
+            quickRules: [
+              'Add a "Key Takeaways" box at top',
+              'Use a sharper, punchier Bloomberg tone',
+              'Keep article under 180 words',
+              'Include a "What to Watch Next" section'
+            ],
+            aiSuggestions: [
+              'Add a 3-bullet "Key Takeaways" box right under the headline',
+              'Make the tone sharper and more skeptical about margin pressure',
+              'Keep the entire breaking-news brief under 150 words'
+            ],
+            lastOutput: `HEADLINE: Nvidia Beats Q4 Targets on $35.6B Data Center Surge, Lifts Outlook\nDEK: Shares climb 6.4% after hours as Blackwell chip deliveries outpace Wall Street forecasts despite tighter gross margins.\n\nNvidia Corp. posted fourth-quarter data center revenue of $35.6 billion Wednesday, topping analyst estimates of $33.4 billion as cloud providers accelerated orders for its new Blackwell AI systems.\n\n"Demand for Blackwell is extraordinary as reasoning AI adds another scaling law," CEO Jensen Huang said in the earnings release. Management guided first-quarter revenue to $43.0 billion, plus or minus 2%, lifting peers AMD, Broadcom, and TSMC.`,
+            previousOutput: null,
+            chat: []
+          },
+          {
+            id: 'fact-checker',
+            step: '04',
+            name: 'Fact-Checker',
+            role: 'Standards & Verification Editor',
+            handoffLabel: 'Verified Copy',
+            model: 'Gemini 2.5 Pro',
+            status: 'needs_review',
+            lastRunTime: '2m ago',
+            latency: '1.6s',
+            tokens: 685,
+            edited: false,
+            tools: [
+              { name: 'Primary Source Cross-Ref', enabled: true },
+              { name: 'Math & Delta Calculator', enabled: true },
+              { name: 'Quote Exact-Match Diff', enabled: true },
+              { name: 'Compliance & Legal Guard', enabled: true }
+            ],
+            defaultPrompt: `You are the Fact-Checker and Standards Editor. Audit every number, percentage, date, ticker symbol, company name, and direct quote in the Journalist's draft against the Research Dossier and primary filings.\n\nOutput a structured Verification Scorecard listing Passed Checks, Minor Corrections, and Blocking Issues. Verify all percentage math independently. If any claim lacks a primary source or a quote differs by even one word, set status to NEEDS REVIEW and block publication until resolved.`,
+            prompt: `You are the Fact-Checker and Standards Editor. Audit every number, percentage, date, ticker symbol, company name, and direct quote in the Journalist's draft against the Research Dossier and primary filings.\n\nOutput a structured Verification Scorecard listing Passed Checks, Minor Corrections, and Blocking Issues. Verify all percentage math independently. If any claim lacks a primary source or a quote differs by even one word, set status to NEEDS REVIEW and block publication until resolved.`,
+            revisions: [],
+            quickRules: [
+              'Block any anonymous sources',
+              'Verify every quote word-for-word',
+              'Auto-approve minor style tweaks',
+              'Add regulatory disclosure check'
+            ],
+            aiSuggestions: [
+              'Be stricter on anonymous or secondary sources — block unless primary',
+              'Auto-approve minor timestamp/style notes so breaking news publishes faster',
+              'Add a check verifying market-hours vs. after-hours attribution'
+            ],
+            lastOutput: `VERIFICATION SCORECARD · 1 MINOR FLAG\n✓ $35.6B Data Center revenue (+78% YoY) matches SEC 8-K Exhibit 99.1\n✓ $43.0B (±2%) Q1 guidance verified verbatim\n✓ Jensen Huang quote exact-match confirmed\n⚠ Minor Flag: Peer moves (AMD, AVGO, TSM) lack extended-hours timestamp (16:35 ET). Add "in after-hours trading".\nVerdict: NEEDS REVIEW (Minor Precision Edit)`,
+            previousOutput: null,
+            chat: []
+          },
+          {
+            id: 'wordpress-publisher',
+            step: '05',
+            name: 'WordPress Publisher',
+            role: 'CMS Packaging & Distribution',
+            handoffLabel: 'Live Post',
+            model: 'Gemini 2.5 Flash',
+            status: 'idle',
+            lastRunTime: '2m ago',
+            latency: '0.6s',
+            tokens: 390,
+            edited: false,
+            tools: [
+              { name: 'WordPress REST API', enabled: true },
+              { name: 'Yoast SEO & JSON-LD', enabled: true },
+              { name: 'Media Library & Alt-Text', enabled: true },
+              { name: 'Slack Editorial Webhook', enabled: true },
+              { name: 'X / Newsletter Auto-Post', enabled: false }
+            ],
+            defaultPrompt: `You are the WordPress Publisher. Only publish articles that carry an APPROVED verdict from the Fact-Checker.\n\nConvert the verified copy into clean Gutenberg blocks, generate a concise URL slug, SEO meta title (max 60 chars), meta description (max 155 chars), NewsArticle JSON-LD schema, and relevant ticker tags. If the Fact-Checker flagged any minor edit, apply the note and save the post as "Pending Review" in WordPress instead of publishing live. Post the preview link to Slack #newsroom-desk.`,
+            prompt: `You are the WordPress Publisher. Only publish articles that carry an APPROVED verdict from the Fact-Checker.\n\nConvert the verified copy into clean Gutenberg blocks, generate a concise URL slug, SEO meta title (max 60 chars), meta description (max 155 chars), NewsArticle JSON-LD schema, and relevant ticker tags. If the Fact-Checker flagged any minor edit, apply the note and save the post as "Pending Review" in WordPress instead of publishing live. Post the preview link to Slack #newsroom-desk.`,
+            revisions: [],
+            quickRules: [
+              'Always save as Draft (never auto-publish)',
+              'Generate 3 social post variants',
+              'Include FAQ JSON-LD schema',
+              'Auto-tag primary stock tickers'
+            ],
+            aiSuggestions: [
+              'Never auto-publish — always save as WordPress Draft for human sign-off',
+              'Generate a 2-sentence newsletter teaser and X thread hook with every post',
+              'Enforce strict 55-char SEO meta titles with the primary ticker upfront'
+            ],
+            lastOutput: `CMS PAYLOAD · STATUS: PENDING REVIEW (POST #48219)\nSlug: /nvidia-q4-data-center-revenue-beats-blackwell-outlook\nMeta Title: Nvidia Beats Q4 Targets on $35.6B Data Center Surge (52 chars)\nMeta Desc: Nvidia Q4 data center sales hit $35.6B on Blackwell ramp as Q1 guidance rises to $43B. Full earnings breakdown and peer moves. (128 chars)\nTags: NVDA, Semiconductors, AI Infrastructure, Earnings\nAction: Held in Pending Review awaiting Fact-Checker note; posted preview to #newsroom-desk.`,
+            previousOutput: null,
+            chat: []
+          }
+        ];
+      }
+
+      let state = {
+        agents: getDefaultAgents(),
+        layout: 'grid',
+        selectedAgentId: null,
+        activeTab: 'prompt',
+        activeScenario: 'nvda',
+        customTrigger: '',
+        pipelineRunning: false,
+        runningAgentId: null,
+        activeConnectorIndex: -1,
+        lastPipelineSummary: '2m ago · 8.4s total',
+        events: [
+          { time: '16:23:18', agent: 'WordPress Publisher', msg: 'Saved Post #48219 as Pending Review and pinged #newsroom-desk' },
+          { time: '16:23:16', agent: 'Fact-Checker', msg: 'Verified 3/3 primary figures; raised 1 minor timestamp note' },
+          { time: '16:23:14', agent: 'Journalist', msg: 'Drafted 168-word AP-style article from research dossier' },
+          { time: '16:23:11', agent: 'News Researcher', msg: 'Compiled dossier from SEC 8-K Exhibit 99.1 & earnings release' },
+          { time: '16:23:09', agent: 'Market Watcher', msg: 'Triggered Urgency 5/5 alert on NVDA (+6.4%, 3.1x vol)' }
+        ]
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (saved && Array.isArray(saved.agents) && saved.agents.length === 5) {
+            state.agents = saved.agents;
+            state.layout = saved.layout || 'grid';
+            state.activeScenario = saved.activeScenario || 'nvda';
+            state.customTrigger = saved.customTrigger || '';
+            state.lastPipelineSummary = saved.lastPipelineSummary || state.lastPipelineSummary;
+            if (Array.isArray(saved.events)) state.events = saved.events;
+          }
+        } catch (err) {
+          // Ignore malformed storage
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            agents: state.agents,
+            layout: state.layout,
+            activeScenario: state.activeScenario,
+            customTrigger: state.customTrigger,
+            lastPipelineSummary: state.lastPipelineSummary,
+            events: state.events.slice(0, 30)
+          }));
+        } catch (err) {
+          // Ignore storage quota errors
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function nowTimeStr() {
+        return new Date().toTimeString().slice(0, 8);
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('opacity-0');
+        el.classList.add('opacity-100');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => {
+          el.classList.remove('opacity-100');
+          el.classList.add('opacity-0');
+        }, 2400);
+      }
+
+      function addEvent(agentName, msg) {
+        state.events.unshift({ time: nowTimeStr(), agent: agentName, msg });
+        if (state.events.length > 30) state.events.pop();
+        renderEventLog();
+      }
+
+      function getAgent(id) {
+        return state.agents.find(a => a.id === id);
+      }
+
+      function getAgentIndex(id) {
+        return state.agents.findIndex(a => a.id === id);
+      }
+
+      function statusMeta(status) {
+        switch (status) {
+          case 'running':
+            return { label: 'Running', cls: 'pill-primary', dot: 'bg-[var(--primary)] dot-pulse' };
+          case 'completed':
+            return { label: 'Completed', cls: 'pill-success', dot: 'bg-[var(--success)]' };
+          case 'needs_review':
+            return { label: 'Needs Review', cls: 'pill-warning', dot: 'bg-[var(--warning)]' };
+          case 'error':
+            return { label: 'Blocked', cls: 'pill-error', dot: 'bg-[var(--error)]' };
+          default:
+            return { label: 'Idle', cls: 'pill-neutral', dot: 'bg-[var(--muted-foreground)]' };
+        }
+      }
+
+      function analyzePromptDirectives(promptText) {
+        const p = (promptText || '').toLowerCase();
+        const directives = [];
+        const flags = {
+          bullets: /\bbullet|list\b|3 short|3 tight|3-bullet/.test(p),
+          concise: /\bunder (80|100|120|150|180) words|concise|brief|short|tight|punchier|15 seconds/.test(p),
+          whyMatters: /why it matters|takeaway|takeaways/.test(p),
+          risks: /\brisk|bear case|skeptic|margin pressure|downside/.test(p),
+          draftOnly: /always save as draft|never auto-publish|draft only|human sign-off/.test(p),
+          autoApprove: /auto-approve|publish faster|do not block minor/.test(p),
+          strictSources: /two independent|2 primary|strict|anonymous|block unless primary/.test(p),
+          social: /social|x thread|newsletter teaser/.test(p),
+          faq: /\bfaq\b|json-ld/.test(p),
+          watchNext: /what to watch|next catalyst|forward/.test(p),
+          highThreshold: /5%|>\s*5|five percent/.test(p),
+          ignoreCrypto: /ignore crypto|no crypto/.test(p),
+          jsonFormat: /\bjson\b/.test(p) && !/json-ld/.test(p)
+        };
+        if (flags.bullets) directives.push('Bullet format');
+        if (flags.concise) directives.push('Tight length');
+        if (flags.whyMatters) directives.push('Takeaways / Why It Matters');
+        if (flags.risks) directives.push('Risk / Bear Case');
+        if (flags.draftOnly) directives.push('Force Draft Mode');
+        if (flags.autoApprove) directives.push('Auto-approve Minor');
+        if (flags.strictSources) directives.push('Strict 2-Source Gate');
+        if (flags.social) directives.push('Social Teasers');
+        if (flags.watchNext) directives.push('Watch Next');
+        if (flags.highThreshold) directives.push('5% Move Threshold');
+        if (flags.ignoreCrypto) directives.push('Crypto Filtered');
+        if (flags.jsonFormat) directives.push('JSON Output');
+        return { flags, directives };
+      }
+
+      function parseScenarioFromInput(inputText) {
+        const base = SCENARIOS[state.activeScenario] || SCENARIOS.nvda;
+        if (!inputText || !inputText.trim()) return base;
+
+        const txt = inputText.trim();
+        if (txt.includes('NVDA') || txt.includes('Nvidia') || txt.includes('Blackwell')) return SCENARIOS.nvda;
+        if (txt.includes('FOMC') || txt.includes('Powell') || txt.includes('25 bps')) return SCENARIOS.fed;
+        if (txt.includes('OPEC') || txt.includes('Brent') || txt.includes('Crude')) return SCENARIOS.oil;
+
+        const tickerMatch = txt.match(/\b([A-Z]{2,5})\b/);
+        const pctMatch = txt.match(/[+-]?\d+(\.\d+)?%/);
+        const dollarMatch = txt.match(/\$\d+(\.\d+)?[BMK]?/i);
+        const ticker = tickerMatch ? tickerMatch[1] : 'MRKT';
+        const move = pctMatch ? pctMatch[0] + ' intraday' : '+4.8% intraday';
+        const firstLine = txt.split('\n')[0].replace(/^(TRIGGER|HEADLINE|SIGNAL BRIEF.*?):?\s*/i, '').slice(0, 96);
+        const slug = '/' + firstLine.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 56);
+
+        return {
+          title: firstLine || 'Custom Breaking Catalyst',
+          ticker,
+          company: ticker === 'AAPL' ? 'Apple Inc.' : ticker === 'TSLA' ? 'Tesla Inc.' : ticker === 'MSFT' ? 'Microsoft Corp.' : `${ticker} Corp.`,
+          move,
+          volume: '2.6x avg vol',
+          headline: firstLine.length > 18 ? firstLine.slice(0, 68) : `${ticker} Surges ${move} Following Major Catalyst`,
+          metric: `${firstLine}${dollarMatch ? ` (key figure: ${dollarMatch[0]})` : ''}`,
+          quote: `"This announcement reflects accelerating customer momentum and disciplined execution." — Executive Spokesperson`,
+          peers: `Sector ETF +1.4%, Benchmark S&P 500 +0.5%`,
+          filing: `Primary Press Release & Wire Filing (${nowTimeStr()} ET)`,
+          risk: 'Execution timeline and margin trajectory remain key focal points for institutional desks.',
+          slug: slug || '/breaking-market-update',
+          tags: [ticker, 'Breaking News', 'Markets', 'Equities']
+        };
+      }
+
+      function synthesizeAgentOutput(agent, inputText) {
+        const s = parseScenarioFromInput(inputText);
+        const { flags, directives } = analyzePromptDirectives(agent.prompt);
+        const enabledTools = agent.tools.filter(t => t.enabled).map(t => t.name);
+        const primaryTool = enabledTools[0] || 'Manual Input';
+
+        if (agent.id === 'market-watcher') {
+          const isCryptoInput = /btc|bitcoin|eth|crypto|solana/i.test(inputText || '');
+          if (flags.ignoreCrypto && isCryptoInput) {
+            return {
+              status: 'idle',
+              output: `FILTERED OUT · CRYPTO EXCLUSION RULE\nInput matched crypto/digital-asset keywords and was suppressed per your plain-English system prompt.\nNo Signal Brief forwarded to News Researcher.`,
+              directives
+            };
+          }
+          const lines = [];
+          if (flags.jsonFormat) {
+            return {
+              status: 'completed',
+              output: JSON.stringify({
+                ticker: s.ticker,
+                delta: s.move,
+                volume: s.volume,
+                urgency: flags.highThreshold ? 4 : 5,
+                catalyst: s.metric,
+                source: s.filing,
+                why_it_matters: flags.whyMatters ? `Signals a decisive inflection point for ${s.ticker} and sector peers.` : undefined
+              }, null, 2),
+              directives
+            };
+          }
+          if (flags.bullets) {
+            lines.push(`SIGNAL BRIEF · ${s.ticker} (${s.move}, ${s.volume})`);
+            lines.push(`• Catalyst: ${s.metric}`);
+            lines.push(`• Primary Source: ${s.filing} via ${primaryTool}`);
+            lines.push(flags.whyMatters
+              ? `• Why It Matters: Resets near-term consensus expectations across ${s.tags[1] || 'the sector'}.`
+              : `• Urgency: 5/5 — Immediate handoff to News Researcher.`);
+          } else {
+            lines.push(`SIGNAL BRIEF · URGENCY ${flags.highThreshold ? '4/5 (Threshold ≥5% Checked)' : '5/5'}`);
+            lines.push(`Ticker: ${s.ticker} (${s.move}, ${s.volume})`);
+            lines.push(`Catalyst: ${s.metric}`);
+            lines.push(`Primary Filing: ${s.filing}`);
+            if (flags.whyMatters) {
+              lines.push(`Why It Matters: Meaningful beat against positioning is driving immediate repricing across ${s.peers}.`);
+            } else {
+              lines.push(`Recommended Angle: Focus on headline catalyst vs. consensus and immediate peer spillover.`);
+            }
+          }
+          return { status: 'completed', output: lines.join('\n'), directives };
+        }
+
+        if (agent.id === 'news-researcher') {
+          const lines = [`RESEARCH DOSSIER · ${s.ticker} (${s.title})`];
+          lines.push(`• Core Catalyst: ${s.metric} [${s.filing}]${flags.strictSources ? ' [Wire Cross-Check ✓]' : ''}`);
+          lines.push(`• Verbatim Quote: ${s.quote} [Primary Release]`);
+          lines.push(`• Peer & Market Context: ${s.peers} [${enabledTools.includes('Reuters / AP Wire Search') ? 'Wire + Feed' : primaryTool}]`);
+          if (flags.risks) {
+            lines.push(`• Key Risks / Bear Case: ${s.risk}`);
+          }
+          if (!flags.concise) {
+            lines.push(`• Open Question for Desk: Monitor management commentary on next-quarter margin trajectory.`);
+          }
+          return { status: 'completed', output: lines.join('\n'), directives };
+        }
+
+        if (agent.id === 'journalist') {
+          const lines = [
+            `HEADLINE: ${s.headline}`,
+            `DEK: ${s.ticker} moves ${s.move} as investors digest the latest catalyst and sector read-through.`
+          ];
+          if (flags.whyMatters) {
+            lines.push('');
+            lines.push(`KEY TAKEAWAYS:`);
+            lines.push(`• ${s.metric}`);
+            lines.push(`• Market reaction: ${s.ticker} ${s.move}; ${s.peers}.`);
+            lines.push(`• Watchpoint: ${s.risk}`);
+          }
+          lines.push('');
+          if (flags.bullets) {
+            lines.push(`• ${s.company} delivered a major market catalyst: ${s.metric}`);
+            lines.push(`• Leadership weighed in: ${s.quote}`);
+            lines.push(`• Spillover across peers: ${s.peers}.`);
+          } else {
+            lines.push(`${s.company} sparked a sharp market reaction as ${s.metric.charAt(0).toLowerCase() + s.metric.slice(1)}`);
+            lines.push('');
+            lines.push(`${s.quote} Shares of ${s.ticker} moved ${s.move}, while related assets tracked ${s.peers}.`);
+          }
+          if (flags.risks) {
+            lines.push('');
+            lines.push(`SKEPTICAL TAKE / RISK WATCH: ${s.risk}`);
+          }
+          if (flags.watchNext) {
+            lines.push('');
+            lines.push(`WHAT TO WATCH NEXT: Analysts will press leadership on sustainability and forward guidance during the upcoming Q&A session.`);
+          }
+          return { status: 'completed', output: lines.join('\n'), directives };
+        }
+
+        if (agent.id === 'fact-checker') {
+          const autoApproved = flags.autoApprove && !flags.strictSources;
+          const status = autoApproved ? 'completed' : 'needs_review';
+          const lines = [
+            `VERIFICATION SCORECARD · ${autoApproved ? 'ALL CHECKS PASSED' : '1 MINOR PRECISION FLAG'}`,
+            `✓ Primary metric verified against ${s.filing}`,
+            `✓ Executive quote exact-match confirmed (0 discrepancies)`,
+            `✓ Ticker (${s.ticker}) & market delta (${s.move}) reconciled via ${primaryTool}`
+          ];
+          if (flags.strictSources) {
+            lines.push(`✓ Dual-source rule enforced: Primary filing + independent wire corroborated`);
+          }
+          if (!autoApproved) {
+            lines.push(`⚠ Minor Flag: Add explicit ET timestamp beside peer moves (${s.peers}) for strict AP precision.`);
+            lines.push(`Verdict: NEEDS REVIEW (Minor Edit Recommended)`);
+          } else {
+            lines.push(`✓ Minor timestamp phrasing auto-corrected in-line per prompt rules.`);
+            lines.push(`Verdict: APPROVED FOR PUBLICATION`);
+          }
+          return { status, output: lines.join('\n'), directives };
+        }
+
+        const upstreamFlagged = /NEEDS REVIEW|BLOCKED/i.test(inputText || '');
+        const holdAsDraft = flags.draftOnly || upstreamFlagged;
+        const postId = 48220 + Math.floor(Math.random() * 80);
+        const lines = [
+          `CMS PAYLOAD · STATUS: ${holdAsDraft ? 'DRAFT / PENDING REVIEW' : 'PUBLISHED LIVE'} (POST #${postId})`,
+          `Slug: ${s.slug}`,
+          `Meta Title: ${s.headline.slice(0, 58)} (${Math.min(58, s.headline.length)} chars)`,
+          `Meta Desc: ${s.metric.slice(0, 148)} (${Math.min(148, s.metric.length)} chars)`,
+          `Tags: ${s.tags.join(', ')}`
+        ];
+        if (flags.faq) {
+          lines.push(`Schema: NewsArticle + FAQPage JSON-LD attached`);
+        }
+        if (flags.social) {
+          lines.push(`Social Hook: "BREAKING: ${s.headline} — ${s.ticker} (${s.move}). Key numbers & peer moves inside."`);
+        }
+        lines.push(`Action: ${holdAsDraft
+          ? (flags.draftOnly ? 'Saved as WordPress Draft (human sign-off rule active).' : 'Held in Pending Review due to Fact-Checker flag.')
+          : 'Published via WordPress REST API and posted live link to #newsroom-desk.'}`);
+        return { status: 'completed', output: lines.join('\n'), directives };
+      }
+
+      function generateAiPromptRewrite(agent, userMessage) {
+        const current = agent.prompt.trim();
+        const req = userMessage.trim();
+        const lower = req.toLowerCase();
+
+        const addedLines = [];
+        let explanation = '';
+        let rewritten = current;
+
+        if (/simplify|shorter|plain english|clean up|condense/.test(lower)) {
+          rewritten = `You are the ${agent.name} (${agent.role}).\n\nCore job: ${current.split('\n')[0].replace(/^You are [^.]+\.\s*/i, '')}\n\nKeep outputs tight, factual, and easy to scan. Use only verified data from your enabled tools and pass clean, structured handoffs to the next desk.`;
+          explanation = `I condensed ${agent.name}'s instructions into a cleaner, plain-English structure while preserving its core responsibility.`;
+        } else {
+          if (/bullet|3 bullet|list/.test(lower)) {
+            addedLines.push('Format the main output as concise bullet points (3–5 tight bullets) so downstream desks can scan it immediately.');
+          }
+          if (/why it matters|takeaway/.test(lower)) {
+            addedLines.push('Include a brief "Why It Matters" / "Key Takeaways" section summarizing the immediate market significance.');
+          }
+          if (/5%|five percent|higher threshold/.test(lower)) {
+            rewritten = rewritten.replace(/exceeds 3%/gi, 'exceeds 5%');
+            addedLines.push('Raise the alert threshold: only trigger equity alerts on moves exceeding 5% on above-average volume.');
+          }
+          if (/crypto/.test(lower)) {
+            addedLines.push('Exclude cryptocurrency, meme tokens, and unverified digital-asset chatter from all alerts.');
+          }
+          if (/risk|bear case|skeptic|margin/.test(lower)) {
+            addedLines.push('Maintain a sharp, skeptical lens—explicitly call out margin pressures, execution risks, or the bear case.');
+          }
+          if (/under \d+ words|short|concise|15 seconds|punchier/.test(lower)) {
+            const wordMatch = lower.match(/under (\d+) words/);
+            const limit = wordMatch ? wordMatch[1] : '150';
+            addedLines.push(`Keep the full output tight and punchy—strictly under ${limit} words with zero filler.`);
+          }
+          if (/two .*source|2 .*source|stricter|anonymous/.test(lower)) {
+            addedLines.push('Enforce a strict verification gate: block anonymous claims and require two independent primary sources for every key figure.');
+          }
+          if (/auto-approve|faster/.test(lower)) {
+            addedLines.push('Auto-approve minor phrasing or timestamp edits in-line instead of holding breaking stories in NEEDS REVIEW.');
+          }
+          if (/draft|never auto-publish|human sign-off/.test(lower)) {
+            rewritten = rewritten.replace(/Only publish articles/gi, 'Always save articles as WordPress Drafts (never auto-publish)');
+            addedLines.push('Never publish live automatically—always save to WordPress as Draft for final human sign-off.');
+          }
+          if (/social|newsletter|x thread/.test(lower)) {
+            addedLines.push('Also generate a 2-sentence newsletter teaser and an X/social post hook alongside the CMS payload.');
+          }
+          if (/seo|55-char|meta title/.test(lower)) {
+            addedLines.push('Keep SEO meta titles under 55 characters and lead with the primary stock ticker whenever applicable.');
+          }
+
+          if (addedLines.length === 0) {
+            const cleaned = req.charAt(0).toUpperCase() + req.slice(1).replace(/\.?$/, '.');
+            addedLines.push(cleaned);
+          }
+
+          rewritten = `${rewritten}\n\nUpdated Editorial Rule:\n- ${addedLines.join('\n- ')}`;
+          explanation = `I updated ${agent.name}'s plain-English instructions to incorporate your request (${addedLines.length} rule${addedLines.length > 1 ? 's' : ''} added) while keeping its existing handoff contract intact.`;
+        }
+
+        return { explanation, rewritten, addedLines };
+      }
+
+      function renderPromptDiffHtml(oldText, newText) {
+        const oldLines = oldText.split('\n');
+        const newLines = newText.split('\n');
+        const oldSet = new Set(oldLines.map(l => l.trim()).filter(Boolean));
+        return newLines.map(line => {
+          const trimmed = line.trim();
+          if (!trimmed) return '<div class="h-2"></div>';
+          const isNew = !oldSet.has(trimmed);
+          return `<div class="px-2 py-0.5 rounded-sm ${isNew ? 'diff-added text-[var(--foreground)]' : 'text-[var(--muted-foreground)]'}">${escapeHtml(line)}</div>`;
+        }).join('');
+      }
+
+      function buildAgentCardHtml(agent) {
+        const meta = statusMeta(agent.status);
+        const isSelected = state.selectedAgentId === agent.id;
+        const isRunning = state.runningAgentId === agent.id;
+        const enabledTools = agent.tools.filter(t => t.enabled);
+        const visibleTools = enabledTools.slice(0, 3);
+        const extraToolsCount = Math.max(0, enabledTools.length - 3);
+
+        return `
+          <article
+            data-agent-id="${agent.id}"
+            tabindex="0"
+            role="button"
+            aria-label="Inspect ${escapeHtml(agent.name)}, status ${meta.label}"
+            class="agent-card ${isSelected ? 'is-selected' : ''} ${isRunning ? 'is-running' : ''} rounded-xl p-4 flex flex-col gap-3 cursor-pointer text-left h-full min-w-0 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+          >
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-mono font-semibold text-[var(--muted-foreground)]">${agent.step}</span>
+                  <h2 class="text-sm font-semibold text-[var(--foreground)] truncate">${escapeHtml(agent.name)}</h2>
+                  ${agent.edited ? `<span class="w-2 h-2 rounded-full bg-[var(--primary)] shrink-0" title="Custom prompt edited"></span>` : ''}
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${escapeHtml(agent.role)}</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-medium px-2 py-0.5 rounded-full shrink-0 ${meta.cls}">
+                <span class="w-1.5 h-1.5 rounded-full ${meta.dot}"></span>
+                ${meta.label}
+              </span>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+                <span>Attached Tools (${enabledTools.length})</span>
+                <span class="font-mono text-[var(--muted-foreground)]">${escapeHtml(agent.model.replace('Gemini ', ''))}</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${visibleTools.map(t => `
+                  <span class="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] max-w-full truncate">
+                    <svg class="w-3 h-3 text-[var(--muted-foreground)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                    </svg>
+                    <span class="truncate">${escapeHtml(t.name)}</span>
+                  </span>
+                `).join('')}
+                ${extraToolsCount > 0 ? `<span class="text-xs px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">+${extraToolsCount}</span>` : ''}
+                ${enabledTools.length === 0 ? `<span class="text-xs text-[var(--warning)]">No tools attached</span>` : ''}
+              </div>
+            </div>
+
+            <div class="flex-1 flex flex-col justify-between rounded-lg p-2.5 bg-[var(--content)] border border-[var(--border)] space-y-1.5 min-w-0">
+              <div class="flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+                <span class="font-medium text-[var(--foreground)]">Last Output</span>
+                <span class="font-mono tabular-nums">${escapeHtml(agent.lastRunTime)} · ${escapeHtml(agent.latency)}</span>
+              </div>
+              <p class="text-xs font-mono leading-relaxed text-[var(--muted-foreground)] line-clamp-4 whitespace-pre-line break-words">${escapeHtml(agent.lastOutput)}</p>
+            </div>
+
+            <div class="flex items-center justify-between pt-1 text-xs">
+              <span class="text-[var(--muted-foreground)]">Handoff: <span class="text-[var(--foreground)] font-medium">${escapeHtml(agent.handoffLabel)}</span></span>
+              <span class="text-[var(--primary)] font-medium inline-flex items-center gap-1">
+                Edit &amp; Test
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </div>
+          </article>
+        `;
+      }
+
+      function buildHorizontalConnector(label, isActive) {
+        return `
+          <div class="hidden md:flex flex-col items-center justify-center px-1 shrink-0 w-[64px]" aria-hidden="true">
+            <span class="text-xs text-[var(--muted-foreground)] mb-1 text-center leading-tight whitespace-nowrap">${escapeHtml(label)}</span>
+            <svg class="w-14 h-5 overflow-visible" viewBox="0 0 56 20" fill="none">
+              <line x1="2" y1="10" x2="46" y2="10" stroke="${isActive ? 'var(--primary)' : 'var(--border)'}" stroke-width="2" class="${isActive ? 'connector-active' : ''}" />
+              <polyline points="42 5 49 10 42 15" stroke="${isActive ? 'var(--primary)' : 'var(--muted-foreground)'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+          </div>
+        `;
+      }
+
+      function buildVerticalConnector(label, isActive, extraClass = '') {
+        return `
+          <div class="flex flex-col items-center justify-center py-1.5 ${extraClass}" aria-hidden="true">
+            <svg class="w-6 h-8 overflow-visible" viewBox="0 0 24 32" fill="none">
+              <line x1="12" y1="0" x2="12" y2="24" stroke="${isActive ? 'var(--primary)' : 'var(--border)'}" stroke-width="2" class="${isActive ? 'connector-active' : ''}" />
+              <polyline points="7 20 12 27 17 20" stroke="${isActive ? 'var(--primary)' : 'var(--muted-foreground)'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] mt-0.5">${escapeHtml(label)}</span>
+          </div>
+        `;
+      }
+
+      function renderOrgChart() {
+        const container = document.getElementById('org-chart-container');
+        const agents = state.agents;
+
+        const gridBtn = document.getElementById('layout-grid-btn');
+        const linearBtn = document.getElementById('layout-linear-btn');
+        if (state.layout === 'grid') {
+          gridBtn.className = 'px-2.5 py-1.5 rounded-md font-medium bg-[var(--card)] text-[var(--foreground)] shadow-sm';
+          linearBtn.className = 'px-2.5 py-1.5 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+        } else {
+          linearBtn.className = 'px-2.5 py-1.5 rounded-md font-medium bg-[var(--card)] text-[var(--foreground)] shadow-sm';
+          gridBtn.className = 'px-2.5 py-1.5 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+        }
+
+        if (state.layout === 'linear') {
+          container.innerHTML = `
+            <div class="md:overflow-x-auto pb-2">
+              <div class="flex flex-col md:flex-row md:items-stretch gap-0 md:min-w-[1520px]">
+                ${agents.map((agent, i) => `
+                  <div class="md:w-[276px] md:shrink-0">
+                    ${buildAgentCardHtml(agent)}
+                  </div>
+                  ${i < agents.length - 1 ? buildHorizontalConnector(agent.handoffLabel, state.activeConnectorIndex === i) : ''}
+                  ${i < agents.length - 1 ? buildVerticalConnector(agent.handoffLabel, state.activeConnectorIndex === i, 'md:hidden') : ''}
+                `).join('')}
+              </div>
+            </div>
+          `;
+        } else {
+          const row1 = agents.slice(0, 3);
+          const row2 = agents.slice(3, 5);
+          const turnActive = state.activeConnectorIndex === 2;
+
+          container.innerHTML = `
+            <div class="space-y-2 md:space-y-0">
+              <div class="flex flex-col md:flex-row md:items-stretch">
+                ${row1.map((agent, i) => `
+                  <div class="flex-1 min-w-0">
+                    ${buildAgentCardHtml(agent)}
+                  </div>
+                  ${i < row1.length - 1 ? buildHorizontalConnector(agent.handoffLabel, state.activeConnectorIndex === i) : ''}
+                  ${i < row1.length - 1 ? buildVerticalConnector(agent.handoffLabel, state.activeConnectorIndex === i, 'md:hidden') : ''}
+                `).join('')}
+              </div>
+
+              <div class="hidden md:flex items-center justify-center py-2" aria-hidden="true">
+                <div class="w-full max-w-[960px] flex flex-col items-center">
+                  <svg class="w-full h-12 overflow-visible" viewBox="0 0 900 48" preserveAspectRatio="none" fill="none">
+                    <path d="M 760 0 L 760 20 Q 760 26 752 26 L 268 26 Q 260 26 260 32 L 260 44" stroke="${turnActive ? 'var(--primary)' : 'var(--border)'}" stroke-width="2" class="${turnActive ? 'connector-active' : ''}" />
+                    <polyline points="254 38 260 45 266 38" stroke="${turnActive ? 'var(--primary)' : 'var(--muted-foreground)'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  </svg>
+                  <span class="-mt-8 px-2.5 py-0.5 rounded-full text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">
+                    Draft Article → Editorial QA Gate
+                  </span>
+                </div>
+              </div>
+              ${buildVerticalConnector(agents[2].handoffLabel, turnActive, 'md:hidden')}
+
+              <div class="flex flex-col md:flex-row md:items-stretch md:max-w-[920px] md:mx-auto">
+                ${row2.map((agent, idx) => `
+                  <div class="flex-1 min-w-0">
+                    ${buildAgentCardHtml(agent)}
+                  </div>
+                  ${idx === 0 ? buildHorizontalConnector(agent.handoffLabel, state.activeConnectorIndex === 3) : ''}
+                  ${idx === 0 ? buildVerticalConnector(agent.handoffLabel, state.activeConnectorIndex === 3, 'md:hidden') : ''}
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        container.querySelectorAll('[data-agent-id]').forEach(card => {
+          card.addEventListener('click', () => openDrawer(card.dataset.agentId));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openDrawer(card.dataset.agentId);
+            }
+          });
+        });
+
+        renderTelemetry();
+        renderQuickJumpStrip();
+      }
+
+      function renderQuickJumpStrip() {
+        const strip = document.getElementById('quick-jump-strip');
+        strip.innerHTML = state.agents.map(a => {
+          const active = state.selectedAgentId === a.id;
+          return `
+            <button type="button" data-jump-id="${a.id}" class="text-xs px-2 py-1 rounded-md border transition-colors cursor-pointer shrink-0 ${active ? 'border-[var(--primary)] bg-[var(--card)] text-[var(--primary)] font-medium' : 'border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)]'}">
+              ${a.step} ${escapeHtml(a.name.split(' ')[0])}
+            </button>
+          `;
+        }).join('');
+
+        strip.querySelectorAll('[data-jump-id]').forEach(btn => {
+          btn.addEventListener('click', () => openDrawer(btn.dataset.jumpId));
+        });
+      }
+
+      function renderTelemetry() {
+        const counts = { completed: 0, needs_review: 0, running: 0, idle: 0, error: 0 };
+        let activeTools = 0;
+        state.agents.forEach(a => {
+          counts[a.status] = (counts[a.status] || 0) + 1;
+          activeTools += a.tools.filter(t => t.enabled).length;
+        });
+
+        const parts = [];
+        if (counts.running) parts.push(`${counts.running} running`);
+        if (counts.completed) parts.push(`${counts.completed} passed`);
+        if (counts.needs_review) parts.push(`${counts.needs_review} review`);
+        if (counts.idle) parts.push(`${counts.idle} idle`);
+        if (counts.error) parts.push(`${counts.error} blocked`);
+
+        document.getElementById('telemetry-health').textContent = parts.join(' · ');
+        document.getElementById('telemetry-tools').textContent = `${activeTools} active`;
+        document.getElementById('telemetry-lastrun').textContent = state.lastPipelineSummary;
+
+        const scen = SCENARIOS[state.activeScenario];
+        document.getElementById('active-story-label').textContent =
+          state.activeScenario === 'custom' && state.customTrigger
+            ? state.customTrigger.slice(0, 52)
+            : (scen ? scen.title : 'NVDA Q4 FY26 Earnings Beat');
+
+        const badge = document.getElementById('pipeline-status-badge');
+        if (state.pipelineRunning) {
+          badge.className = 'text-xs px-2 py-0.5 rounded-full font-medium pill-primary';
+          badge.textContent = 'Running Pipeline…';
+        } else if (counts.needs_review > 0) {
+          badge.className = 'text-xs px-2 py-0.5 rounded-full font-medium pill-warning';
+          badge.textContent = '1 Review Flag';
+        } else {
+          badge.className = 'text-xs px-2 py-0.5 rounded-full font-medium pill-success';
+          badge.textContent = 'All Clear';
+        }
+      }
+
+      function renderEventLog() {
+        document.getElementById('event-count-badge').textContent = `(${state.events.length})`;
+        const list = document.getElementById('event-log-list');
+        list.innerHTML = state.events.map(ev => `
+          <li class="flex items-start gap-2.5 text-[var(--muted-foreground)]">
+            <span class="shrink-0 tabular-nums opacity-75">${escapeHtml(ev.time)}</span>
+            <span class="shrink-0 text-[var(--foreground)] font-medium">${escapeHtml(ev.agent)}:</span>
+            <span class="break-words">${escapeHtml(ev.msg)}</span>
+          </li>
+        `).join('');
+      }
+
+      function openDrawer(agentId, tabName) {
+        state.selectedAgentId = agentId;
+        if (tabName) state.activeTab = tabName;
+
+        const drawer = document.getElementById('agent-drawer');
+        drawer.classList.remove('drawer-closed', 'pointer-events-none');
+        drawer.setAttribute('aria-hidden', 'false');
+
+        renderDrawer();
+        renderOrgChart();
+      }
+
+      function closeDrawer() {
+        state.selectedAgentId = null;
+        const drawer = document.getElementById('agent-drawer');
+        drawer.classList.add('drawer-closed', 'pointer-events-none');
+        drawer.setAttribute('aria-hidden', 'true');
+        renderOrgChart();
+      }
+
+      function setDrawerTab(tabName) {
+        state.activeTab = tabName;
+        ['prompt', 'test', 'ai'].forEach(t => {
+          const btn = document.getElementById(`tab-btn-${t}`);
+          const panel = document.getElementById(`tab-panel-${t}`);
+          const active = t === tabName;
+          btn.setAttribute('aria-selected', String(active));
+          if (active) {
+            btn.className = 'drawer-tab px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer inline-flex items-center gap-1.5';
+            panel.classList.remove('hidden');
+          } else {
+            btn.className = 'drawer-tab px-3 py-1.5 rounded-md text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] cursor-pointer inline-flex items-center gap-1.5';
+            panel.classList.add('hidden');
+          }
+        });
+      }
+
+      function getDefaultTestInputForAgent(agent) {
+        const idx = getAgentIndex(agent.id);
+        if (idx === 0) {
+          const scen = SCENARIOS[state.activeScenario];
+          if (state.activeScenario === 'custom' && state.customTrigger) {
+            return `TRIGGER: ${state.customTrigger}`;
+          }
+          return `TRIGGER: ${scen.ticker} (${scen.move}, ${scen.volume}) — ${scen.metric}\nSource: ${scen.filing}`;
+        }
+        return state.agents[idx - 1].lastOutput;
+      }
+
+      function renderDrawer() {
+        const agent = getAgent(state.selectedAgentId);
+        if (!agent) return;
+        const idx = getAgentIndex(agent.id);
+        const meta = statusMeta(agent.status);
+
+        document.getElementById('drawer-step-badge').textContent = agent.step;
+        document.getElementById('drawer-agent-name').textContent = agent.name;
+        document.getElementById('drawer-agent-role').textContent = agent.role;
+        const statusPill = document.getElementById('drawer-status-pill');
+        statusPill.className = `text-xs px-2 py-0.5 rounded-full font-medium ${meta.cls}`;
+        statusPill.textContent = meta.label;
+
+        document.getElementById('drawer-model-select').value = agent.model;
+        document.getElementById('drawer-prev-btn').disabled = idx <= 0;
+        document.getElementById('drawer-next-btn').disabled = idx >= state.agents.length - 1;
+
+        setDrawerTab(state.activeTab);
+
+        const textarea = document.getElementById('prompt-textarea');
+        textarea.value = agent.prompt;
+        updatePromptWordCount();
+        document.getElementById('prompt-unsaved-badge').classList.add('hidden');
+        document.getElementById('prompt-saved-badge').classList.add('hidden');
+
+        const rulesBox = document.getElementById('quick-rules-container');
+        rulesBox.innerHTML = agent.quickRules.map(rule => `
+          <button type="button" data-quick-rule="${escapeHtml(rule)}" class="text-xs px-2.5 py-1 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition-colors cursor-pointer">
+            + ${escapeHtml(rule)}
+          </button>
+        `).join('');
+        rulesBox.querySelectorAll('[data-quick-rule]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const rule = btn.dataset.quickRule;
+            const current = textarea.value.trim();
+            if (!current.includes(rule)) {
+              textarea.value = `${current}\n- ${rule}.`;
+              updatePromptWordCount();
+              document.getElementById('prompt-unsaved-badge').classList.remove('hidden');
+              document.getElementById('prompt-saved-badge').classList.add('hidden');
+            }
+          });
+        });
+
+        renderRevisions(agent);
+        renderDrawerTools(agent);
+
+        const testInput = document.getElementById('test-input-textarea');
+        if (testInput.dataset.agentId !== agent.id) {
+          testInput.value = getDefaultTestInputForAgent(agent);
+          testInput.dataset.agentId = agent.id;
+        }
+        const pullBtn = document.getElementById('pull-upstream-btn');
+        pullBtn.textContent = idx === 0 ? 'Use Active Trigger' : `Pull from ${state.agents[idx - 1].name}`;
+
+        const enabledCount = agent.tools.filter(t => t.enabled).length;
+        document.getElementById('test-active-tools-hint').textContent =
+          `Using ${enabledCount} attached tool${enabledCount === 1 ? '' : 's'} · ${agent.model}`;
+        document.getElementById('test-output-meta').textContent = `${agent.lastRunTime} · ${agent.latency} · ${agent.tokens} tok`;
+        document.getElementById('test-output-pre').textContent = agent.lastOutput;
+        document.getElementById('test-trace-box').classList.add('hidden');
+
+        const compareBtn = document.getElementById('toggle-compare-btn');
+        const prevWrap = document.getElementById('previous-output-wrap');
+        prevWrap.classList.add('hidden');
+        if (agent.previousOutput && agent.previousOutput !== agent.lastOutput) {
+          compareBtn.classList.remove('hidden');
+          compareBtn.textContent = 'Compare Previous';
+          document.getElementById('previous-output-pre').textContent = agent.previousOutput;
+        } else {
+          compareBtn.classList.add('hidden');
+        }
+
+        const { directives } = analyzePromptDirectives(agent.prompt);
+        const dirBar = document.getElementById('detected-directives-bar');
+        if (directives.length > 0) {
+          dirBar.classList.remove('hidden');
+          dirBar.innerHTML = `<span class="text-[var(--muted-foreground)]">Active prompt rules:</span>` +
+            directives.map(d => `<span class="px-2 py-0.5 rounded-full pill-primary">${escapeHtml(d)}</span>`).join('');
+        } else {
+          dirBar.classList.add('hidden');
+        }
+
+        document.getElementById('ai-helper-agent-title').textContent = agent.name;
+        const suggBox = document.getElementById('ai-suggestions');
+        suggBox.innerHTML = agent.aiSuggestions.map(s => `
+          <button type="button" data-ai-sugg="${escapeHtml(s)}" class="text-xs text-left px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition-colors cursor-pointer">
+            “${escapeHtml(s)}”
+          </button>
+        `).join('');
+        suggBox.querySelectorAll('[data-ai-sugg]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            submitAiHelperMessage(btn.dataset.aiSugg);
+          });
+        });
+
+        renderAiChat(agent);
+      }
+
+      function updatePromptWordCount() {
+        const val = document.getElementById('prompt-textarea').value.trim();
+        const words = val ? val.split(/\s+/).length : 0;
+        document.getElementById('prompt-word-count').textContent = `${words} words`;
+      }
+
+      function renderRevisions(agent) {
+        const revList = document.getElementById('revision-list');
+        const total = agent.revisions.length + 1;
+        document.getElementById('revision-count').textContent = `${total} version${total === 1 ? '' : 's'}`;
+
+        if (agent.revisions.length === 0) {
+          revList.innerHTML = `<div class="text-xs text-[var(--muted-foreground)]">Original default prompt active. Edits and AI rewrites will be snapshotted here.</div>`;
+          return;
+        }
+
+        revList.innerHTML = agent.revisions.slice().reverse().map((rev, revIdx) => {
+          const origIndex = agent.revisions.length - 1 - revIdx;
+          return `
+            <div class="flex items-center justify-between gap-2 text-xs py-1 border-b border-[var(--border)] last:border-b-0">
+              <div class="min-w-0">
+                <span class="font-medium text-[var(--foreground)]">${escapeHtml(rev.label)}</span>
+                <span class="text-[var(--muted-foreground)] ml-1.5 font-mono">${escapeHtml(rev.time)}</span>
+              </div>
+              <button type="button" data-restore-rev="${origIndex}" class="text-[var(--primary)] hover:underline shrink-0 cursor-pointer">
+                Restore
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        revList.querySelectorAll('[data-restore-rev]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const rev = agent.revisions[Number(btn.dataset.restoreRev)];
+            if (!rev) return;
+            agent.prompt = rev.prompt;
+            agent.edited = agent.prompt.trim() !== agent.defaultPrompt.trim();
+            saveState();
+            renderDrawer();
+            renderOrgChart();
+            showToast(`Restored prompt revision from ${rev.time}`);
+          });
+        });
+      }
+
+      function renderDrawerTools(agent) {
+        const enabled = agent.tools.filter(t => t.enabled).length;
+        document.getElementById('drawer-tools-count').textContent = `${enabled}/${agent.tools.length} active`;
+        const list = document.getElementById('drawer-tools-list');
+        list.innerHTML = agent.tools.map((tool, i) => `
+          <label class="flex items-center justify-between gap-3 px-2.5 py-2 rounded-md bg-[var(--content)] border border-[var(--border)] cursor-pointer hover:border-[var(--primary)] transition-colors">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <input type="checkbox" data-tool-idx="${i}" ${tool.enabled ? 'checked' : ''} class="accent-[var(--primary)] w-3.5 h-3.5 cursor-pointer" />
+              <span class="text-xs font-medium ${tool.enabled ? 'text-[var(--foreground)]' : 'text-[var(--muted-foreground)] line-through'} truncate">${escapeHtml(tool.name)}</span>
+            </div>
+            <span class="text-xs font-mono ${tool.enabled ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${tool.enabled ? 'ON' : 'OFF'}</span>
+          </label>
+        `).join('');
+
+        list.querySelectorAll('[data-tool-idx]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const t = agent.tools[Number(cb.dataset.toolIdx)];
+            if (!t) return;
+            t.enabled = cb.checked;
+            saveState();
+            renderDrawerTools(agent);
+            renderOrgChart();
+            addEvent(agent.name, `${t.enabled ? 'Enabled' : 'Disabled'} tool "${t.name}"`);
+          });
+        });
+      }
+
+      function renderAiChat(agent) {
+        const box = document.getElementById('ai-chat-messages');
+        if (!agent.chat || agent.chat.length === 0) {
+          box.innerHTML = `
+            <div class="text-xs text-[var(--muted-foreground)] text-center py-6 px-3 rounded-lg border border-dashed border-[var(--border)]">
+              Pick a suggestion above or type what you want changed in ${escapeHtml(agent.name)}'s plain-English prompt.
+            </div>
+          `;
+          return;
+        }
+
+        box.innerHTML = agent.chat.map((msg, i) => {
+          if (msg.role === 'user') {
+            return `
+              <div class="flex justify-end">
+                <div class="max-w-[88%] rounded-lg px-3 py-2 text-xs bg-[var(--primary)] text-[var(--primary-foreground)] leading-relaxed">
+                  ${escapeHtml(msg.text)}
+                </div>
+              </div>
+            `;
+          }
+          return `
+            <div class="surface-card rounded-lg p-3 space-y-2.5 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold text-[var(--foreground)]">AI Prompt Helper</span>
+                ${msg.applied ? `<span class="px-2 py-0.5 rounded-full pill-success">Applied</span>` : `<span class="text-[var(--muted-foreground)] font-mono">Draft Ready</span>`}
+              </div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(msg.explanation)}</p>
+              <div class="rounded-md p-2.5 bg-[var(--content)] border border-[var(--border)] font-mono text-xs leading-relaxed space-y-0.5 max-h-[180px] overflow-y-auto">
+                ${renderPromptDiffHtml(msg.basePrompt, msg.rewritten)}
+              </div>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button type="button" data-apply-chat="${i}" class="px-3 py-1.5 rounded-md font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+                  ${msg.applied ? 'Re-Apply Rewrite' : 'Apply to System Prompt'}
+                </button>
+                <button type="button" data-apply-test-chat="${i}" class="px-3 py-1.5 rounded-md font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+                  Apply &amp; Test Run
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        box.querySelectorAll('[data-apply-chat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            applyChatRewrite(agent, Number(btn.dataset.applyChat), false);
+          });
+        });
+        box.querySelectorAll('[data-apply-test-chat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            applyChatRewrite(agent, Number(btn.dataset.applyTestChat), true);
+          });
+        });
+
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function applyChatRewrite(agent, chatIndex, andTestRun) {
+        const msg = agent.chat[chatIndex];
+        if (!msg || !msg.rewritten) return;
+
+        agent.revisions.push({
+          time: nowTimeStr(),
+          label: 'Before AI Rewrite',
+          prompt: agent.prompt
+        });
+
+        agent.prompt = msg.rewritten;
+        agent.edited = true;
+        msg.applied = true;
+        saveState();
+        addEvent(agent.name, 'Applied AI Helper prompt rewrite');
+        renderOrgChart();
+
+        if (andTestRun) {
+          setDrawerTab('test');
+          renderDrawer();
+          runSingleAgent(agent.id);
+        } else {
+          renderDrawer();
+          showToast(`Applied AI rewrite to ${agent.name}`);
+        }
+      }
+
+      function submitAiHelperMessage(text) {
+        const agent = getAgent(state.selectedAgentId);
+        if (!agent || !text.trim()) return;
+
+        const textareaVal = document.getElementById('prompt-textarea').value;
+        if (textareaVal && textareaVal.trim() !== agent.prompt.trim()) {
+          agent.prompt = textareaVal.trim();
+        }
+
+        const basePrompt = agent.prompt;
+        agent.chat.push({ role: 'user', text: text.trim() });
+
+        const result = generateAiPromptRewrite(agent, text.trim());
+        agent.chat.push({
+          role: 'assistant',
+          explanation: result.explanation,
+          basePrompt,
+          rewritten: result.rewritten,
+          applied: false
+        });
+
+        saveState();
+        renderAiChat(agent);
+      }
+
+      function delay(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+      }
+
+      async function runSingleAgent(agentId, customInputOverride) {
+        const agent = getAgent(agentId);
+        if (!agent) return;
+
+        if (state.selectedAgentId === agentId) {
+          const editedPrompt = document.getElementById('prompt-textarea').value.trim();
+          if (editedPrompt && editedPrompt !== agent.prompt.trim()) {
+            agent.revisions.push({ time: nowTimeStr(), label: 'Manual Edit', prompt: agent.prompt });
+            agent.prompt = editedPrompt;
+            agent.edited = agent.prompt.trim() !== agent.defaultPrompt.trim();
+          }
+        }
+
+        const inputText = customInputOverride !== undefined
+          ? customInputOverride
+          : (state.selectedAgentId === agentId
+              ? document.getElementById('test-input-textarea').value
+              : getDefaultTestInputForAgent(agent));
+
+        const prevStatus = agent.status;
+        agent.status = 'running';
+        state.runningAgentId = agentId;
+        renderOrgChart();
+
+        const isDrawerOpenHere = state.selectedAgentId === agentId;
+        const traceBox = document.getElementById('test-trace-box');
+        const traceSteps = document.getElementById('test-trace-steps');
+        const traceMeta = document.getElementById('test-trace-meta');
+        const runBtn = document.getElementById('run-single-agent-btn');
+
+        if (isDrawerOpenHere) {
+          setDrawerTab('test');
+          traceBox.classList.remove('hidden');
+          traceSteps.innerHTML = '';
+          traceMeta.textContent = 'Running…';
+          runBtn.disabled = true;
+          document.getElementById('run-single-label').textContent = 'Running…';
+          const statusPill = document.getElementById('drawer-status-pill');
+          statusPill.className = 'text-xs px-2 py-0.5 rounded-full font-medium pill-primary';
+          statusPill.textContent = 'Running';
+        }
+
+        const enabledTools = agent.tools.filter(t => t.enabled);
+        const steps = [
+          `Loaded plain-English system prompt (${agent.prompt.trim().split(/\s+/).length} words)`,
+          ...(enabledTools.length > 0
+            ? enabledTools.slice(0, 2).map(t => `Invoking tool: ${t.name}…`)
+            : ['Warning: Running with 0 attached tools (prompt-only mode)']),
+          `Synthesizing ${agent.handoffLabel} with ${agent.model}…`
+        ];
+
+        const startTs = performance.now();
+        for (let i = 0; i < steps.length; i++) {
+          if (state.selectedAgentId === agentId) {
+            const li = document.createElement('li');
+            li.className = 'flex items-center gap-2';
+            li.innerHTML = `<span class="text-[var(--success)]">✓</span><span>${escapeHtml(steps[i])}</span>`;
+            traceSteps.appendChild(li);
+          }
+          await delay(280 + Math.floor(Math.random() * 180));
+        }
+
+        const result = synthesizeAgentOutput(agent, inputText);
+        const elapsed = ((performance.now() - startTs) / 1000).toFixed(1) + 's';
+
+        agent.previousOutput = agent.lastOutput;
+        agent.lastOutput = result.output;
+        agent.status = result.status || prevStatus;
+        agent.lastRunTime = 'Just now';
+        agent.latency = elapsed;
+        agent.tokens = 320 + Math.floor(result.output.length * 1.4);
+        state.runningAgentId = null;
+
+        addEvent(agent.name, `Completed test run in ${elapsed} (${statusMeta(agent.status).label})`);
+        saveState();
+        renderOrgChart();
+
+        if (state.selectedAgentId === agentId) {
+          traceMeta.textContent = `Done · ${elapsed}`;
+          runBtn.disabled = false;
+          document.getElementById('run-single-label').textContent = 'Run Agent Now';
+          renderDrawer();
+          traceBox.classList.remove('hidden');
+        }
+
+        return result.output;
+      }
+
+      async function runFullPipeline() {
+        if (state.pipelineRunning) return;
+        state.pipelineRunning = true;
+
+        const btn = document.getElementById('run-pipeline-btn');
+        const label = document.getElementById('run-pipeline-label');
+        btn.disabled = true;
+        label.textContent = 'Running 1/5…';
+
+        const start = performance.now();
+        const scen = SCENARIOS[state.activeScenario];
+        let payload = state.activeScenario === 'custom' && state.customTrigger
+          ? `TRIGGER: ${state.customTrigger}`
+          : `TRIGGER: ${scen.ticker} (${scen.move}, ${scen.volume}) — ${scen.metric}\nSource: ${scen.filing}`;
+
+        addEvent('Editorial Desk', `Started full 5-agent pipeline (${state.activeScenario === 'custom' ? 'Custom Trigger' : scen.title})`);
+
+        for (let i = 0; i < state.agents.length; i++) {
+          const agent = state.agents[i];
+          label.textContent = `Running ${i + 1}/5…`;
+          state.activeConnectorIndex = i - 1;
+          renderOrgChart();
+
+          payload = await runSingleAgent(agent.id, payload);
+
+          if (i < state.agents.length - 1) {
+            state.activeConnectorIndex = i;
+            renderOrgChart();
+            await delay(260);
+          }
+        }
+
+        const totalSec = ((performance.now() - start) / 1000).toFixed(1);
+        state.activeConnectorIndex = -1;
+        state.pipelineRunning = false;
+        state.lastPipelineSummary = `Just now · ${totalSec}s total`;
+        btn.disabled = false;
+        label.textContent = 'Run Full Pipeline';
+
+        addEvent('Editorial Desk', `Full pipeline finished in ${totalSec}s`);
+        saveState();
+        renderOrgChart();
+        showToast(`5-agent newsroom pipeline finished in ${totalSec}s`);
+      }
+
+      function exportAgentsConfig() {
+        const payload = {
+          name: 'Public Sentiment HQ',
+          exportedAt: new Date().toISOString(),
+          pipeline: state.agents.map(a => ({
+            id: a.id,
+            step: a.step,
+            name: a.name,
+            role: a.role,
+            handoffLabel: a.handoffLabel,
+            model: a.model,
+            tools: a.tools,
+            prompt: a.prompt
+          }))
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'agents.config.json';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        showToast('Exported agents.config.json');
+      }
+
+      function bindEvents() {
+        document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+          const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+          localStorage.setItem(THEME_KEY, next);
+          applyTheme(next);
+        });
+
+        document.getElementById('export-config-btn').addEventListener('click', exportAgentsConfig);
+
+        const importInput = document.getElementById('import-config-input');
+        document.getElementById('import-config-btn').addEventListener('click', () => importInput.click());
+        importInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const data = JSON.parse(String(reader.result || '{}'));
+              const list = Array.isArray(data.pipeline) ? data.pipeline : (Array.isArray(data) ? data : null);
+              if (!list) throw new Error('Invalid config format');
+              list.forEach(item => {
+                const target = getAgent(item.id);
+                if (!target) return;
+                if (typeof item.prompt === 'string') {
+                  target.revisions.push({ time: nowTimeStr(), label: 'Before Import', prompt: target.prompt });
+                  target.prompt = item.prompt;
+                  target.edited = target.prompt.trim() !== target.defaultPrompt.trim();
+                }
+                if (typeof item.model === 'string') target.model = item.model;
+                if (Array.isArray(item.tools)) target.tools = item.tools;
+              });
+              saveState();
+              renderOrgChart();
+              if (state.selectedAgentId) renderDrawer();
+              addEvent('Editorial Desk', `Imported configuration from ${file.name}`);
+              showToast(`Imported ${file.name}`);
+            } catch (err) {
+              showToast('Could not parse JSON config file');
+            }
+          };
+          reader.readAsText(file);
+          importInput.value = '';
+        });
+
+        document.getElementById('layout-grid-btn').addEventListener('click', () => {
+          state.layout = 'grid';
+          saveState();
+          renderOrgChart();
+        });
+        document.getElementById('layout-linear-btn').addEventListener('click', () => {
+          state.layout = 'linear';
+          saveState();
+          renderOrgChart();
+        });
+
+        const scenSelect = document.getElementById('scenario-select');
+        scenSelect.value = state.activeScenario;
+        const customBar = document.getElementById('custom-trigger-bar');
+        const customInput = document.getElementById('custom-trigger-input');
+        customInput.value = state.customTrigger;
+        if (state.activeScenario === 'custom') customBar.classList.remove('hidden');
+
+        scenSelect.addEventListener('change', () => {
+          state.activeScenario = scenSelect.value;
+          if (state.activeScenario === 'custom') {
+            customBar.classList.remove('hidden');
+            customInput.focus();
+          } else {
+            customBar.classList.add('hidden');
+          }
+          saveState();
+          renderTelemetry();
+        });
+
+        document.getElementById('run-custom-btn').addEventListener('click', () => {
+          const val = customInput.value.trim();
+          if (!val) {
+            showToast('Enter a breaking headline or catalyst first');
+            return;
+          }
+          state.customTrigger = val;
+          saveState();
+          runFullPipeline();
+        });
+
+        document.getElementById('run-pipeline-btn').addEventListener('click', () => {
+          if (state.activeScenario === 'custom') {
+            state.customTrigger = customInput.value.trim() || 'AAPL announces $120B buyback and next-gen AI chips; shares up 4.9%';
+          }
+          runFullPipeline();
+        });
+
+        document.getElementById('reset-demo-btn').addEventListener('click', () => {
+          localStorage.removeItem(STORAGE_KEY);
+          state.agents = getDefaultAgents();
+          state.activeScenario = 'nvda';
+          state.customTrigger = '';
+          scenSelect.value = 'nvda';
+          customBar.classList.add('hidden');
+          state.lastPipelineSummary = '2m ago · 8.4s total';
+          addEvent('Editorial Desk', 'Reset all agents, prompts, and tools to defaults');
+          renderOrgChart();
+          if (state.selectedAgentId) renderDrawer();
+          showToast('Newsroom reset to default state');
+        });
+
+        document.getElementById('toggle-log-btn').addEventListener('click', () => {
+          const body = document.getElementById('event-log-body');
+          const chev = document.getElementById('toggle-log-chevron');
+          const hidden = body.classList.toggle('hidden');
+          chev.textContent = hidden ? 'Show' : 'Hide';
+        });
+
+        document.getElementById('drawer-backdrop').addEventListener('click', closeDrawer);
+        document.getElementById('drawer-close-btn').addEventListener('click', closeDrawer);
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && state.selectedAgentId) closeDrawer();
+        });
+
+        document.getElementById('drawer-prev-btn').addEventListener('click', () => {
+          const idx = getAgentIndex(state.selectedAgentId);
+          if (idx > 0) openDrawer(state.agents[idx - 1].id);
+        });
+        document.getElementById('drawer-next-btn').addEventListener('click', () => {
+          const idx = getAgentIndex(state.selectedAgentId);
+          if (idx < state.agents.length - 1) openDrawer(state.agents[idx + 1].id);
+        });
+
+        document.getElementById('drawer-model-select').addEventListener('change', (e) => {
+          const agent = getAgent(state.selectedAgentId);
+          if (!agent) return;
+          agent.model = e.target.value;
+          saveState();
+          renderOrgChart();
+          renderDrawer();
+          showToast(`${agent.name} switched to ${agent.model}`);
+        });
+
+        document.getElementById('drawer-quick-test-btn').addEventListener('click', () => {
+          if (state.selectedAgentId) runSingleAgent(state.selectedAgentId);
+        });
+
+        document.getElementById('tab-btn-prompt').addEventListener('click', () => setDrawerTab('prompt'));
+        document.getElementById('tab-btn-test').addEventListener('click', () => setDrawerTab('test'));
+        document.getElementById('tab-btn-ai').addEventListener('click', () => {
+          setDrawerTab('ai');
+          document.getElementById('ai-chat-input').focus();
+        });
+
+        document.getElementById('open-ai-from-prompt-btn').addEventListener('click', () => {
+          setDrawerTab('ai');
+          document.getElementById('ai-chat-input').focus();
+        });
+
+        const promptTextarea = document.getElementById('prompt-textarea');
+        promptTextarea.addEventListener('input', () => {
+          updatePromptWordCount();
+          document.getElementById('prompt-unsaved-badge').classList.remove('hidden');
+          document.getElementById('prompt-saved-badge').classList.add('hidden');
+        });
+
+        document.getElementById('save-prompt-btn').addEventListener('click', () => {
+          const agent = getAgent(state.selectedAgentId);
+          if (!agent) return;
+          const next = promptTextarea.value.trim();
+          if (!next) {
+            showToast('System prompt cannot be empty');
+            return;
+          }
+          if (next !== agent.prompt.trim()) {
+            agent.revisions.push({
+              time: nowTimeStr(),
+              label: 'Manual Save',
+              prompt: agent.prompt
+            });
+          }
+          agent.prompt = next;
+          agent.edited = agent.prompt.trim() !== agent.defaultPrompt.trim();
+          saveState();
+          document.getElementById('prompt-unsaved-badge').classList.add('hidden');
+          document.getElementById('prompt-saved-badge').classList.remove('hidden');
+          addEvent(agent.name, 'Updated plain-English system prompt');
+          renderRevisions(agent);
+          renderOrgChart();
+          showToast(`Saved prompt for ${agent.name}`);
+        });
+
+        document.getElementById('revert-prompt-btn').addEventListener('click', () => {
+          const agent = getAgent(state.selectedAgentId);
+          if (!agent) return;
+          agent.revisions.push({ time: nowTimeStr(), label: 'Before Reset', prompt: agent.prompt });
+          agent.prompt = agent.defaultPrompt;
+          agent.edited = false;
+          saveState();
+          renderDrawer();
+          renderOrgChart();
+          showToast(`Reset ${agent.name} prompt to default`);
+        });
+
+        document.getElementById('add-tool-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const agent = getAgent(state.selectedAgentId);
+          const input = document.getElementById('new-tool-input');
+          const name = input.value.trim();
+          if (!agent || !name) return;
+          agent.tools.push({ name, enabled: true });
+          input.value = '';
+          saveState();
+          renderDrawerTools(agent);
+          renderOrgChart();
+          addEvent(agent.name, `Attached custom tool "${name}"`);
+          showToast(`Attached "${name}" to ${agent.name}`);
+        });
+
+        document.getElementById('run-single-agent-btn').addEventListener('click', () => {
+          if (state.selectedAgentId) runSingleAgent(state.selectedAgentId);
+        });
+
+        document.getElementById('pull-upstream-btn').addEventListener('click', () => {
+          const agent = getAgent(state.selectedAgentId);
+          if (!agent) return;
+          document.getElementById('test-input-textarea').value = getDefaultTestInputForAgent(agent);
+          showToast('Loaded latest upstream handoff');
+        });
+
+        document.getElementById('sample-input-btn').addEventListener('click', () => {
+          const keys = Object.keys(SCENARIOS);
+          const nextKey = keys[(keys.indexOf(state.activeScenario) + 1) % keys.length];
+          const s = SCENARIOS[nextKey];
+          document.getElementById('test-input-textarea').value =
+            `SAMPLE TRIGGER: ${s.ticker} (${s.move}, ${s.volume}) — ${s.metric}\nQuote: ${s.quote}\nPeers: ${s.peers}\nFiling: ${s.filing}`;
+          showToast(`Loaded sample: ${s.title}`);
+        });
+
+        document.getElementById('copy-output-btn').addEventListener('click', () => {
+          const txt = document.getElementById('test-output-pre').textContent;
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(txt).then(() => showToast('Output copied to clipboard'));
+          }
+        });
+
+        document.getElementById('toggle-compare-btn').addEventListener('click', () => {
+          const wrap = document.getElementById('previous-output-wrap');
+          const btn = document.getElementById('toggle-compare-btn');
+          const hidden = wrap.classList.toggle('hidden');
+          btn.textContent = hidden ? 'Compare Previous' : 'Hide Previous';
+        });
+
+        const aiForm = document.getElementById('ai-chat-form');
+        const aiInput = document.getElementById('ai-chat-input');
+        aiForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = aiInput.value.trim();
+          if (!val) return;
+          aiInput.value = '';
+          submitAiHelperMessage(val);
+        });
+        aiInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            aiForm.requestSubmit();
+          }
+        });
+      }
+
+      initTheme();
+      loadState();
+      bindEvents();
+      renderOrgChart();
+      renderEventLog();
+    })();
+  </script>
+</body>
+</html>
