@@ -1,39 +1,24 @@
 # Public Sentiment HQ
 
-An interactive **5-agent AI newsroom dashboard** structured as a sequential editorial org chart:
-
-```
-Market Watcher → News Researcher → Journalist → Fact-Checker → WordPress Publisher
-```
+An interactive **drag-and-drop AI Newsroom Org Chart** where you can organize agents into a hierarchy, edit instructions in plain English (or write optional custom code), test-run individual agents, add new agents directly inside the dashboard, and save your setup straight to GitHub.
 
 ## Features
 
-- **Interactive Org Chart**: Inspect all 5 newsroom agents in **Overview** (all 5 visible at once) or **Linear 1→5** flow, with labeled data handoffs (`Signal Brief`, `Research Dossier`, `Draft Article`, `Verified Copy`).
-- **Live Agent Cards**: Each card displays current status, active attached tools, model, and last output excerpt with timestamp and latency.
-- **Slide-Over Agent Side Drawer** (click any card):
-  - **System Prompt**: Edit instructions in plain English, quick-append rules, restore previous prompt revisions, and toggle or attach custom tools.
-  - **Test Run**: Run a single agent in isolation against upstream output, sample triggers, or custom text with a live tool execution trace and previous-output comparison.
-  - **AI Prompt Helper**: Chat with an assistant to rewrite an agent's plain-English instructions, review a diff preview, and apply changes (or apply & test-run) in one click.
-- **Full Pipeline Runner**: Trigger an end-to-end story run across all 5 agents using preset market events or a custom breaking headline.
-- **Config Export / Import**: Export your customized prompts and tools as `agents.config.json` (or import an updated config file) so changes stay version-controlled in Git.
+- **Drag-and-Drop Org Chart Hierarchy**: Drag any agent card onto another agent to make it report to them, or drop it onto the **Public Sentiment HQ** banner at the top to make it a Top-Level leader. You can also collapse/expand teams and zoom in or out.
+- **+ Add Agent (Plain English + Optional Code)**: Click **Add Agent** (or **+ Report** on any card) to create a new agent right inside the dashboard, assign its manager, attach tools, write plain-English instructions, and optionally add custom JavaScript logic.
+- **Side Drawer Editor**: Click any agent card to:
+  - Edit its plain-English instructions and optional custom code (with revision history & one-click undo).
+  - Change who it reports to or toggle/attach tools.
+  - **Test-Run** just that single agent with a live execution trace and previous-output comparison.
+  - Chat with the **AI Prompt Helper** to rewrite instructions with a diff preview and one-click apply.
+- **Save to GitHub / Load from GitHub**: Click **Save to GitHub** in the top bar to push your updated hierarchy, custom agents, and prompts straight to `agents.config.json` in this repository.
 
-## Quick Start
+## Opening the Dashboard
 
-### Open Locally
-No build step is required. Open `index.html` directly in any modern browser, or serve it locally:
+- **On GitHub Pages (recommended):** In GitHub, open **Settings → Pages** → **Deploy from a branch** → choose `main` / `/ (root)` → **Save**. Your live site will appear at `https://hpinilis10.github.io/Public-Sentiment-HQ/`.
+- **On your computer:** Download or clone this repository and double-click `index.html` to open it in Chrome, Safari, or Edge.
 
-```bash
-python3 -m http.server 8080
-```
+## Files
 
-Then visit `http://localhost:8080`.
-
-### Host on GitHub Pages
-1. Open **Settings → Pages** in this GitHub repository.
-2. Under **Build and deployment**, select **Deploy from a branch** → `main` → `/ (root)` and click **Save**.
-3. Your dashboard will be live at `https://hpinilis10.github.io/Public-Sentiment-HQ/`.
-
-## Repository Structure
-
-- `index.html` — Self-contained interactive newsroom dashboard (HTML, CSS, Tailwind, JS).
-- `agents.config.json` — Plain-English prompts, tool lists, and model defaults for all 5 agents.
+- `index.html` — The complete interactive org chart dashboard.
+- `agents.config.json` — Saved hierarchy, prompts, custom code, tools, and models for every agent in your org chart.
