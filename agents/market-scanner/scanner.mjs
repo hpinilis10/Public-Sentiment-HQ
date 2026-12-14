@@ -262,7 +262,7 @@ async function fetchKalshiMarkets(config) {
 
   const events = [...(firstBatch.events || [])];
   let cursor = firstBatch.cursor || '';
-  const maxExtraPages = 9; // up to ~2,000 open events
+  const maxExtraPages = 24; // up to ~5,000 open events so established high-volume markets are captured
 
   for (let page = 0; page < maxExtraPages && cursor; page += 1) {
     const url = `${workingBase}/events?status=open&with_nested_markets=true&limit=200&cursor=${encodeURIComponent(cursor)}`;
@@ -363,6 +363,18 @@ async function fetchKalshiMarkets(config) {
 }
 
 /**
+ * Skip ephemeral micro-bets (e.g., 15m/1h crypto up/down slots and esports map prop lines)
+ * so real newsroom-worthy stories surface at the top.
+ */
+function isShortLivedMicroNoise(m) {
+  const text = `${m.eventTitle || ''} ${m.question || ''} ${m.outcomeLabel || ''}`;
+  if (/up or down\s*-.*\d{1,2}:\d{2}\s*(am|pm)/i.test(text)) return true;
+  if (/\b(dota\s*2|counter-strike|cs2|valorant|league of legends|esports|map\s*\d+\s*winner|bo3|bo5)\b/i.test(text)) return true;
+  if (/-\s*more markets\b/i.test(text)) return true;
+  return false;
+}
+
+/**
  * Score markets against their own platform's average & median 24h volume + sharp odds swings.
  */
 function scorePlatformMarkets(markets, platform, limits) {
@@ -378,25 +390,32 @@ function scorePlatformMarkets(markets, platform, limits) {
   for (const m of markets) {
     if (!m.category) continue; // Only include our active focus categories
     if (m.volume24h < minVol) continue; // Filter out tiny illiquid noise
+    if (isShortLivedMicroNoise(m)) continue;
 
     const vsAvgMultiple = avgVol24h > 0 ? m.volume24h / avgVol24h : 0;
     const vsMedianMultiple = medianVol24h > 0 ? m.volume24h / medianVol24h : 0;
     const abs24hSwing = m.delta24hPts !== null ? Math.abs(m.delta24hPts) : 0;
     const abs1hSwing = m.delta1hPts !== null ? Math.abs(m.delta1hPts) : 0;
 
-    // Balanced momentum score:
-    //   - High trading activity relative to platform average (log-scaled so mega-markets don't hide breakouts)
-    //   - Sharp 24h & 1h odds swings (percentage points moved)
-    const volumeScore = Math.log10(Math.max(1, vsAvgMultiple) + 1) * 35 + Math.min(35, vsAvgMultiple * 2.5);
-    const swingScore = abs24hSwing * 2.4 + abs1hSwing * 4.0;
+    // Balanced interest & momentum score:
+    //   - High trading activity relative to platform average (rewards big public money/bets)
+    //   - Sharp 24h & 1h odds swings (capped so a thin live-game swing doesn't drown out major stories)
+    const volumeScore = Math.log10(Math.max(1, vsAvgMultiple) + 1) * 55 + Math.min(45, vsAvgMultiple * 2.2);
+    const swingScore = Math.min(60, abs24hSwing * 1.8) + Math.min(25, abs1hSwing * 2.5);
     const combinedScore = Number((volumeScore + swingScore).toFixed(2));
 
     const isHeavyMoney = vsAvgMultiple >= 2.0;
-    const isSharpSwing = abs24hSwing >= sharpThreshold || abs1hSwing >= 4;
+    const isSharp24h = abs24hSwing >= sharpThreshold;
+    const isSharp1h = abs1hSwing >= 4;
+    const isSharpSwing = isSharp24h || isSharp1h;
 
     const reasons = [];
     if (isHeavyMoney) reasons.push(`Heavy Activity (${vsAvgMultiple.toFixed(1)}x platform avg)`);
-    if (isSharpSwing) reasons.push(`Sharp Odds Swing (${formatDeltaPts(m.delta24hPts)} in 24h)`);
+    if (isSharp24h) {
+      reasons.push(`Sharp Odds Swing (${formatDeltaPts(m.delta24hPts)} in 24h)`);
+    } else if (isSharp1h) {
+      reasons.push(`Sudden Short-Term Swing (${formatDeltaPts(m.delta1hPts)} in 1h)`);
+    }
     if (reasons.length === 0) reasons.push('High Category Interest');
 
     const signalType = isHeavyMoney && isSharpSwing
@@ -574,8 +593,29 @@ export async function runMarketScan({ writeFiles = true } = {}) {
   const kalshiScored = scorePlatformMarkets(kalshiMarkets, 'Kalshi', limits);
 
   const perPlatform = limits.topOverallPerPlatform ?? 5;
-  const topPoly = polyScored.ranked.slice(0, perPlatform);
-  const topKalshi = kalshiScored.ranked.slice(0, perPlatform);
+  function pickDiverseTop(rankedList, count, maxPerCategory = 2) {
+    const picked = [];
+    const catCounts = new Map();
+    for (const item of rankedList) {
+      if (picked.length >= count) break;
+      const catId = item.category?.id || 'other';
+      const used = catCounts.get(catId) || 0;
+      if (used >= maxPerCategory) continue;
+      picked.push(item);
+      catCounts.set(catId, used + 1);
+    }
+    if (picked.length < count) {
+      const ids = new Set(picked.map(p => p.marketId));
+      for (const item of rankedList) {
+        if (picked.length >= count) break;
+        if (!ids.has(item.marketId)) picked.push(item);
+      }
+    }
+    return picked;
+  }
+
+  const topPoly = pickDiverseTop(polyScored.ranked, perPlatform, 2);
+  const topKalshi = pickDiverseTop(kalshiScored.ranked, perPlatform, 2);
 
   // Interleave top Polymarket & Kalshi picks so both platforms shine in the headline list
   const topOverall = [];
