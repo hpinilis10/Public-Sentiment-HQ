@@ -47,23 +47,35 @@ function parseJsonArray(val) {
   return [];
 }
 
-async function fetchJson(url, timeoutMs = 20000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, {
-      signal: controller.signal,
-      headers: {
-        'Accept': 'application/json',
-        'User-Agent': 'Public-Sentiment-HQ-MarketScanner/1.0'
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function fetchJson(url, timeoutMs = 20000, maxRetries = 3) {
+  for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, {
+        signal: controller.signal,
+        headers: {
+          'Accept': 'application/json',
+          'User-Agent': 'Public-Sentiment-HQ-MarketScanner/1.0'
+        }
+      });
+      if (res.status === 429 && attempt < maxRetries) {
+        const retryAfter = safeNum(res.headers.get('retry-after'), 0);
+        const waitMs = retryAfter > 0 ? retryAfter * 1000 : 1200 * (attempt + 1);
+        await sleep(waitMs);
+        continue;
       }
-    });
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status} for ${url}`);
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status} for ${url}`);
+      }
+      return await res.json();
+    } finally {
+      clearTimeout(timer);
     }
-    return await res.json();
-  } finally {
-    clearTimeout(timer);
   }
 }
 
@@ -262,11 +274,18 @@ async function fetchKalshiMarkets(config) {
 
   const events = [...(firstBatch.events || [])];
   let cursor = firstBatch.cursor || '';
-  const maxExtraPages = 24; // up to ~5,000 open events so established high-volume markets are captured
+  const maxExtraPages = 14; // up to ~3,000 open events while staying politely under Kalshi rate limits
 
   for (let page = 0; page < maxExtraPages && cursor; page += 1) {
+    await sleep(250);
     const url = `${workingBase}/events?status=open&with_nested_markets=true&limit=200&cursor=${encodeURIComponent(cursor)}`;
-    const batch = await fetchJson(url);
+    let batch;
+    try {
+      batch = await fetchJson(url);
+    } catch (err) {
+      // Keep all events we already collected rather than discarding them
+      break;
+    }
     if (Array.isArray(batch.events) && batch.events.length > 0) {
       events.push(...batch.events);
     }
