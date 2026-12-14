@@ -1746,21 +1746,43 @@ function buildInteractiveEmbedHtml({ story, storyIndex, polyData, kalshiData, de
     return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   }
 
+  function findMatchingEntry(entries, key, isDriver) {
+    if (isDriver) {
+      const drv = entries.find(e => e.isDriver);
+      if (drv) return drv;
+    }
+    const exact = entries.find(e => e.key === key);
+    if (exact) return exact;
+    const words = key.split(' ').filter(Boolean);
+    if (!words.length) return null;
+    return entries.find(e => {
+      const eWords = e.key.split(' ').filter(Boolean);
+      if (!eWords.length) return false;
+      const shorter = words.length <= eWords.length ? words : eWords;
+      const longer = words.length <= eWords.length ? eWords : words;
+      return shorter.every((w, i) => longer[i] === w) ||
+        (shorter.length === 1 && shorter[0].length >= 4 && longer.includes(shorter[0]));
+    }) || null;
+  }
+
   function getMergedOutcomes() {
-    const map = new Map();
+    const entries = [];
     const addList = (platKey, list) => {
       for (const o of (list || [])) {
         const key = normLabel(o.label);
-        if (!map.has(key)) {
-          map.set(key, {
+        let entry = findMatchingEntry(entries, key, !!o.isDriver);
+        if (!entry) {
+          entry = {
             key,
             label: o.label,
             isDriver: !!o.isDriver,
             polyProb: null,
             kalshiProb: null
-          });
+          };
+          entries.push(entry);
+        } else if (o.label && o.label.length > entry.label.length && !o.isDriver) {
+          entry.label = o.label;
         }
-        const entry = map.get(key);
         if (o.isDriver) entry.isDriver = true;
         if (platKey === 'polymarket' && Number.isFinite(o.currentProb)) entry.polyProb = o.currentProb;
         if (platKey === 'kalshi' && Number.isFinite(o.currentProb)) entry.kalshiProb = o.currentProb;
@@ -1768,7 +1790,7 @@ function buildInteractiveEmbedHtml({ story, storyIndex, polyData, kalshiData, de
     };
     addList('polymarket', DATA.polymarket?.outcomes);
     addList('kalshi', DATA.kalshi?.outcomes);
-    return Array.from(map.values()).sort((a, b) => {
+    return entries.sort((a, b) => {
       if (a.isDriver !== b.isDriver) return a.isDriver ? -1 : 1;
       const maxA = Math.max(a.polyProb ?? 0, a.kalshiProb ?? 0);
       const maxB = Math.max(b.polyProb ?? 0, b.kalshiProb ?? 0);

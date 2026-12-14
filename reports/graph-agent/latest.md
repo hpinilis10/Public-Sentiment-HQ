@@ -1,6 +1,6 @@
 # Graph Agent — Daily Interactive Article Charts (2026-12-14)
 
-- **Generated:** Dec 14, 2026, 4:44 PM EST
+- **Generated:** Dec 14, 2026, 4:50 PM EST
 - **Source Brief:** `reports/market-scanner/latest.json` (5 stories)
 - **Live Interactive Gallery:** [Preview & Copy All 5 Interactive Charts](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/)
 
