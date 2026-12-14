@@ -1,0 +1,82 @@
+{
+  "description": "Categories monitored by the Market Scanner. Add or edit categories here to expand coverage in the future.",
+  "schedule": {
+    "time": "06:00",
+    "timezone": "America/New_York"
+  },
+  "limits": {
+    "topOverallPerPlatform": 5,
+    "topPerCategory": 3,
+    "historyRetentionDays": 30,
+    "minPolymarketVolume24hUsd": 5000,
+    "minKalshiVolume24hContracts": 250,
+    "sharpSwingPtsThreshold": 7
+  },
+  "categories": [
+    {
+      "id": "politics",
+      "label": "Politics",
+      "polymarketTags": ["politics", "elections", "us-politics", "geopolitics", "government", "policy", "world", "congress", "white-house", "trump", "senate", "house"],
+      "kalshiCategories": ["politics", "elections", "world", "government", "policy"],
+      "keywords": [
+        "president", "election", "senate", "congress", "governor", "mayor", "parliament",
+        "prime minister", "white house", "supreme court", "tariff", "tariffs", "sanction",
+        "ceasefire", "treaty", "nato", "shutdown", "cabinet", "impeach", "bill pass",
+        "democrat", "republican", "gop", "vote", "ballot", "nominee", "confirmation",
+        "trump", "vance", "biden", "putin", "zelensky", "xi jinping", "ukraine", "israel", "iran", "china"
+      ]
+    },
+    {
+      "id": "culture",
+      "label": "Culture",
+      "polymarketTags": ["pop-culture", "culture", "entertainment", "movies", "music", "awards", "celebrities", "tv", "media", "social-media"],
+      "kalshiCategories": ["entertainment", "culture", "mentions", "media", "pop culture", "music", "movies", "television"],
+      "keywords": [
+        "oscar", "oscars", "grammy", "grammys", "emmy", "emmys", "golden globe", "box office",
+        "rotten tomatoes", "billboard", "spotify", "netflix", "disney", "album", "movie",
+        "film", "actor", "actress", "singer", "celebrity", "taylor swift", "beyonce", "drake",
+        "mrbeast", "youtube", "tiktok", "podcast", "snl", "met gala", "eurovision", "gta",
+        "video game", "time person of the year", "nobel", "pope", "royal"
+      ]
+    },
+    {
+      "id": "finance",
+      "label": "Finance",
+      "polymarketTags": ["finance", "business", "economy", "economics", "fed", "stocks", "markets", "earnings", "macro", "commodities", "crypto"],
+      "kalshiCategories": ["economics", "financials", "finance", "companies", "business", "markets", "crypto"],
+      "keywords": [
+        "fed", "fomc", "federal reserve", "interest rate", "rate cut", "rate hike", "cpi",
+        "inflation", "gdp", "recession", "unemployment", "jobs report", "payroll", "treasury",
+        "s&p 500", "nasdaq", "dow jones", "ipo", "earnings", "revenue", "bank", "oil", "gold",
+        "stock", "shares", "market cap", "wall street", "sec", "merger", "acquisition",
+        "bitcoin", "ethereum", "crypto", "bond", "yield"
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "Tech",
+      "polymarketTags": ["tech", "technology", "ai", "science", "space", "startups", "software", "semiconductors"],
+      "kalshiCategories": ["science and technology", "technology", "tech", "ai", "science", "space"],
+      "keywords": [
+        "openai", "chatgpt", "gpt-", "anthropic", "claude", "gemini", "deepmind", "xai", "grok",
+        "llama", "ai model", "artificial intelligence", "agi", "nvidia", "apple", "iphone",
+        "google", "microsoft", "meta", "amazon", "tesla", "spacex", "starship", "rocket",
+        "nasa", "launch", "semiconductor", "chip", "robot", "autonomous", "waymo", "quantum",
+        "cyber", "app store", "elon musk", "sam altman", "fda", "biotech"
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "Sports",
+      "polymarketTags": ["sports", "nfl", "nba", "mlb", "nhl", "soccer", "football", "basketball", "baseball", "tennis", "golf", "ufc", "mma", "f1", "boxing", "ncaa", "olympics"],
+      "kalshiCategories": ["sports", "nfl", "nba", "mlb", "nhl", "soccer", "tennis", "golf", "mma", "f1", "college sports"],
+      "keywords": [
+        "nfl", "nba", "mlb", "nhl", "mls", "ncaa", "ufc", "mma", "pga", "atp", "wta",
+        "super bowl", "world series", "stanley cup", "nba finals", "world cup", "champions league",
+        "premier league", "la liga", "formula 1", "f1 ", "grand prix", "playoffs", "mvp",
+        "heisman", "touchdown", "championship", "vs.", " vs ", "win the ", "make the playoffs",
+        "heavyweight", "wimbledon", "masters", "olympics", "bowl game", "march madness", "draft"
+      ]
+    }
+  ]
+}

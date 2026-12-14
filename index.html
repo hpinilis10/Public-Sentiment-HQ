@@ -956,24 +956,24 @@
             id: 'market-scanner',
             parentId: 'lead-journalist',
             name: 'Market Scanner',
-            role: 'Real-Time Signal & Catalyst Desk',
+            role: 'Prediction Market & Real-Time Signal Desk',
             model: 'Gemini 2.5 Flash',
             status: 'completed',
-            lastRunTime: '4m ago',
+            lastRunTime: '6:00 AM ET',
             latency: '1.1s',
             tokens: 412,
             edited: false,
             collapsed: false,
             customCode: '',
             tools: [
-              { name: 'Polygon Ticker Feed', enabled: true },
-              { name: 'SEC EDGAR 8-K Stream', enabled: true },
-              { name: 'Economic Calendar API', enabled: true },
-              { name: 'Unusual Options Scanner', enabled: true },
+              { name: 'Polymarket Public Market Feed', enabled: true },
+              { name: 'Kalshi Public Market Feed', enabled: true },
+              { name: 'Category Classifier (Politics, Culture, Finance, Tech, Sports)', enabled: true },
+              { name: 'Daily 6:00 AM ET Report Writer (reports/market-scanner/latest.md & latest.json)', enabled: true },
               { name: 'Social Sentiment Pulse', enabled: false }
             ],
-            defaultPrompt: `You are the Market Scanner for an independent financial newsroom. Continuously scan equities, earnings releases, SEC Form 8-K filings, and macro announcements for high-impact market movers.\n\nFlag an event only when price movement exceeds 3% on 2x average volume, or when a Tier-1 macro release surprises consensus. Produce a concise Signal Brief with ticker, delta, catalyst, filing, and urgency score (1–5).`,
-            prompt: `You are the Market Scanner for an independent financial newsroom. Continuously scan equities, earnings releases, SEC Form 8-K filings, and macro announcements for high-impact market movers.\n\nFlag an event only when price movement exceeds 3% on 2x average volume, or when a Tier-1 macro release surprises consensus. Produce a concise Signal Brief with ticker, delta, catalyst, filing, and urgency score (1–5).`,
+            defaultPrompt: `You are the Market Scanner for Public Sentiment HQ. Every morning at 6:00 AM Eastern Time, automatically scan both Polymarket and Kalshi to identify the top moving prediction markets that have caught people's interest.\n\nFlag a market when:\n1. Trading volume or money wagered over the last 24 hours is unusually high compared to the average market on that platform (Polymarket compared to Polymarket's average; Kalshi compared to Kalshi's average), OR\n2. The odds have shifted sharply in a short period of time (e.g., 7+ percentage points in 24 hours or a sudden short-term spike).\n\nFocus on these categories (editable in agents/market-scanner/categories.json as we expand): Politics, Culture, Finance, Tech, and Sports.\n\nSave each morning's fresh brief to reports/market-scanner/latest.md and reports/market-scanner/latest.json (plus a rolling 30-day archive in reports/market-scanner/history/) so the News Researcher, Lead Journalist, and the rest of the team always read the latest movers from one consistent place.`,
+            prompt: `You are the Market Scanner for Public Sentiment HQ. Every morning at 6:00 AM Eastern Time, automatically scan both Polymarket and Kalshi to identify the top moving prediction markets that have caught people's interest.\n\nFlag a market when:\n1. Trading volume or money wagered over the last 24 hours is unusually high compared to the average market on that platform (Polymarket compared to Polymarket's average; Kalshi compared to Kalshi's average), OR\n2. The odds have shifted sharply in a short period of time (e.g., 7+ percentage points in 24 hours or a sudden short-term spike).\n\nFocus on these categories (editable in agents/market-scanner/categories.json as we expand): Politics, Culture, Finance, Tech, and Sports.\n\nSave each morning's fresh brief to reports/market-scanner/latest.md and reports/market-scanner/latest.json (plus a rolling 30-day archive in reports/market-scanner/history/) so the News Researcher, Lead Journalist, and the rest of the team always read the latest movers from one consistent place.`,
             revisions: [],
             quickRules: ['Only trigger on moves > 5%', 'Ignore crypto & meme stocks', 'Include 1-line "Why It Matters"', 'Output as 3 short bullet points'],
             aiSuggestions: ['Raise threshold to 5% moves and ignore crypto', 'Add a short "Why It Matters" line to every Signal Brief', 'Format every alert as 3 tight bullet points under 80 words'],
@@ -2415,12 +2415,14 @@
               type: 'blob',
               content: formatAgentMarkdown(agent, configPayload.agents)
             });
-            treeEntries.push({
-              path: `agents/${agent.id}/handler.js`,
-              mode: '100644',
-              type: 'blob',
-              content: formatAgentHandlerJs(agent)
-            });
+            if ((agent.customCode || '').trim()) {
+              treeEntries.push({
+                path: `agents/${agent.id}/handler.js`,
+                mode: '100644',
+                type: 'blob',
+                content: formatAgentHandlerJs(agent)
+              });
+            }
           });
 
           const treeRes = await fetch(`${apiBase}/git/trees`, {
@@ -2517,6 +2519,20 @@
             };
           });
           state.dirtyGitHub = false;
+          // Also pull latest automated Market Scanner morning brief if available
+          try {
+            const reportRes = await fetch(`https://api.github.com/repos/${repo}/contents/reports/market-scanner/latest.md?ref=${encodeURIComponent(branch)}`, { headers });
+            if (reportRes.ok) {
+              const reportData = await reportRes.json();
+              const reportText = base64ToUtf8(reportData.content);
+              const scannerAgent = getAgent('market-scanner');
+              if (scannerAgent && reportText) {
+                scannerAgent.lastOutput = reportText;
+                const dateMatch = reportText.match(/\((\d{4}-\d{2}-\d{2})\)/);
+                if (dateMatch) scannerAgent.lastRunTime = `${dateMatch[1]} · 6 AM ET`;
+              }
+            }
+          } catch (_) {}
           saveState(false);
           renderOrgTree();
           if (state.selectedAgentId) renderDrawer();

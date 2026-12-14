@@ -1,0 +1,68 @@
+name: Market Scanner — Daily 6:00 AM ET
+
+on:
+  schedule:
+    # Runs at 10:00 UTC (6:00 AM EDT) and 11:00 UTC (6:00 AM EST);
+    # the Eastern Time check below ensures it executes exactly once at 6:00 AM ET year-round.
+    - cron: '0 10 * * *'
+    - cron: '0 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-scanner-daily
+  cancel-in-progress: false
+
+jobs:
+  scan-prediction-markets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check if it is 6:00 AM Eastern Time
+        id: time_check
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "Manual run triggered — running immediately."
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          ET_HOUR=$(TZ="America/New_York" date +%H)
+          echo "Current Eastern Time hour: $ET_HOUR"
+          if [ "$ET_HOUR" = "06" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Skipping — waiting for 6:00 AM Eastern Time."
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.time_check.outputs.should_run == 'true'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js 22
+        if: steps.time_check.outputs.should_run == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Scan Polymarket & Kalshi top moving markets
+        if: steps.time_check.outputs.should_run == 'true'
+        run: node agents/market-scanner/scanner.mjs
+
+      - name: Save latest morning brief to GitHub
+        if: steps.time_check.outputs.should_run == 'true'
+        run: |
+          git config user.name "Market Scanner Bot"
+          git config user.email "market-scanner[bot]@users.noreply.github.com"
+          git add -A reports/market-scanner
+          if git diff --cached --quiet; then
+            echo "No changes in morning report."
+            exit 0
+          fi
+          TODAY_ET=$(TZ="America/New_York" date +%Y-%m-%d)
+          git commit -m "Market Scanner morning brief (${TODAY_ET} 6:00 AM ET)"
+          git pull --rebase origin main
+          git push origin main

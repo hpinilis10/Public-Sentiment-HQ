@@ -10,6 +10,7 @@ This repository powers the **Public Sentiment HQ** interactive org chart and mul
 - `agents.config.json` — Master org chart state (every agent's `id`, `parentId`, `name`, `role`, `status`, `model`, `tools`, `prompt`, and `customCode`).
 - `agents/<agent-id>/agent.md` — Dedicated plain-English specification for one agent (status, reporting line, direct reports, tools, and instructions).
 - `agents/<agent-id>/handler.js` — Dedicated JavaScript code/abilities file for that agent.
+- `reports/market-scanner/latest.md` & `reports/market-scanner/latest.json` — Daily 6:00 AM ET Polymarket & Kalshi top movers brief (overwritten fresh each morning; rolling 30-day archive in `reports/market-scanner/history/`). All downstream agents (News Researcher, Lead Journalist, Fact-Checker, WordPress Publisher) should read from these shared files.
 
 ## Working in a Dedicated Single-Agent Chat
 When the user starts a chat focused on a specific agent (for example, titled or opened with **"Market Scanner"**, **"News Researcher"**, **"Lead Journalist"**, **"Fact-Checker"**, **"WordPress Publisher"**, or any custom agent added to `agents.config.json`):
