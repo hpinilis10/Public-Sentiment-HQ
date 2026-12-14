@@ -555,7 +555,7 @@
       <div class="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between gap-2">
         <div>
           <h2 id="github-modal-title" class="text-base font-semibold text-[var(--foreground)]">Save Org Chart &amp; Agent Files to GitHub</h2>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Updates <span class="font-mono text-[var(--foreground)]">agents.config.json</span> and each agent's <span class="font-mono text-[var(--foreground)]">agents/&lt;name&gt;/</span> folder in <span class="font-mono text-[var(--foreground)]">hpinilis10/Public-Sentiment-HQ</span></p>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Updates <span class="font-mono text-[var(--foreground)]">agents.config.json</span> and each agent's <span class="font-mono text-[var(--foreground)]">agents/&lt;name&gt;/</span> folder (<span class="font-mono text-[var(--foreground)]">agent.md</span>, <span class="font-mono text-[var(--foreground)]">handler.js</span>, &amp; new <span class="font-mono text-[var(--foreground)]">HANDOFF.md</span>) in <span class="font-mono text-[var(--foreground)]">hpinilis10/Public-Sentiment-HQ</span></p>
         </div>
         <button id="close-github-modal-btn" type="button" class="p-1.5 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] cursor-pointer">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -2298,7 +2298,7 @@
           `- **AI Model:** \`${agent.model || 'Gemini 2.5 Flash'}\`\n\n` +
           `## Attached Tools\n${toolsLines}\n\n` +
           `## Plain-English Instructions\n${agent.prompt || ''}\n\n` +
-          `## Code & Abilities\nCustom logic for this agent lives in [\`handler.js\`](./handler.js).\n`;
+          `## Code & Abilities\n- Custom logic for this agent lives in [\`handler.js\`](./handler.js).\n- Session handoff & progress log: [\`HANDOFF.md\`](./HANDOFF.md)\n`;
       }
 
       function formatAgentHandlerJs(agent) {
@@ -2307,6 +2307,35 @@
           return `/**\n * ${agent.name} (${agent.id}) — Custom Agent Handler\n * Role: ${agent.role || 'Newsroom Agent'}\n * Synced from Public Sentiment HQ Dashboard\n */\nexport function runAgent(input, tools, agent) {\n${code.split('\n').map(l => '  ' + l).join('\n')}\n}\n`;
         }
         return `/**\n * ${agent.name} (${agent.id}) — Agent Handler\n * Role: ${agent.role || 'Newsroom Agent'}\n *\n * Currently runs from the plain-English instructions in ./agent.md.\n * Edit this file in the "${agent.name}" Antigravity chat (or paste code into\n * Custom Agent Code in the dashboard) to add live custom logic.\n */\nexport function runAgent(input, tools, agent) {\n  return null;\n}\n`;
+      }
+
+      function formatAgentHandoffMarkdown(agent, allAgents) {
+        const manager = agent.parentId ? allAgents.find(a => a.id === agent.parentId) : null;
+        const reports = allAgents.filter(a => a.parentId === agent.id);
+        const reportsStr = reports.length
+          ? reports.map(r => `${r.name} (\`${r.id}\`)`).join(', ')
+          : 'None';
+        const enabledTools = (agent.tools || []).filter(t => t.enabled).map(t => t.name);
+        const disabledTools = (agent.tools || []).filter(t => !t.enabled).map(t => t.name);
+        const hasCustomCode = Boolean((agent.customCode || '').trim());
+        const todayStr = new Date().toISOString().slice(0, 10);
+        const promptSummary = (agent.prompt || '').trim() || '(No plain-English instructions set yet.)';
+        const toolsSummary = enabledTools.length ? enabledTools.join(', ') : 'None';
+        const offToolsNote = disabledTools.length ? ` (${disabledTools.join(', ')} toggled OFF)` : '';
+
+        return `# ${agent.name} — Chat Handoff (\`${agent.id}\`)\n\n` +
+          `- **Last Updated:** ${todayStr} | **Status:** \`${agent.status || 'idle'}\` | **Role:** ${agent.role || 'Newsroom Agent'}\n` +
+          `- **Reports To:** ${manager ? `${manager.name} (\`${manager.id}\`)` : 'Top-Level (`null`)'} | **Direct Reports:** ${reportsStr} | **Configured Model:** \`${agent.model || 'Gemini 2.5 Flash'}\`\n\n` +
+          `## Token-Saving Context Rule\n` +
+          `Read **only** \`agents/${agent.id}/HANDOFF.md\`, \`agents/${agent.id}/agent.md\`, \`agents/${agent.id}/handler.js\`, and \`"${agent.id}"\` in \`agents.config.json\` first. **Skip** \`index.html\`, \`reports/\` HTML chart embeds, and unrelated agent folders unless directly needed.\n\n` +
+          `## What Is Already Built & Working\n` +
+          `- Created via Public Sentiment HQ dashboard with tools: ${toolsSummary}${offToolsNote}.\n` +
+          `- **Code status:** ${hasCustomCode ? `Custom JavaScript code synced to \`agents/${agent.id}/handler.js\`.` : `\`agents/${agent.id}/handler.js\` is currently a starter stub (runs from plain-English instructions in \`agent.md\`).`}\n\n` +
+          `## Plain-English Goal Summary\n` +
+          `${promptSummary}\n\n` +
+          `## Next Steps\n` +
+          `1. Implement and test live capabilities in \`agents/${agent.id}/handler.js\` (or supporting \`.mjs\` modules).\n` +
+          `2. Keep \`agents.config.json\`, \`agents/${agent.id}/agent.md\`, and this \`HANDOFF.md\` updated (under ~35 lines) before pushing to GitHub.\n`;
       }
 
       function base64ToUtf8(b64) {
@@ -2393,13 +2422,18 @@
           if (!refRes.ok) throw new Error(refData.message || `Could not read branch "${branch}" (${refRes.status})`);
           const latestCommitSha = refData.object.sha;
 
-          // 2. Get base tree SHA
+          // 2. Get base tree SHA and existing paths so we never overwrite existing HANDOFF.md or custom handler.js
           const commitRes = await fetch(`${apiBase}/git/commits/${latestCommitSha}`, { headers });
           const commitData = await commitRes.json().catch(() => ({}));
           if (!commitRes.ok) throw new Error(commitData.message || `Could not read latest commit (${commitRes.status})`);
           const baseTreeSha = commitData.tree.sha;
 
-          // 3. Build atomic tree with agents.config.json + every agent's agent.md & handler.js
+          const existingTreeRes = await fetch(`${apiBase}/git/trees/${baseTreeSha}?recursive=1`, { headers });
+          const existingTreeData = existingTreeRes.ok ? await existingTreeRes.json().catch(() => null) : null;
+          const canCheckExisting = Boolean(existingTreeData && Array.isArray(existingTreeData.tree) && !existingTreeData.truncated);
+          const existingPaths = canCheckExisting ? new Set(existingTreeData.tree.map(item => item.path)) : null;
+
+          // 3. Build atomic tree with agents.config.json + every agent's agent.md, handler.js, and new HANDOFF.md
           const configPayload = buildExportConfigPayload();
           const treeEntries = [
             {
@@ -2416,12 +2450,20 @@
               type: 'blob',
               content: formatAgentMarkdown(agent, configPayload.agents)
             });
-            if ((agent.customCode || '').trim()) {
+            if ((agent.customCode || '').trim() || (existingPaths && !existingPaths.has(`agents/${agent.id}/handler.js`))) {
               treeEntries.push({
                 path: `agents/${agent.id}/handler.js`,
                 mode: '100644',
                 type: 'blob',
                 content: formatAgentHandlerJs(agent)
+              });
+            }
+            if (existingPaths && !existingPaths.has(`agents/${agent.id}/HANDOFF.md`)) {
+              treeEntries.push({
+                path: `agents/${agent.id}/HANDOFF.md`,
+                mode: '100644',
+                type: 'blob',
+                content: formatAgentHandoffMarkdown(agent, configPayload.agents)
               });
             }
           });
@@ -2460,7 +2502,7 @@
           saveState(false);
           addEvent('GitHub Sync', `Saved agents.config.json + ${state.agents.length} agent folders to ${repo}`);
           const commitUrl = newCommitData.html_url || `https://github.com/${repo}/commit/${newCommitData.sha}`;
-          setGhStatus('success', `<strong>Saved to GitHub!</strong> Updated <code>agents.config.json</code> and all <strong>${state.agents.length} agent folders</strong> (<code>agents/&lt;name&gt;/agent.md</code> &amp; <code>handler.js</code>) in one commit. <a href="${escapeHtml(commitUrl)}" target="_blank" rel="noopener" class="underline font-medium">View commit →</a>`);
+          setGhStatus('success', `<strong>Saved to GitHub!</strong> Updated <code>agents.config.json</code> and all <strong>${state.agents.length} agent folders</strong> (<code>agents/&lt;name&gt;/agent.md</code>, <code>handler.js</code>, &amp; new <code>HANDOFF.md</code> files) in one commit. <a href="${escapeHtml(commitUrl)}" target="_blank" rel="noopener" class="underline font-medium">View commit →</a>`);
           showToast(`Saved org chart + ${state.agents.length} agent folders to GitHub`);
         } catch (err) {
           const msg = String(err && err.message || err);
@@ -2809,7 +2851,20 @@ return [
           const a = getAgent(state.selectedAgentId);
           if (!a) return;
           const mgr = a.parentId ? getAgent(a.parentId) : null;
-          const kickoff = `Agent Chat: ${a.name}\n\nLet's work on the "${a.name}" agent (folder: agents/${a.id}/) in hpinilis10/Public-Sentiment-HQ.\nPlease load agents.config.json, agents/${a.id}/agent.md, and agents/${a.id}/handler.js so I can edit its abilities, test what it can do, and save updates back to GitHub.\n(Current role: ${a.role} | Status: ${statusMeta(a.status).label} | Reports to: ${mgr ? mgr.name : 'Top-Level'})`;
+          const repo = getNormalizedRepo();
+          const enabledTools = (a.tools || []).filter(t => t.enabled).map(t => t.name).join(', ') || 'None';
+          const customCodeBlock = (a.customCode || '').trim() ? `\n- Custom Code:\n${a.customCode.trim()}` : '';
+          const unsavedBlock = (a.lastRunTime === 'New' || state.dirtyGitHub)
+            ? `\n\nDashboard Draft Snapshot (in case not saved to GitHub yet):\n- Attached Tools: ${enabledTools}\n- Instructions: ${a.prompt}${customCodeBlock}`
+            : '';
+          const kickoff =
+            `Agent Chat: ${a.name}\n\n` +
+            `Let's work on the "${a.name}" agent (folder: agents/${a.id}/) in ${repo}.\n` +
+            `1. To save tokens, read ONLY agents/${a.id}/HANDOFF.md first, along with agents/${a.id}/agent.md, agents/${a.id}/handler.js, and "${a.id}" in agents.config.json (skip index.html, reports/ chart embeds, and other agent folders unless needed).\n` +
+            `2. If agents/${a.id}/HANDOFF.md exists, pick up where we left off from its "Next Steps". If "${a.id}" is a brand-new agent not on GitHub yet, create agents/${a.id}/agent.md, handler.js, and HANDOFF.md from the snapshot below and add it to agents.config.json.\n` +
+            `3. Before pushing any changes to GitHub, update agents/${a.id}/HANDOFF.md (keep it concise, under ~35 lines) so our next new chat can resume cleanly.\n` +
+            `(Current role: ${a.role} | Status: ${statusMeta(a.status).label} | Model: ${a.model || 'Gemini 2.5 Flash'} | Reports to: ${mgr ? mgr.name : 'Top-Level'})` +
+            unsavedBlock;
           const done = () => showToast(`Copied "${a.name}" chat kickoff — open New Chat & paste!`);
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(kickoff).then(done).catch(() => {

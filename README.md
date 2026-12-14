@@ -14,11 +14,12 @@ Open the interactive org chart in any browser:
 - **Dedicated Folder for Every Agent** (`agents/<agent-id>/`):
   - `agent.md` — Plain-English instructions, status, model, attached tools, who it reports to, and who reports to it.
   - `handler.js` — Optional custom JavaScript code/abilities for that agent.
-- **One-Click Multi-File Save to GitHub**: Clicking **Save to GitHub** in the dashboard creates a single clean commit updating `agents.config.json` **and** every agent's own `agents/<agent-id>/agent.md` and `handler.js` files automatically.
-- **Per-Agent Antigravity Chats**: Every agent card has a **Copy Chat Kickoff** button inside its side drawer. Open a **New Chat** in your **Public Sentiment HQ** project, paste it, and `AGENTS.md` automatically tells Antigravity to load and sync that exact agent's files and reporting line.
+  - `HANDOFF.md` — Concise session handoff & next-steps log created automatically for every new and existing agent so fresh Antigravity chats resume without burning extra tokens.
+- **One-Click Multi-File Save to GitHub**: Clicking **Save to GitHub** in the dashboard creates a single clean commit updating `agents.config.json` **and** every agent's own `agents/<agent-id>/agent.md`, `handler.js`, and new `HANDOFF.md` files automatically (while preserving existing handoff logs).
+- **Per-Agent Antigravity Chats**: Every agent card has a **Copy Chat Kickoff** button inside its side drawer. Open a **New Chat** in your **Public Sentiment HQ** project, paste it, and `AGENTS.md` automatically tells Antigravity to read `HANDOFF.md` first and sync that exact agent's files without wasting tokens on unrelated code.
 
 ## Repository Structure
 - `index.html` — Live interactive org chart dashboard.
 - `agents.config.json` — Master org chart index (loaded automatically when you open the live dashboard).
 - `AGENTS.md` — Automatic project rules loaded by Antigravity in every chat inside this project.
-- `agents/<agent-id>/agent.md` & `handler.js` — Individual files for each agent.
+- `agents/<agent-id>/agent.md`, `handler.js`, & `HANDOFF.md` — Individual specification, code, and session handoff files for each agent.
