@@ -1760,7 +1760,7 @@ function buildInteractiveEmbedHtml({ story, storyIndex, polyData, kalshiData, de
       if (!eWords.length) return false;
       const shorter = words.length <= eWords.length ? words : eWords;
       const longer = words.length <= eWords.length ? eWords : words;
-      return shorter.every((w, i) => longer[i] === w) ||
+      return shorter.every((w, i) => i === shorter.length - 1 ? longer[i].startsWith(w) : longer[i] === w) ||
         (shorter.length === 1 && shorter[0].length >= 4 && longer.includes(shorter[0]));
     }) || null;
   }
