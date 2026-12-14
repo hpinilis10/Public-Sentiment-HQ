@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Public Sentiment Agents — Interactive Agent Org Chart</title>
+  <title>Public Sentiment HQ — Interactive Agent Org Chart</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -324,7 +324,7 @@
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-base font-semibold tracking-tight text-[var(--foreground)] truncate">Public Sentiment Agents</h1>
+            <h1 class="text-base font-semibold tracking-tight text-[var(--foreground)] truncate">Public Sentiment HQ</h1>
             <span id="org-count-badge" class="text-xs px-2 py-0.5 rounded-full font-medium pill-success">5 Agents</span>
           </div>
           <p class="text-xs text-[var(--muted-foreground)] truncate">
@@ -349,6 +349,16 @@
           <span>Save to GitHub</span>
           <span id="github-dirty-dot" class="hidden w-2 h-2 rounded-full bg-[var(--warning)]" title="Unsaved changes"></span>
         </button>
+
+        <!-- Open Live Site in New Tab (for direct GitHub saving) -->
+        <a id="open-live-site-link" href="https://hpinilis10.github.io/Public-Sentiment-HQ/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--primary)] hover:border-[var(--primary)] transition-colors no-underline" title="Open live dashboard in a new browser tab to save directly to GitHub">
+          <span>Open Live Site</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+        </a>
 
         <!-- Run All Agents -->
         <button id="run-org-btn" type="button" class="inline-flex items-center gap-1.5 text-xs font-medium px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-50">
@@ -424,7 +434,7 @@
         <div id="root-dropzone" class="root-dropzone surface-card rounded-xl px-5 py-3 flex flex-wrap items-center justify-center gap-3 text-xs">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-[var(--primary)]"></span>
-            <span class="font-semibold text-[var(--foreground)]">Public Sentiment Agents</span>
+            <span class="font-semibold text-[var(--foreground)]">Public Sentiment HQ</span>
           </div>
           <span class="text-[var(--border)]">|</span>
           <span id="root-drop-hint" class="text-[var(--muted-foreground)]">Executive Root · Drop an agent here to make it Top-Level</span>
@@ -545,7 +555,7 @@
       <div class="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between gap-2">
         <div>
           <h2 id="github-modal-title" class="text-base font-semibold text-[var(--foreground)]">Save Org Chart &amp; Agent Files to GitHub</h2>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Updates <span class="font-mono text-[var(--foreground)]">agents.config.json</span> and each agent's <span class="font-mono text-[var(--foreground)]">agents/&lt;name&gt;/</span> folder in <span class="font-mono text-[var(--foreground)]">hpinilis10/Public-Sentiment-Agents</span></p>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Updates <span class="font-mono text-[var(--foreground)]">agents.config.json</span> and each agent's <span class="font-mono text-[var(--foreground)]">agents/&lt;name&gt;/</span> folder in <span class="font-mono text-[var(--foreground)]">hpinilis10/Public-Sentiment-HQ</span></p>
         </div>
         <button id="close-github-modal-btn" type="button" class="p-1.5 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] cursor-pointer">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -556,7 +566,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="space-y-1">
             <label for="gh-repo-input" class="font-medium text-[var(--foreground)]">GitHub Repository</label>
-            <input id="gh-repo-input" type="text" value="hpinilis10/Public-Sentiment-Agents" class="w-full px-3 py-2 rounded-lg font-mono bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+            <input id="gh-repo-input" type="text" value="hpinilis10/Public-Sentiment-HQ" class="w-full px-3 py-2 rounded-lg font-mono bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
           </div>
           <div class="space-y-1">
             <label for="gh-branch-input" class="font-medium text-[var(--foreground)]">Branch</label>
@@ -576,7 +586,7 @@
             <ol class="list-decimal pl-4 mt-2 space-y-1 leading-relaxed">
               <li>On GitHub, click your profile photo (top right) → <strong>Settings</strong> → scroll to the bottom left → <strong>Developer settings</strong>.</li>
               <li>Click <strong>Personal access tokens</strong> → <strong>Fine-grained tokens</strong> → <strong>Generate new token</strong>.</li>
-              <li>Under <strong>Repository access</strong>, pick <strong>Only select repositories</strong> and choose <strong>Public-Sentiment-Agents</strong>.</li>
+              <li>Under <strong>Repository access</strong>, pick <strong>Only select repositories</strong> and choose <strong>Public-Sentiment-HQ</strong>.</li>
               <li>Under <strong>Permissions → Repository permissions</strong>, set <strong>Contents</strong> to <strong>Read and write</strong>, click <strong>Generate token</strong>, and paste it above.</li>
             </ol>
           </details>
@@ -642,7 +652,7 @@
             <span class="text-[var(--muted-foreground)] shrink-0">GitHub Folder:</span>
             <code id="drawer-folder-path" class="font-mono text-[var(--foreground)] truncate">agents/journalist/</code>
           </div>
-          <button id="drawer-copy-chat-btn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--primary)] font-medium hover:border-[var(--primary)] cursor-pointer shrink-0" title="Copy a starter message to paste into a new chat in your Public Sentiment Agents project">
+          <button id="drawer-copy-chat-btn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--primary)] font-medium hover:border-[var(--primary)] cursor-pointer shrink-0" title="Copy a starter message to paste into a new chat in your Public Sentiment HQ project">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             Copy Chat Kickoff
           </button>
@@ -2236,7 +2246,7 @@
       // ============================
       function buildExportConfigPayload() {
         return {
-          name: 'Public Sentiment Agents',
+          name: 'Public Sentiment HQ',
           updatedAt: new Date().toISOString(),
           agents: state.agents.map(a => ({
             id: a.id,
@@ -2277,7 +2287,7 @@
       function formatAgentHandlerJs(agent) {
         const code = (agent.customCode || '').trim();
         if (code) {
-          return `/**\n * ${agent.name} (${agent.id}) — Custom Agent Handler\n * Role: ${agent.role || 'Newsroom Agent'}\n * Synced from Public Sentiment Agents Dashboard\n */\nexport function runAgent(input, tools, agent) {\n${code.split('\n').map(l => '  ' + l).join('\n')}\n}\n`;
+          return `/**\n * ${agent.name} (${agent.id}) — Custom Agent Handler\n * Role: ${agent.role || 'Newsroom Agent'}\n * Synced from Public Sentiment HQ Dashboard\n */\nexport function runAgent(input, tools, agent) {\n${code.split('\n').map(l => '  ' + l).join('\n')}\n}\n`;
         }
         return `/**\n * ${agent.name} (${agent.id}) — Agent Handler\n * Role: ${agent.role || 'Newsroom Agent'}\n *\n * Currently runs from the plain-English instructions in ./agent.md.\n * Edit this file in the "${agent.name}" Antigravity chat (or paste code into\n * Custom Agent Code in the dashboard) to add live custom logic.\n */\nexport function runAgent(input, tools, agent) {\n  return null;\n}\n`;
       }
@@ -2290,11 +2300,11 @@
 
       function getNormalizedRepo() {
         let saved = localStorage.getItem(GH_REPO_KEY);
-        if (saved === 'hpinilis10/Public-Sentiment-HQ') {
-          saved = 'hpinilis10/Public-Sentiment-Agents';
+        if (saved === 'hpinilis10/Public-Sentiment-Agents') {
+          saved = 'hpinilis10/Public-Sentiment-HQ';
           localStorage.setItem(GH_REPO_KEY, saved);
         }
-        return saved || 'hpinilis10/Public-Sentiment-Agents';
+        return saved || 'hpinilis10/Public-Sentiment-HQ';
       }
 
       function setGhStatus(type, htmlMsg) {
@@ -2326,8 +2336,8 @@
 
       async function saveToGitHubNow() {
         let repo = document.getElementById('gh-repo-input').value.trim();
-        if (repo === 'hpinilis10/Public-Sentiment-HQ') {
-          repo = 'hpinilis10/Public-Sentiment-Agents';
+        if (repo === 'hpinilis10/Public-Sentiment-Agents') {
+          repo = 'hpinilis10/Public-Sentiment-HQ';
           document.getElementById('gh-repo-input').value = repo;
         }
         const branch = document.getElementById('gh-branch-input').value.trim() || 'main';
@@ -2336,7 +2346,7 @@
         const saveBtn = document.getElementById('gh-save-now-btn');
 
         if (!repo || !repo.includes('/')) {
-          setGhStatus('error', 'Please enter your repository in <code>owner/repo</code> format (for example, <code>hpinilis10/Public-Sentiment-Agents</code>).');
+          setGhStatus('error', 'Please enter your repository in <code>owner/repo</code> format (for example, <code>hpinilis10/Public-Sentiment-HQ</code>).');
           return;
         }
         if (!token) {
@@ -2436,7 +2446,7 @@
         } catch (err) {
           const msg = String(err && err.message || err);
           if (/failed to fetch|network|cors|csp/i.test(msg)) {
-            setGhStatus('error', `<strong>Direct connection blocked in this preview pane.</strong> Open your live dashboard link (<code>https://hpinilis10.github.io/Public-Sentiment-Agents/</code>) in Chrome/Safari to save directly — or click <strong>Download JSON</strong> below.`);
+            setGhStatus('error', `<strong>Direct connection blocked in this preview pane.</strong> Click <a href="https://hpinilis10.github.io/Public-Sentiment-HQ/" target="_blank" rel="noopener noreferrer" class="underline font-semibold">Open Live Site ↗</a> to open the dashboard in a new browser tab and save directly — or click <strong>Download JSON</strong> below.`);
           } else {
             setGhStatus('error', `<strong>Could not save to GitHub:</strong> ${escapeHtml(msg)}`);
           }
@@ -2449,7 +2459,7 @@
       async function loadFromGitHub(silent) {
         const isSilent = silent === true;
         const repoInput = document.getElementById('gh-repo-input').value.trim();
-        const repo = (repoInput && repoInput !== 'hpinilis10/Public-Sentiment-HQ') ? repoInput : getNormalizedRepo();
+        const repo = (repoInput && repoInput !== 'hpinilis10/Public-Sentiment-Agents') ? repoInput : getNormalizedRepo();
         const branch = document.getElementById('gh-branch-input').value.trim() || 'main';
         const token = (document.getElementById('gh-token-input').value || localStorage.getItem(GH_TOKEN_KEY) || '').trim();
         if (!isSilent) setGhStatus('info', 'Loading latest <code>agents.config.json</code> from GitHub…');
@@ -2717,7 +2727,7 @@ return [
           const a = getAgent(state.selectedAgentId);
           if (!a) return;
           const mgr = a.parentId ? getAgent(a.parentId) : null;
-          const kickoff = `Agent Chat: ${a.name}\n\nLet's work on the "${a.name}" agent (folder: agents/${a.id}/) in hpinilis10/Public-Sentiment-Agents.\nPlease load agents.config.json, agents/${a.id}/agent.md, and agents/${a.id}/handler.js so I can edit its abilities, test what it can do, and save updates back to GitHub.\n(Current role: ${a.role} | Status: ${statusMeta(a.status).label} | Reports to: ${mgr ? mgr.name : 'Top-Level'})`;
+          const kickoff = `Agent Chat: ${a.name}\n\nLet's work on the "${a.name}" agent (folder: agents/${a.id}/) in hpinilis10/Public-Sentiment-HQ.\nPlease load agents.config.json, agents/${a.id}/agent.md, and agents/${a.id}/handler.js so I can edit its abilities, test what it can do, and save updates back to GitHub.\n(Current role: ${a.role} | Status: ${statusMeta(a.status).label} | Reports to: ${mgr ? mgr.name : 'Top-Level'})`;
           const done = () => showToast(`Copied "${a.name}" chat kickoff — open New Chat & paste!`);
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(kickoff).then(done).catch(() => {
@@ -2885,8 +2895,12 @@ return [
         });
       }
 
+      if (window.location.hostname === 'hpinilis10.github.io') {
+        const liveLink = document.getElementById('open-live-site-link');
+        if (liveLink) liveLink.classList.add('hidden');
+      }
       (function initTheme() {
-        const KEY = "public_sentiment_agents_theme";
+        const KEY = "public_sentiment_hq_theme";
         const apply = (mode) => {
           const dark = mode === "dark";
           document.documentElement.classList.toggle("dark", dark);
