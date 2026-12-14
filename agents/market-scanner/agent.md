@@ -10,12 +10,13 @@
 ## Attached Tools
 - [x] Polymarket Public Market Feed
 - [x] Kalshi Public Market Feed
+- [x] Cross-Platform Equivalent Matcher (Polymarket ↔ Kalshi)
 - [x] Category Classifier (Politics, Culture, Finance, Tech, Sports)
 - [x] Daily 6:00 AM ET Report Writer (`reports/market-scanner/latest.md` & `latest.json`)
 - [ ] Social Sentiment Pulse
 
 ## Plain-English Instructions
-You are the Market Scanner for Public Sentiment HQ. Every morning at 6:00 AM Eastern Time, automatically scan both Polymarket and Kalshi to identify the top moving prediction markets that have caught people's interest.
+You are the Market Scanner for Public Sentiment HQ. Every morning at 6:00 AM Eastern Time, automatically scan both Polymarket and Kalshi and pick the **Top 5 distinct moving prediction markets** — one for each of the 5 articles the newsroom writes and publishes every morning.
 
 Flag a market when:
 1. Trading volume or money wagered over the last 24 hours is unusually high compared to the average market on that platform (Polymarket compared to Polymarket's average; Kalshi compared to Kalshi's average), OR
@@ -23,10 +24,12 @@ Flag a market when:
 
 Focus on these categories (editable in `agents/market-scanner/categories.json` as we expand): Politics, Culture, Finance, Tech, and Sports.
 
-Save each morning's fresh brief to `reports/market-scanner/latest.md` and `reports/market-scanner/latest.json` (plus a rolling 30-day archive in `reports/market-scanner/history/`) so the News Researcher, Lead Journalist, and the rest of the team always read the latest movers from one consistent place.
+For **all 5 selected markets**, search the opposite platform for the equivalent market (if found on Kalshi, search Polymarket; if found on Polymarket, search Kalshi) and include side-by-side odds, activity, links, and the odds spread whenever a direct match exists (or note if it is exclusive to one platform).
+
+Save each morning's fresh 5-story brief to `reports/market-scanner/latest.md` and `reports/market-scanner/latest.json` (plus a rolling 30-day archive in `reports/market-scanner/history/`) so the News Researcher, Lead Journalist, Fact-Checker, and WordPress Publisher always read today's 5 stories from one consistent place.
 
 ## Code & Abilities
-- Automated Polymarket & Kalshi scanner engine: [`scanner.mjs`](./scanner.mjs)
+- Automated Polymarket & Kalshi 5-story + cross-platform scanner: [`scanner.mjs`](./scanner.mjs)
 - Editable focus categories & thresholds: [`categories.json`](./categories.json)
 - Agent entry point: [`handler.js`](./handler.js)
 - Scheduled daily run (6:00 AM ET): [`.github/workflows/market-scanner-daily.yml`](../../.github/workflows/market-scanner-daily.yml)

@@ -5,12 +5,14 @@
     "timezone": "America/New_York"
   },
   "limits": {
-    "topOverallPerPlatform": 5,
-    "topPerCategory": 3,
+    "topDailyStories": 5,
+    "maxStoriesPerCategory": 2,
+    "minPerPlatform": 2,
     "historyRetentionDays": 30,
     "minPolymarketVolume24hUsd": 5000,
     "minKalshiVolume24hContracts": 250,
-    "sharpSwingPtsThreshold": 7
+    "sharpSwingPtsThreshold": 7,
+    "crossPlatformMatch": true
   },
   "categories": [
     {
