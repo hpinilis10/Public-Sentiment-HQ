@@ -2,8 +2,8 @@
   "agentId": "graph-agent",
   "agentName": "Graph Agent",
   "dateET": "2026-12-14",
-  "generatedAtISO": "2026-12-14T19:22:01.786Z",
-  "generatedAtET": "Dec 14, 2026, 2:22 PM EST",
+  "generatedAtISO": "2026-12-14T19:36:16.323Z",
+  "generatedAtET": "Dec 14, 2026, 2:36 PM EST",
   "sourceReportDateET": "2026-12-14",
   "galleryUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/",
   "warnings": [],
@@ -19,11 +19,11 @@
       ],
       "isDualPlatform": false,
       "defaultTimeframe": "7d",
-      "delta24hPts": -22,
-      "volume24h": 418533.3905,
+      "delta24hPts": -22.1,
+      "volume24h": 421321.200262,
       "volume24hUnit": "usd",
       "totalDataPoints": 530,
-      "altText": "Highest grossing movie in 2026? — live Polymarket odds chart showing 28.2% Yes odds as of Dec 14, 2026, 2:22 PM EST",
+      "altText": "Highest grossing movie in 2026? — live Polymarket odds chart showing 27.8% Yes odds as of Dec 14, 2026, 2:36 PM EST",
       "marketUrls": [
         {
           "platform": "Polymarket",
@@ -34,7 +34,7 @@
         {
           "platform": "Polymarket",
           "marketId": "678416",
-          "currentProb": 0.282,
+          "currentProb": 0.278,
           "points24h": 171,
           "points7d": 179,
           "points30d": 180
@@ -64,10 +64,10 @@
       "isDualPlatform": true,
       "defaultTimeframe": "7d",
       "delta24hPts": 2,
-      "volume24h": 2341849.98,
+      "volume24h": 2345761.9,
       "volume24hUnit": "contracts",
-      "totalDataPoints": 606,
-      "altText": "Pro Football Champion — live Kalshi and Polymarket odds chart showing 6.0% Yes odds as of Dec 14, 2026, 2:22 PM EST",
+      "totalDataPoints": 604,
+      "altText": "Pro Football Champion — live Kalshi and Polymarket odds chart showing 6.0% Yes odds as of Dec 14, 2026, 2:36 PM EST",
       "marketUrls": [
         {
           "platform": "Kalshi",
@@ -91,8 +91,8 @@
           "platform": "Polymarket",
           "marketId": "1357399",
           "currentProb": 0.0455,
-          "points24h": 123,
-          "points7d": 120,
+          "points24h": 125,
+          "points7d": 116,
           "points30d": 146
         }
       ],
@@ -120,10 +120,10 @@
       "isDualPlatform": true,
       "defaultTimeframe": "7d",
       "delta24hPts": 2,
-      "volume24h": 589081.184059,
+      "volume24h": 569426.756451,
       "volume24hUnit": "usd",
-      "totalDataPoints": 591,
-      "altText": "Fed Decision in January? — live Polymarket and Kalshi odds chart showing 79.5% Yes odds as of Dec 14, 2026, 2:22 PM EST",
+      "totalDataPoints": 592,
+      "altText": "Fed Decision in January? — live Polymarket and Kalshi odds chart showing 79.5% Yes odds as of Dec 14, 2026, 2:36 PM EST",
       "marketUrls": [
         {
           "platform": "Polymarket",
@@ -140,7 +140,7 @@
           "marketId": "3215013",
           "currentProb": 0.795,
           "points24h": 95,
-          "points7d": 130,
+          "points7d": 131,
           "points30d": 147
         },
         {
@@ -175,10 +175,10 @@
       "isDualPlatform": false,
       "defaultTimeframe": "7d",
       "delta24hPts": 2,
-      "volume24h": 1786024,
+      "volume24h": 1885449.35,
       "volume24hUnit": "contracts",
       "totalDataPoints": 204,
-      "altText": "Pittsburgh vs Jacksonville — live Kalshi odds chart showing 29.0% Yes odds as of Dec 14, 2026, 2:22 PM EST",
+      "altText": "Pittsburgh vs Jacksonville — live Kalshi odds chart showing 29.0% Yes odds as of Dec 14, 2026, 2:36 PM EST",
       "marketUrls": [
         {
           "platform": "Kalshi",
@@ -208,34 +208,34 @@
     },
     {
       "storyIndex": 5,
-      "eventTitle": "Will Anthropic’s valuation hit __ by December 31?",
-      "question": "Will Anthropic's valuation hit (HIGH) $1.75T by December 31?",
-      "outcomeLabel": "↑$1.75T",
-      "category": "Finance",
+      "eventTitle": "Future: Highest daily view count (December 7, 2026 - December 13, 2026)",
+      "question": "Will Future have above 8M daily views at any point during December 7, 2026 - December 13, 2026?",
+      "outcomeLabel": "Above 8M",
+      "category": "Culture",
       "platforms": [
-        "Polymarket"
+        "Kalshi"
       ],
       "isDualPlatform": false,
       "defaultTimeframe": "7d",
-      "delta24hPts": 27.5,
-      "volume24h": 44665.629049,
-      "volume24hUnit": "usd",
-      "totalDataPoints": 474,
-      "altText": "Will Anthropic’s valuation hit __ by December 31? — live Polymarket odds chart showing 85.0% Yes odds as of Dec 14, 2026, 2:22 PM EST",
+      "delta24hPts": 85,
+      "volume24h": 57478.02,
+      "volume24hUnit": "contracts",
+      "totalDataPoints": 156,
+      "altText": "Future: Highest daily view count (December 7, 2026 - December 13, 2026) — live Kalshi odds chart showing 98.0% Yes odds as of Dec 14, 2026, 2:36 PM EST",
       "marketUrls": [
         {
-          "platform": "Polymarket",
-          "url": "https://polymarket.com/event/will-anthropics-valuation-hit-by-december-31"
+          "platform": "Kalshi",
+          "url": "https://kalshi.com/markets/kxytviewsw"
         }
       ],
       "seriesSummary": [
         {
-          "platform": "Polymarket",
-          "marketId": "2299955",
-          "currentProb": 0.85,
-          "points24h": 140,
-          "points7d": 164,
-          "points30d": 170
+          "platform": "Kalshi",
+          "marketId": "KXYTVIEWSW-FUT26DEC13-8.0M",
+          "currentProb": 0.98,
+          "points24h": 19,
+          "points7d": 130,
+          "points30d": 7
         }
       ],
       "files": {

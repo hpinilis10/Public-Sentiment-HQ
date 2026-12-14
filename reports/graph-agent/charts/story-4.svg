@@ -39,7 +39,7 @@
 
   <!-- Sub-header / Legend -->
   
-      <text x="66" y="124" font-size="11.5" font-weight="600" fill="#64748B">7-Day Odds Trend  ·  24h Activity: 1.79M contracts</text>
+      <text x="66" y="124" font-size="11.5" font-weight="600" fill="#64748B">7-Day Odds Trend  ·  24h Activity: 1.89M contracts</text>
     
 
   <!-- Plot Grid & Axes -->
@@ -88,6 +88,6 @@
 
   <!-- Footer -->
   <line x1="32" y1="422" x2="768" y2="422" stroke="#F1F5F9" stroke-width="1" />
-  <text x="32" y="443" font-size="11" font-weight="500" fill="#64748B">Source: Kalshi live prediction market data  ·  Updated Dec 14, 2026, 2:22 PM EST</text>
+  <text x="32" y="443" font-size="11" font-weight="500" fill="#64748B">Source: Kalshi live prediction market data  ·  Updated Dec 14, 2026, 2:36 PM EST</text>
   <text x="768" y="443" text-anchor="end" font-size="11" font-weight="600" fill="#94A3B8">Story #4 of 5</text>
 </svg>
