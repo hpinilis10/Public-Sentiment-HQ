@@ -2,8 +2,8 @@
   "agentId": "market-scanner",
   "agentName": "Market Scanner",
   "dateET": "2026-12-14",
-  "generatedAtISO": "2026-12-14T18:46:27.938Z",
-  "generatedAtET": "Monday, December 14, 2026 at 1:46 PM EST",
+  "generatedAtISO": "2026-12-14T18:49:10.790Z",
+  "generatedAtET": "Monday, December 14, 2026 at 1:49 PM EST",
   "dailyArticleTarget": 5,
   "categories": [
     "Politics",
@@ -15,17 +15,17 @@
   "warnings": [],
   "baselines": {
     "polymarket": {
-      "totalMarketsScanned": 11259,
-      "activeMarketsWithVolume": 2835,
-      "avgVolume24h": 6529.48,
-      "medianVolume24h": 667.96,
+      "totalMarketsScanned": 11236,
+      "activeMarketsWithVolume": 2823,
+      "avgVolume24h": 6518.45,
+      "medianVolume24h": 667.08,
       "unit": "usd"
     },
     "kalshi": {
-      "totalMarketsScanned": 7733,
-      "activeMarketsWithVolume": 162,
-      "avgVolume24h": 354.79,
-      "medianVolume24h": 49.74,
+      "totalMarketsScanned": 115953,
+      "activeMarketsWithVolume": 16884,
+      "avgVolume24h": 2360.56,
+      "medianVolume24h": 73.42,
       "unit": "contracts"
     }
   },
@@ -41,22 +41,22 @@
         "id": "sports",
         "label": "Sports"
       },
-      "yesProb": 0.755,
-      "delta24hPts": 22,
-      "delta1hPts": 25,
-      "volume24h": 469136.853764,
+      "yesProb": 0.915,
+      "delta24hPts": 38,
+      "delta1hPts": 41,
+      "volume24h": 472042.949726,
       "volume24hUnit": "usd",
-      "totalVolume": 469465.068537,
-      "liquidity": 154557.5179,
+      "totalVolume": 472371.164499,
+      "liquidity": 42237.2306967,
       "url": "https://polymarket.com/event/sea-ata-gen-2026-12-14",
-      "vsAvgMultiple": 71.85,
-      "vsMedianMultiple": 702.3,
-      "abs24hSwing": 22,
-      "score": 212.03,
+      "vsAvgMultiple": 72.42,
+      "vsMedianMultiple": 707.6,
+      "abs24hSwing": 38,
+      "score": 232.62,
       "signalType": "Breakout (Heavy Money + Sharp Swing)",
       "reasons": [
-        "Heavy Activity (71.8x platform avg)",
-        "Sharp Odds Swing (+22.0 pts in 24h)"
+        "Heavy Activity (72.4x platform avg)",
+        "Sharp Odds Swing (+38.0 pts in 24h)"
       ],
       "crossPlatformMatch": {
         "found": false,
@@ -66,102 +66,48 @@
     },
     {
       "platform": "Kalshi",
-      "eventId": "KXONIONACT-30JAN01",
-      "marketId": "KXONIONACT-30JAN01-29JAN01",
-      "eventTitle": "Will the Onion Futures Act be repealed?",
-      "question": "Will the Onion Futures Act be repealed before Jan 1, 2029?",
-      "outcomeLabel": "Before 2029",
-      "category": {
-        "id": "politics",
-        "label": "Politics"
-      },
-      "yesProb": 0.16,
-      "delta24hPts": -1.9999999999999991,
-      "delta1hPts": null,
-      "volume24h": 13242.9,
-      "volume24hUnit": "contracts",
-      "totalVolume": 133291.16,
-      "openInterest": 42692.9,
-      "url": "https://kalshi.com/markets/kxonionact",
-      "vsAvgMultiple": 37.33,
-      "vsMedianMultiple": 266.2,
-      "abs24hSwing": 2,
-      "score": 135.69,
-      "signalType": "Heavy Betting Activity",
-      "reasons": [
-        "Heavy Activity (37.3x platform avg)"
-      ],
-      "crossPlatformMatch": {
-        "found": false,
-        "searchedPlatform": "Polymarket",
-        "note": "No direct equivalent market found on Polymarket today."
-      }
-    },
-    {
-      "platform": "Polymarket",
-      "eventId": "1540568",
-      "marketId": "7729605",
-      "eventTitle": "Gaziantep FK vs. Beşiktaş JK",
-      "question": "Will Beşiktaş JK win on 2026-12-14?",
-      "outcomeLabel": "Beşiktaş JK",
+      "eventId": "KXSB-27",
+      "marketId": "KXSB-27-SEA",
+      "eventTitle": "Pro Football Champion",
+      "question": "Will Seattle win the 2027 Pro Football Championship?",
+      "outcomeLabel": "Seattle",
       "category": {
         "id": "sports",
         "label": "Sports"
       },
-      "yesProb": 0.9845,
-      "delta24hPts": 35.949999999999996,
-      "delta1hPts": 36.95,
-      "volume24h": 143680.035012,
-      "volume24hUnit": "usd",
-      "totalVolume": 144312.534221,
-      "liquidity": 43319.58013,
-      "url": "https://polymarket.com/event/tur-gfk-bes-2026-12-14",
-      "vsAvgMultiple": 22,
-      "vsMedianMultiple": 215.1,
-      "abs24hSwing": 35.9,
-      "score": 204.9,
-      "signalType": "Breakout (Heavy Money + Sharp Swing)",
-      "reasons": [
-        "Heavy Activity (22.0x platform avg)",
-        "Sharp Odds Swing (+35.9 pts in 24h)"
-      ],
-      "crossPlatformMatch": {
-        "found": false,
-        "searchedPlatform": "Kalshi",
-        "note": "No direct equivalent market found on Kalshi today."
-      }
-    },
-    {
-      "platform": "Kalshi",
-      "eventId": "KXTXINCOMETAX-30JAN01",
-      "marketId": "KXTXINCOMETAX-30JAN01-29JAN01",
-      "eventTitle": "When will Texas enact a state income tax?",
-      "question": "Will Texas enact a state income tax before 2029?",
-      "outcomeLabel": "Before 2029",
-      "category": {
-        "id": "politics",
-        "label": "Politics"
-      },
-      "yesProb": 0.07,
-      "delta24hPts": 0,
+      "yesProb": 0.06,
+      "delta24hPts": 1.9999999999999998,
       "delta1hPts": null,
-      "volume24h": 7500,
+      "volume24h": 2341269.35,
       "volume24hUnit": "contracts",
-      "totalVolume": 34827.82,
-      "openInterest": 18242.79,
-      "url": "https://kalshi.com/markets/kxtxincometax",
-      "vsAvgMultiple": 21.14,
-      "vsMedianMultiple": 150.8,
-      "abs24hSwing": 0,
-      "score": 118.98,
+      "totalVolume": 15561986.4,
+      "openInterest": 10298846.33,
+      "url": "https://kalshi.com/markets/kxsb",
+      "vsAvgMultiple": 991.83,
+      "vsMedianMultiple": 31888.7,
+      "abs24hSwing": 2,
+      "score": 213.43,
       "signalType": "Heavy Betting Activity",
       "reasons": [
-        "Heavy Activity (21.1x platform avg)"
+        "Heavy Activity (991.8x platform avg)"
       ],
       "crossPlatformMatch": {
-        "found": false,
-        "searchedPlatform": "Polymarket",
-        "note": "No direct equivalent market found on Polymarket today."
+        "found": true,
+        "platform": "Polymarket",
+        "eventId": "202857",
+        "marketId": "1357399",
+        "eventTitle": "Pro Football: 2027 Champion",
+        "question": "Will the Seattle Seahawks win the 2027 NFL league championship?",
+        "outcomeLabel": "Seattle Seahawks",
+        "yesProb": 0.0455,
+        "delta24hPts": 0.65,
+        "volume24h": 6703.212942,
+        "volume24hUnit": "usd",
+        "url": "https://polymarket.com/event/pro-football-2027-champion-20260729185915366",
+        "oddsSpreadPts": 1.4,
+        "absSpreadPts": 1.4,
+        "similarityScore": 1.28,
+        "matchConfidence": "High"
       }
     },
     {
@@ -175,27 +121,120 @@
         "id": "culture",
         "label": "Culture"
       },
-      "yesProb": 0.2865,
-      "delta24hPts": -21.6,
-      "delta1hPts": -5.45,
-      "volume24h": 417053.85079,
+      "yesProb": 0.29,
+      "delta24hPts": -21.25,
+      "delta1hPts": -5.1,
+      "volume24h": 417517.129467,
       "volume24hUnit": "usd",
-      "totalVolume": 4484964.734718,
-      "liquidity": 154694.091112835,
+      "totalVolume": 4485446.980818,
+      "liquidity": 152604.615552835,
       "url": "https://polymarket.com/event/highest-grossing-movie-in-2026",
-      "vsAvgMultiple": 63.87,
-      "vsMedianMultiple": 624.4,
-      "abs24hSwing": 21.6,
-      "score": 197.17,
+      "vsAvgMultiple": 64.05,
+      "vsMedianMultiple": 625.9,
+      "abs24hSwing": 21.3,
+      "score": 195.73,
       "signalType": "Breakout (Heavy Money + Sharp Swing)",
       "reasons": [
-        "Heavy Activity (63.9x platform avg)",
-        "Sharp Odds Swing (-21.6 pts in 24h)"
+        "Heavy Activity (64.1x platform avg)",
+        "Sharp Odds Swing (-21.3 pts in 24h)"
       ],
       "crossPlatformMatch": {
         "found": false,
         "searchedPlatform": "Kalshi",
         "note": "No direct equivalent market found on Kalshi today."
+      }
+    },
+    {
+      "platform": "Kalshi",
+      "eventId": "KXYTVIEWSW-FUT26DEC13",
+      "marketId": "KXYTVIEWSW-FUT26DEC13-8.0M",
+      "eventTitle": "Future: Highest daily view count (December 7, 2026 - December 13, 2026)",
+      "question": "Will Future have above 8M daily views at any point during December 7, 2026 - December 13, 2026?",
+      "outcomeLabel": "Above 8M",
+      "category": {
+        "id": "culture",
+        "label": "Culture"
+      },
+      "yesProb": 0.98,
+      "delta24hPts": 94,
+      "delta1hPts": null,
+      "volume24h": 57478.02,
+      "volume24hUnit": "contracts",
+      "totalVolume": 133110.98,
+      "openInterest": 11717.6,
+      "url": "https://kalshi.com/markets/kxytviewsw",
+      "vsAvgMultiple": 24.35,
+      "vsMedianMultiple": 782.9,
+      "abs24hSwing": 94,
+      "score": 182.22,
+      "signalType": "Breakout (Heavy Money + Sharp Swing)",
+      "reasons": [
+        "Heavy Activity (24.3x platform avg)",
+        "Sharp Odds Swing (+94.0 pts in 24h)"
+      ],
+      "crossPlatformMatch": {
+        "found": true,
+        "platform": "Polymarket",
+        "eventId": "1553138",
+        "marketId": "7787848",
+        "eventTitle": "Highest temperature in Milan on December 15?",
+        "question": "Will the highest temperature in Milan be 8°C on December 15?",
+        "outcomeLabel": "8°C",
+        "yesProb": 0.0095,
+        "delta24hPts": -4.05,
+        "volume24h": 272.328281,
+        "volume24hUnit": "usd",
+        "url": "https://polymarket.com/event/highest-temperature-in-milan-on-december-15-2026",
+        "oddsSpreadPts": 97,
+        "absSpreadPts": 97,
+        "similarityScore": 0.607,
+        "matchConfidence": "Medium"
+      }
+    },
+    {
+      "platform": "Polymarket",
+      "eventId": "770451",
+      "marketId": "3215013",
+      "eventTitle": "Fed Decision in January?",
+      "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
+      "outcomeLabel": "25 bps increase",
+      "category": {
+        "id": "politics",
+        "label": "Politics"
+      },
+      "yesProb": 0.785,
+      "delta24hPts": 2,
+      "delta1hPts": null,
+      "volume24h": 587906.004059,
+      "volume24hUnit": "usd",
+      "totalVolume": 4278144.063198,
+      "liquidity": 323457.46354933,
+      "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
+      "vsAvgMultiple": 90.19,
+      "vsMedianMultiple": 881.3,
+      "abs24hSwing": 2,
+      "score": 156.4,
+      "signalType": "Heavy Betting Activity",
+      "reasons": [
+        "Heavy Activity (90.2x platform avg)"
+      ],
+      "crossPlatformMatch": {
+        "found": true,
+        "platform": "Kalshi",
+        "eventId": "KXFEDDECISION-28JAN",
+        "marketId": "KXFEDDECISION-28JAN-C26",
+        "eventTitle": "Fed decision in Jan 2028?",
+        "question": "Will the Federal Reserve Cut rates by >25bps at their January 2028 meeting?",
+        "outcomeLabel": "Cut >25bps",
+        "yesProb": 0.03,
+        "delta24hPts": 0,
+        "volume24h": 0,
+        "volume24hUnit": "contracts",
+        "url": "https://kalshi.com/markets/kxfeddecision",
+        "oddsSpreadPts": 75.5,
+        "absSpreadPts": 75.5,
+        "similarityScore": 1.178,
+        "matchConfidence": "High"
       }
     }
   ],
@@ -211,22 +250,22 @@
         "id": "sports",
         "label": "Sports"
       },
-      "yesProb": 0.755,
-      "delta24hPts": 22,
-      "delta1hPts": 25,
-      "volume24h": 469136.853764,
+      "yesProb": 0.915,
+      "delta24hPts": 38,
+      "delta1hPts": 41,
+      "volume24h": 472042.949726,
       "volume24hUnit": "usd",
-      "totalVolume": 469465.068537,
-      "liquidity": 154557.5179,
+      "totalVolume": 472371.164499,
+      "liquidity": 42237.2306967,
       "url": "https://polymarket.com/event/sea-ata-gen-2026-12-14",
-      "vsAvgMultiple": 71.85,
-      "vsMedianMultiple": 702.3,
-      "abs24hSwing": 22,
-      "score": 212.03,
+      "vsAvgMultiple": 72.42,
+      "vsMedianMultiple": 707.6,
+      "abs24hSwing": 38,
+      "score": 232.62,
       "signalType": "Breakout (Heavy Money + Sharp Swing)",
       "reasons": [
-        "Heavy Activity (71.8x platform avg)",
-        "Sharp Odds Swing (+22.0 pts in 24h)"
+        "Heavy Activity (72.4x platform avg)",
+        "Sharp Odds Swing (+38.0 pts in 24h)"
       ],
       "crossPlatformMatch": {
         "found": false,
@@ -236,102 +275,48 @@
     },
     {
       "platform": "Kalshi",
-      "eventId": "KXONIONACT-30JAN01",
-      "marketId": "KXONIONACT-30JAN01-29JAN01",
-      "eventTitle": "Will the Onion Futures Act be repealed?",
-      "question": "Will the Onion Futures Act be repealed before Jan 1, 2029?",
-      "outcomeLabel": "Before 2029",
-      "category": {
-        "id": "politics",
-        "label": "Politics"
-      },
-      "yesProb": 0.16,
-      "delta24hPts": -1.9999999999999991,
-      "delta1hPts": null,
-      "volume24h": 13242.9,
-      "volume24hUnit": "contracts",
-      "totalVolume": 133291.16,
-      "openInterest": 42692.9,
-      "url": "https://kalshi.com/markets/kxonionact",
-      "vsAvgMultiple": 37.33,
-      "vsMedianMultiple": 266.2,
-      "abs24hSwing": 2,
-      "score": 135.69,
-      "signalType": "Heavy Betting Activity",
-      "reasons": [
-        "Heavy Activity (37.3x platform avg)"
-      ],
-      "crossPlatformMatch": {
-        "found": false,
-        "searchedPlatform": "Polymarket",
-        "note": "No direct equivalent market found on Polymarket today."
-      }
-    },
-    {
-      "platform": "Polymarket",
-      "eventId": "1540568",
-      "marketId": "7729605",
-      "eventTitle": "Gaziantep FK vs. Beşiktaş JK",
-      "question": "Will Beşiktaş JK win on 2026-12-14?",
-      "outcomeLabel": "Beşiktaş JK",
+      "eventId": "KXSB-27",
+      "marketId": "KXSB-27-SEA",
+      "eventTitle": "Pro Football Champion",
+      "question": "Will Seattle win the 2027 Pro Football Championship?",
+      "outcomeLabel": "Seattle",
       "category": {
         "id": "sports",
         "label": "Sports"
       },
-      "yesProb": 0.9845,
-      "delta24hPts": 35.949999999999996,
-      "delta1hPts": 36.95,
-      "volume24h": 143680.035012,
-      "volume24hUnit": "usd",
-      "totalVolume": 144312.534221,
-      "liquidity": 43319.58013,
-      "url": "https://polymarket.com/event/tur-gfk-bes-2026-12-14",
-      "vsAvgMultiple": 22,
-      "vsMedianMultiple": 215.1,
-      "abs24hSwing": 35.9,
-      "score": 204.9,
-      "signalType": "Breakout (Heavy Money + Sharp Swing)",
-      "reasons": [
-        "Heavy Activity (22.0x platform avg)",
-        "Sharp Odds Swing (+35.9 pts in 24h)"
-      ],
-      "crossPlatformMatch": {
-        "found": false,
-        "searchedPlatform": "Kalshi",
-        "note": "No direct equivalent market found on Kalshi today."
-      }
-    },
-    {
-      "platform": "Kalshi",
-      "eventId": "KXTXINCOMETAX-30JAN01",
-      "marketId": "KXTXINCOMETAX-30JAN01-29JAN01",
-      "eventTitle": "When will Texas enact a state income tax?",
-      "question": "Will Texas enact a state income tax before 2029?",
-      "outcomeLabel": "Before 2029",
-      "category": {
-        "id": "politics",
-        "label": "Politics"
-      },
-      "yesProb": 0.07,
-      "delta24hPts": 0,
+      "yesProb": 0.06,
+      "delta24hPts": 1.9999999999999998,
       "delta1hPts": null,
-      "volume24h": 7500,
+      "volume24h": 2341269.35,
       "volume24hUnit": "contracts",
-      "totalVolume": 34827.82,
-      "openInterest": 18242.79,
-      "url": "https://kalshi.com/markets/kxtxincometax",
-      "vsAvgMultiple": 21.14,
-      "vsMedianMultiple": 150.8,
-      "abs24hSwing": 0,
-      "score": 118.98,
+      "totalVolume": 15561986.4,
+      "openInterest": 10298846.33,
+      "url": "https://kalshi.com/markets/kxsb",
+      "vsAvgMultiple": 991.83,
+      "vsMedianMultiple": 31888.7,
+      "abs24hSwing": 2,
+      "score": 213.43,
       "signalType": "Heavy Betting Activity",
       "reasons": [
-        "Heavy Activity (21.1x platform avg)"
+        "Heavy Activity (991.8x platform avg)"
       ],
       "crossPlatformMatch": {
-        "found": false,
-        "searchedPlatform": "Polymarket",
-        "note": "No direct equivalent market found on Polymarket today."
+        "found": true,
+        "platform": "Polymarket",
+        "eventId": "202857",
+        "marketId": "1357399",
+        "eventTitle": "Pro Football: 2027 Champion",
+        "question": "Will the Seattle Seahawks win the 2027 NFL league championship?",
+        "outcomeLabel": "Seattle Seahawks",
+        "yesProb": 0.0455,
+        "delta24hPts": 0.65,
+        "volume24h": 6703.212942,
+        "volume24hUnit": "usd",
+        "url": "https://polymarket.com/event/pro-football-2027-champion-20260729185915366",
+        "oddsSpreadPts": 1.4,
+        "absSpreadPts": 1.4,
+        "similarityScore": 1.28,
+        "matchConfidence": "High"
       }
     },
     {
@@ -345,27 +330,120 @@
         "id": "culture",
         "label": "Culture"
       },
-      "yesProb": 0.2865,
-      "delta24hPts": -21.6,
-      "delta1hPts": -5.45,
-      "volume24h": 417053.85079,
+      "yesProb": 0.29,
+      "delta24hPts": -21.25,
+      "delta1hPts": -5.1,
+      "volume24h": 417517.129467,
       "volume24hUnit": "usd",
-      "totalVolume": 4484964.734718,
-      "liquidity": 154694.091112835,
+      "totalVolume": 4485446.980818,
+      "liquidity": 152604.615552835,
       "url": "https://polymarket.com/event/highest-grossing-movie-in-2026",
-      "vsAvgMultiple": 63.87,
-      "vsMedianMultiple": 624.4,
-      "abs24hSwing": 21.6,
-      "score": 197.17,
+      "vsAvgMultiple": 64.05,
+      "vsMedianMultiple": 625.9,
+      "abs24hSwing": 21.3,
+      "score": 195.73,
       "signalType": "Breakout (Heavy Money + Sharp Swing)",
       "reasons": [
-        "Heavy Activity (63.9x platform avg)",
-        "Sharp Odds Swing (-21.6 pts in 24h)"
+        "Heavy Activity (64.1x platform avg)",
+        "Sharp Odds Swing (-21.3 pts in 24h)"
       ],
       "crossPlatformMatch": {
         "found": false,
         "searchedPlatform": "Kalshi",
         "note": "No direct equivalent market found on Kalshi today."
+      }
+    },
+    {
+      "platform": "Kalshi",
+      "eventId": "KXYTVIEWSW-FUT26DEC13",
+      "marketId": "KXYTVIEWSW-FUT26DEC13-8.0M",
+      "eventTitle": "Future: Highest daily view count (December 7, 2026 - December 13, 2026)",
+      "question": "Will Future have above 8M daily views at any point during December 7, 2026 - December 13, 2026?",
+      "outcomeLabel": "Above 8M",
+      "category": {
+        "id": "culture",
+        "label": "Culture"
+      },
+      "yesProb": 0.98,
+      "delta24hPts": 94,
+      "delta1hPts": null,
+      "volume24h": 57478.02,
+      "volume24hUnit": "contracts",
+      "totalVolume": 133110.98,
+      "openInterest": 11717.6,
+      "url": "https://kalshi.com/markets/kxytviewsw",
+      "vsAvgMultiple": 24.35,
+      "vsMedianMultiple": 782.9,
+      "abs24hSwing": 94,
+      "score": 182.22,
+      "signalType": "Breakout (Heavy Money + Sharp Swing)",
+      "reasons": [
+        "Heavy Activity (24.3x platform avg)",
+        "Sharp Odds Swing (+94.0 pts in 24h)"
+      ],
+      "crossPlatformMatch": {
+        "found": true,
+        "platform": "Polymarket",
+        "eventId": "1553138",
+        "marketId": "7787848",
+        "eventTitle": "Highest temperature in Milan on December 15?",
+        "question": "Will the highest temperature in Milan be 8°C on December 15?",
+        "outcomeLabel": "8°C",
+        "yesProb": 0.0095,
+        "delta24hPts": -4.05,
+        "volume24h": 272.328281,
+        "volume24hUnit": "usd",
+        "url": "https://polymarket.com/event/highest-temperature-in-milan-on-december-15-2026",
+        "oddsSpreadPts": 97,
+        "absSpreadPts": 97,
+        "similarityScore": 0.607,
+        "matchConfidence": "Medium"
+      }
+    },
+    {
+      "platform": "Polymarket",
+      "eventId": "770451",
+      "marketId": "3215013",
+      "eventTitle": "Fed Decision in January?",
+      "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
+      "outcomeLabel": "25 bps increase",
+      "category": {
+        "id": "politics",
+        "label": "Politics"
+      },
+      "yesProb": 0.785,
+      "delta24hPts": 2,
+      "delta1hPts": null,
+      "volume24h": 587906.004059,
+      "volume24hUnit": "usd",
+      "totalVolume": 4278144.063198,
+      "liquidity": 323457.46354933,
+      "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
+      "vsAvgMultiple": 90.19,
+      "vsMedianMultiple": 881.3,
+      "abs24hSwing": 2,
+      "score": 156.4,
+      "signalType": "Heavy Betting Activity",
+      "reasons": [
+        "Heavy Activity (90.2x platform avg)"
+      ],
+      "crossPlatformMatch": {
+        "found": true,
+        "platform": "Kalshi",
+        "eventId": "KXFEDDECISION-28JAN",
+        "marketId": "KXFEDDECISION-28JAN-C26",
+        "eventTitle": "Fed decision in Jan 2028?",
+        "question": "Will the Federal Reserve Cut rates by >25bps at their January 2028 meeting?",
+        "outcomeLabel": "Cut >25bps",
+        "yesProb": 0.03,
+        "delta24hPts": 0,
+        "volume24h": 0,
+        "volume24hUnit": "contracts",
+        "url": "https://kalshi.com/markets/kxfeddecision",
+        "oddsSpreadPts": 75.5,
+        "absSpreadPts": 75.5,
+        "similarityScore": 1.178,
+        "matchConfidence": "High"
       }
     }
   ]
