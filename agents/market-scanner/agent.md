@@ -24,7 +24,7 @@ Flag a market when:
 
 Focus on these categories (editable in `agents/market-scanner/categories.json` as we expand): Politics, Culture, Finance, Tech, and Sports. Skip live, in-progress sporting events (games currently being played) so Sports picks focus on durable storylines like futures, championships, coaching changes, and upcoming matchups.
 
-For **all 5 selected markets**, search the opposite platform for the equivalent market (if found on Kalshi, search Polymarket; if found on Polymarket, search Kalshi) and include side-by-side odds, activity, links, and the odds spread whenever a direct match exists (or note if it is exclusive to one platform).
+Pick the **5 hottest moving markets** across both platforms regardless of whether they have a match on the other platform. Then, for all 5 selected markets, search the opposite platform (Kalshi → Polymarket and Polymarket → Kalshi) and attach a side-by-side comparison (odds, activity, link, and odds spread) **only when a High-confidence direct equivalent exists** as a bonus (otherwise note that no direct equivalent was found).
 
 Save each morning's fresh 5-story brief to `reports/market-scanner/latest.md` and `reports/market-scanner/latest.json` (plus a rolling 30-day archive in `reports/market-scanner/history/`) so the News Researcher, Lead Journalist, Fact-Checker, and WordPress Publisher always read today's 5 stories from one consistent place.
 

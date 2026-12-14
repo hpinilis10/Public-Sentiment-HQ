@@ -13,6 +13,7 @@
     "minKalshiVolume24hContracts": 250,
     "sharpSwingPtsThreshold": 7,
     "crossPlatformMatch": true,
+    "crossPlatformMinScore": 0.65,
     "skipLiveInProgressSports": true
   },
   "categories": [

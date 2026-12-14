@@ -881,19 +881,22 @@ async function findCrossPlatformMatch(sourceMarket, { polyMarkets, kalshiMarkets
     }
   }
 
+  // Require at least 2 shared core topic tokens and a High similarity score (>= 0.65)
+  // so only genuinely equivalent markets are shown as cross-platform matches.
   let best = null;
   let bestScore = 0;
 
   for (const cand of candidates) {
-    const { score } = computeMarketSimilarity(sourceMarket, cand);
+    const { score, sharedCount } = computeMarketSimilarity(sourceMarket, cand);
+    if (sharedCount < 2) continue;
     if (score > bestScore) {
       bestScore = score;
       best = cand;
     }
   }
 
-  // Strict confidence threshold to avoid bogus cross-platform pairings
-  if (!best || bestScore < 0.44) {
+  const minScore = 0.65;
+  if (!best || bestScore < minScore) {
     return {
       found: false,
       searchedPlatform: targetPlatform,
@@ -918,14 +921,14 @@ async function findCrossPlatformMatch(sourceMarket, { polyMarkets, kalshiMarkets
     oddsSpreadPts,
     absSpreadPts: Number(Math.abs(oddsSpreadPts).toFixed(1)),
     similarityScore: bestScore,
-    matchConfidence: bestScore >= 0.65 ? 'High' : 'Medium'
+    matchConfidence: 'High'
   };
 }
 
 function isSameStory(a, b) {
   if (a.platform === b.platform && a.eventId === b.eventId) return true;
-  const { score } = computeMarketSimilarity(a, b);
-  return score >= 0.48;
+  const { score, sharedCount } = computeMarketSimilarity(a, b);
+  return sharedCount >= 2 && score >= 0.65;
 }
 
 /**
