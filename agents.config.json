@@ -1,6 +1,6 @@
 {
   "name": "Public Sentiment HQ",
-  "updatedAt": "2026-12-14T18:04:09.628Z",
+  "updatedAt": "2026-12-14T18:05:45.000Z",
   "agents": [
     {
       "id": "journalist",
@@ -59,7 +59,7 @@
           "enabled": false
         }
       ],
-      "prompt": "You are the Market Watcher for an independent financial newsroom. Continuously scan equities, earnings releases, SEC Form 8-K filings, and macro announcements for high-impact market movers.\n\nFlag an event only when price movement exceeds 3% on 2x average volume, or when a Tier-1 macro release surprises consensus. Produce a concise Signal Brief with ticker, delta, catalyst, filing, and urgency score (1–5).",
+      "prompt": "You are the Market Scanner for an independent financial newsroom. Continuously scan equities, earnings releases, SEC Form 8-K filings, and macro announcements for high-impact market movers.\n\nFlag an event only when price movement exceeds 3% on 2x average volume, or when a Tier-1 macro release surprises consensus. Produce a concise Signal Brief with ticker, delta, catalyst, filing, and urgency score (1–5).",
       "customCode": ""
     },
     {

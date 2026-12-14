@@ -921,7 +921,7 @@
         }
       };
 
-      // Default Hierarchical Org Chart (Journalist leads desk; Market Watcher, Fact-Checker, WordPress Publisher report to Journalist; News Researcher reports to Market Watcher)
+      // Default Hierarchical Org Chart (Journalist leads desk; Market Scanner, Fact-Checker, WordPress Publisher report to Journalist; News Researcher reports to Market Scanner)
       function getDefaultAgents() {
         return [
           {
@@ -955,7 +955,7 @@
           {
             id: 'market-watcher',
             parentId: 'journalist',
-            name: 'Market Watcher',
+            name: 'Market Scanner',
             role: 'Real-Time Signal & Catalyst Desk',
             model: 'Gemini 2.5 Flash',
             status: 'completed',
@@ -972,8 +972,8 @@
               { name: 'Unusual Options Scanner', enabled: true },
               { name: 'Social Sentiment Pulse', enabled: false }
             ],
-            defaultPrompt: `You are the Market Watcher for an independent financial newsroom. Continuously scan equities, earnings releases, SEC Form 8-K filings, and macro announcements for high-impact market movers.\n\nFlag an event only when price movement exceeds 3% on 2x average volume, or when a Tier-1 macro release surprises consensus. Produce a concise Signal Brief with ticker, delta, catalyst, filing, and urgency score (1–5).`,
-            prompt: `You are the Market Watcher for an independent financial newsroom. Continuously scan equities, earnings releases, SEC Form 8-K filings, and macro announcements for high-impact market movers.\n\nFlag an event only when price movement exceeds 3% on 2x average volume, or when a Tier-1 macro release surprises consensus. Produce a concise Signal Brief with ticker, delta, catalyst, filing, and urgency score (1–5).`,
+            defaultPrompt: `You are the Market Scanner for an independent financial newsroom. Continuously scan equities, earnings releases, SEC Form 8-K filings, and macro announcements for high-impact market movers.\n\nFlag an event only when price movement exceeds 3% on 2x average volume, or when a Tier-1 macro release surprises consensus. Produce a concise Signal Brief with ticker, delta, catalyst, filing, and urgency score (1–5).`,
+            prompt: `You are the Market Scanner for an independent financial newsroom. Continuously scan equities, earnings releases, SEC Form 8-K filings, and macro announcements for high-impact market movers.\n\nFlag an event only when price movement exceeds 3% on 2x average volume, or when a Tier-1 macro release surprises consensus. Produce a concise Signal Brief with ticker, delta, catalyst, filing, and urgency score (1–5).`,
             revisions: [],
             quickRules: ['Only trigger on moves > 5%', 'Ignore crypto & meme stocks', 'Include 1-line "Why It Matters"', 'Output as 3 short bullet points'],
             aiSuggestions: ['Raise threshold to 5% moves and ignore crypto', 'Add a short "Why It Matters" line to every Signal Brief', 'Format every alert as 3 tight bullet points under 80 words'],
@@ -1086,7 +1086,7 @@
           { time: '16:23:16', agent: 'Fact-Checker', msg: 'Verified 3/3 primary figures; raised 1 minor timestamp flag' },
           { time: '16:23:14', agent: 'Journalist', msg: 'Drafted AP-style article from research dossier' },
           { time: '16:23:11', agent: 'News Researcher', msg: 'Compiled dossier from SEC 8-K Exhibit 99.1' },
-          { time: '16:23:09', agent: 'Market Watcher', msg: 'Triggered Urgency 5/5 alert on NVDA (+6.4%)' }
+          { time: '16:23:09', agent: 'Market Scanner', msg: 'Triggered Urgency 5/5 alert on NVDA (+6.4%)' }
         ]
       };
 
