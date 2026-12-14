@@ -36,16 +36,12 @@ const STOPWORDS = new Set([
   'where', 'how', 'which', 'this', 'that', 'these', 'those', 'into', 'over', 'under',
   'more', 'less', 'than', 'have', 'has', 'had', 'been', 'does', 'did', 'are', 'was',
   'were', 'not', 'out', 'any', 'all', 'end', 'year', 'next', 'first', 'last', 'new',
-  'hit', 'reach', 'price', 'market', 'markets', 'yes', 'no', 'win', 'winner', 'lose',
-  'highest', 'lowest', 'most', 'best', 'resolved', 'proven', 'equal', 'unequal',
-  'officially', 'announced', 'enacted', 'enact', 'repealed', 'repeal', 'state', 'time',
+  'hit', 'reach', 'market', 'markets', 'yes', 'no', 'win', 'winner', 'lose',
   'by', 'in', 'on', 'of', 'to', 'at', 'as', 'is', 'be', 'or', 'an', 'a', 'it', 'its',
   'their', 'his', 'her', 'our', 'your', 'about', 'above', 'below', 'between', 'during',
-  'january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september',
-  'october', 'november', 'december', 'jan', 'feb', 'mar', 'apr', 'jun', 'jul', 'aug',
-  'sep', 'sept', 'oct', 'nov', 'dec', 'decision', 'leave', 'act', 'day', 'month', 'week',
-  'total', 'number', 'percent', 'percentage', 'high', 'low', 'top', 'big', 'make', 'get',
-  'go', 'going', 'become', 'remain', 'stay', 'take', 'come', 'set', 'run', 'open', 'close'
+  'day', 'month', 'week', 'total', 'number', 'make', 'get', 'go', 'going', 'become',
+  'remain', 'stay', 'take', 'come', 'set', 'run', 'open', 'close',
+  'fc', 'bc', 'cfc', 'fk', 'jk', 'sc', 'cf', 'ac', 'afc', 'club'
 ]);
 
 const SYNONYMS = {
@@ -416,10 +412,10 @@ async function fetchKalshiMarkets(config) {
 
   const events = [...(firstBatch.events || [])];
   let cursor = firstBatch.cursor || '';
-  const maxExtraPages = 14;
+  const maxExtraPages = 75; // Kalshi /events has no server-side volume sort, so scan broadly across open events
 
   for (let page = 0; page < maxExtraPages && cursor; page += 1) {
-    await sleep(250);
+    await sleep(200);
     const url = `${workingBase}/events?status=open&with_nested_markets=true&limit=200&cursor=${encodeURIComponent(cursor)}`;
     let batch;
     try {
@@ -537,6 +533,8 @@ function scorePlatformMarkets(markets, platform, limits) {
 
 function normalizeText(text) {
   return String(text || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/['’`]/g, '')
     .replace(/p\s*vs\.?\s*np/g, 'pvsnp')
@@ -619,23 +617,30 @@ function computeMarketSimilarity(source, candidate) {
     : 0;
   const srcCoverage = srcWeight > 0 ? sharedEventWeight / srcWeight : 0;
 
-  // Outcome-level bonus (helps pick the exact matching sub-contract inside a multi-outcome event!)
+  // Outcome-level alignment (strongly prefer matching the exact same sub-outcome like Team A or Movie X)
   let outcomeBonus = 0;
   if (source.outcomeLabel && source.outcomeLabel !== 'Yes') {
     const srcOut = extractTokens(source.outcomeLabel);
-    const candOut = extractTokens(`${candidate.outcomeLabel} ${candidate.question}`);
-    let outHits = 0;
+    const candLabelOnly = extractTokens(candidate.outcomeLabel !== 'Yes' ? candidate.outcomeLabel : '');
+    const candQuestion = extractTokens(candidate.question);
+
+    let directHits = 0;
+    let questionHits = 0;
     for (const t of srcOut.tokens) {
-      if (candOut.tokens.has(t)) outHits += 1;
+      if (candLabelOnly.tokens.has(t)) directHits += 1;
+      else if (candQuestion.tokens.has(t)) questionHits += 1;
     }
-    if (srcOut.tokens.size > 0 && outHits > 0) {
-      outcomeBonus = 0.22 * (outHits / srcOut.tokens.size);
+    if (srcOut.tokens.size > 0) {
+      if (directHits > 0) {
+        outcomeBonus += 0.28 * (directHits / srcOut.tokens.size);
+      } else if (questionHits > 0) {
+        outcomeBonus += 0.08 * (questionHits / srcOut.tokens.size);
+      }
     }
-    // Check matching numbers like "25 bps", "45000", "2027"
     const srcNums = (String(source.outcomeLabel).match(/\d+(?:\.\d+)?/g) || []);
     const candNums = new Set(String(`${candidate.outcomeLabel} ${candidate.question}`).match(/\d+(?:\.\d+)?/g) || []);
     if (srcNums.length > 0 && srcNums.every(n => candNums.has(n))) {
-      outcomeBonus += 0.12;
+      outcomeBonus += 0.14;
     }
   }
 
