@@ -1,0 +1,1051 @@
+{
+  "agentId": "market-scanner",
+  "agentName": "Market Scanner",
+  "dateET": "2026-12-14",
+  "generatedAtISO": "2026-12-14T18:28:59.398Z",
+  "generatedAtET": "Monday, December 14, 2026 at 1:28 PM EST",
+  "categories": [
+    "Politics",
+    "Culture",
+    "Finance",
+    "Tech",
+    "Sports"
+  ],
+  "warnings": [],
+  "baselines": {
+    "polymarket": {
+      "totalMarketsScanned": 11178,
+      "activeMarketsWithVolume": 2827,
+      "avgVolume24h": 6444.67,
+      "medianVolume24h": 697.31,
+      "unit": "usd"
+    },
+    "kalshi": {
+      "totalMarketsScanned": 5733,
+      "activeMarketsWithVolume": 159,
+      "avgVolume24h": 361.32,
+      "medianVolume24h": 49.45,
+      "unit": "contracts"
+    }
+  },
+  "topOverall": [
+    {
+      "platform": "Polymarket",
+      "eventId": "1544988",
+      "marketId": "7744699",
+      "eventTitle": "Gaziantep FK vs. Beşiktaş JK - More Markets",
+      "question": "Gaziantep FK vs. Beşiktaş JK: O/U 1.5",
+      "outcomeLabel": "O/U 1.5",
+      "category": {
+        "id": "sports",
+        "label": "Sports"
+      },
+      "yesProb": 0.315,
+      "delta24hPts": -52,
+      "delta1hPts": -42,
+      "volume24h": 21261.29331,
+      "volume24hUnit": "usd",
+      "totalVolume": 21261.29331,
+      "liquidity": 24164.209,
+      "url": "https://polymarket.com/event/tur-gfk-bes-2026-12-14-more-markets",
+      "vsAvgMultiple": 3.3,
+      "vsMedianMultiple": 30.5,
+      "abs24hSwing": 52,
+      "score": 323.22,
+      "signalType": "Breakout (Heavy Money + Sharp Swing)",
+      "reasons": [
+        "Heavy Activity (3.3x platform avg)",
+        "Sharp Odds Swing (-52.0 pts in 24h)"
+      ]
+    },
+    {
+      "platform": "Kalshi",
+      "eventId": "KXONIONACT-30JAN01",
+      "marketId": "KXONIONACT-30JAN01-29JAN01",
+      "eventTitle": "Will the Onion Futures Act be repealed?",
+      "question": "Will the Onion Futures Act be repealed before Jan 1, 2029?",
+      "outcomeLabel": "Before 2029",
+      "category": {
+        "id": "politics",
+        "label": "Politics"
+      },
+      "yesProb": 0.16,
+      "delta24hPts": -1.9999999999999991,
+      "delta1hPts": null,
+      "volume24h": 13242.9,
+      "volume24hUnit": "contracts",
+      "totalVolume": 133291.16,
+      "openInterest": 42692.9,
+      "url": "https://kalshi.com/markets/kxonionact",
+      "vsAvgMultiple": 36.65,
+      "vsMedianMultiple": 267.8,
+      "abs24hSwing": 2,
+      "score": 94.95,
+      "signalType": "Heavy Betting Activity",
+      "reasons": [
+        "Heavy Activity (36.7x platform avg)"
+      ]
+    },
+    {
+      "platform": "Polymarket",
+      "eventId": "1550731",
+      "marketId": "7777556",
+      "eventTitle": "Guanzate: Federico Arnaboldi vs Benjamin Willwerth",
+      "question": "Guanzate: Federico Arnaboldi vs Benjamin Willwerth",
+      "outcomeLabel": "Federico Arnaboldi",
+      "category": {
+        "id": "sports",
+        "label": "Sports"
+      },
+      "yesProb": 0.115,
+      "delta24hPts": -37.5,
+      "delta1hPts": -39,
+      "volume24h": 44459.147204,
+      "volume24hUnit": "usd",
+      "totalVolume": 44858.194421,
+      "liquidity": 127951.0885,
+      "url": "https://polymarket.com/event/atp-arnabol-willwer-2026-12-14",
+      "vsAvgMultiple": 6.9,
+      "vsMedianMultiple": 63.8,
+      "abs24hSwing": 37.5,
+      "score": 294.66,
+      "signalType": "Breakout (Heavy Money + Sharp Swing)",
+      "reasons": [
+        "Heavy Activity (6.9x platform avg)",
+        "Sharp Odds Swing (-37.5 pts in 24h)"
+      ]
+    },
+    {
+      "platform": "Kalshi",
+      "eventId": "KXTXINCOMETAX-30JAN01",
+      "marketId": "KXTXINCOMETAX-30JAN01-29JAN01",
+      "eventTitle": "When will Texas enact a state income tax?",
+      "question": "Will Texas enact a state income tax before 2029?",
+      "outcomeLabel": "Before 2029",
+      "category": {
+        "id": "politics",
+        "label": "Politics"
+      },
+      "yesProb": 0.07,
+      "delta24hPts": 0,
+      "delta1hPts": null,
+      "volume24h": 7500,
+      "volume24hUnit": "contracts",
+      "totalVolume": 34827.82,
+      "openInterest": 18242.79,
+      "url": "https://kalshi.com/markets/kxtxincometax",
+      "vsAvgMultiple": 20.76,
+      "vsMedianMultiple": 151.7,
+      "abs24hSwing": 0,
+      "score": 81.82,
+      "signalType": "Heavy Betting Activity",
+      "reasons": [
+        "Heavy Activity (20.8x platform avg)"
+      ]
+    },
+    {
+      "platform": "Polymarket",
+      "eventId": "1518095",
+      "marketId": "7639151",
+      "eventTitle": "Atalanta BC vs. Genoa CFC",
+      "question": "Will Atalanta BC win on 2026-12-14?",
+      "outcomeLabel": "Atalanta BC",
+      "category": {
+        "id": "sports",
+        "label": "Sports"
+      },
+      "yesProb": 0.715,
+      "delta24hPts": 18,
+      "delta1hPts": 16,
+      "volume24h": 457764.329299,
+      "volume24hUnit": "usd",
+      "totalVolume": 458092.544072,
+      "liquidity": 151404.79474686,
+      "url": "https://polymarket.com/event/sea-ata-gen-2026-12-14",
+      "vsAvgMultiple": 71.03,
+      "vsMedianMultiple": 656.5,
+      "abs24hSwing": 18,
+      "score": 207.21,
+      "signalType": "Breakout (Heavy Money + Sharp Swing)",
+      "reasons": [
+        "Heavy Activity (71.0x platform avg)",
+        "Sharp Odds Swing (+18.0 pts in 24h)"
+      ]
+    },
+    {
+      "platform": "Kalshi",
+      "eventId": "KXNFLCOACHLEAVE-26AGLE",
+      "marketId": "KXNFLCOACHLEAVE-26AGLE-27JAN15",
+      "eventTitle": "When will Aaron Glenn leave New York J?",
+      "question": "Aaron Glenn out before Jan 15, 2027",
+      "outcomeLabel": "Before Jan 15, 2027",
+      "category": {
+        "id": "sports",
+        "label": "Sports"
+      },
+      "yesProb": 0.6,
+      "delta24hPts": 17,
+      "delta1hPts": null,
+      "volume24h": 850.11,
+      "volume24hUnit": "contracts",
+      "totalVolume": 4422.1,
+      "openInterest": 1190,
+      "url": "https://kalshi.com/markets/kxnflcoachleave",
+      "vsAvgMultiple": 2.35,
+      "vsMedianMultiple": 17.2,
+      "abs24hSwing": 17,
+      "score": 65.07,
+      "signalType": "Breakout (Heavy Money + Sharp Swing)",
+      "reasons": [
+        "Heavy Activity (2.4x platform avg)",
+        "Sharp Odds Swing (+17.0 pts in 24h)"
+      ]
+    },
+    {
+      "platform": "Polymarket",
+      "eventId": "1555917",
+      "marketId": "7800371",
+      "eventTitle": "Dota 2: 7Hope eSports vs Level UP (BO3) - CIS Battle Group Stage",
+      "question": "Dota 2: 7Hope eSports vs Level UP (BO3) - CIS Battle Group Stage",
+      "outcomeLabel": "Match Winner",
+      "category": {
+        "id": "sports",
+        "label": "Sports"
+      },
+      "yesProb": 0.865,
+      "delta24hPts": 36.5,
+      "delta1hPts": 18,
+      "volume24h": 30109.676039,
+      "volume24hUnit": "usd",
+      "totalVolume": 30109.676039,
+      "liquidity": 8383.2515,
+      "url": "https://polymarket.com/event/dota2-7hopee-lvlup1-2026-12-14",
+      "vsAvgMultiple": 4.67,
+      "vsMedianMultiple": 43.2,
+      "abs24hSwing": 36.5,
+      "score": 197.66,
+      "signalType": "Breakout (Heavy Money + Sharp Swing)",
+      "reasons": [
+        "Heavy Activity (4.7x platform avg)",
+        "Sharp Odds Swing (+36.5 pts in 24h)"
+      ]
+    },
+    {
+      "platform": "Kalshi",
+      "eventId": "KXPNP-32",
+      "marketId": "KXPNP-32-27JAN01",
+      "eventTitle": "When will P vs NP be resolved?",
+      "question": "Will P vs NP be resolved before 2027?",
+      "outcomeLabel": "Before 2027",
+      "category": {
+        "id": "tech",
+        "label": "Tech"
+      },
+      "yesProb": 0.04,
+      "delta24hPts": 1.0000000000000002,
+      "delta1hPts": null,
+      "volume24h": 3547.55,
+      "volume24hUnit": "contracts",
+      "totalVolume": 409116.95,
+      "openInterest": 143082.54,
+      "url": "https://kalshi.com/markets/kxpnp",
+      "vsAvgMultiple": 9.82,
+      "vsMedianMultiple": 71.7,
+      "abs24hSwing": 1,
+      "score": 63.14,
+      "signalType": "Heavy Betting Activity",
+      "reasons": [
+        "Heavy Activity (9.8x platform avg)"
+      ]
+    },
+    {
+      "platform": "Polymarket",
+      "eventId": "1561032",
+      "marketId": "7819039",
+      "eventTitle": "Counter-Strike: fnatic vs WRAITH PCIFIC (BO3) - ESL Challenger League Europe Finals Playoffs",
+      "question": "Counter-Strike: fnatic vs WRAITH PCIFIC - Map 1 Winner",
+      "outcomeLabel": "Map 1 Winner",
+      "category": {
+        "id": "sports",
+        "label": "Sports"
+      },
+      "yesProb": 0.905,
+      "delta24hPts": null,
+      "delta1hPts": 41.5,
+      "volume24h": 11831.827122,
+      "volume24hUnit": "usd",
+      "totalVolume": 11831.827122,
+      "liquidity": 9525.2822,
+      "url": "https://polymarket.com/event/cs2-fnc-wraith-2026-12-14",
+      "vsAvgMultiple": 1.84,
+      "vsMedianMultiple": 17,
+      "abs24hSwing": 0,
+      "score": 186.43,
+      "signalType": "Sharp Odds Swing",
+      "reasons": [
+        "Sharp Odds Swing (— in 24h)"
+      ]
+    },
+    {
+      "platform": "Kalshi",
+      "eventId": "KXCOLLATZ-35",
+      "marketId": "KXCOLLATZ-35-28JAN01",
+      "eventTitle": "Will the Collatz conjecture be resolved?",
+      "question": "Will the Collatz conjecture be resolved before 2028?",
+      "outcomeLabel": "Before 2028",
+      "category": {
+        "id": "tech",
+        "label": "Tech"
+      },
+      "yesProb": 0.44,
+      "delta24hPts": 7.000000000000001,
+      "delta1hPts": null,
+      "volume24h": 890.15,
+      "volume24hUnit": "contracts",
+      "totalVolume": 5528.29,
+      "openInterest": 4665.39,
+      "url": "https://kalshi.com/markets/kxcollatz",
+      "vsAvgMultiple": 2.46,
+      "vsMedianMultiple": 18,
+      "abs24hSwing": 7,
+      "score": 41.84,
+      "signalType": "Breakout (Heavy Money + Sharp Swing)",
+      "reasons": [
+        "Heavy Activity (2.5x platform avg)",
+        "Sharp Odds Swing (+7.0 pts in 24h)"
+      ]
+    }
+  ],
+  "topPolymarket": [
+    {
+      "platform": "Polymarket",
+      "eventId": "1544988",
+      "marketId": "7744699",
+      "eventTitle": "Gaziantep FK vs. Beşiktaş JK - More Markets",
+      "question": "Gaziantep FK vs. Beşiktaş JK: O/U 1.5",
+      "outcomeLabel": "O/U 1.5",
+      "category": {
+        "id": "sports",
+        "label": "Sports"
+      },
+      "yesProb": 0.315,
+      "delta24hPts": -52,
+      "delta1hPts": -42,
+      "volume24h": 21261.29331,
+      "volume24hUnit": "usd",
+      "totalVolume": 21261.29331,
+      "liquidity": 24164.209,
+      "url": "https://polymarket.com/event/tur-gfk-bes-2026-12-14-more-markets",
+      "vsAvgMultiple": 3.3,
+      "vsMedianMultiple": 30.5,
+      "abs24hSwing": 52,
+      "score": 323.22,
+      "signalType": "Breakout (Heavy Money + Sharp Swing)",
+      "reasons": [
+        "Heavy Activity (3.3x platform avg)",
+        "Sharp Odds Swing (-52.0 pts in 24h)"
+      ]
+    },
+    {
+      "platform": "Polymarket",
+      "eventId": "1550731",
+      "marketId": "7777556",
+      "eventTitle": "Guanzate: Federico Arnaboldi vs Benjamin Willwerth",
+      "question": "Guanzate: Federico Arnaboldi vs Benjamin Willwerth",
+      "outcomeLabel": "Federico Arnaboldi",
+      "category": {
+        "id": "sports",
+        "label": "Sports"
+      },
+      "yesProb": 0.115,
+      "delta24hPts": -37.5,
+      "delta1hPts": -39,
+      "volume24h": 44459.147204,
+      "volume24hUnit": "usd",
+      "totalVolume": 44858.194421,
+      "liquidity": 127951.0885,
+      "url": "https://polymarket.com/event/atp-arnabol-willwer-2026-12-14",
+      "vsAvgMultiple": 6.9,
+      "vsMedianMultiple": 63.8,
+      "abs24hSwing": 37.5,
+      "score": 294.66,
+      "signalType": "Breakout (Heavy Money + Sharp Swing)",
+      "reasons": [
+        "Heavy Activity (6.9x platform avg)",
+        "Sharp Odds Swing (-37.5 pts in 24h)"
+      ]
+    },
+    {
+      "platform": "Polymarket",
+      "eventId": "1518095",
+      "marketId": "7639151",
+      "eventTitle": "Atalanta BC vs. Genoa CFC",
+      "question": "Will Atalanta BC win on 2026-12-14?",
+      "outcomeLabel": "Atalanta BC",
+      "category": {
+        "id": "sports",
+        "label": "Sports"
+      },
+      "yesProb": 0.715,
+      "delta24hPts": 18,
+      "delta1hPts": 16,
+      "volume24h": 457764.329299,
+      "volume24hUnit": "usd",
+      "totalVolume": 458092.544072,
+      "liquidity": 151404.79474686,
+      "url": "https://polymarket.com/event/sea-ata-gen-2026-12-14",
+      "vsAvgMultiple": 71.03,
+      "vsMedianMultiple": 656.5,
+      "abs24hSwing": 18,
+      "score": 207.21,
+      "signalType": "Breakout (Heavy Money + Sharp Swing)",
+      "reasons": [
+        "Heavy Activity (71.0x platform avg)",
+        "Sharp Odds Swing (+18.0 pts in 24h)"
+      ]
+    },
+    {
+      "platform": "Polymarket",
+      "eventId": "1555917",
+      "marketId": "7800371",
+      "eventTitle": "Dota 2: 7Hope eSports vs Level UP (BO3) - CIS Battle Group Stage",
+      "question": "Dota 2: 7Hope eSports vs Level UP (BO3) - CIS Battle Group Stage",
+      "outcomeLabel": "Match Winner",
+      "category": {
+        "id": "sports",
+        "label": "Sports"
+      },
+      "yesProb": 0.865,
+      "delta24hPts": 36.5,
+      "delta1hPts": 18,
+      "volume24h": 30109.676039,
+      "volume24hUnit": "usd",
+      "totalVolume": 30109.676039,
+      "liquidity": 8383.2515,
+      "url": "https://polymarket.com/event/dota2-7hopee-lvlup1-2026-12-14",
+      "vsAvgMultiple": 4.67,
+      "vsMedianMultiple": 43.2,
+      "abs24hSwing": 36.5,
+      "score": 197.66,
+      "signalType": "Breakout (Heavy Money + Sharp Swing)",
+      "reasons": [
+        "Heavy Activity (4.7x platform avg)",
+        "Sharp Odds Swing (+36.5 pts in 24h)"
+      ]
+    },
+    {
+      "platform": "Polymarket",
+      "eventId": "1561032",
+      "marketId": "7819039",
+      "eventTitle": "Counter-Strike: fnatic vs WRAITH PCIFIC (BO3) - ESL Challenger League Europe Finals Playoffs",
+      "question": "Counter-Strike: fnatic vs WRAITH PCIFIC - Map 1 Winner",
+      "outcomeLabel": "Map 1 Winner",
+      "category": {
+        "id": "sports",
+        "label": "Sports"
+      },
+      "yesProb": 0.905,
+      "delta24hPts": null,
+      "delta1hPts": 41.5,
+      "volume24h": 11831.827122,
+      "volume24hUnit": "usd",
+      "totalVolume": 11831.827122,
+      "liquidity": 9525.2822,
+      "url": "https://polymarket.com/event/cs2-fnc-wraith-2026-12-14",
+      "vsAvgMultiple": 1.84,
+      "vsMedianMultiple": 17,
+      "abs24hSwing": 0,
+      "score": 186.43,
+      "signalType": "Sharp Odds Swing",
+      "reasons": [
+        "Sharp Odds Swing (— in 24h)"
+      ]
+    }
+  ],
+  "topKalshi": [
+    {
+      "platform": "Kalshi",
+      "eventId": "KXONIONACT-30JAN01",
+      "marketId": "KXONIONACT-30JAN01-29JAN01",
+      "eventTitle": "Will the Onion Futures Act be repealed?",
+      "question": "Will the Onion Futures Act be repealed before Jan 1, 2029?",
+      "outcomeLabel": "Before 2029",
+      "category": {
+        "id": "politics",
+        "label": "Politics"
+      },
+      "yesProb": 0.16,
+      "delta24hPts": -1.9999999999999991,
+      "delta1hPts": null,
+      "volume24h": 13242.9,
+      "volume24hUnit": "contracts",
+      "totalVolume": 133291.16,
+      "openInterest": 42692.9,
+      "url": "https://kalshi.com/markets/kxonionact",
+      "vsAvgMultiple": 36.65,
+      "vsMedianMultiple": 267.8,
+      "abs24hSwing": 2,
+      "score": 94.95,
+      "signalType": "Heavy Betting Activity",
+      "reasons": [
+        "Heavy Activity (36.7x platform avg)"
+      ]
+    },
+    {
+      "platform": "Kalshi",
+      "eventId": "KXTXINCOMETAX-30JAN01",
+      "marketId": "KXTXINCOMETAX-30JAN01-29JAN01",
+      "eventTitle": "When will Texas enact a state income tax?",
+      "question": "Will Texas enact a state income tax before 2029?",
+      "outcomeLabel": "Before 2029",
+      "category": {
+        "id": "politics",
+        "label": "Politics"
+      },
+      "yesProb": 0.07,
+      "delta24hPts": 0,
+      "delta1hPts": null,
+      "volume24h": 7500,
+      "volume24hUnit": "contracts",
+      "totalVolume": 34827.82,
+      "openInterest": 18242.79,
+      "url": "https://kalshi.com/markets/kxtxincometax",
+      "vsAvgMultiple": 20.76,
+      "vsMedianMultiple": 151.7,
+      "abs24hSwing": 0,
+      "score": 81.82,
+      "signalType": "Heavy Betting Activity",
+      "reasons": [
+        "Heavy Activity (20.8x platform avg)"
+      ]
+    },
+    {
+      "platform": "Kalshi",
+      "eventId": "KXNFLCOACHLEAVE-26AGLE",
+      "marketId": "KXNFLCOACHLEAVE-26AGLE-27JAN15",
+      "eventTitle": "When will Aaron Glenn leave New York J?",
+      "question": "Aaron Glenn out before Jan 15, 2027",
+      "outcomeLabel": "Before Jan 15, 2027",
+      "category": {
+        "id": "sports",
+        "label": "Sports"
+      },
+      "yesProb": 0.6,
+      "delta24hPts": 17,
+      "delta1hPts": null,
+      "volume24h": 850.11,
+      "volume24hUnit": "contracts",
+      "totalVolume": 4422.1,
+      "openInterest": 1190,
+      "url": "https://kalshi.com/markets/kxnflcoachleave",
+      "vsAvgMultiple": 2.35,
+      "vsMedianMultiple": 17.2,
+      "abs24hSwing": 17,
+      "score": 65.07,
+      "signalType": "Breakout (Heavy Money + Sharp Swing)",
+      "reasons": [
+        "Heavy Activity (2.4x platform avg)",
+        "Sharp Odds Swing (+17.0 pts in 24h)"
+      ]
+    },
+    {
+      "platform": "Kalshi",
+      "eventId": "KXPNP-32",
+      "marketId": "KXPNP-32-27JAN01",
+      "eventTitle": "When will P vs NP be resolved?",
+      "question": "Will P vs NP be resolved before 2027?",
+      "outcomeLabel": "Before 2027",
+      "category": {
+        "id": "tech",
+        "label": "Tech"
+      },
+      "yesProb": 0.04,
+      "delta24hPts": 1.0000000000000002,
+      "delta1hPts": null,
+      "volume24h": 3547.55,
+      "volume24hUnit": "contracts",
+      "totalVolume": 409116.95,
+      "openInterest": 143082.54,
+      "url": "https://kalshi.com/markets/kxpnp",
+      "vsAvgMultiple": 9.82,
+      "vsMedianMultiple": 71.7,
+      "abs24hSwing": 1,
+      "score": 63.14,
+      "signalType": "Heavy Betting Activity",
+      "reasons": [
+        "Heavy Activity (9.8x platform avg)"
+      ]
+    },
+    {
+      "platform": "Kalshi",
+      "eventId": "KXCOLLATZ-35",
+      "marketId": "KXCOLLATZ-35-28JAN01",
+      "eventTitle": "Will the Collatz conjecture be resolved?",
+      "question": "Will the Collatz conjecture be resolved before 2028?",
+      "outcomeLabel": "Before 2028",
+      "category": {
+        "id": "tech",
+        "label": "Tech"
+      },
+      "yesProb": 0.44,
+      "delta24hPts": 7.000000000000001,
+      "delta1hPts": null,
+      "volume24h": 890.15,
+      "volume24hUnit": "contracts",
+      "totalVolume": 5528.29,
+      "openInterest": 4665.39,
+      "url": "https://kalshi.com/markets/kxcollatz",
+      "vsAvgMultiple": 2.46,
+      "vsMedianMultiple": 18,
+      "abs24hSwing": 7,
+      "score": 41.84,
+      "signalType": "Breakout (Heavy Money + Sharp Swing)",
+      "reasons": [
+        "Heavy Activity (2.5x platform avg)",
+        "Sharp Odds Swing (+7.0 pts in 24h)"
+      ]
+    }
+  ],
+  "byCategory": {
+    "Politics": [
+      {
+        "platform": "Polymarket",
+        "eventId": "1458422",
+        "marketId": "7344186",
+        "eventTitle": "Who will Trump speak to by December 31?",
+        "question": "Will Trump speak to Mohammed bin Salman by December 31?",
+        "outcomeLabel": "Mohammed bin Salman",
+        "category": {
+          "id": "politics",
+          "label": "Politics"
+        },
+        "yesProb": 0.982,
+        "delta24hPts": 56.49999999999999,
+        "delta1hPts": -0.05,
+        "volume24h": 5079.222016,
+        "volume24hUnit": "usd",
+        "totalVolume": 14821.88629,
+        "liquidity": 21020.14556,
+        "url": "https://polymarket.com/event/who-will-trump-speak-to-by-december-31-2026",
+        "vsAvgMultiple": 0.79,
+        "vsMedianMultiple": 7.3,
+        "abs24hSwing": 56.5,
+        "score": 148.31,
+        "signalType": "Sharp Odds Swing",
+        "reasons": [
+          "Sharp Odds Swing (+56.5 pts in 24h)"
+        ]
+      },
+      {
+        "platform": "Polymarket",
+        "eventId": "1373261",
+        "marketId": "7373971",
+        "eventTitle": "Russia x Ukraine prisoner exchange by...?",
+        "question": "Russia x Ukraine prisoner exchange by December 15, 2026?",
+        "outcomeLabel": "December 15",
+        "category": {
+          "id": "politics",
+          "label": "Politics"
+        },
+        "yesProb": 0.935,
+        "delta24hPts": 37.5,
+        "delta1hPts": null,
+        "volume24h": 47484.895292,
+        "volume24hUnit": "usd",
+        "totalVolume": 84774.865247,
+        "liquidity": 43066.15407609,
+        "url": "https://polymarket.com/event/russia-x-ukraine-prisoner-exchange-byptptpt",
+        "vsAvgMultiple": 7.37,
+        "vsMedianMultiple": 68.1,
+        "abs24hSwing": 37.5,
+        "score": 140.71,
+        "signalType": "Breakout (Heavy Money + Sharp Swing)",
+        "reasons": [
+          "Heavy Activity (7.4x platform avg)",
+          "Sharp Odds Swing (+37.5 pts in 24h)"
+        ]
+      },
+      {
+        "platform": "Polymarket",
+        "eventId": "1373158",
+        "marketId": "7374009",
+        "eventTitle": "Russia x Ukraine any diplomatic meeting by...?",
+        "question": "Will Russia and Ukraine hold any diplomatic meeting by December 15, 2026?",
+        "outcomeLabel": "December 15",
+        "category": {
+          "id": "politics",
+          "label": "Politics"
+        },
+        "yesProb": 0.9,
+        "delta24hPts": 31,
+        "delta1hPts": 0.5,
+        "volume24h": 29560.825236,
+        "volume24hUnit": "usd",
+        "totalVolume": 106474.707818,
+        "liquidity": 30021.76850525,
+        "url": "https://polymarket.com/event/russia-x-ukraine-any-diplomatic-meeting-byptptpt-20261111",
+        "vsAvgMultiple": 4.59,
+        "vsMedianMultiple": 42.4,
+        "abs24hSwing": 31,
+        "score": 114.02,
+        "signalType": "Breakout (Heavy Money + Sharp Swing)",
+        "reasons": [
+          "Heavy Activity (4.6x platform avg)",
+          "Sharp Odds Swing (+31.0 pts in 24h)"
+        ]
+      }
+    ],
+    "Culture": [
+      {
+        "platform": "Polymarket",
+        "eventId": "652127",
+        "marketId": "2745581",
+        "eventTitle": "How high will Polymarket's mindshare go by December 31?",
+        "question": "Will Polymarket mindshare hit 90% by December 31?",
+        "outcomeLabel": "90%",
+        "category": {
+          "id": "culture",
+          "label": "Culture"
+        },
+        "yesProb": 0.8415,
+        "delta24hPts": 57.75,
+        "delta1hPts": -1.35,
+        "volume24h": 19950.433044,
+        "volume24hUnit": "usd",
+        "totalVolume": 26253.253653,
+        "liquidity": 5822.76207,
+        "url": "https://polymarket.com/event/how-high-will-polymarkets-mindshare-go-by-december-31-20260630144203049",
+        "vsAvgMultiple": 3.1,
+        "vsMedianMultiple": 28.6,
+        "abs24hSwing": 57.8,
+        "score": 173.17,
+        "signalType": "Breakout (Heavy Money + Sharp Swing)",
+        "reasons": [
+          "Heavy Activity (3.1x platform avg)",
+          "Sharp Odds Swing (+57.8 pts in 24h)"
+        ]
+      },
+      {
+        "platform": "Polymarket",
+        "eventId": "79831",
+        "marketId": "678416",
+        "eventTitle": "Highest grossing movie in 2026?",
+        "question": "Will Avengers: Doomsday be the top grossing movie of 2026?",
+        "outcomeLabel": "Avengers: Doomsday",
+        "category": {
+          "id": "culture",
+          "label": "Culture"
+        },
+        "yesProb": 0.288,
+        "delta24hPts": -17.9,
+        "delta1hPts": 0.6,
+        "volume24h": 417109.074891,
+        "volume24hUnit": "usd",
+        "totalVolume": 4484659.11387,
+        "liquidity": 151553.292252835,
+        "url": "https://polymarket.com/event/highest-grossing-movie-in-2026",
+        "vsAvgMultiple": 64.72,
+        "vsMedianMultiple": 598.2,
+        "abs24hSwing": 17.9,
+        "score": 143.98,
+        "signalType": "Breakout (Heavy Money + Sharp Swing)",
+        "reasons": [
+          "Heavy Activity (64.7x platform avg)",
+          "Sharp Odds Swing (-17.9 pts in 24h)"
+        ]
+      },
+      {
+        "platform": "Polymarket",
+        "eventId": "22448",
+        "marketId": "7587385",
+        "eventTitle": "Taylor Swift pregnant by...?",
+        "question": "Taylor Swift pregnant by June 30, 2027?",
+        "outcomeLabel": "June 30, 2027",
+        "category": {
+          "id": "culture",
+          "label": "Culture"
+        },
+        "yesProb": 0.705,
+        "delta24hPts": 26,
+        "delta1hPts": 1,
+        "volume24h": 12666.156148,
+        "volume24hUnit": "usd",
+        "totalVolume": 73208.770538,
+        "liquidity": 2889.345,
+        "url": "https://polymarket.com/event/taylor-swift-pregnant-in-2025",
+        "vsAvgMultiple": 1.97,
+        "vsMedianMultiple": 18.2,
+        "abs24hSwing": 26,
+        "score": 87.84,
+        "signalType": "Sharp Odds Swing",
+        "reasons": [
+          "Sharp Odds Swing (+26.0 pts in 24h)"
+        ]
+      }
+    ],
+    "Finance": [
+      {
+        "platform": "Polymarket",
+        "eventId": "1555941",
+        "marketId": "7800395",
+        "eventTitle": "Bitcoin Up or Down - December 14, 1:00PM-2:00PM ET",
+        "question": "Bitcoin Up or Down - December 14, 1:00PM-2:00PM ET",
+        "outcomeLabel": "Up",
+        "category": {
+          "id": "finance",
+          "label": "Finance"
+        },
+        "yesProb": 0.745,
+        "delta24hPts": 24.5,
+        "delta1hPts": 25,
+        "volume24h": 9126.979268,
+        "volume24hUnit": "usd",
+        "totalVolume": 9126.979268,
+        "liquidity": 6247.8451,
+        "url": "https://polymarket.com/event/btc-updown-1h-1797271200",
+        "vsAvgMultiple": 1.42,
+        "vsMedianMultiple": 13.1,
+        "abs24hSwing": 24.5,
+        "score": 175.75,
+        "signalType": "Sharp Odds Swing",
+        "reasons": [
+          "Sharp Odds Swing (+24.5 pts in 24h)"
+        ]
+      },
+      {
+        "platform": "Polymarket",
+        "eventId": "500753",
+        "marketId": "2299955",
+        "eventTitle": "Will Anthropic’s valuation hit __ by December 31?",
+        "question": "Will Anthropic's valuation hit (HIGH) $1.75T by December 31?",
+        "outcomeLabel": "↑$1.75T",
+        "category": {
+          "id": "finance",
+          "label": "Finance"
+        },
+        "yesProb": 0.825,
+        "delta24hPts": 24.5,
+        "delta1hPts": 7.5,
+        "volume24h": 42938.18159,
+        "volume24hUnit": "usd",
+        "totalVolume": 2124973.429557,
+        "liquidity": 9746.72239504,
+        "url": "https://polymarket.com/event/will-anthropics-valuation-hit-by-december-31",
+        "vsAvgMultiple": 6.66,
+        "vsMedianMultiple": 61.6,
+        "abs24hSwing": 24.5,
+        "score": 136.41,
+        "signalType": "Breakout (Heavy Money + Sharp Swing)",
+        "reasons": [
+          "Heavy Activity (6.7x platform avg)",
+          "Sharp Odds Swing (+24.5 pts in 24h)"
+        ]
+      },
+      {
+        "platform": "Polymarket",
+        "eventId": "89502",
+        "marketId": "7704666",
+        "eventTitle": "What price will Bitcoin hit in 2026?",
+        "question": "Will Bitcoin dip to $45,000 by December 31, 2026?",
+        "outcomeLabel": "↓ 45,000",
+        "category": {
+          "id": "finance",
+          "label": "Finance"
+        },
+        "yesProb": 0.805,
+        "delta24hPts": 16,
+        "delta1hPts": 5,
+        "volume24h": 91933.502545,
+        "volume24hUnit": "usd",
+        "totalVolume": 250168.7451,
+        "liquidity": 75553.85625704,
+        "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027",
+        "vsAvgMultiple": 14.27,
+        "vsMedianMultiple": 131.8,
+        "abs24hSwing": 16,
+        "score": 134.83,
+        "signalType": "Breakout (Heavy Money + Sharp Swing)",
+        "reasons": [
+          "Heavy Activity (14.3x platform avg)",
+          "Sharp Odds Swing (+16.0 pts in 24h)"
+        ]
+      }
+    ],
+    "Tech": [
+      {
+        "platform": "Kalshi",
+        "eventId": "KXPNP-32",
+        "marketId": "KXPNP-32-27JAN01",
+        "eventTitle": "When will P vs NP be resolved?",
+        "question": "Will P vs NP be resolved before 2027?",
+        "outcomeLabel": "Before 2027",
+        "category": {
+          "id": "tech",
+          "label": "Tech"
+        },
+        "yesProb": 0.04,
+        "delta24hPts": 1.0000000000000002,
+        "delta1hPts": null,
+        "volume24h": 3547.55,
+        "volume24hUnit": "contracts",
+        "totalVolume": 409116.95,
+        "openInterest": 143082.54,
+        "url": "https://kalshi.com/markets/kxpnp",
+        "vsAvgMultiple": 9.82,
+        "vsMedianMultiple": 71.7,
+        "abs24hSwing": 1,
+        "score": 63.14,
+        "signalType": "Heavy Betting Activity",
+        "reasons": [
+          "Heavy Activity (9.8x platform avg)"
+        ]
+      },
+      {
+        "platform": "Polymarket",
+        "eventId": "1156045",
+        "marketId": "5443474",
+        "eventTitle": "Next Claude Haiku (5.6+) released by...?",
+        "question": "Next Claude Haiku (5.6+) released by January 31, 2027?",
+        "outcomeLabel": "January 31, 2027",
+        "category": {
+          "id": "tech",
+          "label": "Tech"
+        },
+        "yesProb": 0.195,
+        "delta24hPts": -8,
+        "delta1hPts": 1.5,
+        "volume24h": 19036.764284,
+        "volume24hUnit": "usd",
+        "totalVolume": 33686.407301,
+        "liquidity": 12069.90264008,
+        "url": "https://polymarket.com/event/next-claude-haiku-5pt6-released-byptptpt-20261008132000000",
+        "vsAvgMultiple": 2.95,
+        "vsMedianMultiple": 27.3,
+        "abs24hSwing": 8,
+        "score": 53.48,
+        "signalType": "Breakout (Heavy Money + Sharp Swing)",
+        "reasons": [
+          "Heavy Activity (3.0x platform avg)",
+          "Sharp Odds Swing (-8.0 pts in 24h)"
+        ]
+      },
+      {
+        "platform": "Polymarket",
+        "eventId": "1486169",
+        "marketId": "7486594",
+        "eventTitle": "P vs NP proven equal or unequal by end of 2027?",
+        "question": "P vs NP not solved by end of 2027?",
+        "outcomeLabel": "Not solved by Dec 31, 2027",
+        "category": {
+          "id": "tech",
+          "label": "Tech"
+        },
+        "yesProb": 0.585,
+        "delta24hPts": -4,
+        "delta1hPts": null,
+        "volume24h": 24254.236312,
+        "volume24hUnit": "usd",
+        "totalVolume": 264643.860321,
+        "liquidity": 148549.34855455,
+        "url": "https://polymarket.com/event/p-vs-np-proven-equal-or-unequal-by-end-of-2027",
+        "vsAvgMultiple": 3.76,
+        "vsMedianMultiple": 34.8,
+        "abs24hSwing": 4,
+        "score": 42.74,
+        "signalType": "Heavy Betting Activity",
+        "reasons": [
+          "Heavy Activity (3.8x platform avg)"
+        ]
+      }
+    ],
+    "Sports": [
+      {
+        "platform": "Polymarket",
+        "eventId": "1544988",
+        "marketId": "7744699",
+        "eventTitle": "Gaziantep FK vs. Beşiktaş JK - More Markets",
+        "question": "Gaziantep FK vs. Beşiktaş JK: O/U 1.5",
+        "outcomeLabel": "O/U 1.5",
+        "category": {
+          "id": "sports",
+          "label": "Sports"
+        },
+        "yesProb": 0.315,
+        "delta24hPts": -52,
+        "delta1hPts": -42,
+        "volume24h": 21261.29331,
+        "volume24hUnit": "usd",
+        "totalVolume": 21261.29331,
+        "liquidity": 24164.209,
+        "url": "https://polymarket.com/event/tur-gfk-bes-2026-12-14-more-markets",
+        "vsAvgMultiple": 3.3,
+        "vsMedianMultiple": 30.5,
+        "abs24hSwing": 52,
+        "score": 323.22,
+        "signalType": "Breakout (Heavy Money + Sharp Swing)",
+        "reasons": [
+          "Heavy Activity (3.3x platform avg)",
+          "Sharp Odds Swing (-52.0 pts in 24h)"
+        ]
+      },
+      {
+        "platform": "Polymarket",
+        "eventId": "1550731",
+        "marketId": "7777556",
+        "eventTitle": "Guanzate: Federico Arnaboldi vs Benjamin Willwerth",
+        "question": "Guanzate: Federico Arnaboldi vs Benjamin Willwerth",
+        "outcomeLabel": "Federico Arnaboldi",
+        "category": {
+          "id": "sports",
+          "label": "Sports"
+        },
+        "yesProb": 0.115,
+        "delta24hPts": -37.5,
+        "delta1hPts": -39,
+        "volume24h": 44459.147204,
+        "volume24hUnit": "usd",
+        "totalVolume": 44858.194421,
+        "liquidity": 127951.0885,
+        "url": "https://polymarket.com/event/atp-arnabol-willwer-2026-12-14",
+        "vsAvgMultiple": 6.9,
+        "vsMedianMultiple": 63.8,
+        "abs24hSwing": 37.5,
+        "score": 294.66,
+        "signalType": "Breakout (Heavy Money + Sharp Swing)",
+        "reasons": [
+          "Heavy Activity (6.9x platform avg)",
+          "Sharp Odds Swing (-37.5 pts in 24h)"
+        ]
+      },
+      {
+        "platform": "Polymarket",
+        "eventId": "1518095",
+        "marketId": "7639151",
+        "eventTitle": "Atalanta BC vs. Genoa CFC",
+        "question": "Will Atalanta BC win on 2026-12-14?",
+        "outcomeLabel": "Atalanta BC",
+        "category": {
+          "id": "sports",
+          "label": "Sports"
+        },
+        "yesProb": 0.715,
+        "delta24hPts": 18,
+        "delta1hPts": 16,
+        "volume24h": 457764.329299,
+        "volume24hUnit": "usd",
+        "totalVolume": 458092.544072,
+        "liquidity": 151404.79474686,
+        "url": "https://polymarket.com/event/sea-ata-gen-2026-12-14",
+        "vsAvgMultiple": 71.03,
+        "vsMedianMultiple": 656.5,
+        "abs24hSwing": 18,
+        "score": 207.21,
+        "signalType": "Breakout (Heavy Money + Sharp Swing)",
+        "reasons": [
+          "Heavy Activity (71.0x platform avg)",
+          "Sharp Odds Swing (+18.0 pts in 24h)"
+        ]
+      }
+    ]
+  }
+}
