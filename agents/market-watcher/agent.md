@@ -1,4 +1,4 @@
-# Market Watcher
+# Market Scanner
 
 - **Agent ID:** `market-watcher`
 - **Role:** Real-Time Signal & Catalyst Desk

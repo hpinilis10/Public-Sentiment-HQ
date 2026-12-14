@@ -4,7 +4,7 @@
 - **Role:** Lead Financial Beat Writer
 - **Status:** `completed`
 - **Reports To:** Top-Level (No Manager)
-- **Direct Reports:** Market Watcher (`market-watcher`), News Researcher (`news-researcher`), Fact-Checker (`fact-checker`), WordPress Publisher (`wordpress-publisher`)
+- **Direct Reports:** Market Scanner (`market-watcher`), News Researcher (`news-researcher`), Fact-Checker (`fact-checker`), WordPress Publisher (`wordpress-publisher`)
 - **AI Model:** `Gemini 2.5 Pro`
 
 ## Attached Tools

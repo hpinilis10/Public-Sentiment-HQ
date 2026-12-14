@@ -1,6 +1,6 @@
 {
   "name": "Public Sentiment HQ",
-  "updatedAt": "2026-12-14T17:31:11.109Z",
+  "updatedAt": "2026-12-14T18:04:09.628Z",
   "agents": [
     {
       "id": "journalist",
@@ -33,7 +33,7 @@
     {
       "id": "market-watcher",
       "parentId": "journalist",
-      "name": "Market Watcher",
+      "name": "Market Scanner",
       "role": "Real-Time Signal & Catalyst Desk",
       "status": "completed",
       "model": "Gemini 2.5 Flash",
