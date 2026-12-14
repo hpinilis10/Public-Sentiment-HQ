@@ -1,12 +1,13 @@
 {
-  "name": "Public Sentiment HQ",
-  "updatedAt": "2026-12-13T22:05:00.000Z",
+  "name": "Public Sentiment Agents",
+  "updatedAt": "2026-12-14T16:56:00.000Z",
   "agents": [
     {
       "id": "journalist",
       "parentId": null,
       "name": "Journalist",
       "role": "Lead Financial Beat Writer",
+      "status": "completed",
       "model": "Gemini 2.5 Pro",
       "tools": [
         { "name": "AP Stylebook Checker", "enabled": true },
@@ -22,6 +23,7 @@
       "parentId": "journalist",
       "name": "Market Watcher",
       "role": "Real-Time Signal & Catalyst Desk",
+      "status": "completed",
       "model": "Gemini 2.5 Flash",
       "tools": [
         { "name": "Polygon Ticker Feed", "enabled": true },
@@ -38,6 +40,7 @@
       "parentId": "market-watcher",
       "name": "News Researcher",
       "role": "Primary Source & Dossier Desk",
+      "status": "completed",
       "model": "Gemini 2.5 Pro",
       "tools": [
         { "name": "SEC Filing Parser", "enabled": true },
@@ -54,6 +57,7 @@
       "parentId": "journalist",
       "name": "Fact-Checker",
       "role": "Standards & Verification Editor",
+      "status": "needs_review",
       "model": "Gemini 2.5 Pro",
       "tools": [
         { "name": "Primary Source Cross-Ref", "enabled": true },
@@ -69,6 +73,7 @@
       "parentId": "journalist",
       "name": "WordPress Publisher",
       "role": "CMS Packaging & Distribution",
+      "status": "idle",
       "model": "Gemini 2.5 Flash",
       "tools": [
         { "name": "WordPress REST API", "enabled": true },

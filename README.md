@@ -1,24 +1,24 @@
-# Public Sentiment HQ
+# Public Sentiment Agents
 
-An interactive **drag-and-drop AI Newsroom Org Chart** where you can organize agents into a hierarchy, edit instructions in plain English (or write optional custom code), test-run individual agents, add new agents directly inside the dashboard, and save your setup straight to GitHub.
+An interactive **drag-and-drop AI Newsroom Org Chart** paired with dedicated per-agent folders on GitHub so you can organize your hierarchy visually and edit/test each agent in its own Antigravity chat while keeping everything automatically synced.
+
+## Live Dashboard
+Open the interactive org chart in any browser:
+**https://hpinilis10.github.io/Public-Sentiment-Agents/**
 
 ## Features
+- **3-Zone Drag-and-Drop Org Chart**:
+  - Drag onto the **left or right side** of another agent to place it on the **same level** (or reorder siblings).
+  - Drag onto the **center** of another agent to make it **report underneath** that manager.
+  - Drag onto the top **Public Sentiment Agents** banner to make it **Top-Level**.
+- **Dedicated Folder for Every Agent** (`agents/<agent-id>/`):
+  - `agent.md` — Plain-English instructions, status, model, attached tools, who it reports to, and who reports to it.
+  - `handler.js` — Optional custom JavaScript code/abilities for that agent.
+- **One-Click Multi-File Save to GitHub**: Clicking **Save to GitHub** in the dashboard creates a single clean commit updating `agents.config.json` **and** every agent's own `agents/<agent-id>/agent.md` and `handler.js` files automatically.
+- **Per-Agent Antigravity Chats**: Every agent card has a **Copy Chat Kickoff** button inside its side drawer. Open a **New Chat** in your **Public Sentiment Agents** project, paste it, and `AGENTS.md` automatically tells Antigravity to load and sync that exact agent's files and reporting line.
 
-- **Drag-and-Drop Org Chart Hierarchy**: Drag any agent card onto another agent to make it report to them, or drop it onto the **Public Sentiment HQ** banner at the top to make it a Top-Level leader. You can also collapse/expand teams and zoom in or out.
-- **+ Add Agent (Plain English + Optional Code)**: Click **Add Agent** (or **+ Report** on any card) to create a new agent right inside the dashboard, assign its manager, attach tools, write plain-English instructions, and optionally add custom JavaScript logic.
-- **Side Drawer Editor**: Click any agent card to:
-  - Edit its plain-English instructions and optional custom code (with revision history & one-click undo).
-  - Change who it reports to or toggle/attach tools.
-  - **Test-Run** just that single agent with a live execution trace and previous-output comparison.
-  - Chat with the **AI Prompt Helper** to rewrite instructions with a diff preview and one-click apply.
-- **Save to GitHub / Load from GitHub**: Click **Save to GitHub** in the top bar to push your updated hierarchy, custom agents, and prompts straight to `agents.config.json` in this repository.
-
-## Opening the Dashboard
-
-- **On GitHub Pages (recommended):** In GitHub, open **Settings → Pages** → **Deploy from a branch** → choose `main` / `/ (root)` → **Save**. Your live site will appear at `https://hpinilis10.github.io/Public-Sentiment-HQ/`.
-- **On your computer:** Download or clone this repository and double-click `index.html` to open it in Chrome, Safari, or Edge.
-
-## Files
-
-- `index.html` — The complete interactive org chart dashboard.
-- `agents.config.json` — Saved hierarchy, prompts, custom code, tools, and models for every agent in your org chart.
+## Repository Structure
+- `index.html` — Live interactive org chart dashboard.
+- `agents.config.json` — Master org chart index (loaded automatically when you open the live dashboard).
+- `AGENTS.md` — Automatic project rules loaded by Antigravity in every chat inside this project.
+- `agents/<agent-id>/agent.md` & `handler.js` — Individual files for each agent.

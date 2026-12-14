@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Public Sentiment HQ — Interactive Agent Org Chart</title>
+  <title>Public Sentiment Agents — Interactive Agent Org Chart</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -324,7 +324,7 @@
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-base font-semibold tracking-tight text-[var(--foreground)] truncate">Public Sentiment HQ</h1>
+            <h1 class="text-base font-semibold tracking-tight text-[var(--foreground)] truncate">Public Sentiment Agents</h1>
             <span id="org-count-badge" class="text-xs px-2 py-0.5 rounded-full font-medium pill-success">5 Agents</span>
           </div>
           <p class="text-xs text-[var(--muted-foreground)] truncate">
@@ -424,7 +424,7 @@
         <div id="root-dropzone" class="root-dropzone surface-card rounded-xl px-5 py-3 flex flex-wrap items-center justify-center gap-3 text-xs">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-[var(--primary)]"></span>
-            <span class="font-semibold text-[var(--foreground)]">Public Sentiment HQ</span>
+            <span class="font-semibold text-[var(--foreground)]">Public Sentiment Agents</span>
           </div>
           <span class="text-[var(--border)]">|</span>
           <span id="root-drop-hint" class="text-[var(--muted-foreground)]">Executive Root · Drop an agent here to make it Top-Level</span>
@@ -544,8 +544,8 @@
     <div role="dialog" aria-modal="true" aria-labelledby="github-modal-title" class="relative z-10 w-full max-w-[540px] max-h-[90vh] flex flex-col rounded-xl surface-card shadow-2xl overflow-hidden">
       <div class="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between gap-2">
         <div>
-          <h2 id="github-modal-title" class="text-base font-semibold text-[var(--foreground)]">Save Org Chart to GitHub</h2>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Sync your hierarchy, custom agents, and prompts with <span class="font-mono text-[var(--foreground)]">hpinilis10/Public-Sentiment-HQ</span></p>
+          <h2 id="github-modal-title" class="text-base font-semibold text-[var(--foreground)]">Save Org Chart &amp; Agent Files to GitHub</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Updates <span class="font-mono text-[var(--foreground)]">agents.config.json</span> and each agent's <span class="font-mono text-[var(--foreground)]">agents/&lt;name&gt;/</span> folder in <span class="font-mono text-[var(--foreground)]">hpinilis10/Public-Sentiment-Agents</span></p>
         </div>
         <button id="close-github-modal-btn" type="button" class="p-1.5 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] cursor-pointer">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -556,7 +556,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="space-y-1">
             <label for="gh-repo-input" class="font-medium text-[var(--foreground)]">GitHub Repository</label>
-            <input id="gh-repo-input" type="text" value="hpinilis10/Public-Sentiment-HQ" class="w-full px-3 py-2 rounded-lg font-mono bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+            <input id="gh-repo-input" type="text" value="hpinilis10/Public-Sentiment-Agents" class="w-full px-3 py-2 rounded-lg font-mono bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
           </div>
           <div class="space-y-1">
             <label for="gh-branch-input" class="font-medium text-[var(--foreground)]">Branch</label>
@@ -576,7 +576,7 @@
             <ol class="list-decimal pl-4 mt-2 space-y-1 leading-relaxed">
               <li>On GitHub, click your profile photo (top right) → <strong>Settings</strong> → scroll to the bottom left → <strong>Developer settings</strong>.</li>
               <li>Click <strong>Personal access tokens</strong> → <strong>Fine-grained tokens</strong> → <strong>Generate new token</strong>.</li>
-              <li>Under <strong>Repository access</strong>, pick <strong>Only select repositories</strong> and choose <strong>Public-Sentiment-HQ</strong>.</li>
+              <li>Under <strong>Repository access</strong>, pick <strong>Only select repositories</strong> and choose <strong>Public-Sentiment-Agents</strong>.</li>
               <li>Under <strong>Permissions → Repository permissions</strong>, set <strong>Contents</strong> to <strong>Read and write</strong>, click <strong>Generate token</strong>, and paste it above.</li>
             </ol>
           </details>
@@ -584,7 +584,7 @@
 
         <div class="space-y-1">
           <label for="gh-commit-msg" class="font-medium text-[var(--foreground)]">Save Note (Commit Message)</label>
-          <input id="gh-commit-msg" type="text" value="Update org chart hierarchy &amp; agent prompts" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+          <input id="gh-commit-msg" type="text" value="Update org chart hierarchy &amp; agent files" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
         </div>
 
         <!-- Status Message Area -->
@@ -636,14 +636,36 @@
           </div>
         </div>
 
-        <!-- Reports To + Model + Quick Run -->
+        <!-- Linked GitHub Folder + 1-Click Antigravity Chat Kickoff -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="text-[var(--muted-foreground)] shrink-0">GitHub Folder:</span>
+            <code id="drawer-folder-path" class="font-mono text-[var(--foreground)] truncate">agents/journalist/</code>
+          </div>
+          <button id="drawer-copy-chat-btn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--primary)] font-medium hover:border-[var(--primary)] cursor-pointer shrink-0" title="Copy a starter message to paste into a new chat in your Public Sentiment Agents project">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Copy Chat Kickoff
+          </button>
+        </div>
+
+        <!-- Reports To + Status + Model + Quick Run -->
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex flex-wrap items-center gap-2">
-            <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
+            <label class="flex items-center gap-1 text-[var(--muted-foreground)]">
               Reports to:
-              <select id="drawer-parent-select" class="text-xs rounded-md px-2 py-1 bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)] max-w-[160px]"></select>
+              <select id="drawer-parent-select" class="text-xs rounded-md px-2 py-1 bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)] max-w-[140px]"></select>
             </label>
-            <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
+            <label class="flex items-center gap-1 text-[var(--muted-foreground)]">
+              Status:
+              <select id="drawer-status-select" class="text-xs rounded-md px-2 py-1 bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+                <option value="completed">Completed</option>
+                <option value="idle">Idle</option>
+                <option value="needs_review">Needs Review</option>
+                <option value="running">Running</option>
+                <option value="error">Error</option>
+              </select>
+            </label>
+            <label class="flex items-center gap-1 text-[var(--muted-foreground)]">
               Model:
               <select id="drawer-model-select" class="text-xs rounded-md px-2 py-1 bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
                 <option value="Gemini 2.5 Flash">Gemini 2.5 Flash</option>
@@ -1831,11 +1853,13 @@
 
         document.getElementById('drawer-agent-name').textContent = agent.name;
         document.getElementById('drawer-agent-role').textContent = agent.role;
+        document.getElementById('drawer-folder-path').textContent = `agents/${agent.id}/`;
         const statusPill = document.getElementById('drawer-status-pill');
         statusPill.className = `text-xs px-2 py-0.5 rounded-full font-medium ${meta.cls}`;
         statusPill.textContent = meta.label;
 
         populateParentDropdown(document.getElementById('drawer-parent-select'), agent.id, agent.parentId);
+        document.getElementById('drawer-status-select').value = agent.status || 'idle';
         document.getElementById('drawer-model-select').value = agent.model;
 
         setDrawerTab(state.activeTab);
@@ -2208,17 +2232,18 @@
       }
 
       // ============================
-      // GITHUB SYNC (SAVE & LOAD)
+      // GITHUB SYNC (MULTI-FILE ATOMIC SAVE & LOAD)
       // ============================
       function buildExportConfigPayload() {
         return {
-          name: 'Public Sentiment HQ',
+          name: 'Public Sentiment Agents',
           updatedAt: new Date().toISOString(),
           agents: state.agents.map(a => ({
             id: a.id,
             parentId: a.parentId || null,
             name: a.name,
             role: a.role,
+            status: a.status || 'idle',
             model: a.model,
             tools: a.tools,
             prompt: a.prompt,
@@ -2227,17 +2252,49 @@
         };
       }
 
-      function utf8ToBase64(str) {
-        const bytes = new TextEncoder().encode(str);
-        let bin = '';
-        bytes.forEach(b => { bin += String.fromCharCode(b); });
-        return btoa(bin);
+      function formatAgentMarkdown(agent, allAgents) {
+        const manager = agent.parentId ? allAgents.find(a => a.id === agent.parentId) : null;
+        const reports = allAgents.filter(a => a.parentId === agent.id);
+        const toolsLines = (agent.tools && agent.tools.length)
+          ? agent.tools.map(t => `- [${t.enabled ? 'x' : ' '}] ${t.name}`).join('\n')
+          : '- (No tools attached yet)';
+        const reportsStr = reports.length
+          ? reports.map(r => `${r.name} (\`${r.id}\`)`).join(', ')
+          : 'None';
+
+        return `# ${agent.name}\n\n` +
+          `- **Agent ID:** \`${agent.id}\`\n` +
+          `- **Role:** ${agent.role || 'Newsroom Agent'}\n` +
+          `- **Status:** \`${agent.status || 'idle'}\`\n` +
+          `- **Reports To:** ${manager ? `${manager.name} (\`${manager.id}\`)` : 'Top-Level (No Manager)'}\n` +
+          `- **Direct Reports:** ${reportsStr}\n` +
+          `- **AI Model:** \`${agent.model || 'Gemini 2.5 Flash'}\`\n\n` +
+          `## Attached Tools\n${toolsLines}\n\n` +
+          `## Plain-English Instructions\n${agent.prompt || ''}\n\n` +
+          `## Code & Abilities\nCustom logic for this agent lives in [\`handler.js\`](./handler.js).\n`;
+      }
+
+      function formatAgentHandlerJs(agent) {
+        const code = (agent.customCode || '').trim();
+        if (code) {
+          return `/**\n * ${agent.name} (${agent.id}) — Custom Agent Handler\n * Role: ${agent.role || 'Newsroom Agent'}\n * Synced from Public Sentiment Agents Dashboard\n */\nexport function runAgent(input, tools, agent) {\n${code.split('\n').map(l => '  ' + l).join('\n')}\n}\n`;
+        }
+        return `/**\n * ${agent.name} (${agent.id}) — Agent Handler\n * Role: ${agent.role || 'Newsroom Agent'}\n *\n * Currently runs from the plain-English instructions in ./agent.md.\n * Edit this file in the "${agent.name}" Antigravity chat (or paste code into\n * Custom Agent Code in the dashboard) to add live custom logic.\n */\nexport function runAgent(input, tools, agent) {\n  return null;\n}\n`;
       }
 
       function base64ToUtf8(b64) {
         const bin = atob(b64.replace(/\n/g, ''));
         const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
         return new TextDecoder().decode(bytes);
+      }
+
+      function getNormalizedRepo() {
+        let saved = localStorage.getItem(GH_REPO_KEY);
+        if (saved === 'hpinilis10/Public-Sentiment-HQ') {
+          saved = 'hpinilis10/Public-Sentiment-Agents';
+          localStorage.setItem(GH_REPO_KEY, saved);
+        }
+        return saved || 'hpinilis10/Public-Sentiment-Agents';
       }
 
       function setGhStatus(type, htmlMsg) {
@@ -2250,9 +2307,9 @@
       }
 
       function openGitHubModal() {
-        const savedRepo = localStorage.getItem(GH_REPO_KEY);
+        const savedRepo = getNormalizedRepo();
         const savedToken = localStorage.getItem(GH_TOKEN_KEY);
-        if (savedRepo) document.getElementById('gh-repo-input').value = savedRepo;
+        document.getElementById('gh-repo-input').value = savedRepo;
         if (savedToken) {
           document.getElementById('gh-token-input').value = savedToken;
           document.getElementById('gh-forget-token-btn').classList.remove('hidden');
@@ -2268,14 +2325,18 @@
       }
 
       async function saveToGitHubNow() {
-        const repo = document.getElementById('gh-repo-input').value.trim();
+        let repo = document.getElementById('gh-repo-input').value.trim();
+        if (repo === 'hpinilis10/Public-Sentiment-HQ') {
+          repo = 'hpinilis10/Public-Sentiment-Agents';
+          document.getElementById('gh-repo-input').value = repo;
+        }
         const branch = document.getElementById('gh-branch-input').value.trim() || 'main';
         const token = document.getElementById('gh-token-input').value.trim();
-        const message = document.getElementById('gh-commit-msg').value.trim() || 'Update org chart & agent prompts';
+        const message = document.getElementById('gh-commit-msg').value.trim() || 'Update org chart hierarchy & agent files';
         const saveBtn = document.getElementById('gh-save-now-btn');
 
         if (!repo || !repo.includes('/')) {
-          setGhStatus('error', 'Please enter your repository in <code>owner/repo</code> format (for example, <code>hpinilis10/Public-Sentiment-HQ</code>).');
+          setGhStatus('error', 'Please enter your repository in <code>owner/repo</code> format (for example, <code>hpinilis10/Public-Sentiment-Agents</code>).');
           return;
         }
         if (!token) {
@@ -2289,55 +2350,93 @@
 
         saveBtn.disabled = true;
         saveBtn.textContent = 'Saving…';
-        setGhStatus('info', 'Connecting to GitHub and saving <code>agents.config.json</code>…');
+        setGhStatus('info', `Saving <code>agents.config.json</code> and ${state.agents.length} agent folders to GitHub…`);
 
-        const apiUrl = `https://api.github.com/repos/${repo}/contents/agents.config.json`;
         const headers = {
           'Authorization': `Bearer ${token}`,
           'Accept': 'application/vnd.github+json',
           'Content-Type': 'application/json'
         };
+        const apiBase = `https://api.github.com/repos/${repo}`;
 
         try {
-          // 1. Check current file SHA (required by GitHub when updating an existing file)
-          let sha = undefined;
-          const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
-          if (getRes.ok) {
-            const existing = await getRes.json();
-            sha = existing.sha;
-          } else if (getRes.status !== 404) {
-            const errJson = await getRes.json().catch(() => ({}));
-            throw new Error(errJson.message || `GitHub returned status ${getRes.status}`);
-          }
+          // 1. Get latest commit SHA on branch
+          const refRes = await fetch(`${apiBase}/git/ref/heads/${encodeURIComponent(branch)}`, { headers });
+          const refData = await refRes.json().catch(() => ({}));
+          if (!refRes.ok) throw new Error(refData.message || `Could not read branch "${branch}" (${refRes.status})`);
+          const latestCommitSha = refData.object.sha;
 
-          // 2. Commit updated JSON
-          const contentStr = JSON.stringify(buildExportConfigPayload(), null, 2) + '\n';
-          const putRes = await fetch(apiUrl, {
-            method: 'PUT',
+          // 2. Get base tree SHA
+          const commitRes = await fetch(`${apiBase}/git/commits/${latestCommitSha}`, { headers });
+          const commitData = await commitRes.json().catch(() => ({}));
+          if (!commitRes.ok) throw new Error(commitData.message || `Could not read latest commit (${commitRes.status})`);
+          const baseTreeSha = commitData.tree.sha;
+
+          // 3. Build atomic tree with agents.config.json + every agent's agent.md & handler.js
+          const configPayload = buildExportConfigPayload();
+          const treeEntries = [
+            {
+              path: 'agents.config.json',
+              mode: '100644',
+              type: 'blob',
+              content: JSON.stringify(configPayload, null, 2) + '\n'
+            }
+          ];
+          configPayload.agents.forEach(agent => {
+            treeEntries.push({
+              path: `agents/${agent.id}/agent.md`,
+              mode: '100644',
+              type: 'blob',
+              content: formatAgentMarkdown(agent, configPayload.agents)
+            });
+            treeEntries.push({
+              path: `agents/${agent.id}/handler.js`,
+              mode: '100644',
+              type: 'blob',
+              content: formatAgentHandlerJs(agent)
+            });
+          });
+
+          const treeRes = await fetch(`${apiBase}/git/trees`, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ base_tree: baseTreeSha, tree: treeEntries })
+          });
+          const treeData = await treeRes.json().catch(() => ({}));
+          if (!treeRes.ok) throw new Error(treeData.message || `Could not build GitHub file tree (${treeRes.status})`);
+
+          // 4. Create single clean commit
+          const newCommitRes = await fetch(`${apiBase}/git/commits`, {
+            method: 'POST',
             headers,
             body: JSON.stringify({
               message,
-              content: utf8ToBase64(contentStr),
-              branch,
-              ...(sha ? { sha } : {})
+              tree: treeData.sha,
+              parents: [latestCommitSha]
             })
           });
+          const newCommitData = await newCommitRes.json().catch(() => ({}));
+          if (!newCommitRes.ok) throw new Error(newCommitData.message || `Could not create commit (${newCommitRes.status})`);
 
-          const putData = await putRes.json().catch(() => ({}));
-          if (!putRes.ok) {
-            throw new Error(putData.message || `Save failed (${putRes.status})`);
-          }
+          // 5. Point branch to the new commit
+          const patchRes = await fetch(`${apiBase}/git/refs/heads/${encodeURIComponent(branch)}`, {
+            method: 'PATCH',
+            headers,
+            body: JSON.stringify({ sha: newCommitData.sha })
+          });
+          const patchData = await patchRes.json().catch(() => ({}));
+          if (!patchRes.ok) throw new Error(patchData.message || `Could not update branch (${patchRes.status})`);
 
           state.dirtyGitHub = false;
           saveState(false);
-          addEvent('GitHub Sync', `Saved ${state.agents.length} agents to ${repo} (${branch})`);
-          const commitUrl = putData.commit && putData.commit.html_url ? putData.commit.html_url : `https://github.com/${repo}`;
-          setGhStatus('success', `<strong>Saved to GitHub!</strong> Your org chart (${state.agents.length} agents) is now live in <code>agents.config.json</code>. <a href="${escapeHtml(commitUrl)}" target="_blank" rel="noopener" class="underline font-medium">View commit →</a>`);
-          showToast('Saved org chart to GitHub');
+          addEvent('GitHub Sync', `Saved agents.config.json + ${state.agents.length} agent folders to ${repo}`);
+          const commitUrl = newCommitData.html_url || `https://github.com/${repo}/commit/${newCommitData.sha}`;
+          setGhStatus('success', `<strong>Saved to GitHub!</strong> Updated <code>agents.config.json</code> and all <strong>${state.agents.length} agent folders</strong> (<code>agents/&lt;name&gt;/agent.md</code> &amp; <code>handler.js</code>) in one commit. <a href="${escapeHtml(commitUrl)}" target="_blank" rel="noopener" class="underline font-medium">View commit →</a>`);
+          showToast(`Saved org chart + ${state.agents.length} agent folders to GitHub`);
         } catch (err) {
           const msg = String(err && err.message || err);
           if (/failed to fetch|network|cors|csp/i.test(msg)) {
-            setGhStatus('error', `<strong>Direct connection blocked in this preview pane.</strong> Antigravity's built-in preview blocks outside web requests for safety. Open your live dashboard link in Chrome/Safari to save directly — or click <strong>Download JSON</strong> below (or tell me in chat and I'll push it for you!).`);
+            setGhStatus('error', `<strong>Direct connection blocked in this preview pane.</strong> Open your live dashboard link (<code>https://hpinilis10.github.io/Public-Sentiment-Agents/</code>) in Chrome/Safari to save directly — or click <strong>Download JSON</strong> below.`);
           } else {
             setGhStatus('error', `<strong>Could not save to GitHub:</strong> ${escapeHtml(msg)}`);
           }
@@ -2349,7 +2448,8 @@
 
       async function loadFromGitHub(silent) {
         const isSilent = silent === true;
-        const repo = (document.getElementById('gh-repo-input').value || localStorage.getItem(GH_REPO_KEY) || 'hpinilis10/Public-Sentiment-HQ').trim();
+        const repoInput = document.getElementById('gh-repo-input').value.trim();
+        const repo = (repoInput && repoInput !== 'hpinilis10/Public-Sentiment-HQ') ? repoInput : getNormalizedRepo();
         const branch = document.getElementById('gh-branch-input').value.trim() || 'main';
         const token = (document.getElementById('gh-token-input').value || localStorage.getItem(GH_TOKEN_KEY) || '').trim();
         if (!isSilent) setGhStatus('info', 'Loading latest <code>agents.config.json</code> from GitHub…');
@@ -2372,8 +2472,8 @@
               name: item.name || 'Unnamed Agent',
               role: item.role || 'Newsroom Agent',
               model: item.model || 'Gemini 2.5 Flash',
-              status: existing ? existing.status : 'idle',
-              lastRunTime: existing ? existing.lastRunTime : 'Not run yet',
+              status: item.status || (existing ? existing.status : 'idle'),
+              lastRunTime: existing ? existing.lastRunTime : 'Synced',
               latency: existing ? existing.latency : '—',
               tokens: existing ? existing.tokens : 0,
               edited: false,
@@ -2395,7 +2495,9 @@
           renderOrgTree();
           if (state.selectedAgentId) renderDrawer();
           addEvent('GitHub Sync', `Loaded ${state.agents.length} agents from ${repo}`);
-          if (!isSilent) setGhStatus('success', `Loaded <strong>${state.agents.length} agents</strong> from <code>${escapeHtml(repo)}</code>.`);
+          if (!isSilent) {
+            setGhStatus('success', `Loaded <strong>${state.agents.length} agents</strong> from <code>${escapeHtml(repo)}</code>.`);
+          }
         } catch (err) {
           if (isSilent) return;
           const msg = String(err && err.message || err);
@@ -2600,6 +2702,44 @@ return [
           if (state.selectedAgentId) reparentAgent(state.selectedAgentId, e.target.value || null);
         });
 
+        document.getElementById('drawer-status-select').addEventListener('change', (e) => {
+          const a = getAgent(state.selectedAgentId);
+          if (!a) return;
+          a.status = e.target.value;
+          addEvent(a.name, `Status changed to ${statusMeta(a.status).label}`);
+          saveState(true);
+          renderOrgTree();
+          renderDrawer();
+          showToast(`${a.name} status set to ${statusMeta(a.status).label}`);
+        });
+
+        document.getElementById('drawer-copy-chat-btn').addEventListener('click', () => {
+          const a = getAgent(state.selectedAgentId);
+          if (!a) return;
+          const mgr = a.parentId ? getAgent(a.parentId) : null;
+          const kickoff = `Agent Chat: ${a.name}\n\nLet's work on the "${a.name}" agent (folder: agents/${a.id}/) in hpinilis10/Public-Sentiment-Agents.\nPlease load agents.config.json, agents/${a.id}/agent.md, and agents/${a.id}/handler.js so I can edit its abilities, test what it can do, and save updates back to GitHub.\n(Current role: ${a.role} | Status: ${statusMeta(a.status).label} | Reports to: ${mgr ? mgr.name : 'Top-Level'})`;
+          const done = () => showToast(`Copied "${a.name}" chat kickoff — open New Chat & paste!`);
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(kickoff).then(done).catch(() => {
+              const ta = document.createElement('textarea');
+              ta.value = kickoff;
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              ta.remove();
+              done();
+            });
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = kickoff;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+            done();
+          }
+        });
+
         document.getElementById('drawer-model-select').addEventListener('change', (e) => {
           const a = getAgent(state.selectedAgentId);
           if (!a) return;
@@ -2746,7 +2886,7 @@ return [
       }
 
       (function initTheme() {
-        const KEY = "public_sentiment_hq_theme";
+        const KEY = "public_sentiment_agents_theme";
         const apply = (mode) => {
           const dark = mode === "dark";
           document.documentElement.classList.toggle("dark", dark);
