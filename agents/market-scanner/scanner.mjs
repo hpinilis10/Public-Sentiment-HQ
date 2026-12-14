@@ -293,6 +293,11 @@ function normalizePolymarketEvents(events, categories, { allowSettledNearEdge = 
         volume24hUnit: 'usd',
         totalVolume: totalVol,
         liquidity: safeNum(m.liquidityNum, safeNum(m.liquidity, 0)),
+        gameStartTime: m.gameStartTime || ev.eventStartTime || m.eventStartTime || ev.startTime || null,
+        endDate: m.endDate || ev.endDate || null,
+        isLiveFlag: Boolean(ev.live || m.live),
+        isEndedFlag: Boolean(ev.ended || m.ended),
+        sportsMarketType: m.sportsMarketType || null,
         url: evSlug ? `https://polymarket.com/event/${evSlug}` : 'https://polymarket.com'
       });
     }
@@ -382,6 +387,11 @@ function normalizeKalshiEvents(events, categories, { allowSettledNearEdge = fals
         volume24hUnit: 'contracts',
         totalVolume: totalVol,
         openInterest,
+        gameStartTime: ev.strike_date || null,
+        endDate: m.expected_expiration_time || m.close_time || null,
+        isLiveFlag: false,
+        isEndedFlag: false,
+        sportsMarketType: /game|match|btts|spread|total/i.test(ev.series_ticker || '') ? 'game' : null,
         url: seriesSlug ? `https://kalshi.com/markets/${seriesSlug}` : 'https://kalshi.com'
       });
     }
@@ -470,6 +480,45 @@ function isShortLivedMicroNoise(m) {
 }
 
 /**
+ * Skip live, in-progress sporting events (games currently being played) so Sports picks
+ * focus on durable newsroom storylines (championships, futures, coaching moves, upcoming matchups)
+ * rather than mid-game score swings that will be over before the article publishes.
+ */
+function isLiveInProgressSportsEvent(m, nowMs = Date.now()) {
+  const isSports = m.category?.id === 'sports' || Boolean(m.sportsMarketType);
+  if (!isSports) return false;
+
+  // 1. Platform explicitly marks the match as live or ended
+  if (m.isLiveFlag || m.isEndedFlag) return true;
+
+  const isSingleGameMatch = Boolean(m.sportsMarketType)
+    || /\bvs\.?\b|\bat\b/i.test(m.eventTitle || '')
+    || /\bwin on 20\d{2}-\d{2}-\d{2}\b/i.test(m.question || '')
+    || /-20\d{2}-\d{2}-\d{2}$/.test(m.url || '');
+
+  if (!isSingleGameMatch) return false;
+
+  // 2. Single-game match whose scheduled start time has already passed (currently in play)
+  if (m.gameStartTime) {
+    const startMs = Date.parse(m.gameStartTime);
+    if (Number.isFinite(startMs) && startMs <= nowMs) return true;
+  }
+
+  // 3. Single-game match wrapping up within the next 4 hours (in progress / halftime / final period)
+  if (m.endDate) {
+    const endMs = Date.parse(m.endDate);
+    if (Number.isFinite(endMs) && endMs - nowMs <= 4 * 60 * 60 * 1000) return true;
+  }
+
+  // 4. Same-day match showing an unmistakable live in-game 1-hour score swing (>= 12 pts in 1h)
+  if (m.delta1hPts !== null && Math.abs(m.delta1hPts) >= 12) {
+    return true;
+  }
+
+  return false;
+}
+
+/**
  * Score markets against their own platform's average & median 24h volume + sharp odds swings.
  */
 function scorePlatformMarkets(markets, platform, limits) {
@@ -480,12 +529,15 @@ function scorePlatformMarkets(markets, platform, limits) {
     ? (limits.minPolymarketVolume24hUsd ?? 5000)
     : (limits.minKalshiVolume24hContracts ?? 250);
   const sharpThreshold = limits.sharpSwingPtsThreshold ?? 7;
+  const skipLiveSports = limits.skipLiveInProgressSports !== false;
+  const nowMs = Date.now();
 
   const scored = [];
   for (const m of markets) {
     if (!m.category) continue;
     if (m.volume24h < minVol) continue;
     if (isShortLivedMicroNoise(m)) continue;
+    if (skipLiveSports && isLiveInProgressSportsEvent(m, nowMs)) continue;
 
     const vsAvgMultiple = avgVol24h > 0 ? m.volume24h / avgVol24h : 0;
     const vsMedianMultiple = medianVol24h > 0 ? m.volume24h / medianVol24h : 0;

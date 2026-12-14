@@ -22,7 +22,7 @@ Flag a market when:
 1. Trading volume or money wagered over the last 24 hours is unusually high compared to the average market on that platform (Polymarket compared to Polymarket's average; Kalshi compared to Kalshi's average), OR
 2. The odds have shifted sharply in a short period of time (e.g., 7+ percentage points in 24 hours or a sudden short-term spike).
 
-Focus on these categories (editable in `agents/market-scanner/categories.json` as we expand): Politics, Culture, Finance, Tech, and Sports.
+Focus on these categories (editable in `agents/market-scanner/categories.json` as we expand): Politics, Culture, Finance, Tech, and Sports. Skip live, in-progress sporting events (games currently being played) so Sports picks focus on durable storylines like futures, championships, coaching changes, and upcoming matchups.
 
 For **all 5 selected markets**, search the opposite platform for the equivalent market (if found on Kalshi, search Polymarket; if found on Polymarket, search Kalshi) and include side-by-side odds, activity, links, and the odds spread whenever a direct match exists (or note if it is exclusive to one platform).
 

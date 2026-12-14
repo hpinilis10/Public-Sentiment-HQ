@@ -12,7 +12,8 @@
     "minPolymarketVolume24hUsd": 5000,
     "minKalshiVolume24hContracts": 250,
     "sharpSwingPtsThreshold": 7,
-    "crossPlatformMatch": true
+    "crossPlatformMatch": true,
+    "skipLiveInProgressSports": true
   },
   "categories": [
     {
