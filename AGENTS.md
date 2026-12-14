@@ -12,7 +12,7 @@ This repository powers the **Public Sentiment HQ** interactive org chart and mul
 - `agents/<agent-id>/handler.js` — Dedicated JavaScript code/abilities file for that agent.
 
 ## Working in a Dedicated Single-Agent Chat
-When the user starts a chat focused on a specific agent (for example, titled or opened with **"Market Scanner"**, **"News Researcher"**, **"Journalist"**, **"Fact-Checker"**, **"WordPress Publisher"**, or any custom agent added to `agents.config.json`):
+When the user starts a chat focused on a specific agent (for example, titled or opened with **"Market Scanner"**, **"News Researcher"**, **"Lead Journalist"**, **"Fact-Checker"**, **"WordPress Publisher"**, or any custom agent added to `agents.config.json`):
 
 1. **Load live state first:** Read `agents.config.json`, `agents/<agent-id>/agent.md`, and `agents/<agent-id>/handler.js` (and run `git pull` if needed) so you always have the latest hierarchy, status, and instructions saved from the dashboard.
 2. **Focus on that agent:** Help the user edit that agent's plain-English instructions, tools, status, reporting line, or real abilities/code, and test its capabilities directly in chat.

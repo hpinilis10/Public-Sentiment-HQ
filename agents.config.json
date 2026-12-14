@@ -1,9 +1,9 @@
 {
   "name": "Public Sentiment HQ",
-  "updatedAt": "2026-12-14T18:05:45.000Z",
+  "updatedAt": "2026-12-14T18:16:00.000Z",
   "agents": [
     {
-      "id": "journalist",
+      "id": "lead-journalist",
       "parentId": null,
       "name": "Lead Journalist",
       "role": "Lead Financial Beat Writer",
@@ -31,8 +31,8 @@
       "customCode": ""
     },
     {
-      "id": "market-watcher",
-      "parentId": "journalist",
+      "id": "market-scanner",
+      "parentId": "lead-journalist",
       "name": "Market Scanner",
       "role": "Real-Time Signal & Catalyst Desk",
       "status": "completed",
@@ -64,7 +64,7 @@
     },
     {
       "id": "news-researcher",
-      "parentId": "journalist",
+      "parentId": "lead-journalist",
       "name": "News Researcher",
       "role": "Primary Source & Dossier Desk",
       "status": "completed",
@@ -96,7 +96,7 @@
     },
     {
       "id": "fact-checker",
-      "parentId": "journalist",
+      "parentId": "lead-journalist",
       "name": "Fact-Checker",
       "role": "Standards & Verification Editor",
       "status": "needs_review",
@@ -124,7 +124,7 @@
     },
     {
       "id": "wordpress-publisher",
-      "parentId": "journalist",
+      "parentId": "lead-journalist",
       "name": "WordPress Publisher",
       "role": "CMS Packaging & Distribution",
       "status": "idle",

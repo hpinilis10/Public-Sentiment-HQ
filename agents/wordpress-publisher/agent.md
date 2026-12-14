@@ -3,7 +3,7 @@
 - **Agent ID:** `wordpress-publisher`
 - **Role:** CMS Packaging & Distribution
 - **Status:** `idle`
-- **Reports To:** Lead Journalist (`journalist`)
+- **Reports To:** Lead Journalist (`lead-journalist`)
 - **Direct Reports:** None
 - **AI Model:** `Gemini 2.5 Flash`
 

@@ -652,7 +652,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs">
           <div class="flex items-center gap-1.5 min-w-0">
             <span class="text-[var(--muted-foreground)] shrink-0">GitHub Folder:</span>
-            <code id="drawer-folder-path" class="font-mono text-[var(--foreground)] truncate">agents/journalist/</code>
+            <code id="drawer-folder-path" class="font-mono text-[var(--foreground)] truncate">agents/lead-journalist/</code>
           </div>
           <button id="drawer-copy-chat-btn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--primary)] font-medium hover:border-[var(--primary)] cursor-pointer shrink-0" title="Copy a starter message to paste into a new chat in your Public Sentiment HQ project">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -921,13 +921,13 @@
         }
       };
 
-      // Default Hierarchical Org Chart (Journalist leads desk; Market Scanner, Fact-Checker, WordPress Publisher report to Journalist; News Researcher reports to Market Scanner)
+      // Default Hierarchical Org Chart (Lead Journalist leads desk; Market Scanner, News Researcher, Fact-Checker, and WordPress Publisher report to Lead Journalist)
       function getDefaultAgents() {
         return [
           {
-            id: 'journalist',
+            id: 'lead-journalist',
             parentId: null,
-            name: 'Journalist',
+            name: 'Lead Journalist',
             role: 'Lead Financial Beat Writer',
             model: 'Gemini 2.5 Pro',
             status: 'completed',
@@ -953,8 +953,8 @@
             chat: []
           },
           {
-            id: 'market-watcher',
-            parentId: 'journalist',
+            id: 'market-scanner',
+            parentId: 'lead-journalist',
             name: 'Market Scanner',
             role: 'Real-Time Signal & Catalyst Desk',
             model: 'Gemini 2.5 Flash',
@@ -983,7 +983,7 @@
           },
           {
             id: 'news-researcher',
-            parentId: 'market-watcher',
+            parentId: 'lead-journalist',
             name: 'News Researcher',
             role: 'Primary Source & Dossier Desk',
             model: 'Gemini 2.5 Pro',
@@ -1012,7 +1012,7 @@
           },
           {
             id: 'fact-checker',
-            parentId: 'journalist',
+            parentId: 'lead-journalist',
             name: 'Fact-Checker',
             role: 'Standards & Verification Editor',
             model: 'Gemini 2.5 Pro',
@@ -1040,7 +1040,7 @@
           },
           {
             id: 'wordpress-publisher',
-            parentId: 'journalist',
+            parentId: 'lead-journalist',
             name: 'WordPress Publisher',
             role: 'CMS Packaging & Distribution',
             model: 'Gemini 2.5 Flash',
@@ -1070,6 +1070,20 @@
         ];
       }
 
+      const LEGACY_AGENT_ID_MAP = {
+        'journalist': 'lead-journalist',
+        'market-watcher': 'market-scanner'
+      };
+
+      function migrateLegacyAgentIds(agents) {
+        if (!Array.isArray(agents)) return agents;
+        return agents.map(a => ({
+          ...a,
+          id: LEGACY_AGENT_ID_MAP[a.id] || a.id,
+          parentId: a.parentId ? (LEGACY_AGENT_ID_MAP[a.parentId] || a.parentId) : a.parentId
+        }));
+      }
+
       let state = {
         agents: getDefaultAgents(),
         selectedAgentId: null,
@@ -1084,7 +1098,7 @@
         events: [
           { time: '16:23:18', agent: 'WordPress Publisher', msg: 'Saved Post #48219 as Pending Review' },
           { time: '16:23:16', agent: 'Fact-Checker', msg: 'Verified 3/3 primary figures; raised 1 minor timestamp flag' },
-          { time: '16:23:14', agent: 'Journalist', msg: 'Drafted AP-style article from research dossier' },
+          { time: '16:23:14', agent: 'Lead Journalist', msg: 'Drafted AP-style article from research dossier' },
           { time: '16:23:11', agent: 'News Researcher', msg: 'Compiled dossier from SEC 8-K Exhibit 99.1' },
           { time: '16:23:09', agent: 'Market Scanner', msg: 'Triggered Urgency 5/5 alert on NVDA (+6.4%)' }
         ]
@@ -1096,7 +1110,7 @@
           if (!raw) return;
           const saved = JSON.parse(raw);
           if (saved && Array.isArray(saved.agents) && saved.agents.length > 0) {
-            state.agents = saved.agents;
+            state.agents = migrateLegacyAgentIds(saved.agents);
             state.activeScenario = saved.activeScenario || 'nvda';
             state.customTrigger = saved.customTrigger || '';
             state.dirtyGitHub = Boolean(saved.dirtyGitHub);
@@ -1673,7 +1687,7 @@
         const { flags, directives } = analyzePromptDirectives(agent.prompt);
         const primaryTool = enabledTools[0] || 'Prompt Engine';
 
-        if (agent.id === 'market-watcher') {
+        if (agent.id === 'market-scanner' || agent.id === 'market-watcher') {
           if (flags.ignoreCrypto && /btc|bitcoin|eth|crypto|solana/i.test(inputText || '')) {
             return { status: 'idle', output: `FILTERED OUT · CRYPTO EXCLUSION RULE\nSuppressed per your plain-English prompt.`, directives };
           }
@@ -1702,7 +1716,7 @@
           return { status: 'completed', output: lines.join('\n'), directives };
         }
 
-        if (agent.id === 'journalist') {
+        if (agent.id === 'lead-journalist' || agent.id === 'journalist') {
           const lines = [`HEADLINE: ${s.headline}`, `DEK: ${s.ticker} moves ${s.move} as investors digest the latest catalyst.`];
           if (flags.whyMatters) {
             lines.push('', 'KEY TAKEAWAYS:', `• ${s.metric}`, `• Market move: ${s.ticker} ${s.move}; ${s.peers}`, `• Watchpoint: ${s.risk}`);

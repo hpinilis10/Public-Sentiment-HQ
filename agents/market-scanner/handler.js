@@ -1,9 +1,9 @@
 /**
- * Lead Journalist (journalist) — Agent Handler
- * Role: Lead Financial Beat Writer
+ * Market Scanner (market-scanner) — Agent Handler
+ * Role: Real-Time Signal & Catalyst Desk
  *
  * Currently runs from the plain-English instructions in ./agent.md.
- * Edit this file in the "Lead Journalist" Antigravity chat (or paste code into
+ * Edit this file in the "Market Scanner" Antigravity chat (or paste code into
  * Custom Agent Code in the dashboard) to add live custom logic.
  */
 export function runAgent(input, tools, agent) {
