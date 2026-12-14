@@ -224,6 +224,25 @@
       background-color: color-mix(in srgb, var(--primary) 7%, var(--card));
       transform: translateY(-2px);
     }
+    .agent-card.drop-left,
+    .agent-card.drop-right {
+      border-color: color-mix(in srgb, var(--primary) 70%, var(--card-border));
+    }
+    .agent-card.drop-left::before,
+    .agent-card.drop-right::after {
+      content: "";
+      position: absolute;
+      top: -4px;
+      bottom: -4px;
+      width: 4px;
+      border-radius: 9999px;
+      background-color: var(--primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent);
+      pointer-events: none;
+      z-index: 20;
+    }
+    .agent-card.drop-left::before { left: -9px; }
+    .agent-card.drop-right::after { right: -9px; }
     .agent-card.drop-invalid {
       border: 2px dashed var(--error);
       background-color: color-mix(in srgb, var(--error) 6%, var(--card));
@@ -309,7 +328,7 @@
             <span id="org-count-badge" class="text-xs px-2 py-0.5 rounded-full font-medium pill-success">5 Agents</span>
           </div>
           <p class="text-xs text-[var(--muted-foreground)] truncate">
-            Drag &amp; drop any agent card onto another to build your org chart · Click a card to edit or test-run
+            Drag onto the left/right side of a card for the same level, or the center to place underneath · Click to edit
           </p>
         </div>
       </div>
@@ -380,7 +399,7 @@
 
       <!-- Zoom & Quick Tip -->
       <div class="flex items-center gap-2">
-        <span class="text-[var(--muted-foreground)] hidden sm:inline">Tip: Drag card onto another to set manager</span>
+        <span class="text-[var(--muted-foreground)] hidden sm:inline">Tip: Drop on left/right side = same level · center = underneath</span>
         <div class="flex items-center rounded-md border border-[var(--border)] bg-[var(--card)] overflow-hidden">
           <button id="zoom-out-btn" type="button" class="px-2 py-1 text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] cursor-pointer" title="Zoom out">−</button>
           <span id="zoom-label" class="px-2 py-1 font-mono tabular-nums text-[var(--foreground)] border-x border-[var(--border)]">100%</span>
@@ -1155,6 +1174,65 @@
         return true;
       }
 
+      function canMoveAgent(agentId, mode, targetId) {
+        if (!agentId || !targetId || agentId === targetId) return false;
+        const target = getAgent(targetId);
+        if (!target) return false;
+        if (mode === 'child') {
+          return !isDescendant(agentId, targetId);
+        }
+        const newParentId = target.parentId || null;
+        if (newParentId && isDescendant(agentId, newParentId)) return false;
+        return true;
+      }
+
+      function moveAgent(agentId, mode, targetId) {
+        const agent = getAgent(agentId);
+        const target = getAgent(targetId);
+        if (!agent || !target || agentId === targetId) return false;
+
+        if (!canMoveAgent(agentId, mode, targetId)) {
+          showToast("Can't move a manager into its own team");
+          return false;
+        }
+
+        if (mode === 'child') {
+          return reparentAgent(agentId, targetId);
+        }
+
+        const newParentId = target.parentId || null;
+        const oldParentId = agent.parentId || null;
+        const oldIdx = state.agents.findIndex(a => a.id === agentId);
+        if (oldIdx === -1) return false;
+
+        const oldSiblings = getChildren(newParentId).map(a => a.id);
+        const targetSibIdx = oldSiblings.indexOf(targetId);
+        const agentSibIdx = oldSiblings.indexOf(agentId);
+        if (oldParentId === newParentId && agentSibIdx !== -1) {
+          if ((mode === 'before' && agentSibIdx === targetSibIdx - 1) ||
+              (mode === 'after' && agentSibIdx === targetSibIdx + 1)) {
+            return false;
+          }
+        }
+
+        const [moved] = state.agents.splice(oldIdx, 1);
+        moved.parentId = newParentId;
+        const newTargetIdx = state.agents.findIndex(a => a.id === targetId);
+        const insertIdx = mode === 'before' ? newTargetIdx : newTargetIdx + 1;
+        state.agents.splice(insertIdx, 0, moved);
+
+        const manager = newParentId ? getAgent(newParentId) : null;
+        if (manager) manager.collapsed = false;
+
+        const sideLabel = mode === 'before' ? 'left of' : 'right of';
+        addEvent(agent.name, `Moved ${sideLabel} ${target.name} (${manager ? `same level under ${manager.name}` : 'Top-Level'})`);
+        saveState(true);
+        renderOrgTree();
+        if (state.selectedAgentId === agentId) renderDrawer();
+        showToast(`${agent.name} placed ${sideLabel} ${target.name} (${manager ? 'same level' : 'Top-Level'})`);
+        return true;
+      }
+
       // ============================
       // RENDER RECURSIVE ORG CHART TREE
       // ============================
@@ -1184,12 +1262,12 @@
               class="agent-card ${isSelected ? 'is-selected' : ''} ${isRunning ? 'is-running' : ''} rounded-xl p-3.5 flex flex-col gap-2.5 cursor-pointer text-left focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
             >
               <!-- Drop Overlay Feedback (shown during drag hover) -->
-              <div class="drop-banner hidden absolute -top-3 left-1/2 -translate-x-1/2 z-10 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap shadow-sm"></div>
+              <div class="drop-banner hidden absolute -top-3 left-1/2 -translate-x-1/2 z-20 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap shadow-sm pointer-events-none"></div>
 
               <!-- Top Row: Drag Grip + Name + Status -->
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-start gap-1.5 min-w-0">
-                  <span class="drag-handle mt-0.5 text-[var(--muted-foreground)] cursor-grab active:cursor-grabbing shrink-0" title="Drag to reorganize org chart" aria-hidden="true">
+                  <span class="drag-handle mt-0.5 text-[var(--muted-foreground)] cursor-grab active:cursor-grabbing shrink-0" title="Drag onto side of another card for same level, or center to place underneath" aria-hidden="true">
                     <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor">
                       <circle cx="5" cy="4" r="1.2"/><circle cx="11" cy="4" r="1.2"/>
                       <circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/>
@@ -1269,7 +1347,39 @@
           rootUl.innerHTML = roots.map(r => buildCardNodeHtml(r)).join('');
         }
 
-        // Bind card clicks, collapse toggles, +Report, and Drag & Drop
+        function applyDropCue(card, targetId, mode) {
+          const valid = canMoveAgent(state.draggedAgentId, mode, targetId);
+          card.classList.remove('drop-valid', 'drop-left', 'drop-right', 'drop-invalid');
+          if (!valid) {
+            card.classList.add('drop-invalid');
+          } else if (mode === 'before') {
+            card.classList.add('drop-left');
+          } else if (mode === 'after') {
+            card.classList.add('drop-right');
+          } else {
+            card.classList.add('drop-valid');
+          }
+          card.dataset.dropMode = mode;
+
+          const banner = card.querySelector('.drop-banner');
+          const targetAgent = getAgent(targetId);
+          if (banner && targetAgent) {
+            banner.classList.remove('hidden', 'pill-primary', 'pill-error');
+            banner.classList.add(valid ? 'pill-primary' : 'pill-error');
+            if (!valid) {
+              banner.textContent = "Can't place inside own team";
+            } else if (mode === 'before') {
+              banner.textContent = `← Same level (left of ${targetAgent.name})`;
+            } else if (mode === 'after') {
+              banner.textContent = `Same level (right of ${targetAgent.name}) →`;
+            } else {
+              banner.textContent = `↓ Report under ${targetAgent.name}`;
+            }
+          }
+          return valid;
+        }
+
+        // Bind card clicks, collapse toggles, +Report, and 3-zone Drag & Drop (left / center / right)
         rootUl.querySelectorAll('[data-agent-id]').forEach(card => {
           const agentId = card.dataset.agentId;
 
@@ -1285,7 +1395,6 @@
             }
           });
 
-          // Drag start
           card.addEventListener('dragstart', (e) => {
             state.draggedAgentId = agentId;
             card.classList.add('is-dragging');
@@ -1301,25 +1410,21 @@
             document.getElementById('root-drop-hint').textContent = 'Executive Root · Drop an agent here to make it Top-Level';
           });
 
-          // Drag over another card
           card.addEventListener('dragover', (e) => {
             if (!state.draggedAgentId || state.draggedAgentId === agentId) return;
             e.preventDefault();
-            const valid = !isDescendant(state.draggedAgentId, agentId);
+            e.stopPropagation();
+            const rect = card.getBoundingClientRect();
+            const relX = (e.clientX - rect.left) / Math.max(1, rect.width);
+            const mode = relX < 0.28 ? 'before' : (relX > 0.72 ? 'after' : 'child');
+            const valid = applyDropCue(card, agentId, mode);
             e.dataTransfer.dropEffect = valid ? 'move' : 'none';
-            card.classList.toggle('drop-valid', valid);
-            card.classList.toggle('drop-invalid', !valid);
-            const banner = card.querySelector('.drop-banner');
-            if (banner) {
-              banner.classList.remove('hidden', 'pill-primary', 'pill-error');
-              banner.classList.add(valid ? 'pill-primary' : 'pill-error');
-              banner.textContent = valid ? `Report to ${getAgent(agentId).name}` : 'Cannot report to own subordinate';
-            }
           });
 
           card.addEventListener('dragleave', (e) => {
             if (card.contains(e.relatedTarget)) return;
-            card.classList.remove('drop-valid', 'drop-invalid');
+            card.classList.remove('drop-valid', 'drop-left', 'drop-right', 'drop-invalid');
+            delete card.dataset.dropMode;
             const banner = card.querySelector('.drop-banner');
             if (banner) banner.classList.add('hidden');
           });
@@ -1328,9 +1433,52 @@
             e.preventDefault();
             e.stopPropagation();
             const draggedId = state.draggedAgentId || e.dataTransfer.getData('text/plain');
+            const rect = card.getBoundingClientRect();
+            const relX = (e.clientX - rect.left) / Math.max(1, rect.width);
+            const mode = card.dataset.dropMode || (relX < 0.28 ? 'before' : (relX > 0.72 ? 'after' : 'child'));
             clearAllDropHighlights();
             if (draggedId && draggedId !== agentId) {
-              reparentAgent(draggedId, agentId);
+              moveAgent(draggedId, mode, agentId);
+            }
+          });
+        });
+
+        // Also catch drags into the empty side gap right beside any card (maps to same-level before/after)
+        rootUl.querySelectorAll('.org-node').forEach(node => {
+          const agentId = node.dataset.nodeId;
+          const card = node.querySelector(':scope > [data-agent-id]');
+          if (!card) return;
+
+          node.addEventListener('dragover', (e) => {
+            if (e.target !== node) return;
+            if (!state.draggedAgentId || state.draggedAgentId === agentId) return;
+            const rect = card.getBoundingClientRect();
+            if (e.clientY < rect.top - 12 || e.clientY > rect.bottom + 12) return;
+            e.preventDefault();
+            const mode = e.clientX < rect.left + rect.width / 2 ? 'before' : 'after';
+            const valid = applyDropCue(card, agentId, mode);
+            e.dataTransfer.dropEffect = valid ? 'move' : 'none';
+          });
+
+          node.addEventListener('dragleave', (e) => {
+            if (e.target !== node || node.contains(e.relatedTarget)) return;
+            card.classList.remove('drop-valid', 'drop-left', 'drop-right', 'drop-invalid');
+            delete card.dataset.dropMode;
+            const banner = card.querySelector('.drop-banner');
+            if (banner) banner.classList.add('hidden');
+          });
+
+          node.addEventListener('drop', (e) => {
+            if (e.target !== node) return;
+            const rect = card.getBoundingClientRect();
+            if (e.clientY < rect.top - 12 || e.clientY > rect.bottom + 12) return;
+            e.preventDefault();
+            e.stopPropagation();
+            const draggedId = state.draggedAgentId || e.dataTransfer.getData('text/plain');
+            const mode = e.clientX < rect.left + rect.width / 2 ? 'before' : 'after';
+            clearAllDropHighlights();
+            if (draggedId && draggedId !== agentId) {
+              moveAgent(draggedId, mode, agentId);
             }
           });
         });
@@ -1357,8 +1505,9 @@
       }
 
       function clearAllDropHighlights() {
-        document.querySelectorAll('.drop-valid, .drop-invalid').forEach(el => {
-          el.classList.remove('drop-valid', 'drop-invalid');
+        document.querySelectorAll('.drop-valid, .drop-left, .drop-right, .drop-invalid').forEach(el => {
+          el.classList.remove('drop-valid', 'drop-left', 'drop-right', 'drop-invalid');
+          delete el.dataset.dropMode;
         });
         document.querySelectorAll('.drop-banner').forEach(b => b.classList.add('hidden'));
       }
@@ -2246,9 +2395,7 @@
           renderOrgTree();
           if (state.selectedAgentId) renderDrawer();
           addEvent('GitHub Sync', `Loaded ${state.agents.length} agents from ${repo}`);
-          if (!isSilent) {
-            setGhStatus('success', `Loaded <strong>${state.agents.length} agents</strong> from <code>${escapeHtml(repo)}</code>.`);
-          }
+          if (!isSilent) setGhStatus('success', `Loaded <strong>${state.agents.length} agents</strong> from <code>${escapeHtml(repo)}</code>.`);
         } catch (err) {
           if (isSilent) return;
           const msg = String(err && err.message || err);
