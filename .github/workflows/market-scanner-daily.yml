@@ -52,10 +52,6 @@ jobs:
         if: steps.time_check.outputs.should_run == 'true'
         run: node agents/market-scanner/scanner.mjs
 
-      - name: Install SVG-to-PNG renderer for Graph Agent
-        if: steps.time_check.outputs.should_run == 'true'
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin fonts-dejavu-core
-
       - name: Generate live Polymarket & Kalshi article charts (Graph Agent)
         if: steps.time_check.outputs.should_run == 'true'
         run: node agents/graph-agent/grapher.mjs

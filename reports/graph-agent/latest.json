@@ -2,8 +2,8 @@
   "agentId": "graph-agent",
   "agentName": "Graph Agent",
   "dateET": "2026-12-14",
-  "generatedAtISO": "2026-12-14T19:36:16.323Z",
-  "generatedAtET": "Dec 14, 2026, 2:36 PM EST",
+  "generatedAtISO": "2026-12-14T19:41:18.432Z",
+  "generatedAtET": "Dec 14, 2026, 2:41 PM EST",
   "sourceReportDateET": "2026-12-14",
   "galleryUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/",
   "warnings": [],
@@ -12,42 +12,68 @@
       "storyIndex": 1,
       "eventTitle": "Highest grossing movie in 2026?",
       "question": "Will Avengers: Doomsday be the top grossing movie of 2026?",
-      "outcomeLabel": "Avengers: Doomsday",
+      "driverLabel": "Avengers: Doomsday",
       "category": "Culture",
       "platforms": [
         "Polymarket"
       ],
       "isDualPlatform": false,
       "defaultTimeframe": "7d",
-      "delta24hPts": -22.1,
-      "volume24h": 421321.200262,
-      "volume24hUnit": "usd",
-      "totalDataPoints": 530,
-      "altText": "Highest grossing movie in 2026? — live Polymarket odds chart showing 27.8% Yes odds as of Dec 14, 2026, 2:36 PM EST",
-      "marketUrls": [
-        {
-          "platform": "Polymarket",
-          "url": "https://polymarket.com/event/highest-grossing-movie-in-2026"
-        }
+      "views": [
+        "Top Mover: Polymarket vs. Kalshi",
+        "Polymarket (All Options)",
+        "Kalshi (All Options)"
       ],
-      "seriesSummary": [
-        {
-          "platform": "Polymarket",
-          "marketId": "678416",
-          "currentProb": 0.278,
-          "points24h": 171,
-          "points7d": 179,
-          "points30d": 180
-        }
-      ],
+      "polymarketSummary": {
+        "eventId": "79831",
+        "url": "https://polymarket.com/event/highest-grossing-movie-in-2026",
+        "optionCount": 19,
+        "driverOption": "Avengers: Doomsday",
+        "driverProb": 0.269,
+        "topOptions": [
+          {
+            "label": "Spider-Man: Brand New Day",
+            "isDriver": false,
+            "currentProb": 0.715,
+            "delta24hPts": 21
+          },
+          {
+            "label": "Avengers: Doomsday",
+            "isDriver": true,
+            "currentProb": 0.269,
+            "delta24hPts": -22.2
+          },
+          {
+            "label": "Wicked: For Good",
+            "isDriver": false,
+            "currentProb": 0.0005,
+            "delta24hPts": 0
+          },
+          {
+            "label": "Wuthering Heights",
+            "isDriver": false,
+            "currentProb": 0.0005,
+            "delta24hPts": 0
+          },
+          {
+            "label": "Scream 7",
+            "isDriver": false,
+            "currentProb": 0.0005,
+            "delta24hPts": 0
+          },
+          {
+            "label": "Michael",
+            "isDriver": false,
+            "currentProb": 0.0005,
+            "delta24hPts": 0
+          }
+        ]
+      },
+      "kalshiSummary": null,
       "files": {
-        "svg": "reports/graph-agent/charts/story-1.svg",
-        "png": "reports/graph-agent/charts/story-1.png",
         "embedHtml": "reports/graph-agent/charts/story-1-embed.html"
       },
       "urls": {
-        "svgUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-1.svg",
-        "pngUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-1.png",
         "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-1-embed.html"
       }
     },
@@ -55,55 +81,113 @@
       "storyIndex": 2,
       "eventTitle": "Pro Football Champion",
       "question": "Will Seattle win the 2027 Pro Football Championship?",
-      "outcomeLabel": "Seattle",
+      "driverLabel": "Seattle",
       "category": "Sports",
       "platforms": [
-        "Kalshi",
-        "Polymarket"
+        "Polymarket",
+        "Kalshi"
       ],
       "isDualPlatform": true,
       "defaultTimeframe": "7d",
-      "delta24hPts": 2,
-      "volume24h": 2345761.9,
-      "volume24hUnit": "contracts",
-      "totalDataPoints": 604,
-      "altText": "Pro Football Champion — live Kalshi and Polymarket odds chart showing 6.0% Yes odds as of Dec 14, 2026, 2:36 PM EST",
-      "marketUrls": [
-        {
-          "platform": "Kalshi",
-          "url": "https://kalshi.com/markets/kxsb"
-        },
-        {
-          "platform": "Polymarket",
-          "url": "https://polymarket.com/event/pro-football-2027-champion-20260729185915366"
-        }
+      "views": [
+        "Top Mover: Polymarket vs. Kalshi",
+        "Polymarket (All Options)",
+        "Kalshi (All Options)"
       ],
-      "seriesSummary": [
-        {
-          "platform": "Kalshi",
-          "marketId": "KXSB-27-SEA",
-          "currentProb": 0.06,
-          "points24h": 24,
-          "points7d": 163,
-          "points30d": 30
-        },
-        {
-          "platform": "Polymarket",
-          "marketId": "1357399",
-          "currentProb": 0.0455,
-          "points24h": 125,
-          "points7d": 116,
-          "points30d": 146
-        }
-      ],
+      "polymarketSummary": {
+        "eventId": "202857",
+        "url": "https://polymarket.com/event/pro-football-2027-champion-20260729185915366",
+        "optionCount": 26,
+        "driverOption": "Seattle Seahawks",
+        "driverProb": 0.0455,
+        "topOptions": [
+          {
+            "label": "San Francisco 49ers",
+            "isDriver": false,
+            "currentProb": 0.2745,
+            "delta24hPts": 1.9
+          },
+          {
+            "label": "Buffalo Bills",
+            "isDriver": false,
+            "currentProb": 0.165,
+            "delta24hPts": 2
+          },
+          {
+            "label": "Chicago Bears",
+            "isDriver": false,
+            "currentProb": 0.1065,
+            "delta24hPts": -1.1
+          },
+          {
+            "label": "Kansas City Chiefs",
+            "isDriver": false,
+            "currentProb": 0.0905,
+            "delta24hPts": -1.6
+          },
+          {
+            "label": "Jacksonville Jaguars",
+            "isDriver": false,
+            "currentProb": 0.0725,
+            "delta24hPts": 0
+          },
+          {
+            "label": "Cincinnati Bengals",
+            "isDriver": false,
+            "currentProb": 0.0585,
+            "delta24hPts": 0.7
+          }
+        ]
+      },
+      "kalshiSummary": {
+        "eventId": "KXSB-27",
+        "url": "https://kalshi.com/markets/kxsb",
+        "optionCount": 26,
+        "driverOption": "Seattle",
+        "driverProb": 0.06,
+        "topOptions": [
+          {
+            "label": "San Francisco",
+            "isDriver": false,
+            "currentProb": 0.3,
+            "delta24hPts": 5
+          },
+          {
+            "label": "Buffalo",
+            "isDriver": false,
+            "currentProb": 0.16,
+            "delta24hPts": 2
+          },
+          {
+            "label": "Chicago",
+            "isDriver": false,
+            "currentProb": 0.1,
+            "delta24hPts": -2
+          },
+          {
+            "label": "Kansas City",
+            "isDriver": false,
+            "currentProb": 0.09,
+            "delta24hPts": -2
+          },
+          {
+            "label": "Cincinnati",
+            "isDriver": false,
+            "currentProb": 0.07,
+            "delta24hPts": 0
+          },
+          {
+            "label": "Jacksonville",
+            "isDriver": false,
+            "currentProb": 0.07,
+            "delta24hPts": 1
+          }
+        ]
+      },
       "files": {
-        "svg": "reports/graph-agent/charts/story-2.svg",
-        "png": "reports/graph-agent/charts/story-2.png",
         "embedHtml": "reports/graph-agent/charts/story-2-embed.html"
       },
       "urls": {
-        "svgUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-2.svg",
-        "pngUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-2.png",
         "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-2-embed.html"
       }
     },
@@ -111,7 +195,7 @@
       "storyIndex": 3,
       "eventTitle": "Fed Decision in January?",
       "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
-      "outcomeLabel": "25 bps increase",
+      "driverLabel": "25 bps increase",
       "category": "Politics",
       "platforms": [
         "Polymarket",
@@ -119,47 +203,93 @@
       ],
       "isDualPlatform": true,
       "defaultTimeframe": "7d",
-      "delta24hPts": 2,
-      "volume24h": 569426.756451,
-      "volume24hUnit": "usd",
-      "totalDataPoints": 592,
-      "altText": "Fed Decision in January? — live Polymarket and Kalshi odds chart showing 79.5% Yes odds as of Dec 14, 2026, 2:36 PM EST",
-      "marketUrls": [
-        {
-          "platform": "Polymarket",
-          "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502"
-        },
-        {
-          "platform": "Kalshi",
-          "url": "https://kalshi.com/markets/kxfeddecision"
-        }
+      "views": [
+        "Top Mover: Polymarket vs. Kalshi",
+        "Polymarket (All Options)",
+        "Kalshi (All Options)"
       ],
-      "seriesSummary": [
-        {
-          "platform": "Polymarket",
-          "marketId": "3215013",
-          "currentProb": 0.795,
-          "points24h": 95,
-          "points7d": 131,
-          "points30d": 147
-        },
-        {
-          "platform": "Kalshi",
-          "marketId": "KXFEDDECISION-27JAN-H25",
-          "currentProb": 0.82,
-          "points24h": 24,
-          "points7d": 165,
-          "points30d": 30
-        }
-      ],
+      "polymarketSummary": {
+        "eventId": "770451",
+        "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
+        "optionCount": 5,
+        "driverOption": "25 bps increase",
+        "driverProb": 0.795,
+        "topOptions": [
+          {
+            "label": "25 bps increase",
+            "isDriver": true,
+            "currentProb": 0.795,
+            "delta24hPts": 2
+          },
+          {
+            "label": "No change",
+            "isDriver": false,
+            "currentProb": 0.185,
+            "delta24hPts": -2
+          },
+          {
+            "label": "50+ bps increase",
+            "isDriver": false,
+            "currentProb": 0.0155,
+            "delta24hPts": 0.5
+          },
+          {
+            "label": "50+ bps decrease",
+            "isDriver": false,
+            "currentProb": 0.0065,
+            "delta24hPts": 0
+          },
+          {
+            "label": "25 bps decrease",
+            "isDriver": false,
+            "currentProb": 0.0055,
+            "delta24hPts": -0.1
+          }
+        ]
+      },
+      "kalshiSummary": {
+        "eventId": "KXFEDDECISION-27JAN",
+        "url": "https://kalshi.com/markets/kxfeddecision",
+        "optionCount": 5,
+        "driverOption": "Hike 25bps",
+        "driverProb": 0.82,
+        "topOptions": [
+          {
+            "label": "Hike 25bps",
+            "isDriver": true,
+            "currentProb": 0.82,
+            "delta24hPts": 7
+          },
+          {
+            "label": "Fed maintains rate",
+            "isDriver": false,
+            "currentProb": 0.19,
+            "delta24hPts": -4
+          },
+          {
+            "label": "Cut 25bps",
+            "isDriver": false,
+            "currentProb": 0.01,
+            "delta24hPts": 0.5
+          },
+          {
+            "label": "Hike >25bps",
+            "isDriver": false,
+            "currentProb": 0.01,
+            "delta24hPts": -2
+          },
+          {
+            "label": "Cut >25bps",
+            "isDriver": false,
+            "currentProb": 0.005,
+            "delta24hPts": 0
+          }
+        ]
+      },
       "files": {
-        "svg": "reports/graph-agent/charts/story-3.svg",
-        "png": "reports/graph-agent/charts/story-3.png",
         "embedHtml": "reports/graph-agent/charts/story-3-embed.html"
       },
       "urls": {
-        "svgUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-3.svg",
-        "pngUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-3.png",
         "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-3-embed.html"
       }
     },
@@ -167,42 +297,44 @@
       "storyIndex": 4,
       "eventTitle": "Pittsburgh vs Jacksonville",
       "question": "Pittsburgh wins",
-      "outcomeLabel": "Pittsburgh",
+      "driverLabel": "Pittsburgh",
       "category": "Sports",
       "platforms": [
         "Kalshi"
       ],
       "isDualPlatform": false,
       "defaultTimeframe": "7d",
-      "delta24hPts": 2,
-      "volume24h": 1885449.35,
-      "volume24hUnit": "contracts",
-      "totalDataPoints": 204,
-      "altText": "Pittsburgh vs Jacksonville — live Kalshi odds chart showing 29.0% Yes odds as of Dec 14, 2026, 2:36 PM EST",
-      "marketUrls": [
-        {
-          "platform": "Kalshi",
-          "url": "https://kalshi.com/markets/kxnflgame"
-        }
+      "views": [
+        "Top Mover: Polymarket vs. Kalshi",
+        "Polymarket (All Options)",
+        "Kalshi (All Options)"
       ],
-      "seriesSummary": [
-        {
-          "platform": "Kalshi",
-          "marketId": "KXNFLGAME-26DEC14PITJAC-PIT",
-          "currentProb": 0.29,
-          "points24h": 24,
-          "points7d": 167,
-          "points30d": 13
-        }
-      ],
+      "polymarketSummary": null,
+      "kalshiSummary": {
+        "eventId": "KXNFLGAME-26DEC14PITJAC",
+        "url": "https://kalshi.com/markets/kxnflgame",
+        "optionCount": 2,
+        "driverOption": "Pittsburgh",
+        "driverProb": 0.29,
+        "topOptions": [
+          {
+            "label": "Jacksonville",
+            "isDriver": false,
+            "currentProb": 0.71,
+            "delta24hPts": -2
+          },
+          {
+            "label": "Pittsburgh",
+            "isDriver": true,
+            "currentProb": 0.29,
+            "delta24hPts": 2
+          }
+        ]
+      },
       "files": {
-        "svg": "reports/graph-agent/charts/story-4.svg",
-        "png": "reports/graph-agent/charts/story-4.png",
         "embedHtml": "reports/graph-agent/charts/story-4-embed.html"
       },
       "urls": {
-        "svgUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-4.svg",
-        "pngUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-4.png",
         "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-4-embed.html"
       }
     },
@@ -210,42 +342,56 @@
       "storyIndex": 5,
       "eventTitle": "Future: Highest daily view count (December 7, 2026 - December 13, 2026)",
       "question": "Will Future have above 8M daily views at any point during December 7, 2026 - December 13, 2026?",
-      "outcomeLabel": "Above 8M",
+      "driverLabel": "Above 8M",
       "category": "Culture",
       "platforms": [
         "Kalshi"
       ],
       "isDualPlatform": false,
       "defaultTimeframe": "7d",
-      "delta24hPts": 85,
-      "volume24h": 57478.02,
-      "volume24hUnit": "contracts",
-      "totalDataPoints": 156,
-      "altText": "Future: Highest daily view count (December 7, 2026 - December 13, 2026) — live Kalshi odds chart showing 98.0% Yes odds as of Dec 14, 2026, 2:36 PM EST",
-      "marketUrls": [
-        {
-          "platform": "Kalshi",
-          "url": "https://kalshi.com/markets/kxytviewsw"
-        }
+      "views": [
+        "Top Mover: Polymarket vs. Kalshi",
+        "Polymarket (All Options)",
+        "Kalshi (All Options)"
       ],
-      "seriesSummary": [
-        {
-          "platform": "Kalshi",
-          "marketId": "KXYTVIEWSW-FUT26DEC13-8.0M",
-          "currentProb": 0.98,
-          "points24h": 19,
-          "points7d": 130,
-          "points30d": 7
-        }
-      ],
+      "polymarketSummary": null,
+      "kalshiSummary": {
+        "eventId": "KXYTVIEWSW-FUT26DEC13",
+        "url": "https://kalshi.com/markets/kxytviewsw",
+        "optionCount": 4,
+        "driverOption": "Above 8M",
+        "driverProb": 0.98,
+        "topOptions": [
+          {
+            "label": "Above 8M",
+            "isDriver": true,
+            "currentProb": 0.98,
+            "delta24hPts": 85
+          },
+          {
+            "label": "Above 9M",
+            "isDriver": false,
+            "currentProb": 0.96,
+            "delta24hPts": 91
+          },
+          {
+            "label": "Above 8.5M",
+            "isDriver": false,
+            "currentProb": 0.96,
+            "delta24hPts": 92
+          },
+          {
+            "label": "Above 9.5M",
+            "isDriver": false,
+            "currentProb": 0.4,
+            "delta24hPts": null
+          }
+        ]
+      },
       "files": {
-        "svg": "reports/graph-agent/charts/story-5.svg",
-        "png": "reports/graph-agent/charts/story-5.png",
         "embedHtml": "reports/graph-agent/charts/story-5-embed.html"
       },
       "urls": {
-        "svgUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-5.svg",
-        "pngUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-5.png",
         "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-5-embed.html"
       }
     }

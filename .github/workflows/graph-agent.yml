@@ -28,9 +28,6 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install SVG-to-PNG renderer
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin fonts-dejavu-core
-
       - name: Pull live Polymarket & Kalshi charts for top 5 markets
         run: node agents/graph-agent/grapher.mjs
 

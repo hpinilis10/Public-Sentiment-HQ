@@ -1,28 +1,28 @@
 /**
- * Graph Agent (graph-agent) — Live Polymarket & Kalshi Chart Engine
+ * Graph Agent (graph-agent) — Interactive Multi-Outcome Polymarket & Kalshi Chart Engine
  *
- * Reads the daily Top 5 markets saved by Market Scanner (`reports/market-scanner/latest.json`),
- * pulls live historical odds from Polymarket and Kalshi (no API keys required), and generates
- * publication-ready visuals for every daily article:
- *   - Crisp vector SVG charts (`reports/graph-agent/charts/story-1.svg` .. `story-5.svg`)
- *   - High-resolution Retina PNG images (`reports/graph-agent/charts/story-1.png` .. `story-5.png`)
- *     ready for WordPress Media Library, newsletters, and social posts
- *   - Interactive embeddable HTML widgets (`reports/graph-agent/charts/story-1-embed.html` .. `story-5-embed.html`)
- *     with hover tooltips and 24H / 7D / 30D timeframe toggles
- *   - Daily preview gallery (`reports/graph-agent/index.html`)
- *   - Shared newsroom outputs (`reports/graph-agent/latest.json` and `reports/graph-agent/latest.md`)
+ * Reads Market Scanner's daily Top 5 markets (`reports/market-scanner/latest.json`),
+ * pulls live multi-outcome price histories across 24H, 7D, and 30D from Polymarket and Kalshi
+ * (no API keys required), and builds standalone interactive HTML charts ready to embed in WordPress:
  *
- * Whenever Market Scanner finds a cross-platform match (same market on both Polymarket and Kalshi),
- * Graph Agent pulls BOTH live series and plots them together on one side-by-side comparison chart.
+ * Each interactive chart includes 3 toggleable views:
+ *   1. "Top Mover: Polymarket vs. Kalshi" — compares Polymarket & Kalshi live odds for the
+ *      specific option driving the story (e.g., Seattle Seahawks in Pro Football Champion).
+ *   2. "Polymarket (All Options)" — shows Polymarket's live odds for the Top Mover AND every
+ *      other active team, movie, candidate, or outcome in that market.
+ *   3. "Kalshi (All Options)" — shows Kalshi's live odds for the Top Mover AND every other
+ *      active team, movie, candidate, or outcome in that market.
+ *
+ * Outputs (overwritten fresh each morning):
+ *   - reports/graph-agent/charts/story-1-embed.html .. story-5-embed.html
+ *   - reports/graph-agent/index.html (live interactive preview gallery with 1-click WordPress embed copy)
+ *   - reports/graph-agent/latest.json
+ *   - reports/graph-agent/latest.md
  */
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
-
-const execFileAsync = promisify(execFile);
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
@@ -38,22 +38,7 @@ const KALSHI_BASES = [
   'https://external-api.kalshi.com/trade-api/v2'
 ];
 
-const PLATFORM_STYLES = {
-  Polymarket: {
-    color: '#2563EB',
-    fillTop: '#2563EB',
-    pillBg: '#EFF6FF',
-    pillBorder: '#BFDBFE',
-    pillText: '#1D4ED8'
-  },
-  Kalshi: {
-    color: '#059669',
-    fillTop: '#059669',
-    pillBg: '#ECFDF5',
-    pillBorder: '#A7F3D0',
-    pillText: '#047857'
-  }
-};
+const MAX_OUTCOMES_PER_EVENT = 40;
 
 function safeNum(val, fallback = NaN) {
   if (val === null || val === undefined || val === '') return fallback;
@@ -78,23 +63,13 @@ function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-function escapeXml(str) {
+function escapeHtml(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
-}
-
-function escapeHtml(str) {
-  return escapeXml(str);
-}
-
-function truncateText(text, maxChars) {
-  const s = String(text || '').trim();
-  if (s.length <= maxChars) return s;
-  return `${s.slice(0, maxChars - 1).trimEnd()}…`;
 }
 
 function formatMoney(n) {
@@ -141,22 +116,6 @@ function formatETDateTime(date = new Date()) {
   }).format(date);
 }
 
-function formatAxisTick(tsSec, spanSec) {
-  const d = new Date(tsSec * 1000);
-  if (spanSec <= 36 * 3600) {
-    return new Intl.DateTimeFormat('en-US', {
-      timeZone: 'America/New_York',
-      hour: 'numeric',
-      minute: '2-digit'
-    }).format(d);
-  }
-  return new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/New_York',
-    month: 'short',
-    day: 'numeric'
-  }).format(d);
-}
-
 async function fetchJson(url, timeoutMs = 20000, maxRetries = 3) {
   for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
     const controller = new AbortController();
@@ -166,7 +125,7 @@ async function fetchJson(url, timeoutMs = 20000, maxRetries = 3) {
         signal: controller.signal,
         headers: {
           'Accept': 'application/json',
-          'User-Agent': 'Public-Sentiment-HQ-GraphAgent/1.0'
+          'User-Agent': 'Public-Sentiment-HQ-GraphAgent/2.0'
         }
       });
       if (res.status === 429 && attempt < maxRetries) {
@@ -184,13 +143,29 @@ async function fetchJson(url, timeoutMs = 20000, maxRetries = 3) {
   }
 }
 
+async function runWithConcurrency(items, limit, worker) {
+  const results = new Array(items.length);
+  let nextIdx = 0;
+
+  async function runOne() {
+    while (nextIdx < items.length) {
+      const idx = nextIdx;
+      nextIdx += 1;
+      results[idx] = await worker(items[idx], idx);
+    }
+  }
+
+  const workers = Array.from({ length: Math.min(limit, items.length) }, () => runOne());
+  await Promise.all(workers);
+  return results;
+}
+
 /**
- * Downsample a time series while preserving first point, last point, and local min/max peaks
- * so sharp market swings stay visually accurate without bloating SVG/HTML files.
+ * Downsample a time series while keeping endpoints and local min/max peaks intact.
  */
-function downsampleSeries(points, maxPoints = 160) {
+function downsampleSeries(points, maxPoints = 96) {
   if (!Array.isArray(points) || points.length <= maxPoints) return points || [];
-  const bucketCount = Math.max(10, Math.floor((maxPoints - 2) / 2));
+  const bucketCount = Math.max(8, Math.floor((maxPoints - 2) / 2));
   const step = (points.length - 2) / bucketCount;
   const out = [points[0]];
 
@@ -238,73 +213,179 @@ function cleanPoints(rawPoints) {
   return deduped;
 }
 
+function computeSeriesDelta(pts) {
+  if (!pts || pts.length < 2) return null;
+  return Number(((pts[pts.length - 1].p - pts[0].p) * 100).toFixed(1));
+}
+
 // ---------------------------------------------------------------------------
-// Live Data Fetchers — Polymarket & Kalshi
+// Polymarket Multi-Outcome Event Fetcher
 // ---------------------------------------------------------------------------
 
-async function fetchPolymarketHistory(marketId, fallbackProb) {
-  const market = await fetchJson(`${POLYMARKET_GAMMA_BASE}/markets/${encodeURIComponent(marketId)}`);
-  const tokens = parseJsonArray(market?.clobTokenIds);
-  const yesTokenId = tokens[0];
-  if (!yesTokenId) {
-    throw new Error(`No clobTokenId found for Polymarket market ${marketId}`);
-  }
-
+async function fetchPolymarketTokenTimeframes(tokenId) {
   const timeframes = {};
   const intervals = [
     { key: '24h', param: '1d' },
     { key: '7d', param: '1w' },
     { key: '30d', param: '1m' }
   ];
-
   for (const { key, param } of intervals) {
     try {
       const data = await fetchJson(
-        `${POLYMARKET_DATA_BASE}/v2/prices-history?tokenId=${encodeURIComponent(yesTokenId)}&interval=${param}`
+        `${POLYMARKET_DATA_BASE}/v2/prices-history?tokenId=${encodeURIComponent(tokenId)}&interval=${param}`,
+        18000,
+        3
       );
       const pts = cleanPoints((data?.data || []).map(d => ({ t: d.timestamp, p: d.price })));
-      timeframes[key] = downsampleSeries(pts, 180);
+      timeframes[key] = downsampleSeries(pts, 96);
     } catch {
       timeframes[key] = [];
     }
-    await sleep(120);
+    await sleep(60);
+  }
+  return timeframes;
+}
+
+async function fetchPolymarketEventData(marketInfo) {
+  const event = await fetchJson(`${POLYMARKET_GAMMA_BASE}/events/${encodeURIComponent(marketInfo.eventId)}`);
+  const rawMarkets = Array.isArray(event?.markets) ? event.markets : [];
+  const activeMarkets = rawMarkets.filter(m => !m.closed && m.active !== false);
+  const eventUrl = event?.slug
+    ? `https://polymarket.com/event/${event.slug}`
+    : (marketInfo.url || 'https://polymarket.com');
+
+  const driverMarketId = String(marketInfo.marketId);
+
+  // Case A: Single binary market (Yes / No)
+  if (activeMarkets.length === 1) {
+    const m = activeMarkets[0];
+    const outcomes = parseJsonArray(m.outcomes);
+    const prices = parseJsonArray(m.outcomePrices).map(p => safeNum(p, NaN));
+    const tokens = parseJsonArray(m.clobTokenIds);
+    const yesLabel = outcomes[0] || marketInfo.outcomeLabel || 'Yes';
+    const noLabel = outcomes[1] || 'No';
+
+    const yesTf = tokens[0] ? await fetchPolymarketTokenTimeframes(tokens[0]) : { '24h': [], '7d': [], '30d': [] };
+    const noTf = {};
+    for (const k of ['24h', '7d', '30d']) {
+      noTf[k] = (yesTf[k] || []).map(pt => ({ t: pt.t, p: Number(Math.max(0, Math.min(1, 1 - pt.p)).toFixed(4)) }));
+    }
+
+    const latestYes = yesTf['24h']?.at(-1)?.p ?? yesTf['7d']?.at(-1)?.p ?? prices[0] ?? marketInfo.yesProb;
+    const latestNo = Number(Math.max(0, Math.min(1, 1 - latestYes)).toFixed(4));
+
+    return {
+      platform: 'Polymarket',
+      eventId: String(marketInfo.eventId),
+      eventTitle: event?.title || marketInfo.eventTitle,
+      url: eventUrl,
+      volume24h: safeNum(marketInfo.volume24h, safeNum(event?.volume24hr, 0)),
+      volume24hUnit: 'usd',
+      driverOutcomeId: String(m.id || driverMarketId),
+      outcomes: [
+        {
+          id: String(m.id || driverMarketId),
+          label: yesLabel,
+          isDriver: true,
+          currentProb: Number(latestYes.toFixed(4)),
+          delta24hPts: computeSeriesDelta(yesTf['24h']) ?? (Number.isFinite(marketInfo.delta24hPts) ? Number(marketInfo.delta24hPts.toFixed(1)) : null),
+          volume24h: safeNum(m.volume24hr, 0),
+          timeframes: yesTf
+        },
+        {
+          id: `${m.id || driverMarketId}-no`,
+          label: noLabel,
+          isDriver: false,
+          currentProb: latestNo,
+          delta24hPts: computeSeriesDelta(noTf['24h']),
+          volume24h: safeNum(m.volume24hr, 0),
+          timeframes: noTf
+        }
+      ]
+    };
   }
 
-  const latestPt = timeframes['24h']?.at(-1) || timeframes['7d']?.at(-1) || timeframes['30d']?.at(-1);
-  const currentProb = Number.isFinite(latestPt?.p) ? latestPt.p : fallbackProb;
+  // Case B: Multi-outcome event (teams, movies, candidates, rate tiers, valuation tiers, etc.)
+  const normalized = [];
+  for (const m of activeMarkets) {
+    const id = String(m.id || m.conditionId || '');
+    const tokens = parseJsonArray(m.clobTokenIds);
+    const yesTokenId = tokens[0];
+    if (!id || !yesTokenId) continue;
+
+    const outcomes = parseJsonArray(m.outcomes);
+    const prices = parseJsonArray(m.outcomePrices).map(p => safeNum(p, NaN));
+    let prob = Number.isFinite(prices[0]) ? prices[0] : safeNum(m.lastTradePrice, NaN);
+    if (!Number.isFinite(prob)) {
+      const bid = safeNum(m.bestBid, NaN);
+      const ask = safeNum(m.bestAsk, NaN);
+      if (Number.isFinite(bid) && Number.isFinite(ask)) prob = (bid + ask) / 2;
+    }
+    if (!Number.isFinite(prob)) prob = 0;
+
+    const label = String(m.groupItemTitle || (outcomes[0] && outcomes[0] !== 'Yes' ? outcomes[0] : m.question) || id).trim();
+    const isDriver = id === driverMarketId;
+    const rawDelta = m.oneDayPriceChange !== undefined && m.oneDayPriceChange !== null
+      ? Number((safeNum(m.oneDayPriceChange, NaN) * 100).toFixed(1))
+      : null;
+
+    normalized.push({
+      id,
+      tokenId: String(yesTokenId),
+      label,
+      isDriver,
+      currentProb: Number(prob.toFixed(4)),
+      fallbackDelta24hPts: Number.isFinite(rawDelta) ? rawDelta : null,
+      volume24h: safeNum(m.volume24hr, 0)
+    });
+  }
+
+  // Ensure driver is always present even if filtered, and sort by live odds descending
+  normalized.sort((a, b) => b.currentProb - a.currentProb);
+  const capped = [];
+  const driverObj = normalized.find(o => o.isDriver);
+  for (const item of normalized) {
+    if (capped.length < MAX_OUTCOMES_PER_EVENT) {
+      capped.push(item);
+    }
+  }
+  if (driverObj && !capped.some(o => o.id === driverObj.id)) {
+    capped[capped.length - 1] = driverObj;
+  }
+
+  const enriched = await runWithConcurrency(capped, 5, async item => {
+    const timeframes = await fetchPolymarketTokenTimeframes(item.tokenId);
+    const latestPt = timeframes['24h']?.at(-1) || timeframes['7d']?.at(-1) || timeframes['30d']?.at(-1);
+    const currentProb = Number.isFinite(latestPt?.p) ? latestPt.p : item.currentProb;
+    const delta24hPts = computeSeriesDelta(timeframes['24h']) ?? item.fallbackDelta24hPts;
+    return {
+      id: item.id,
+      label: item.label,
+      isDriver: item.isDriver,
+      currentProb: Number(currentProb.toFixed(4)),
+      delta24hPts,
+      volume24h: item.volume24h,
+      timeframes
+    };
+  });
+
+  enriched.sort((a, b) => b.currentProb - a.currentProb);
 
   return {
     platform: 'Polymarket',
-    marketId: String(marketId),
-    tokenId: String(yesTokenId),
-    currentProb,
-    timeframes
+    eventId: String(marketInfo.eventId),
+    eventTitle: event?.title || marketInfo.eventTitle,
+    url: eventUrl,
+    volume24h: safeNum(marketInfo.volume24h, safeNum(event?.volume24hr, 0)),
+    volume24hUnit: 'usd',
+    driverOutcomeId: driverObj ? driverObj.id : (enriched[0]?.id || driverMarketId),
+    outcomes: enriched
   };
 }
 
-async function fetchKalshiWorkingBase(eventId, marketId) {
-  let lastErr = null;
-  for (const base of KALSHI_BASES) {
-    try {
-      const ev = await fetchJson(`${base}/events/${encodeURIComponent(eventId)}`, 15000, 2);
-      const seriesTicker = ev?.event?.series_ticker;
-      if (seriesTicker) return { base, seriesTicker };
-    } catch (err) {
-      lastErr = err;
-    }
-    try {
-      const mk = await fetchJson(`${base}/markets/${encodeURIComponent(marketId)}`, 15000, 2);
-      const evTicker = mk?.market?.event_ticker || eventId;
-      if (evTicker) {
-        const ev = await fetchJson(`${base}/events/${encodeURIComponent(evTicker)}`, 15000, 2);
-        if (ev?.event?.series_ticker) return { base, seriesTicker: ev.event.series_ticker };
-      }
-    } catch (err) {
-      lastErr = err;
-    }
-  }
-  throw lastErr || new Error(`Could not resolve Kalshi series ticker for ${marketId}`);
-}
+// ---------------------------------------------------------------------------
+// Kalshi Multi-Outcome Event Fetcher (Uses Batch Candlesticks Endpoint!)
+// ---------------------------------------------------------------------------
 
 function extractKalshiCandleProb(candle) {
   const closePrice = safeNum(candle?.price?.close_dollars);
@@ -326,387 +407,234 @@ function extractKalshiCandleProb(candle) {
   return NaN;
 }
 
-async function fetchKalshiHistory(eventId, marketId, fallbackProb) {
-  const { base, seriesTicker } = await fetchKalshiWorkingBase(eventId, marketId);
-  const nowSec = Math.floor(Date.now() / 1000);
+function extractKalshiMarketProb(m) {
+  const last = m.last_price_dollars !== undefined ? safeNum(m.last_price_dollars) : safeNum(m.last_price) / 100;
+  if (Number.isFinite(last) && last > 0 && last <= 1) return last;
+  const bid = m.yes_bid_dollars !== undefined ? safeNum(m.yes_bid_dollars) : safeNum(m.yes_bid) / 100;
+  const ask = m.yes_ask_dollars !== undefined ? safeNum(m.yes_ask_dollars) : safeNum(m.yes_ask) / 100;
+  if (Number.isFinite(bid) && Number.isFinite(ask) && (bid > 0 || ask > 0)) return (bid + ask) / 2;
+  return 0;
+}
 
-  const timeframes = {};
-  const specs = [
-    { key: '24h', lookbackSec: 24 * 3600, period: 60 },
-    { key: '7d', lookbackSec: 7 * 86400, period: 60 },
-    { key: '30d', lookbackSec: 30 * 86400, period: 1440 }
-  ];
+function extractKalshiPrevProb(m) {
+  const prev = m.previous_price_dollars !== undefined ? safeNum(m.previous_price_dollars) : safeNum(m.previous_price) / 100;
+  if (Number.isFinite(prev) && prev > 0 && prev <= 1) return prev;
+  const bid = m.previous_yes_bid_dollars !== undefined ? safeNum(m.previous_yes_bid_dollars) : safeNum(m.previous_yes_bid) / 100;
+  const ask = m.previous_yes_ask_dollars !== undefined ? safeNum(m.previous_yes_ask_dollars) : safeNum(m.previous_yes_ask) / 100;
+  if (Number.isFinite(bid) && Number.isFinite(ask) && (bid > 0 || ask > 0)) return (bid + ask) / 2;
+  return NaN;
+}
 
-  for (const { key, lookbackSec, period } of specs) {
+async function fetchKalshiEventWithBase(eventId) {
+  let lastErr = null;
+  for (const base of KALSHI_BASES) {
     try {
-      const startTs = nowSec - lookbackSec;
-      const url = `${base}/series/${encodeURIComponent(seriesTicker)}/markets/${encodeURIComponent(marketId)}/candlesticks?start_ts=${startTs}&end_ts=${nowSec}&period_interval=${period}`;
-      const data = await fetchJson(url, 15000, 2);
-      const pts = cleanPoints(
-        (data?.candlesticks || []).map(c => ({
-          t: c.end_period_ts,
-          p: extractKalshiCandleProb(c)
-        }))
+      const data = await fetchJson(
+        `${base}/events/${encodeURIComponent(eventId)}?with_nested_markets=true`,
+        18000,
+        2
       );
-      timeframes[key] = downsampleSeries(pts, 180);
-    } catch {
-      timeframes[key] = [];
+      if (data?.event) return { base, event: data.event, markets: data.event.markets || data.markets || [] };
+    } catch (err) {
+      lastErr = err;
     }
-    await sleep(150);
+  }
+  throw lastErr || new Error(`Failed to fetch Kalshi event ${eventId}`);
+}
+
+async function fetchKalshiBatchCandlesticks(base, tickers, startTs, endTs, periodInterval) {
+  const byTicker = new Map();
+  const chunkSize = 15;
+
+  for (let i = 0; i < tickers.length; i += chunkSize) {
+    const chunk = tickers.slice(i, i + chunkSize);
+    const url = `${base}/markets/candlesticks?market_tickers=${encodeURIComponent(chunk.join(','))}&start_ts=${startTs}&end_ts=${endTs}&period_interval=${periodInterval}`;
+    try {
+      const data = await fetchJson(url, 20000, 3);
+      for (const m of data?.markets || []) {
+        const ticker = m.market_ticker || m.ticker;
+        if (!ticker) continue;
+        const pts = cleanPoints(
+          (m.candlesticks || []).map(c => ({
+            t: c.end_period_ts,
+            p: extractKalshiCandleProb(c)
+          }))
+        );
+        byTicker.set(ticker, downsampleSeries(pts, 96));
+      }
+    } catch {
+      // Fallback: leave missing tickers empty for this window
+    }
+    if (i + chunkSize < tickers.length) await sleep(120);
+  }
+  return byTicker;
+}
+
+async function fetchKalshiEventData(marketInfo) {
+  const { base, event, markets } = await fetchKalshiEventWithBase(marketInfo.eventId);
+  const seriesTicker = event?.series_ticker || '';
+  const eventUrl = seriesTicker
+    ? `https://kalshi.com/markets/${seriesTicker.toLowerCase()}`
+    : (marketInfo.url || 'https://kalshi.com');
+
+  const activeMarkets = (markets || []).filter(m => {
+    const st = String(m.status || '').toLowerCase();
+    return !st || ['active', 'open'].includes(st);
+  });
+
+  const driverTicker = String(marketInfo.marketId);
+  const normalized = [];
+
+  for (const m of activeMarkets) {
+    const ticker = String(m.ticker || '');
+    if (!ticker) continue;
+    const prob = extractKalshiMarketProb(m);
+    const prevProb = extractKalshiPrevProb(m);
+    const fallbackDelta = Number.isFinite(prevProb) && prevProb > 0
+      ? Number(((prob - prevProb) * 100).toFixed(1))
+      : null;
+
+    const label = String(m.yes_sub_title || m.subtitle || m.title || ticker).trim();
+    normalized.push({
+      id: ticker,
+      label,
+      isDriver: ticker === driverTicker,
+      currentProb: Number(prob.toFixed(4)),
+      fallbackDelta24hPts: fallbackDelta,
+      volume24h: safeNum(m.volume_24h_fp, safeNum(m.volume_24h, 0))
+    });
   }
 
-  const latestPt = timeframes['24h']?.at(-1) || timeframes['7d']?.at(-1) || timeframes['30d']?.at(-1);
-  const currentProb = Number.isFinite(latestPt?.p) ? latestPt.p : fallbackProb;
+  normalized.sort((a, b) => b.currentProb - a.currentProb);
+  const capped = normalized.slice(0, MAX_OUTCOMES_PER_EVENT);
+  const driverObj = normalized.find(o => o.isDriver);
+  if (driverObj && !capped.some(o => o.id === driverObj.id)) {
+    capped[capped.length - 1] = driverObj;
+  }
+
+  const tickers = capped.map(o => o.id);
+  const nowSec = Math.floor(Date.now() / 1000);
+
+  const [tf24hMap, tf7dMap, tf30dMap] = await Promise.all([
+    fetchKalshiBatchCandlesticks(base, tickers, nowSec - 24 * 3600, nowSec, 60),
+    fetchKalshiBatchCandlesticks(base, tickers, nowSec - 7 * 86400, nowSec, 60),
+    fetchKalshiBatchCandlesticks(base, tickers, nowSec - 30 * 86400, nowSec, 1440)
+  ]);
+
+  let outcomes = capped.map(item => {
+    const timeframes = {
+      '24h': tf24hMap.get(item.id) || [],
+      '7d': tf7dMap.get(item.id) || [],
+      '30d': tf30dMap.get(item.id) || []
+    };
+    const latestPt = timeframes['24h']?.at(-1) || timeframes['7d']?.at(-1) || timeframes['30d']?.at(-1);
+    const currentProb = Number.isFinite(latestPt?.p) ? latestPt.p : item.currentProb;
+    const delta24hPts = computeSeriesDelta(timeframes['24h']) ?? item.fallbackDelta24hPts;
+    return {
+      id: item.id,
+      label: item.label,
+      isDriver: item.isDriver,
+      currentProb: Number(currentProb.toFixed(4)),
+      delta24hPts,
+      volume24h: item.volume24h,
+      timeframes
+    };
+  });
+
+  // If Kalshi event only has 1 binary Yes/No market, also provide the No side so all options are visible
+  if (outcomes.length === 1) {
+    const yesOut = outcomes[0];
+    const noTf = {};
+    for (const k of ['24h', '7d', '30d']) {
+      noTf[k] = (yesOut.timeframes[k] || []).map(pt => ({ t: pt.t, p: Number(Math.max(0, Math.min(1, 1 - pt.p)).toFixed(4)) }));
+    }
+    outcomes.push({
+      id: `${yesOut.id}-no`,
+      label: 'No',
+      isDriver: false,
+      currentProb: Number(Math.max(0, Math.min(1, 1 - yesOut.currentProb)).toFixed(4)),
+      delta24hPts: computeSeriesDelta(noTf['24h']),
+      volume24h: yesOut.volume24h,
+      timeframes: noTf
+    });
+  }
+
+  outcomes.sort((a, b) => b.currentProb - a.currentProb);
 
   return {
     platform: 'Kalshi',
-    eventId: String(eventId),
-    marketId: String(marketId),
+    eventId: String(marketInfo.eventId),
     seriesTicker: String(seriesTicker),
-    currentProb,
-    timeframes
+    eventTitle: event?.title || marketInfo.eventTitle,
+    url: eventUrl,
+    volume24h: safeNum(marketInfo.volume24h, 0),
+    volume24hUnit: 'contracts',
+    driverOutcomeId: driverObj ? driverObj.id : (outcomes[0]?.id || driverTicker),
+    outcomes
   };
 }
 
-async function fetchSeriesForMarket(market) {
-  if (market.platform === 'Polymarket') {
-    return await fetchPolymarketHistory(market.marketId, market.yesProb);
-  }
-  if (market.platform === 'Kalshi') {
-    return await fetchKalshiHistory(market.eventId, market.marketId, market.yesProb);
-  }
-  throw new Error(`Unsupported platform: ${market.platform}`);
-}
-
-// ---------------------------------------------------------------------------
-// Chart Scaling & Editorial SVG Builder
-// ---------------------------------------------------------------------------
-
-function chooseDefaultTimeframe(seriesList) {
-  const primary = seriesList[0];
-  if (!primary) return '7d';
-  const pts7d = primary.timeframes['7d'] || [];
-  const pts24h = primary.timeframes['24h'] || [];
-  const pts30d = primary.timeframes['30d'] || [];
-
-  // If 7d exists and covers at least 2 days with variation, prefer 7d for strong story context.
+function chooseDefaultTimeframe(driverOutcome) {
+  if (!driverOutcome) return '7d';
+  const pts7d = driverOutcome.timeframes?.['7d'] || [];
+  const pts30d = driverOutcome.timeframes?.['30d'] || [];
+  const pts24h = driverOutcome.timeframes?.['24h'] || [];
   if (pts7d.length >= 6) {
     const span = pts7d[pts7d.length - 1].t - pts7d[0].t;
-    const minP = Math.min(...pts7d.map(p => p.p));
-    const maxP = Math.max(...pts7d.map(p => p.p));
-    if (span >= 36 * 3600 && (maxP - minP) >= 0.015) return '7d';
+    if (span >= 36 * 3600) return '7d';
   }
-  // If 30d has better context for slower-moving political/policy markets, use 30d.
-  if (pts30d.length >= 6) {
-    const minP = Math.min(...pts30d.map(p => p.p));
-    const maxP = Math.max(...pts30d.map(p => p.p));
-    if ((maxP - minP) >= 0.01) return '30d';
-  }
+  if (pts30d.length >= 6) return '30d';
   if (pts24h.length >= 2) return '24h';
-  if (pts7d.length >= 2) return '7d';
-  return '30d';
-}
-
-function timeframeLabel(key) {
-  if (key === '24h') return '24-Hour Odds Trend';
-  if (key === '7d') return '7-Day Odds Trend';
-  return '30-Day Odds Trend';
-}
-
-function computeYDomain(allPoints) {
-  if (!allPoints.length) return { minY: 0, maxY: 1, ticks: [0, 0.25, 0.5, 0.75, 1] };
-  const minVal = Math.min(...allPoints.map(p => p.p));
-  const maxVal = Math.max(...allPoints.map(p => p.p));
-  const spread = maxVal - minVal;
-
-  const pad = Math.max(0.04, spread * 0.16);
-  const rawMin = Math.max(0, minVal - pad);
-  const rawMax = Math.min(1, maxVal + pad);
-  const rawSpan = Math.max(0.16, rawMax - rawMin);
-
-  // Pick a clean step size so all 5 gridlines land on crisp whole percentages
-  const stepOptions = [0.05, 0.10, 0.15, 0.20, 0.25];
-  const step = stepOptions.find(s => s * 4 >= rawSpan) || 0.25;
-  const span = step * 4;
-
-  let minY = Math.floor(rawMin / step) * step;
-  if (minY <= step * 0.6) minY = 0;
-  let maxY = minY + span;
-
-  if (maxY < rawMax) {
-    minY = Math.min(1 - span, Math.ceil((rawMax - span) / step) * step);
-    maxY = minY + span;
-  }
-  if (maxY > 1) {
-    maxY = 1;
-    minY = Math.max(0, Number((1 - span).toFixed(4)));
-  }
-
-  minY = Number(minY.toFixed(4));
-  maxY = Number(maxY.toFixed(4));
-
-  const ticks = [];
-  for (let i = 0; i <= 4; i += 1) {
-    ticks.push(Number((minY + step * i).toFixed(4)));
-  }
-  return { minY, maxY, ticks };
-}
-
-function computeSeriesDelta(pts) {
-  if (!pts || pts.length < 2) return null;
-  return (pts[pts.length - 1].p - pts[0].p) * 100;
-}
-
-function buildEditorialSvg({ story, storyIndex, seriesList, timeframeKey, generatedAtET }) {
-  const W = 800;
-  const H = 460;
-  const plot = { left: 66, right: 736, top: 138, bottom: 386 };
-  const plotW = plot.right - plot.left;
-  const plotH = plot.bottom - plot.top;
-
-  const activeSeries = seriesList
-    .map(s => ({
-      ...s,
-      pts: s.timeframes[timeframeKey]?.length >= 2
-        ? s.timeframes[timeframeKey]
-        : (s.timeframes['7d']?.length >= 2 ? s.timeframes['7d'] : (s.timeframes['30d'] || s.timeframes['24h'] || []))
-    }))
-    .filter(s => s.pts.length >= 1);
-
-  const allPts = activeSeries.flatMap(s => s.pts);
-  const { minY, maxY, ticks } = computeYDomain(allPts);
-
-  const minT = allPts.length ? Math.min(...allPts.map(p => p.t)) : Math.floor(Date.now() / 1000) - 86400;
-  const maxT = allPts.length ? Math.max(...allPts.map(p => p.t)) : Math.floor(Date.now() / 1000);
-  const spanT = Math.max(60, maxT - minT);
-
-  const xOf = t => plot.left + ((t - minT) / spanT) * plotW;
-  const yOf = p => plot.bottom - ((p - minY) / Math.max(0.001, maxY - minY)) * plotH;
-
-  const primary = activeSeries[0];
-  const secondary = activeSeries[1] || null;
-  const primaryStyle = PLATFORM_STYLES[primary?.platform] || PLATFORM_STYLES.Polymarket;
-  const secondaryStyle = secondary ? (PLATFORM_STYLES[secondary.platform] || PLATFORM_STYLES.Kalshi) : null;
-
-  const categoryLabel = String(story.category?.label || 'Markets').toUpperCase();
-  const titleText = truncateText(story.eventTitle || story.question, 54);
-  const outcomeSubtitle = story.outcomeLabel && story.outcomeLabel.toLowerCase() !== 'yes'
-    ? `Outcome: ${story.outcomeLabel} (Yes odds)`
-    : truncateText(story.question || 'Yes contract probability', 70);
-
-  const liveProb = Number.isFinite(primary?.currentProb) ? primary.currentProb : story.yesProb;
-  const freshDelta24h = computeSeriesDelta(primary?.timeframes?.['24h']);
-  const delta24h = Number.isFinite(freshDelta24h) ? freshDelta24h : story.delta24hPts;
-  const deltaLabel = formatDelta(delta24h);
-  const deltaPositive = Number.isFinite(delta24h) && delta24h > 0.05;
-  const deltaNegative = Number.isFinite(delta24h) && delta24h < -0.05;
-  const deltaColor = deltaPositive ? '#059669' : (deltaNegative ? '#DC2626' : '#64748B');
-  const deltaArrow = deltaPositive ? '▲ ' : (deltaNegative ? '▼ ' : '• ');
-
-  const volLabel = formatVolume(story.volume24h, story.volume24hUnit);
-  const tfText = timeframeLabel(timeframeKey);
-
-  // Horizontal gridlines & Y labels
-  const yGridSvg = ticks.map(tick => {
-    const y = yOf(tick).toFixed(1);
-    const label = `${Math.round(tick * 100)}%`;
-    return `
-      <line x1="${plot.left}" y1="${y}" x2="${plot.right}" y2="${y}" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,4" />
-      <text x="${plot.left - 12}" y="${(Number(y) + 4).toFixed(1)}" text-anchor="end" font-size="11.5" font-weight="500" fill="#64748B">${label}</text>
-    `;
-  }).join('');
-
-  // X-axis labels (5 evenly spaced timestamps)
-  const xTickCount = 4;
-  const xTicksSvg = [];
-  for (let i = 0; i <= xTickCount; i += 1) {
-    const ts = Math.round(minT + (spanT * i) / xTickCount);
-    const x = xOf(ts).toFixed(1);
-    const anchor = i === 0 ? 'start' : (i === xTickCount ? 'end' : 'middle');
-    xTicksSvg.push(`
-      <line x1="${x}" y1="${plot.bottom}" x2="${x}" y2="${plot.bottom + 5}" stroke="#CBD5E1" stroke-width="1" />
-      <text x="${x}" y="${plot.bottom + 20}" text-anchor="${anchor}" font-size="11.5" font-weight="500" fill="#64748B">${escapeXml(formatAxisTick(ts, spanT))}</text>
-    `);
-  }
-
-  // Compute non-overlapping right-edge pill Y positions (higher odds pill always sits above lower odds pill)
-  const pillYs = activeSeries.map(s => {
-    const lastPt = s.pts[s.pts.length - 1];
-    return Math.max(plot.top + 11, Math.min(plot.bottom - 11, yOf(lastPt.p)));
-  });
-  if (pillYs.length === 2) {
-    const topIdx = pillYs[0] <= pillYs[1] ? 0 : 1;
-    const botIdx = 1 - topIdx;
-    const minGap = 26;
-    if (pillYs[botIdx] - pillYs[topIdx] < minGap) {
-      const mid = (pillYs[topIdx] + pillYs[botIdx]) / 2;
-      let topY = Math.max(plot.top + 11, mid - minGap / 2);
-      let botY = topY + minGap;
-      if (botY > plot.bottom - 11) {
-        botY = plot.bottom - 11;
-        topY = botY - minGap;
-      }
-      pillYs[topIdx] = topY;
-      pillYs[botIdx] = botY;
-    }
-  }
-
-  // Build paths for each series
-  const seriesPathsSvg = activeSeries.map((s, idx) => {
-    const st = PLATFORM_STYLES[s.platform] || PLATFORM_STYLES.Polymarket;
-    const pts = s.pts;
-    if (!pts.length) return '';
-
-    const coords = pts.map(pt => `${xOf(pt.t).toFixed(1)},${yOf(pt.p).toFixed(1)}`);
-    const linePath = coords.length === 1
-      ? `M ${plot.left},${yOf(pts[0].p).toFixed(1)} L ${plot.right},${yOf(pts[0].p).toFixed(1)}`
-      : `M ${coords.join(' L ')}`;
-
-    const areaPath = (idx === 0 && activeSeries.length === 1 && coords.length > 1)
-      ? `${linePath} L ${xOf(pts[pts.length - 1].t).toFixed(1)},${plot.bottom} L ${xOf(pts[0].t).toFixed(1)},${plot.bottom} Z`
-      : '';
-
-    const lastPt = pts[pts.length - 1];
-    const lx = xOf(lastPt.t);
-    const ly = yOf(lastPt.p);
-    const pillY = pillYs[idx];
-
-    return `
-      ${areaPath ? `<path d="${areaPath}" fill="url(#areaGrad-${storyIndex})" />` : ''}
-      <path d="${linePath}" fill="none" stroke="${st.color}" stroke-width="${idx === 0 ? 2.8 : 2.4}" stroke-linejoin="round" stroke-linecap="round" ${idx === 1 ? 'stroke-dasharray="6,4"' : ''} />
-      <circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="5" fill="${st.color}" stroke="#FFFFFF" stroke-width="2" />
-      <rect x="${(plot.right + 8).toFixed(1)}" y="${(pillY - 11).toFixed(1)}" width="50" height="22" rx="6" fill="${st.color}" />
-      <text x="${(plot.right + 33).toFixed(1)}" y="${(pillY + 4).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">${(lastPt.p * 100).toFixed(0)}%</text>
-    `;
-  }).join('');
-
-  // Platform badges in eyebrow row
-  const badgeXStart = 32;
-  const catBadgeW = Math.max(66, categoryLabel.length * 7.6 + 20);
-  const plat1X = badgeXStart + catBadgeW + 8;
-  const plat1Text = primary ? primary.platform : story.platform;
-  const plat1W = plat1Text.length * 7.4 + 28;
-  const plat2X = plat1X + plat1W + 8;
-  const plat2Text = secondary ? secondary.platform : '';
-  const plat2W = secondary ? plat2Text.length * 7.4 + 28 : 0;
-
-  // Legend row if dual-platform comparison
-  const legendSvg = secondary
-    ? `
-      <g transform="translate(${plot.left}, 122)">
-        <line x1="0" y1="0" x2="18" y2="0" stroke="${primaryStyle.color}" stroke-width="3" stroke-linecap="round" />
-        <text x="24" y="4" font-size="11.5" font-weight="600" fill="#1E293B">${escapeXml(primary.platform)}: ${formatPct(primary.currentProb)}</text>
-        <line x1="168" y1="0" x2="186" y2="0" stroke="${secondaryStyle.color}" stroke-width="2.5" stroke-dasharray="5,3" stroke-linecap="round" />
-        <text x="192" y="4" font-size="11.5" font-weight="600" fill="#1E293B">${escapeXml(secondary.platform)}: ${formatPct(secondary.currentProb)}</text>
-        <text x="348" y="4" font-size="11.5" font-weight="600" fill="#64748B">Spread: ${Math.abs((primary.currentProb - secondary.currentProb) * 100).toFixed(1)} pts</text>
-      </g>
-    `
-    : `
-      <text x="${plot.left}" y="124" font-size="11.5" font-weight="600" fill="#64748B">${escapeXml(tfText)}  ·  24h Activity: ${escapeXml(volLabel)}</text>
-    `;
-
-  const sourceNames = activeSeries.map(s => s.platform).join(' & ');
-
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
-  <defs>
-    <linearGradient id="areaGrad-${storyIndex}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="${primaryStyle.fillTop}" stop-opacity="0.20" />
-      <stop offset="100%" stop-color="${primaryStyle.fillTop}" stop-opacity="0.01" />
-    </linearGradient>
-    <clipPath id="cardClip-${storyIndex}">
-      <rect x="0" y="0" width="${W}" height="${H}" rx="14" />
-    </clipPath>
-  </defs>
-
-  <!-- Card Background & Clipped Top Accent Stripe -->
-  <g clip-path="url(#cardClip-${storyIndex})">
-    <rect x="0" y="0" width="${W}" height="${H}" fill="#FFFFFF" />
-    <rect x="0" y="0" width="${W}" height="5" fill="${primaryStyle.color}" />
-  </g>
-  <rect x="0.75" y="0.75" width="${W - 1.5}" height="${H - 1.5}" rx="13.5" fill="none" stroke="#E2E8F0" stroke-width="1.5" />
-
-  <!-- Eyebrow Pills -->
-  <rect x="${badgeXStart}" y="22" width="${catBadgeW}" height="22" rx="11" fill="#F1F5F9" />
-  <text x="${badgeXStart + catBadgeW / 2}" y="37" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="#334155">${escapeXml(categoryLabel)}</text>
-
-  <rect x="${plat1X}" y="22" width="${plat1W}" height="22" rx="11" fill="${primaryStyle.pillBg}" stroke="${primaryStyle.pillBorder}" stroke-width="1" />
-  <circle cx="${plat1X + 12}" cy="33" r="3.5" fill="${primaryStyle.color}" />
-  <text x="${plat1X + 21}" y="37" font-size="11" font-weight="700" fill="${primaryStyle.pillText}">${escapeXml(plat1Text)}</text>
-
-  ${secondary ? `
-  <rect x="${plat2X}" y="22" width="${plat2W}" height="22" rx="11" fill="${secondaryStyle.pillBg}" stroke="${secondaryStyle.pillBorder}" stroke-width="1" />
-  <circle cx="${plat2X + 12}" cy="33" r="3.5" fill="${secondaryStyle.color}" />
-  <text x="${plat2X + 21}" y="37" font-size="11" font-weight="700" fill="${secondaryStyle.pillText}">${escapeXml(plat2Text)}</text>
-  ` : ''}
-
-  <text x="${W - 32}" y="37" text-anchor="end" font-size="11" font-weight="700" letter-spacing="0.8" fill="#94A3B8">PUBLIC SENTIMENT HQ</text>
-
-  <!-- Title & Outcome Subtitle -->
-  <text x="32" y="75" font-size="21" font-weight="800" fill="#0F172A">${escapeXml(titleText)}</text>
-  <text x="32" y="97" font-size="13" font-weight="500" fill="#475569">${escapeXml(outcomeSubtitle)}</text>
-
-  <!-- Live Odds KPI (Top Right) -->
-  <text x="${W - 32}" y="77" text-anchor="end" font-size="30" font-weight="800" fill="${primaryStyle.color}">${escapeXml(formatPct(liveProb))}</text>
-  ${deltaLabel ? `<text x="${W - 32}" y="97" text-anchor="end" font-size="12.5" font-weight="700" fill="${deltaColor}">${escapeXml(deltaArrow + deltaLabel)} (24h)</text>` : ''}
-
-  <!-- Sub-header / Legend -->
-  ${legendSvg}
-
-  <!-- Plot Grid & Axes -->
-  ${yGridSvg}
-  <line x1="${plot.left}" y1="${plot.bottom}" x2="${plot.right}" y2="${plot.bottom}" stroke="#CBD5E1" stroke-width="1.2" />
-  ${xTicksSvg.join('')}
-
-  <!-- Data Series -->
-  ${seriesPathsSvg}
-
-  <!-- Footer -->
-  <line x1="32" y1="422" x2="${W - 32}" y2="422" stroke="#F1F5F9" stroke-width="1" />
-  <text x="32" y="443" font-size="11" font-weight="500" fill="#64748B">Source: ${escapeXml(sourceNames)} live prediction market data  ·  Updated ${escapeXml(generatedAtET)}</text>
-  <text x="${W - 32}" y="443" text-anchor="end" font-size="11" font-weight="600" fill="#94A3B8">Story #${storyIndex + 1} of 5</text>
-</svg>
-`;
+  return '7d';
 }
 
 // ---------------------------------------------------------------------------
-// Interactive WordPress Embed Builder (Self-Contained HTML Widget)
+// Interactive 3-View Multi-Outcome WordPress Embed Builder
 // ---------------------------------------------------------------------------
 
-function buildInteractiveEmbedHtml({ story, storyIndex, seriesList, defaultTimeframe, generatedAtET }) {
-  const freshDelta24h = computeSeriesDelta(seriesList[0]?.timeframes?.['24h']);
-  const liveDelta24h = Number.isFinite(freshDelta24h) ? freshDelta24h : story.delta24hPts;
+function buildInteractiveEmbedHtml({ story, storyIndex, polyData, kalshiData, defaultTimeframe, generatedAtET }) {
+  const polyDriver = polyData?.outcomes?.find(o => o.isDriver) || polyData?.outcomes?.[0] || null;
+  const kalshiDriver = kalshiData?.outcomes?.find(o => o.isDriver) || kalshiData?.outcomes?.[0] || null;
+  const primaryPlatform = story.platform;
+
   const payload = {
     storyIndex: storyIndex + 1,
     title: story.eventTitle || story.question,
-    subtitle: story.outcomeLabel && story.outcomeLabel.toLowerCase() !== 'yes'
-      ? `Outcome: ${story.outcomeLabel} (Yes odds)`
-      : (story.question || 'Yes contract probability'),
+    driverLabel: story.outcomeLabel && story.outcomeLabel.toLowerCase() !== 'yes'
+      ? story.outcomeLabel
+      : (story.question || 'Yes'),
     category: story.category?.label || 'Markets',
-    delta24hPts: Number.isFinite(liveDelta24h) ? Number(liveDelta24h.toFixed(1)) : null,
-    volumeLabel: formatVolume(story.volume24h, story.volume24hUnit),
+    primaryPlatform,
+    signalType: story.signalType || 'Top Mover',
     defaultTimeframe,
     updatedET: generatedAtET,
-    links: [
-      { platform: story.platform, url: story.url },
-      ...(story.crossPlatformMatch?.found ? [{ platform: story.crossPlatformMatch.platform, url: story.crossPlatformMatch.url }] : [])
-    ],
-    series: seriesList.map(s => ({
-      platform: s.platform,
-      color: (PLATFORM_STYLES[s.platform] || PLATFORM_STYLES.Polymarket).color,
-      currentProb: s.currentProb,
-      timeframes: s.timeframes
-    }))
+    polymarket: polyData ? {
+      eventTitle: polyData.eventTitle,
+      url: polyData.url,
+      volumeLabel: formatVolume(polyData.volume24h, 'usd'),
+      driverOutcomeId: polyData.driverOutcomeId,
+      driverLabel: polyDriver?.label || story.outcomeLabel,
+      outcomes: polyData.outcomes
+    } : null,
+    kalshi: kalshiData ? {
+      eventTitle: kalshiData.eventTitle,
+      url: kalshiData.url,
+      volumeLabel: formatVolume(kalshiData.volume24h, 'contracts'),
+      driverOutcomeId: kalshiData.driverOutcomeId,
+      driverLabel: kalshiDriver?.label || story.outcomeLabel,
+      outcomes: kalshiData.outcomes
+    } : null
   };
 
   const safeJson = JSON.stringify(payload).replace(/</g, '\\u003c');
+  const accentColor = primaryPlatform === 'Kalshi' ? '#059669' : '#2563EB';
 
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>${escapeHtml(payload.title)} — Live Market Chart | Public Sentiment HQ</title>
+<title>${escapeHtml(payload.title)} — Interactive Market Chart | Public Sentiment HQ</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -718,12 +646,12 @@ function buildInteractiveEmbedHtml({ story, storyIndex, seriesList, defaultTimef
   .pshq-card {
     background: #FFFFFF;
     border: 1.5px solid #E2E8F0;
-    border-top: 4px solid ${payload.series[0]?.color || '#2563EB'};
+    border-top: 4px solid ${accentColor};
     border-radius: 14px;
     padding: 18px 20px 14px;
-    max-width: 820px;
+    max-width: 860px;
     margin: 0 auto;
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
   }
   .pshq-eyebrow {
     display: flex;
@@ -739,16 +667,18 @@ function buildInteractiveEmbedHtml({ story, storyIndex, seriesList, defaultTimef
     font-weight: 700;
     padding: 3px 10px;
     border-radius: 999px;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.35px;
     display: inline-flex;
     align-items: center;
     gap: 5px;
   }
   .pshq-pill-cat { background: #F1F5F9; color: #334155; text-transform: uppercase; }
+  .pshq-pill-driver { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
   .pshq-pill-poly { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
   .pshq-pill-kalshi { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
-  .pshq-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .pshq-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
   .pshq-brand { font-size: 11px; font-weight: 700; letter-spacing: 0.8px; color: #94A3B8; }
+
   .pshq-header {
     display: flex;
     justify-content: space-between;
@@ -759,51 +689,214 @@ function buildInteractiveEmbedHtml({ story, storyIndex, seriesList, defaultTimef
   }
   .pshq-title { font-size: 20px; font-weight: 800; line-height: 1.25; color: #0F172A; }
   .pshq-sub { font-size: 13px; color: #475569; margin-top: 3px; }
-  .pshq-kpi { text-align: right; min-width: 110px; }
-  .pshq-prob { font-size: 28px; font-weight: 800; line-height: 1.1; color: ${payload.series[0]?.color || '#2563EB'}; }
-  .pshq-delta { font-size: 12.5px; font-weight: 700; margin-top: 3px; }
+  .pshq-kpis { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+  .pshq-kpi { text-align: right; min-width: 96px; }
+  .pshq-kpi-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: #64748B; }
+  .pshq-prob { font-size: 26px; font-weight: 800; line-height: 1.1; margin-top: 2px; }
+  .pshq-delta { font-size: 12px; font-weight: 700; margin-top: 2px; }
   .pshq-delta.up { color: #059669; }
   .pshq-delta.down { color: #DC2626; }
   .pshq-delta.flat { color: #64748B; }
-  .pshq-toolbar {
+
+  .pshq-controls {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
     flex-wrap: wrap;
     margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #F1F5F9;
   }
-  .pshq-meta { font-size: 12px; font-weight: 600; color: #64748B; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
-  .pshq-tabs { display: inline-flex; background: #F1F5F9; padding: 3px; border-radius: 8px; gap: 2px; }
-  .pshq-tab {
+  .pshq-mode-tabs {
+    display: inline-flex;
+    background: #F1F5F9;
+    padding: 3px;
+    border-radius: 10px;
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+  .pshq-mode-btn {
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pshq-mode-btn:hover:not(.disabled) { color: #0F172A; }
+  .pshq-mode-btn.active { background: #FFFFFF; color: #0F172A; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12); }
+  .pshq-mode-btn.disabled { opacity: 0.5; }
+  .pshq-count {
+    font-size: 10.5px;
+    font-weight: 700;
+    background: #E2E8F0;
+    color: #475569;
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+  .pshq-mode-btn.active .pshq-count { background: #EFF6FF; color: #1D4ED8; }
+
+  .pshq-tf-tabs { display: inline-flex; background: #F1F5F9; padding: 3px; border-radius: 8px; gap: 2px; }
+  .pshq-tf-btn {
     border: none;
     background: transparent;
     color: #475569;
     font-size: 11.5px;
     font-weight: 700;
-    padding: 4px 11px;
+    padding: 5px 10px;
     border-radius: 6px;
     cursor: pointer;
-    transition: all 0.15s ease;
   }
-  .pshq-tab.active { background: #FFFFFF; color: #0F172A; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1); }
-  .pshq-chart-wrap { position: relative; width: 100%; }
+  .pshq-tf-btn.active { background: #FFFFFF; color: #0F172A; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1); }
+
+  .pshq-subbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: #475569;
+  }
+  .pshq-legend { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .pshq-legend-item { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: #1E293B; }
+
+  .pshq-chart-wrap { position: relative; width: 100%; min-height: 245px; }
   .pshq-chart-wrap svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .pshq-empty {
+    background: #F8FAFC;
+    border: 1.5px dashed #CBD5E1;
+    border-radius: 12px;
+    padding: 46px 20px;
+    text-align: center;
+    color: #475569;
+  }
+  .pshq-empty h3 { font-size: 15px; color: #0F172A; margin-bottom: 6px; }
+  .pshq-empty p { font-size: 13px; margin-bottom: 14px; }
+  .pshq-switch-btn {
+    border: none;
+    background: #2563EB;
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .pshq-switch-btn:hover { background: #1D4ED8; }
+
   .pshq-tooltip {
     position: absolute;
     pointer-events: none;
-    background: rgba(15, 23, 42, 0.94);
+    background: rgba(15, 23, 42, 0.95);
     color: #FFFFFF;
     padding: 8px 11px;
     border-radius: 8px;
     font-size: 12px;
-    line-height: 1.4;
+    line-height: 1.45;
     box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
     display: none;
     white-space: nowrap;
-    z-index: 10;
+    z-index: 20;
   }
-  .pshq-tooltip-time { font-size: 11px; color: #CBD5E1; margin-bottom: 2px; }
+  .pshq-tooltip-time { font-size: 11px; color: #CBD5E1; margin-bottom: 3px; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 3px; }
+
+  .pshq-options-panel {
+    margin-top: 12px;
+    border-top: 1px solid #E2E8F0;
+    padding-top: 10px;
+    display: none;
+  }
+  .pshq-options-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .pshq-options-title { font-size: 12px; font-weight: 700; color: #334155; }
+  .pshq-options-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .pshq-search {
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    padding: 4px 9px;
+    font-size: 12px;
+    color: #0F172A;
+    width: 150px;
+    outline: none;
+  }
+  .pshq-search:focus { border-color: #2563EB; }
+  .pshq-mini-btn {
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .pshq-mini-btn:hover { background: #F1F5F9; }
+  .pshq-mini-btn.active { background: #0F172A; color: #FFFFFF; border-color: #0F172A; }
+
+  .pshq-options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 6px;
+    max-height: 148px;
+    overflow-y: auto;
+    padding-right: 3px;
+  }
+  .pshq-opt-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    border: 1.2px solid #E2E8F0;
+    background: #F8FAFC;
+    cursor: pointer;
+    font-size: 12px;
+    text-align: left;
+    transition: all 0.12s ease;
+    width: 100%;
+  }
+  .pshq-opt-chip:hover { border-color: #94A3B8; background: #FFFFFF; }
+  .pshq-opt-chip.selected { background: #FFFFFF; border-color: #94A3B8; box-shadow: 0 1px 3px rgba(15,23,42,0.06); }
+  .pshq-opt-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .pshq-opt-swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 2px solid #CBD5E1;
+    background: transparent;
+  }
+  .pshq-opt-name {
+    font-weight: 600;
+    color: #1E293B;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pshq-opt-star { color: #D97706; font-size: 11px; margin-right: 2px; }
+  .pshq-opt-right { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; }
+  .pshq-opt-prob { font-weight: 800; color: #0F172A; font-size: 12px; line-height: 1.1; }
+  .pshq-opt-delta { font-size: 10px; font-weight: 700; line-height: 1.2; }
+  .pshq-opt-delta.up { color: #059669; }
+  .pshq-opt-delta.down { color: #DC2626; }
+  .pshq-opt-delta.flat { color: #94A3B8; }
+
   .pshq-footer {
     display: flex;
     justify-content: space-between;
@@ -811,13 +904,13 @@ function buildInteractiveEmbedHtml({ story, storyIndex, seriesList, defaultTimef
     gap: 10px;
     flex-wrap: wrap;
     border-top: 1px solid #F1F5F9;
-    margin-top: 10px;
+    margin-top: 12px;
     padding-top: 10px;
     font-size: 11.5px;
     color: #64748B;
   }
   .pshq-links { display: flex; gap: 12px; flex-wrap: wrap; }
-  .pshq-links a { color: #2563EB; text-decoration: none; font-weight: 600; }
+  .pshq-links a { color: #2563EB; text-decoration: none; font-weight: 700; }
   .pshq-links a:hover { text-decoration: underline; }
 </style>
 </head>
@@ -827,88 +920,121 @@ function buildInteractiveEmbedHtml({ story, storyIndex, seriesList, defaultTimef
     <div class="pshq-pills" id="pshq-pills"></div>
     <div class="pshq-brand">PUBLIC SENTIMENT HQ</div>
   </div>
+
   <div class="pshq-header">
     <div>
       <div class="pshq-title" id="pshq-title"></div>
       <div class="pshq-sub" id="pshq-sub"></div>
     </div>
-    <div class="pshq-kpi">
-      <div class="pshq-prob" id="pshq-prob"></div>
-      <div class="pshq-delta" id="pshq-delta"></div>
+    <div class="pshq-kpis" id="pshq-kpis"></div>
+  </div>
+
+  <div class="pshq-controls">
+    <div class="pshq-mode-tabs" id="pshq-mode-tabs">
+      <button class="pshq-mode-btn active" data-mode="compare" id="btn-mode-compare">Top Mover: Poly vs. Kalshi</button>
+      <button class="pshq-mode-btn" data-mode="polymarket" id="btn-mode-poly">Polymarket <span class="pshq-count" id="count-poly"></span></button>
+      <button class="pshq-mode-btn" data-mode="kalshi" id="btn-mode-kalshi">Kalshi <span class="pshq-count" id="count-kalshi"></span></button>
+    </div>
+    <div class="pshq-tf-tabs" id="pshq-tf-tabs">
+      <button class="pshq-tf-btn" data-tf="24h">24H</button>
+      <button class="pshq-tf-btn" data-tf="7d">7D</button>
+      <button class="pshq-tf-btn" data-tf="30d">30D</button>
     </div>
   </div>
-  <div class="pshq-toolbar">
-    <div class="pshq-meta" id="pshq-meta"></div>
-    <div class="pshq-tabs" id="pshq-tabs">
-      <button class="pshq-tab" data-tf="24h">24H</button>
-      <button class="pshq-tab" data-tf="7d">7D</button>
-      <button class="pshq-tab" data-tf="30d">30D</button>
-    </div>
-  </div>
+
+  <div class="pshq-subbar" id="pshq-subbar"></div>
+
   <div class="pshq-chart-wrap" id="pshq-chart-wrap">
-    <svg id="pshq-svg" viewBox="0 0 760 270"></svg>
+    <svg id="pshq-svg" viewBox="0 0 800 265"></svg>
+    <div class="pshq-empty" id="pshq-empty" style="display:none"></div>
     <div class="pshq-tooltip" id="pshq-tooltip"></div>
   </div>
+
+  <div class="pshq-options-panel" id="pshq-options-panel">
+    <div class="pshq-options-head">
+      <div class="pshq-options-title" id="pshq-options-title"></div>
+      <div class="pshq-options-tools">
+        <input type="text" class="pshq-search" id="pshq-search" placeholder="Filter options..." style="display:none" />
+        <button class="pshq-mini-btn active" data-preset="top5">Top 5</button>
+        <button class="pshq-mini-btn" data-preset="driver">Top Mover Only</button>
+        <button class="pshq-mini-btn" data-preset="all">All</button>
+      </div>
+    </div>
+    <div class="pshq-options-grid" id="pshq-options-grid"></div>
+  </div>
+
   <div class="pshq-footer">
     <div id="pshq-source"></div>
     <div class="pshq-links" id="pshq-links"></div>
   </div>
 </div>
+
 <script>
 (function() {
   const DATA = ${safeJson};
+  const POLY_COLOR = '#2563EB';
+  const KALSHI_COLOR = '#059669';
+  const PALETTE = [
+    '#2563EB', '#059669', '#D97706', '#7C3AED', '#E11D48',
+    '#0891B2', '#EA580C', '#4F46E5', '#0D9488', '#DB2777',
+    '#65A30D', '#B45309', '#6366F1', '#0284C7', '#BE123C'
+  ];
+
   const svg = document.getElementById('pshq-svg');
+  const emptyEl = document.getElementById('pshq-empty');
   const tooltip = document.getElementById('pshq-tooltip');
   const wrap = document.getElementById('pshq-chart-wrap');
+  const optionsPanel = document.getElementById('pshq-options-panel');
+  const optionsGrid = document.getElementById('pshq-options-grid');
+  const optionsTitle = document.getElementById('pshq-options-title');
+  const searchInput = document.getElementById('pshq-search');
 
-  document.getElementById('pshq-title').textContent = DATA.title;
-  document.getElementById('pshq-sub').textContent = DATA.subtitle;
+  const state = {
+    mode: 'compare',
+    tf: DATA.defaultTimeframe || '7d',
+    selectedIds: {
+      polymarket: new Set(),
+      kalshi: new Set()
+    },
+    preset: {
+      polymarket: 'top5',
+      kalshi: 'top5'
+    },
+    searchQuery: ''
+  };
 
-  const pillsEl = document.getElementById('pshq-pills');
-  const catSpan = document.createElement('span');
-  catSpan.className = 'pshq-pill pshq-pill-cat';
-  catSpan.textContent = DATA.category;
-  pillsEl.appendChild(catSpan);
+  function initSelection(platformKey) {
+    const plat = DATA[platformKey];
+    if (!plat || !plat.outcomes.length) return;
+    const set = state.selectedIds[platformKey];
+    set.clear();
+    const driver = plat.outcomes.find(o => o.isDriver) || plat.outcomes[0];
+    if (driver) set.add(driver.id);
+    for (const o of plat.outcomes) {
+      if (set.size >= 5) break;
+      set.add(o.id);
+    }
+  }
+  initSelection('polymarket');
+  initSelection('kalshi');
 
-  DATA.series.forEach(s => {
-    const sp = document.createElement('span');
-    sp.className = 'pshq-pill ' + (s.platform === 'Polymarket' ? 'pshq-pill-poly' : 'pshq-pill-kalshi');
-    sp.innerHTML = '<span class="pshq-dot" style="background:' + s.color + '"></span>' + s.platform;
-    pillsEl.appendChild(sp);
-  });
-
-  const primary = DATA.series[0];
-  document.getElementById('pshq-prob').textContent = (primary.currentProb * 100).toFixed(1) + '%';
-  const deltaEl = document.getElementById('pshq-delta');
-  if (DATA.delta24hPts !== null && DATA.delta24hPts !== undefined) {
-    const d = DATA.delta24hPts;
-    deltaEl.className = 'pshq-delta ' + (d > 0.05 ? 'up' : (d < -0.05 ? 'down' : 'flat'));
-    deltaEl.textContent = (d > 0.05 ? '▲ +' : (d < -0.05 ? '▼ ' : '• ')) + d.toFixed(1) + ' pts (24h)';
+  function getOptionColor(platformKey, idx, isDriver) {
+    if (isDriver) return platformKey === 'kalshi' ? KALSHI_COLOR : POLY_COLOR;
+    const basePalette = platformKey === 'kalshi'
+      ? ['#059669', '#2563EB', '#D97706', '#7C3AED', '#E11D48', '#0891B2', '#EA580C', '#4F46E5', '#0D9488', '#DB2777', '#65A30D']
+      : PALETTE;
+    return basePalette[(idx + 1) % basePalette.length];
   }
 
-  const metaEl = document.getElementById('pshq-meta');
-  if (DATA.series.length > 1) {
-    const spread = Math.abs((DATA.series[0].currentProb - DATA.series[1].currentProb) * 100).toFixed(1);
-    metaEl.innerHTML = DATA.series.map(s =>
-      '<span style="display:inline-flex;align-items:center;gap:5px"><span class="pshq-dot" style="background:' + s.color + '"></span>' +
-      s.platform + ': <strong>' + (s.currentProb * 100).toFixed(1) + '%</strong></span>'
-    ).join('') + '<span>Spread: <strong>' + spread + ' pts</strong></span>';
-  } else {
-    metaEl.textContent = '24h Activity: ' + DATA.volumeLabel;
+  function fmtPct(p) {
+    return Number.isFinite(p) ? (p * 100).toFixed(1) + '%' : 'N/A';
   }
 
-  document.getElementById('pshq-source').textContent =
-    'Source: ' + DATA.series.map(s => s.platform).join(' & ') + ' live data · Updated ' + DATA.updatedET;
-
-  const linksEl = document.getElementById('pshq-links');
-  DATA.links.forEach(l => {
-    const a = document.createElement('a');
-    a.href = l.url;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.textContent = 'View on ' + l.platform + ' ↗';
-    linksEl.appendChild(a);
-  });
+  function fmtDelta(d) {
+    if (d === null || d === undefined || !Number.isFinite(d)) return '';
+    if (Math.abs(d) < 0.05) return '0.0 pts';
+    return (d > 0 ? '+' : '') + d.toFixed(1) + ' pts';
+  }
 
   function fmtTick(ts, span) {
     const d = new Date(ts * 1000);
@@ -924,30 +1050,163 @@ function buildInteractiveEmbedHtml({ story, storyIndex, seriesList, defaultTimef
     });
   }
 
-  function render(tf) {
-    document.querySelectorAll('.pshq-tab').forEach(b => {
-      b.classList.toggle('active', b.dataset.tf === tf);
+  function getPts(outcome, tf) {
+    if (!outcome || !outcome.timeframes) return [];
+    if (outcome.timeframes[tf] && outcome.timeframes[tf].length >= 2) return outcome.timeframes[tf];
+    if (outcome.timeframes['7d'] && outcome.timeframes['7d'].length >= 2) return outcome.timeframes['7d'];
+    if (outcome.timeframes['30d'] && outcome.timeframes['30d'].length >= 2) return outcome.timeframes['30d'];
+    if (outcome.timeframes['24h'] && outcome.timeframes['24h'].length >= 1) return outcome.timeframes['24h'];
+    return [];
+  }
+
+  // Static header elements
+  document.getElementById('pshq-title').textContent = DATA.title;
+  const pillsEl = document.getElementById('pshq-pills');
+  pillsEl.innerHTML =
+    '<span class="pshq-pill pshq-pill-cat">' + DATA.category + '</span>' +
+    '<span class="pshq-pill pshq-pill-driver">★ Top Mover: ' + DATA.driverLabel + '</span>' +
+    (DATA.polymarket ? '<span class="pshq-pill pshq-pill-poly"><span class="pshq-dot" style="background:' + POLY_COLOR + '"></span>Polymarket</span>' : '') +
+    (DATA.kalshi ? '<span class="pshq-pill pshq-pill-kalshi"><span class="pshq-dot" style="background:' + KALSHI_COLOR + '"></span>Kalshi</span>' : '');
+
+  document.getElementById('count-poly').textContent = DATA.polymarket ? DATA.polymarket.outcomes.length : 'N/A';
+  document.getElementById('count-kalshi').textContent = DATA.kalshi ? DATA.kalshi.outcomes.length : 'N/A';
+  if (!DATA.polymarket) document.getElementById('btn-mode-poly').classList.add('disabled');
+  if (!DATA.kalshi) document.getElementById('btn-mode-kalshi').classList.add('disabled');
+
+  const linksEl = document.getElementById('pshq-links');
+  if (DATA.polymarket) {
+    const a = document.createElement('a');
+    a.href = DATA.polymarket.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = 'View on Polymarket ↗';
+    linksEl.appendChild(a);
+  }
+  if (DATA.kalshi) {
+    const a = document.createElement('a');
+    a.href = DATA.kalshi.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.style.color = '#047857';
+    a.textContent = 'View on Kalshi ↗';
+    linksEl.appendChild(a);
+  }
+
+  function renderKpis() {
+    const kpisEl = document.getElementById('pshq-kpis');
+    const polyDriver = DATA.polymarket?.outcomes.find(o => o.isDriver) || DATA.polymarket?.outcomes[0];
+    const kalshiDriver = DATA.kalshi?.outcomes.find(o => o.isDriver) || DATA.kalshi?.outcomes[0];
+    const items = [];
+
+    if (state.mode === 'compare' || state.mode === 'polymarket') {
+      if (polyDriver) {
+        const d = polyDriver.delta24hPts;
+        const cls = d > 0.05 ? 'up' : (d < -0.05 ? 'down' : 'flat');
+        items.push(
+          '<div class="pshq-kpi">' +
+            '<div class="pshq-kpi-label" style="color:' + POLY_COLOR + '">Polymarket · ' + polyDriver.label + '</div>' +
+            '<div class="pshq-prob" style="color:' + POLY_COLOR + '">' + fmtPct(polyDriver.currentProb) + '</div>' +
+            (d !== null && d !== undefined ? '<div class="pshq-delta ' + cls + '">' + (d > 0.05 ? '▲ ' : (d < -0.05 ? '▼ ' : '• ')) + fmtDelta(d) + ' (24h)</div>' : '') +
+          '</div>'
+        );
+      }
+    }
+    if (state.mode === 'compare' || state.mode === 'kalshi') {
+      if (kalshiDriver) {
+        const d = kalshiDriver.delta24hPts;
+        const cls = d > 0.05 ? 'up' : (d < -0.05 ? 'down' : 'flat');
+        items.push(
+          '<div class="pshq-kpi">' +
+            '<div class="pshq-kpi-label" style="color:' + KALSHI_COLOR + '">Kalshi · ' + kalshiDriver.label + '</div>' +
+            '<div class="pshq-prob" style="color:' + KALSHI_COLOR + '">' + fmtPct(kalshiDriver.currentProb) + '</div>' +
+            (d !== null && d !== undefined ? '<div class="pshq-delta ' + cls + '">' + (d > 0.05 ? '▲ ' : (d < -0.05 ? '▼ ' : '• ')) + fmtDelta(d) + ' (24h)</div>' : '') +
+          '</div>'
+        );
+      }
+    }
+    kpisEl.innerHTML = items.join('');
+  }
+
+  function renderOptionsPanel(platformKey) {
+    const plat = DATA[platformKey];
+    if (!plat) {
+      optionsPanel.style.display = 'none';
+      return;
+    }
+    optionsPanel.style.display = 'block';
+    const platName = platformKey === 'polymarket' ? 'Polymarket' : 'Kalshi';
+    const selectedSet = state.selectedIds[platformKey];
+    optionsTitle.textContent = platName + ' — All ' + plat.outcomes.length + ' Live Options (click any option to plot/hide)';
+    searchInput.style.display = plat.outcomes.length > 8 ? 'inline-block' : 'none';
+
+    document.querySelectorAll('.pshq-mini-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.preset === state.preset[platformKey]);
     });
 
-    const active = DATA.series.map(s => ({
-      ...s,
-      pts: (s.timeframes[tf] && s.timeframes[tf].length >= 2)
-        ? s.timeframes[tf]
-        : (s.timeframes['7d']?.length ? s.timeframes['7d'] : (s.timeframes['30d'] || s.timeframes['24h'] || []))
-    })).filter(s => s.pts.length >= 1);
+    const q = state.searchQuery.trim().toLowerCase();
+    const filtered = plat.outcomes
+      .map((o, idx) => ({ o, idx }))
+      .filter(({ o }) => !q || o.label.toLowerCase().includes(q));
+
+    optionsGrid.innerHTML = '';
+    filtered.forEach(({ o, idx }) => {
+      const isSelected = selectedSet.has(o.id);
+      const color = getOptionColor(platformKey, idx, o.isDriver);
+      const d = o.delta24hPts;
+      const dCls = d > 0.05 ? 'up' : (d < -0.05 ? 'down' : 'flat');
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pshq-opt-chip' + (isSelected ? ' selected' : '');
+      btn.innerHTML =
+        '<span class="pshq-opt-left">' +
+          '<span class="pshq-opt-swatch" style="' + (isSelected ? 'background:' + color + ';border-color:' + color : 'border-color:' + color) + '"></span>' +
+          '<span class="pshq-opt-name" title="' + o.label.replace(/"/g, '&quot;') + '">' +
+            (o.isDriver ? '<span class="pshq-opt-star">★</span>' : '') + o.label +
+          '</span>' +
+        '</span>' +
+        '<span class="pshq-opt-right">' +
+          '<span class="pshq-opt-prob">' + fmtPct(o.currentProb) + '</span>' +
+          (d !== null && d !== undefined ? '<span class="pshq-opt-delta ' + dCls + '">' + fmtDelta(d) + '</span>' : '') +
+        '</span>';
+
+      btn.addEventListener('click', () => {
+        if (selectedSet.has(o.id)) {
+          if (selectedSet.size > 1) selectedSet.delete(o.id);
+        } else {
+          selectedSet.add(o.id);
+        }
+        state.preset[platformKey] = 'custom';
+        render();
+      });
+      optionsGrid.appendChild(btn);
+    });
+  }
+
+  function drawChart(seriesList) {
+    const active = seriesList.filter(s => s.pts && s.pts.length >= 1);
+    if (!active.length) {
+      svg.style.display = 'none';
+      emptyEl.style.display = 'block';
+      emptyEl.innerHTML = '<h3>No historical chart points available for this window</h3><p>Try switching to another timeframe (24H / 7D / 30D).</p>';
+      return;
+    }
+
+    svg.style.display = 'block';
+    emptyEl.style.display = 'none';
 
     const allPts = active.flatMap(s => s.pts);
-    const W = 760, H = 270;
-    const pad = { left: 48, right: 56, top: 14, bottom: 32 };
+    const W = 800, H = 265;
+    const pad = { left: 48, right: 64, top: 14, bottom: 30 };
     const pw = W - pad.left - pad.right;
     const ph = H - pad.top - pad.bottom;
 
-    const minV = allPts.length ? Math.min(...allPts.map(p => p.p)) : 0;
-    const maxV = allPts.length ? Math.max(...allPts.map(p => p.p)) : 1;
-    const pPad = Math.max(0.04, (maxV - minV) * 0.16);
+    const minV = Math.min(...allPts.map(p => p.p));
+    const maxV = Math.max(...allPts.map(p => p.p));
+    const pPad = Math.max(0.03, (maxV - minV) * 0.14);
     const rawMin = Math.max(0, minV - pPad);
     const rawMax = Math.min(1, maxV + pPad);
-    const rawSpan = Math.max(0.16, rawMax - rawMin);
+    const rawSpan = Math.max(0.12, rawMax - rawMin);
     const step = [0.05, 0.10, 0.15, 0.20, 0.25].find(s => s * 4 >= rawSpan) || 0.25;
     const spanY = step * 4;
     let minY = Math.floor(rawMin / step) * step;
@@ -962,20 +1221,20 @@ function buildInteractiveEmbedHtml({ story, storyIndex, seriesList, defaultTimef
       minY = Math.max(0, Number((1 - spanY).toFixed(4)));
     }
 
-    const minT = allPts.length ? Math.min(...allPts.map(p => p.t)) : 0;
-    const maxT = allPts.length ? Math.max(...allPts.map(p => p.t)) : 1;
+    const minT = Math.min(...allPts.map(p => p.t));
+    const maxT = Math.max(...allPts.map(p => p.t));
     const spanT = Math.max(60, maxT - minT);
 
     const xOf = t => pad.left + ((t - minT) / spanT) * pw;
     const yOf = p => pad.top + ph - ((p - minY) / Math.max(0.001, maxY - minY)) * ph;
 
     let html = '<defs><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0%" stop-color="' + active[0].color + '" stop-opacity="0.18"/>' +
+      '<stop offset="0%" stop-color="' + active[0].color + '" stop-opacity="0.16"/>' +
       '<stop offset="100%" stop-color="' + active[0].color + '" stop-opacity="0.01"/>' +
       '</linearGradient></defs>';
 
     for (let i = 0; i <= 4; i++) {
-      const val = minY + ((maxY - minY) * i) / 4;
+      const val = minY + step * i;
       const y = yOf(val).toFixed(1);
       html += '<line x1="' + pad.left + '" y1="' + y + '" x2="' + (W - pad.right) + '" y2="' + y + '" stroke="#E2E8F0" stroke-dasharray="3,4"/>';
       html += '<text x="' + (pad.left - 8) + '" y="' + (Number(y) + 4) + '" text-anchor="end" font-size="11" fill="#64748B">' + Math.round(val * 100) + '%</text>';
@@ -989,40 +1248,54 @@ function buildInteractiveEmbedHtml({ story, storyIndex, seriesList, defaultTimef
       html += '<text x="' + x + '" y="' + (H - 8) + '" text-anchor="' + anc + '" font-size="11" fill="#64748B">' + fmtTick(ts, spanT) + '</text>';
     }
 
-    const pillYs = active.map(s => {
+    // Compute right-edge pills for up to top 6 plotted series so labels never collide
+    const pillTargets = active.slice(0, 6).map((s, idx) => {
       const last = s.pts[s.pts.length - 1];
-      return Math.max(pad.top + 10, Math.min(pad.top + ph - 10, yOf(last.p)));
+      return { idx, color: s.color, prob: last.p, y: Math.max(pad.top + 10, Math.min(pad.top + ph - 10, yOf(last.p))) };
     });
-    if (pillYs.length === 2) {
-      const topIdx = pillYs[0] <= pillYs[1] ? 0 : 1;
-      const botIdx = 1 - topIdx;
-      const minGap = 24;
-      if (pillYs[botIdx] - pillYs[topIdx] < minGap) {
-        const mid = (pillYs[topIdx] + pillYs[botIdx]) / 2;
-        let topY = Math.max(pad.top + 10, mid - minGap / 2);
-        let botY = topY + minGap;
-        if (botY > pad.top + ph - 10) {
-          botY = pad.top + ph - 10;
-          topY = botY - minGap;
-        }
-        pillYs[topIdx] = topY;
-        pillYs[botIdx] = botY;
+    pillTargets.sort((a, b) => a.y - b.y);
+    const minGap = 21;
+    for (let i = 1; i < pillTargets.length; i++) {
+      if (pillTargets[i].y - pillTargets[i - 1].y < minGap) {
+        pillTargets[i].y = pillTargets[i - 1].y + minGap;
       }
     }
+    const maxAllowedY = pad.top + ph - 9;
+    if (pillTargets.length && pillTargets[pillTargets.length - 1].y > maxAllowedY) {
+      const overflow = pillTargets[pillTargets.length - 1].y - maxAllowedY;
+      for (let i = pillTargets.length - 1; i >= 0; i--) {
+        pillTargets[i].y = Math.max(pad.top + 9, pillTargets[i].y - overflow);
+        if (i < pillTargets.length - 1 && pillTargets[i + 1].y - pillTargets[i].y < minGap) {
+          pillTargets[i].y = Math.max(pad.top + 9, pillTargets[i + 1].y - minGap);
+        }
+      }
+    }
+    const pillByIdx = new Map(pillTargets.map(p => [p.idx, p]));
 
     active.forEach((s, idx) => {
       const coords = s.pts.map(pt => xOf(pt.t).toFixed(1) + ',' + yOf(pt.p).toFixed(1));
-      const d = 'M ' + coords.join(' L ');
+      const d = coords.length === 1
+        ? 'M ' + pad.left + ',' + yOf(s.pts[0].p).toFixed(1) + ' L ' + (W - pad.right) + ',' + yOf(s.pts[0].p).toFixed(1)
+        : 'M ' + coords.join(' L ');
+
       if (idx === 0 && active.length === 1 && coords.length > 1) {
         html += '<path d="' + d + ' L ' + xOf(s.pts[s.pts.length - 1].t).toFixed(1) + ',' + (pad.top + ph) + ' L ' + xOf(s.pts[0].t).toFixed(1) + ',' + (pad.top + ph) + ' Z" fill="url(#gArea)"/>';
       }
-      html += '<path d="' + d + '" fill="none" stroke="' + s.color + '" stroke-width="' + (idx === 0 ? 2.6 : 2.2) + '" stroke-linejoin="round" stroke-linecap="round"' + (idx === 1 ? ' stroke-dasharray="6,4"' : '') + '/>';
+
+      const strokeW = s.isDriver ? 3 : (active.length > 8 ? 1.5 : 2.1);
+      const opacity = (!s.isDriver && active.length > 8) ? 0.72 : 1;
+      html += '<path d="' + d + '" fill="none" stroke="' + s.color + '" stroke-width="' + strokeW + '" stroke-opacity="' + opacity + '" stroke-linejoin="round" stroke-linecap="round"' + (s.dashed ? ' stroke-dasharray="6,4"' : '') + '/>';
+
       const last = s.pts[s.pts.length - 1];
       const lx = xOf(last.t), ly = yOf(last.p);
-      const py = pillYs[idx];
-      html += '<circle cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="4.5" fill="' + s.color + '" stroke="#fff" stroke-width="2"/>';
-      html += '<rect x="' + (W - pad.right + 6) + '" y="' + (py - 10).toFixed(1) + '" width="44" height="20" rx="5" fill="' + s.color + '"/>';
-      html += '<text x="' + (W - pad.right + 28) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">' + (last.p * 100).toFixed(0) + '%</text>';
+      html += '<circle cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="' + (s.isDriver ? 4.5 : 3.2) + '" fill="' + s.color + '" stroke="#fff" stroke-width="1.6"/>';
+
+      const pill = pillByIdx.get(idx);
+      if (pill) {
+        const pctTxt = (last.p * 100) < 10 ? (last.p * 100).toFixed(1) + '%' : Math.round(last.p * 100) + '%';
+        html += '<rect x="' + (W - pad.right + 7) + '" y="' + (pill.y - 9.5).toFixed(1) + '" width="50" height="19" rx="5" fill="' + s.color + '"/>';
+        html += '<text x="' + (W - pad.right + 32) + '" y="' + (pill.y + 3.5).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">' + pctTxt + '</text>';
+      }
     });
 
     html += '<line id="pshq-crosshair" x1="0" y1="' + pad.top + '" x2="0" y2="' + (pad.top + ph) + '" stroke="#94A3B8" stroke-dasharray="3,3" style="display:none"/>';
@@ -1052,28 +1325,38 @@ function buildInteractiveEmbedHtml({ story, storyIndex, seriesList, defaultTimef
       const clampedX = Math.max(pad.left, Math.min(W - pad.right, svgX));
       const hoverT = minT + ((clampedX - pad.left) / pw) * spanT;
 
-      const matches = active.map(s => ({ s, pt: nearestPoint(s.pts, hoverT) })).filter(m => m.pt);
-      if (!matches.length) return;
+      const matches = active
+        .map(s => ({ s, pt: nearestPoint(s.pts, hoverT) }))
+        .filter(m => m.pt)
+        .sort((a, b) => b.pt.p - a.pt.p);
 
+      if (!matches.length) return;
       const snapX = xOf(matches[0].pt.t);
       cross.setAttribute('x1', snapX.toFixed(1));
       cross.setAttribute('x2', snapX.toFixed(1));
       cross.style.display = 'block';
 
-      dotsG.innerHTML = matches.map(m =>
-        '<circle cx="' + xOf(m.pt.t).toFixed(1) + '" cy="' + yOf(m.pt.p).toFixed(1) + '" r="5" fill="' + m.s.color + '" stroke="#fff" stroke-width="2"/>'
+      dotsG.innerHTML = matches.slice(0, 10).map(m =>
+        '<circle cx="' + xOf(m.pt.t).toFixed(1) + '" cy="' + yOf(m.pt.p).toFixed(1) + '" r="4.5" fill="' + m.s.color + '" stroke="#fff" stroke-width="1.8"/>'
       ).join('');
 
-      tooltip.innerHTML = '<div class="pshq-tooltip-time">' + fmtFull(matches[0].pt.t) + '</div>' +
-        matches.map(m => '<div><span style="color:' + m.s.color + '">●</span> ' + m.s.platform + ': <strong>' + (m.pt.p * 100).toFixed(1) + '%</strong></div>').join('');
+      const rows = matches.slice(0, 8).map(m =>
+        '<div><span style="color:' + m.s.color + '">●</span> ' +
+        (m.s.isDriver ? '★ ' : '') + m.s.name + ': <strong>' + (m.pt.p * 100).toFixed(1) + '%</strong></div>'
+      );
+      if (matches.length > 8) {
+        rows.push('<div style="color:#94A3B8;font-size:11px">+ ' + (matches.length - 8) + ' more plotted</div>');
+      }
+
+      tooltip.innerHTML = '<div class="pshq-tooltip-time">' + fmtFull(matches[0].pt.t) + '</div>' + rows.join('');
       tooltip.style.display = 'block';
 
       const wrapRect = wrap.getBoundingClientRect();
       const leftPx = (snapX / W) * wrapRect.width;
-      const tipW = tooltip.offsetWidth || 150;
-      const posX = leftPx + tipW + 16 > wrapRect.width ? Math.max(4, leftPx - tipW - 12) : leftPx + 12;
+      const tipW = tooltip.offsetWidth || 180;
+      const posX = leftPx + tipW + 18 > wrapRect.width ? Math.max(4, leftPx - tipW - 14) : leftPx + 14;
       tooltip.style.left = posX + 'px';
-      tooltip.style.top = '14px';
+      tooltip.style.top = '12px';
     });
 
     hit.addEventListener('mouseleave', () => {
@@ -1083,11 +1366,178 @@ function buildInteractiveEmbedHtml({ story, storyIndex, seriesList, defaultTimef
     });
   }
 
-  document.querySelectorAll('.pshq-tab').forEach(btn => {
-    btn.addEventListener('click', () => render(btn.dataset.tf));
+  function render() {
+    document.querySelectorAll('.pshq-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
+    document.querySelectorAll('.pshq-tf-btn').forEach(b => b.classList.toggle('active', b.dataset.tf === state.tf));
+
+    renderKpis();
+
+    const subEl = document.getElementById('pshq-sub');
+    const subbarEl = document.getElementById('pshq-subbar');
+    const sourceEl = document.getElementById('pshq-source');
+
+    if (state.mode === 'compare') {
+      optionsPanel.style.display = 'none';
+      const polyDriver = DATA.polymarket?.outcomes.find(o => o.isDriver) || DATA.polymarket?.outcomes[0];
+      const kalshiDriver = DATA.kalshi?.outcomes.find(o => o.isDriver) || DATA.kalshi?.outcomes[0];
+      const both = Boolean(polyDriver && kalshiDriver);
+
+      subEl.textContent = both
+        ? 'Main market driver: ' + DATA.driverLabel + ' · Comparing live Polymarket vs. Kalshi odds'
+        : 'Main market driver: ' + DATA.driverLabel + ' · Listed on ' + (DATA.polymarket ? 'Polymarket' : 'Kalshi') + ' today';
+
+      const series = [];
+      if (polyDriver) {
+        series.push({
+          name: 'Polymarket (' + polyDriver.label + ')',
+          color: POLY_COLOR,
+          isDriver: true,
+          dashed: false,
+          pts: getPts(polyDriver, state.tf)
+        });
+      }
+      if (kalshiDriver) {
+        series.push({
+          name: 'Kalshi (' + kalshiDriver.label + ')',
+          color: KALSHI_COLOR,
+          isDriver: true,
+          dashed: Boolean(polyDriver),
+          pts: getPts(kalshiDriver, state.tf)
+        });
+      }
+
+      if (both) {
+        const spread = Math.abs((polyDriver.currentProb - kalshiDriver.currentProb) * 100).toFixed(1);
+        subbarEl.innerHTML =
+          '<div class="pshq-legend">' +
+            '<span class="pshq-legend-item"><span class="pshq-dot" style="background:' + POLY_COLOR + '"></span>Polymarket: ' + fmtPct(polyDriver.currentProb) + '</span>' +
+            '<span class="pshq-legend-item"><span class="pshq-dot" style="background:' + KALSHI_COLOR + '"></span>Kalshi: ' + fmtPct(kalshiDriver.currentProb) + '</span>' +
+            '<span style="color:#64748B;font-weight:600">Live Spread: ' + spread + ' pts</span>' +
+          '</div>' +
+          '<div style="font-size:11.5px;color:#64748B">Switch tabs above to explore all options</div>';
+      } else {
+        const onlyPlat = DATA.polymarket ? DATA.polymarket : DATA.kalshi;
+        const onlyName = DATA.polymarket ? 'Polymarket' : 'Kalshi';
+        subbarEl.innerHTML =
+          '<div class="pshq-legend"><span style="font-weight:600;color:#475569">24h Activity: ' + onlyPlat.volumeLabel + ' · ' + onlyPlat.outcomes.length + ' total options on ' + onlyName + '</span></div>' +
+          '<div style="font-size:11.5px;color:#64748B">Click "' + onlyName + '" tab above to view all options</div>';
+      }
+
+      sourceEl.textContent = 'Source: ' + [DATA.polymarket ? 'Polymarket' : null, DATA.kalshi ? 'Kalshi' : null].filter(Boolean).join(' & ') + ' live data · Updated ' + DATA.updatedET;
+      drawChart(series);
+      return;
+    }
+
+    // Platform All-Options Mode (Polymarket or Kalshi)
+    const platKey = state.mode;
+    const plat = DATA[platKey];
+    const platName = platKey === 'polymarket' ? 'Polymarket' : 'Kalshi';
+    const otherKey = platKey === 'polymarket' ? 'kalshi' : 'polymarket';
+    const otherName = platKey === 'polymarket' ? 'Kalshi' : 'Polymarket';
+
+    if (!plat) {
+      subEl.textContent = 'No direct ' + platName + ' equivalent found for this market today.';
+      subbarEl.innerHTML = '';
+      optionsPanel.style.display = 'none';
+      svg.style.display = 'none';
+      emptyEl.style.display = 'block';
+      emptyEl.innerHTML =
+        '<h3>Not currently listed on ' + platName + '</h3>' +
+        '<p>Today&#39;s Market Scanner found this story on ' + otherName + ' with no direct match on ' + platName + '.</p>' +
+        (DATA[otherKey] ? '<button class="pshq-switch-btn" id="pshq-jump-other">View All ' + DATA[otherKey].outcomes.length + ' Options on ' + otherName + '</button>' : '');
+      const jumpBtn = document.getElementById('pshq-jump-other');
+      if (jumpBtn) jumpBtn.addEventListener('click', () => { state.mode = otherKey; render(); });
+      sourceEl.textContent = 'Updated ' + DATA.updatedET;
+      return;
+    }
+
+    subEl.textContent = platName + ' live odds across all ' + plat.outcomes.length + ' options · ★ Top Mover: ' + plat.driverLabel;
+
+    const selectedSet = state.selectedIds[platKey];
+    const series = [];
+    plat.outcomes.forEach((o, idx) => {
+      if (!selectedSet.has(o.id)) return;
+      series.push({
+        name: o.label,
+        color: getOptionColor(platKey, idx, o.isDriver),
+        isDriver: o.isDriver,
+        dashed: false,
+        pts: getPts(o, state.tf)
+      });
+    });
+
+    // Keep driver drawn last (on top) or first? Draw driver last in SVG so it pops above secondary lines,
+    // while keeping legend sorted by highest current probability.
+    const legendItems = plat.outcomes
+      .map((o, idx) => ({ o, idx }))
+      .filter(({ o }) => selectedSet.has(o.id))
+      .slice(0, 5)
+      .map(({ o, idx }) =>
+        '<span class="pshq-legend-item"><span class="pshq-dot" style="background:' + getOptionColor(platKey, idx, o.isDriver) + '"></span>' +
+        (o.isDriver ? '★ ' : '') + o.label + ': ' + fmtPct(o.currentProb) + '</span>'
+      );
+    if (selectedSet.size > 5) {
+      legendItems.push('<span style="color:#64748B;font-weight:600">+' + (selectedSet.size - 5) + ' more</span>');
+    }
+
+    subbarEl.innerHTML =
+      '<div class="pshq-legend">' + legendItems.join('') + '</div>' +
+      '<div style="font-size:11.5px;color:#64748B">24h Activity: ' + plat.volumeLabel + '</div>';
+
+    sourceEl.textContent = 'Source: ' + platName + ' live multi-outcome market data · Updated ' + DATA.updatedET;
+    drawChart(series);
+    renderOptionsPanel(platKey);
+  }
+
+  // Bind controls
+  document.querySelectorAll('.pshq-mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.mode = btn.dataset.mode;
+      state.searchQuery = '';
+      searchInput.value = '';
+      render();
+    });
   });
 
-  render(DATA.defaultTimeframe || '7d');
+  document.querySelectorAll('.pshq-tf-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.tf = btn.dataset.tf;
+      render();
+    });
+  });
+
+  document.querySelectorAll('.pshq-mini-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const platKey = state.mode;
+      const plat = DATA[platKey];
+      if (!plat) return;
+      const set = state.selectedIds[platKey];
+      set.clear();
+      const preset = btn.dataset.preset;
+      state.preset[platKey] = preset;
+      const driver = plat.outcomes.find(o => o.isDriver) || plat.outcomes[0];
+
+      if (preset === 'driver') {
+        if (driver) set.add(driver.id);
+      } else if (preset === 'all') {
+        plat.outcomes.forEach(o => set.add(o.id));
+      } else {
+        if (driver) set.add(driver.id);
+        for (const o of plat.outcomes) {
+          if (set.size >= 5) break;
+          set.add(o.id);
+        }
+      }
+      render();
+    });
+  });
+
+  searchInput.addEventListener('input', e => {
+    state.searchQuery = e.target.value || '';
+    renderOptionsPanel(state.mode);
+  });
+
+  render();
 })();
 </script>
 </body>
@@ -1101,18 +1551,19 @@ function buildInteractiveEmbedHtml({ story, storyIndex, seriesList, defaultTimef
 
 function buildGalleryHtml(report) {
   const cards = report.charts.map(c => {
-    const iframeCode = `<iframe src="${c.urls.embedUrl}" style="width:100%;height:460px;border:0;border-radius:14px;" loading="lazy" title="${escapeHtml(c.eventTitle)} live chart"></iframe>`;
+    const iframeCode = `<iframe src="${c.urls.embedUrl}" style="width:100%;height:640px;border:0;border-radius:14px;" loading="lazy" title="${escapeHtml(c.eventTitle)} interactive chart"></iframe>`;
+    const platSummary = c.platforms.join(' + ');
     return `
       <section class="story-card">
         <div class="story-head">
           <div>
             <span class="story-num">Story #${c.storyIndex}</span>
             <span class="story-cat">${escapeHtml(c.category)}</span>
-            <span class="story-plat">${escapeHtml(c.platforms.join(' + '))}</span>
+            <span class="story-plat">${escapeHtml(platSummary)}</span>
+            <span class="story-driver">★ Top Mover: ${escapeHtml(c.driverLabel)}</span>
           </div>
           <div class="story-actions">
-            ${c.files.png ? `<a class="btn" href="./charts/${escapeHtml(path.basename(c.files.png))}" download>Download PNG</a>` : ''}
-            <a class="btn" href="./charts/${escapeHtml(path.basename(c.files.svg))}" download>Download SVG</a>
+            <a class="btn" href="./charts/${escapeHtml(path.basename(c.files.embedHtml))}" target="_blank" rel="noopener">Open Full Chart ↗</a>
             <button class="btn btn-primary copy-btn" data-code="${escapeHtml(iframeCode)}">Copy WordPress Embed</button>
           </div>
         </div>
@@ -1126,7 +1577,7 @@ function buildGalleryHtml(report) {
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Public Sentiment HQ — Daily Live Market Charts (${escapeHtml(report.dateET)})</title>
+<title>Public Sentiment HQ — Interactive Daily Market Charts (${escapeHtml(report.dateET)})</title>
 <style>
   * { box-sizing: border-box; }
   body {
@@ -1136,7 +1587,7 @@ function buildGalleryHtml(report) {
     color: #0F172A;
     padding: 28px 18px 60px;
   }
-  .container { max-width: 900px; margin: 0 auto; }
+  .container { max-width: 940px; margin: 0 auto; }
   header {
     display: flex;
     justify-content: space-between;
@@ -1156,8 +1607,8 @@ function buildGalleryHtml(report) {
     border: 1px solid #E2E8F0;
     border-radius: 16px;
     padding: 16px;
-    margin-bottom: 22px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    margin-bottom: 24px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
   }
   .story-head {
     display: flex;
@@ -1167,16 +1618,18 @@ function buildGalleryHtml(report) {
     gap: 10px;
     margin-bottom: 12px;
   }
-  .story-num { font-weight: 800; font-size: 13px; color: #0F172A; margin-right: 8px; }
-  .story-cat, .story-plat {
+  .story-num { font-weight: 800; font-size: 13px; color: #0F172A; margin-right: 6px; }
+  .story-cat, .story-plat, .story-driver {
     font-size: 11.5px;
     font-weight: 700;
     padding: 3px 9px;
     border-radius: 999px;
     background: #F1F5F9;
     color: #334155;
-    margin-right: 6px;
+    margin-right: 5px;
+    display: inline-block;
   }
+  .story-driver { background: #FEF3C7; color: #92400E; }
   .story-actions { display: flex; gap: 8px; flex-wrap: wrap; }
   .btn {
     border: 1px solid #CBD5E1;
@@ -1192,14 +1645,14 @@ function buildGalleryHtml(report) {
   .btn:hover { background: #F1F5F9; }
   .btn-primary { background: #2563EB; color: #FFFFFF; border-color: #2563EB; }
   .btn-primary:hover { background: #1D4ED8; }
-  .chart-frame { width: 100%; height: 470px; border: 0; border-radius: 12px; display: block; }
+  .chart-frame { width: 100%; height: 650px; border: 0; border-radius: 12px; display: block; }
 </style>
 </head>
 <body>
 <div class="container">
   <header>
     <div>
-      <h1>Daily Live Market Charts</h1>
+      <h1>Daily Interactive Market Charts</h1>
       <div class="sub">Generated by Graph Agent for ${escapeHtml(report.dateET)} · Updated ${escapeHtml(report.generatedAtET)}</div>
     </div>
     <a class="back-link" href="../../">← Back to Org Chart Dashboard</a>
@@ -1226,56 +1679,50 @@ function buildGalleryHtml(report) {
 }
 
 // ---------------------------------------------------------------------------
-// PNG Export via rsvg-convert (if installed)
-// ---------------------------------------------------------------------------
-
-async function renderSvgToPng(svgPath, pngPath) {
-  try {
-    await execFileAsync('rsvg-convert', ['-w', '1600', '-h', '920', '-o', pngPath, svgPath]);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-// ---------------------------------------------------------------------------
 // Markdown Report Builder (reports/graph-agent/latest.md)
 // ---------------------------------------------------------------------------
 
 function buildMarkdownReport(report) {
   const lines = [];
-  lines.push(`# Graph Agent — Daily Article Charts (${report.dateET})`);
+  lines.push(`# Graph Agent — Daily Interactive Article Charts (${report.dateET})`);
   lines.push('');
   lines.push(`- **Generated:** ${report.generatedAtET}`);
   lines.push(`- **Source Brief:** \`reports/market-scanner/latest.json\` (${report.charts.length} stories)`);
-  lines.push(`- **Live Interactive Gallery:** [View & Copy All 5 Charts](${PAGES_BASE_URL}/reports/graph-agent/)`);
+  lines.push(`- **Live Interactive Gallery:** [Preview & Copy All 5 Interactive Charts](${PAGES_BASE_URL}/reports/graph-agent/)`);
   lines.push('');
-  lines.push('Every chart below is built directly from live Polymarket and Kalshi price-history feeds and is ready to drop straight into WordPress articles (as a PNG image or an interactive hover chart).');
+  lines.push('Each chart below is an interactive WordPress-ready graph with **3 toggleable views**:');
+  lines.push('1. **Top Mover: Polymarket vs. Kalshi** (compares both platforms on the option driving the story)');
+  lines.push('2. **Polymarket (All Options)** (live odds for every active team, movie, candidate, or tier on Polymarket)');
+  lines.push('3. **Kalshi (All Options)** (live odds for every active team, movie, candidate, or tier on Kalshi)');
   lines.push('');
 
   for (const c of report.charts) {
-    const platLabel = c.platforms.join(' vs. ');
-    const oddsLine = c.seriesSummary
-      .map(s => `**${s.platform}:** ${formatPct(s.currentProb)}`)
-      .join(' | ');
-    const deltaStr = formatDelta(c.delta24hPts);
-
-    lines.push(`---`);
+    lines.push('---');
     lines.push('');
     lines.push(`## ${c.storyIndex}. ${c.eventTitle}`);
-    lines.push(`- **Category:** ${c.category} | **Platform(s):** ${platLabel}`);
-    lines.push(`- **Live Odds:** ${oddsLine}${deltaStr ? ` (${deltaStr} over 24h)` : ''}`);
-    lines.push(`- **Default Chart Window:** ${timeframeLabel(c.defaultTimeframe)} (${c.totalDataPoints} live data points fetched across 24H, 7D, and 30D)`);
-    lines.push(`- **Article Image (PNG):** \`${c.files.png || 'Not generated'}\``);
-    lines.push(`- **Vector Image (SVG):** \`${c.files.svg}\``);
-    lines.push(`- **Interactive Chart Link:** [Open Interactive Chart](${c.urls.embedUrl})`);
-    lines.push(`- **Suggested Alt Text:** "${c.altText}"`);
+    lines.push(`- **Category:** ${c.category} | **Top Mover (Main Driver):** ${c.driverLabel}`);
+    lines.push(`- **Platforms Included:** ${c.platforms.join(' & ')}`);
+    if (c.polymarketSummary) {
+      const topList = c.polymarketSummary.topOptions
+        .map(o => `${o.isDriver ? '★ ' : ''}${o.label} (${formatPct(o.currentProb)})`)
+        .join(', ');
+      lines.push(`- **Polymarket (${c.polymarketSummary.optionCount} live options):** ${topList} — [View on Polymarket](${c.polymarketSummary.url})`);
+    } else {
+      lines.push(`- **Polymarket:** No direct matching market listed today`);
+    }
+    if (c.kalshiSummary) {
+      const topList = c.kalshiSummary.topOptions
+        .map(o => `${o.isDriver ? '★ ' : ''}${o.label} (${formatPct(o.currentProb)})`)
+        .join(', ');
+      lines.push(`- **Kalshi (${c.kalshiSummary.optionCount} live options):** ${topList} — [View on Kalshi](${c.kalshiSummary.url})`);
+    } else {
+      lines.push(`- **Kalshi:** No direct matching market listed today`);
+    }
+    lines.push(`- **Interactive Chart Link:** [Open Live Interactive Chart](${c.urls.embedUrl})`);
     lines.push(`- **WordPress Custom HTML Embed:**`);
     lines.push('```html');
-    lines.push(`<iframe src="${c.urls.embedUrl}" style="width:100%;height:460px;border:0;border-radius:14px;" loading="lazy" title="${c.eventTitle.replace(/"/g, '&quot;')} live chart"></iframe>`);
+    lines.push(`<iframe src="${c.urls.embedUrl}" style="width:100%;height:640px;border:0;border-radius:14px;" loading="lazy" title="${c.eventTitle.replace(/"/g, '&quot;')} interactive chart"></iframe>`);
     lines.push('```');
-    lines.push('');
-    lines.push(`![${c.altText}](./charts/${path.basename(c.files.svg)})`);
     lines.push('');
   }
 
@@ -1309,6 +1756,13 @@ export async function runGraphAgent({ writeFiles = true } = {}) {
 
   if (writeFiles) {
     await fs.mkdir(CHARTS_DIR, { recursive: true });
+    // Clean up any legacy static SVG/PNG files so only interactive charts remain
+    const existing = await fs.readdir(CHARTS_DIR).catch(() => []);
+    for (const f of existing) {
+      if (f.endsWith('.svg') || f.endsWith('.png')) {
+        await fs.unlink(path.join(CHARTS_DIR, f)).catch(() => {});
+      }
+    }
   }
 
   const charts = [];
@@ -1317,107 +1771,90 @@ export async function runGraphAgent({ writeFiles = true } = {}) {
   for (let i = 0; i < topStories.length; i += 1) {
     const story = topStories[i];
     const storyNum = i + 1;
-    const seriesList = [];
 
-    // 1. Primary market series
-    try {
-      const primarySeries = await fetchSeriesForMarket(story);
-      seriesList.push(primarySeries);
-    } catch (err) {
-      warnings.push(`Story #${storyNum} (${story.platform}): failed to pull live chart (${err.message})`);
-      seriesList.push({
-        platform: story.platform,
-        marketId: story.marketId,
-        currentProb: story.yesProb,
-        timeframes: { '24h': [], '7d': [], '30d': [] }
-      });
-    }
+    const polyTarget = story.platform === 'Polymarket'
+      ? story
+      : (story.crossPlatformMatch?.found && story.crossPlatformMatch.platform === 'Polymarket' ? story.crossPlatformMatch : null);
+    const kalshiTarget = story.platform === 'Kalshi'
+      ? story
+      : (story.crossPlatformMatch?.found && story.crossPlatformMatch.platform === 'Kalshi' ? story.crossPlatformMatch : null);
 
-    // 2. Cross-platform match series (when Market Scanner found the same market on the opposite platform)
-    if (story.crossPlatformMatch?.found) {
+    let polyData = null;
+    let kalshiData = null;
+
+    if (polyTarget) {
       try {
-        const matchSeries = await fetchSeriesForMarket(story.crossPlatformMatch);
-        seriesList.push(matchSeries);
+        polyData = await fetchPolymarketEventData(polyTarget);
       } catch (err) {
-        warnings.push(`Story #${storyNum} cross-platform match (${story.crossPlatformMatch.platform}): ${err.message}`);
+        warnings.push(`Story #${storyNum} Polymarket (${polyTarget.eventId}): ${err.message}`);
       }
     }
 
-    const defaultTimeframe = chooseDefaultTimeframe(seriesList);
-    const svgContent = buildEditorialSvg({
-      story,
-      storyIndex: i,
-      seriesList,
-      timeframeKey: defaultTimeframe,
-      generatedAtET
-    });
+    if (kalshiTarget) {
+      try {
+        kalshiData = await fetchKalshiEventData(kalshiTarget);
+      } catch (err) {
+        warnings.push(`Story #${storyNum} Kalshi (${kalshiTarget.eventId}): ${err.message}`);
+      }
+    }
+
+    const primaryData = story.platform === 'Polymarket' ? (polyData || kalshiData) : (kalshiData || polyData);
+    const primaryDriver = primaryData?.outcomes?.find(o => o.isDriver) || primaryData?.outcomes?.[0] || null;
+    const defaultTimeframe = chooseDefaultTimeframe(primaryDriver);
+
     const embedHtml = buildInteractiveEmbedHtml({
       story,
       storyIndex: i,
-      seriesList,
+      polyData,
+      kalshiData,
       defaultTimeframe,
       generatedAtET
     });
 
-    const svgRel = `reports/graph-agent/charts/story-${storyNum}.svg`;
-    const pngRel = `reports/graph-agent/charts/story-${storyNum}.png`;
     const embedRel = `reports/graph-agent/charts/story-${storyNum}-embed.html`;
-
-    const svgAbs = path.join(REPO_ROOT, svgRel);
-    const pngAbs = path.join(REPO_ROOT, pngRel);
-    const embedAbs = path.join(REPO_ROOT, embedRel);
-
-    let pngCreated = false;
     if (writeFiles) {
-      await fs.writeFile(svgAbs, svgContent, 'utf8');
-      await fs.writeFile(embedAbs, embedHtml, 'utf8');
-      pngCreated = await renderSvgToPng(svgAbs, pngAbs);
+      await fs.writeFile(path.join(REPO_ROOT, embedRel), embedHtml, 'utf8');
     }
 
-    const totalDataPoints = seriesList.reduce(
-      (sum, s) => sum + (s.timeframes['24h']?.length || 0) + (s.timeframes['7d']?.length || 0) + (s.timeframes['30d']?.length || 0),
-      0
-    );
+    const platforms = [polyData ? 'Polymarket' : null, kalshiData ? 'Kalshi' : null].filter(Boolean);
+    const driverLabel = story.outcomeLabel && story.outcomeLabel.toLowerCase() !== 'yes'
+      ? story.outcomeLabel
+      : (primaryDriver?.label || 'Yes');
 
-    const platforms = seriesList.map(s => s.platform);
-    const freshDelta24h = computeSeriesDelta(seriesList[0]?.timeframes?.['24h']);
-    const liveDelta24h = Number.isFinite(freshDelta24h) ? Number(freshDelta24h.toFixed(1)) : story.delta24hPts;
-    const altText = `${story.eventTitle} — live ${platforms.join(' and ')} odds chart showing ${formatPct(seriesList[0].currentProb)} Yes odds as of ${generatedAtET}`;
+    const summarizePlatform = data => data ? ({
+      eventId: data.eventId,
+      url: data.url,
+      optionCount: data.outcomes.length,
+      driverOption: data.outcomes.find(o => o.isDriver)?.label || driverLabel,
+      driverProb: data.outcomes.find(o => o.isDriver)?.currentProb ?? null,
+      topOptions: data.outcomes.slice(0, 6).map(o => ({
+        label: o.label,
+        isDriver: o.isDriver,
+        currentProb: o.currentProb,
+        delta24hPts: o.delta24hPts
+      }))
+    }) : null;
 
     charts.push({
       storyIndex: storyNum,
       eventTitle: story.eventTitle,
       question: story.question,
-      outcomeLabel: story.outcomeLabel,
+      driverLabel,
       category: story.category?.label || 'Markets',
       platforms,
       isDualPlatform: platforms.length > 1,
       defaultTimeframe,
-      delta24hPts: liveDelta24h,
-      volume24h: story.volume24h,
-      volume24hUnit: story.volume24hUnit,
-      totalDataPoints,
-      altText,
-      marketUrls: [
-        { platform: story.platform, url: story.url },
-        ...(story.crossPlatformMatch?.found ? [{ platform: story.crossPlatformMatch.platform, url: story.crossPlatformMatch.url }] : [])
+      views: [
+        'Top Mover: Polymarket vs. Kalshi',
+        'Polymarket (All Options)',
+        'Kalshi (All Options)'
       ],
-      seriesSummary: seriesList.map(s => ({
-        platform: s.platform,
-        marketId: s.marketId,
-        currentProb: s.currentProb,
-        points24h: s.timeframes['24h']?.length || 0,
-        points7d: s.timeframes['7d']?.length || 0,
-        points30d: s.timeframes['30d']?.length || 0
-      })),
+      polymarketSummary: summarizePlatform(polyData),
+      kalshiSummary: summarizePlatform(kalshiData),
       files: {
-        svg: svgRel,
-        png: pngCreated ? pngRel : null,
         embedHtml: embedRel
       },
       urls: {
-        svgUrl: `${PAGES_BASE_URL}/${svgRel}`,
-        pngUrl: pngCreated ? `${PAGES_BASE_URL}/${pngRel}` : null,
         embedUrl: `${PAGES_BASE_URL}/${embedRel}`
       }
     });
@@ -1451,10 +1888,11 @@ const isCli = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath
 if (isCli) {
   runGraphAgent({ writeFiles: true })
     .then(({ report }) => {
-      console.log(`Graph Agent completed for ${report.dateET}: ${report.charts.length} live charts generated.`);
+      console.log(`Graph Agent completed for ${report.dateET}: ${report.charts.length} interactive multi-outcome charts generated.`);
       for (const c of report.charts) {
-        const pngNote = c.files.png ? 'SVG + PNG + Interactive Embed' : 'SVG + Interactive Embed';
-        console.log(`  #${c.storyIndex} [${c.platforms.join(' + ')}] ${c.eventTitle} -> ${pngNote} (${c.totalDataPoints} pts)`);
+        const polyCnt = c.polymarketSummary ? `Polymarket: ${c.polymarketSummary.optionCount} options` : 'Polymarket: —';
+        const kalshiCnt = c.kalshiSummary ? `Kalshi: ${c.kalshiSummary.optionCount} options` : 'Kalshi: —';
+        console.log(`  #${c.storyIndex} ${c.eventTitle} [Driver: ${c.driverLabel}] -> ${polyCnt} | ${kalshiCnt}`);
       }
       if (report.warnings.length) {
         console.warn('Warnings:', report.warnings);
