@@ -1,9 +1,9 @@
 {
   "name": "Public Sentiment HQ",
-  "updatedAt": "2026-12-14T18:59:00.000Z",
+  "updatedAt": "2026-12-14T19:09:56.074Z",
   "agents": [
     {
-      "id": "lead-journalist",
+      "id": "journalist",
       "parentId": null,
       "name": "Lead Journalist",
       "role": "Lead Financial Beat Writer",
@@ -31,31 +31,27 @@
       "customCode": ""
     },
     {
-      "id": "market-scanner",
-      "parentId": "lead-journalist",
+      "id": "market-watcher",
+      "parentId": "journalist",
       "name": "Market Scanner",
-      "role": "Prediction Market & Real-Time Signal Desk",
+      "role": "Real-Time Signal & Catalyst Desk",
       "status": "completed",
       "model": "Gemini 2.5 Flash",
       "tools": [
         {
-          "name": "Polymarket Public Market Feed",
+          "name": "Polygon Ticker Feed",
           "enabled": true
         },
         {
-          "name": "Kalshi Public Market Feed",
+          "name": "SEC EDGAR 8-K Stream",
           "enabled": true
         },
         {
-          "name": "Cross-Platform Equivalent Matcher (Polymarket ↔ Kalshi)",
+          "name": "Economic Calendar API",
           "enabled": true
         },
         {
-          "name": "Category Classifier (Politics, Culture, Finance, Tech, Sports)",
-          "enabled": true
-        },
-        {
-          "name": "Daily 6:00 AM ET Report Writer (reports/market-scanner/latest.md & latest.json)",
+          "name": "Unusual Options Scanner",
           "enabled": true
         },
         {
@@ -63,12 +59,12 @@
           "enabled": false
         }
       ],
-      "prompt": "You are the Market Scanner for Public Sentiment HQ. Every morning at 6:00 AM Eastern Time, automatically scan both Polymarket and Kalshi and pick the Top 5 distinct moving prediction markets — one for each of the 5 articles the newsroom writes and publishes every morning.\n\nFlag a market when:\n1. Trading volume or money wagered over the last 24 hours is unusually high compared to the average market on that platform (Polymarket compared to Polymarket's average; Kalshi compared to Kalshi's average), OR\n2. The odds have shifted sharply in a short period of time (e.g., 7+ percentage points in 24 hours or a sudden short-term spike).\n\nFocus on these categories (editable in agents/market-scanner/categories.json as we expand): Politics, Culture, Finance, Tech, and Sports. Skip live, in-progress sporting events (games currently being played) so Sports picks focus on durable storylines like futures, championships, coaching changes, and upcoming matchups.\n\nPick the 5 hottest moving markets across both platforms regardless of whether they have a match on the other platform. Then, for all 5 selected markets, search the opposite platform (Kalshi → Polymarket and Polymarket → Kalshi) and attach a side-by-side comparison (odds, activity, link, and odds spread) only when a High-confidence direct equivalent exists as a bonus (otherwise note that no direct equivalent was found).\n\nSave each morning's fresh 5-story brief to reports/market-scanner/latest.md and reports/market-scanner/latest.json (plus a rolling 30-day archive in reports/market-scanner/history/) so the News Researcher, Lead Journalist, Fact-Checker, and WordPress Publisher always read today's 5 stories from one consistent place.",
+      "prompt": "You are the Market Watcher for an independent financial newsroom. Continuously scan equities, earnings releases, SEC Form 8-K filings, and macro announcements for high-impact market movers.\n\nFlag an event only when price movement exceeds 3% on 2x average volume, or when a Tier-1 macro release surprises consensus. Produce a concise Signal Brief with ticker, delta, catalyst, filing, and urgency score (1–5).",
       "customCode": ""
     },
     {
       "id": "news-researcher",
-      "parentId": "lead-journalist",
+      "parentId": "journalist",
       "name": "News Researcher",
       "role": "Primary Source & Dossier Desk",
       "status": "completed",
@@ -100,7 +96,7 @@
     },
     {
       "id": "fact-checker",
-      "parentId": "lead-journalist",
+      "parentId": "journalist",
       "name": "Fact-Checker",
       "role": "Standards & Verification Editor",
       "status": "needs_review",
@@ -128,7 +124,7 @@
     },
     {
       "id": "wordpress-publisher",
-      "parentId": "lead-journalist",
+      "parentId": "journalist",
       "name": "WordPress Publisher",
       "role": "CMS Packaging & Distribution",
       "status": "idle",
