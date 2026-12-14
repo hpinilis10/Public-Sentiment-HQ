@@ -991,12 +991,84 @@ function getEasternDateStrings(now = new Date()) {
   };
 }
 
+/**
+ * Fetch EVERY active option/outcome for a selected event (so multi-option markets like
+ * Super Bowl teams, movie races, award nominees, or Fed rate tiers include the full field
+ * alongside the option driving the move).
+ */
+async function fetchAllOptionsForEvent(target, { polyMarkets, kalshiMarkets, kalshiWorkingBase, categories }) {
+  let rawOptions = [];
+
+  if (target.platform === 'Polymarket') {
+    // Try direct event lookup first so even low-odds contenders (<0.5%) are included
+    try {
+      const slugMatch = String(target.url || '').match(/\/event\/([^/?#]+)/);
+      const url = slugMatch
+        ? `${POLYMARKET_BASE}/events/slug/${encodeURIComponent(slugMatch[1])}`
+        : `${POLYMARKET_BASE}/events/${encodeURIComponent(target.eventId)}`;
+      const evData = await fetchJson(url, 12000, 2);
+      const evArr = Array.isArray(evData) ? evData : (evData ? [evData] : []);
+      rawOptions = normalizePolymarketEvents(evArr, categories, { allowSettledNearEdge: true });
+    } catch {
+      rawOptions = polyMarkets.filter(m => m.eventId === target.eventId);
+    }
+    if (rawOptions.length === 0) {
+      rawOptions = polyMarkets.filter(m => m.eventId === target.eventId);
+    }
+  } else {
+    // Kalshi direct event lookup with nested markets
+    try {
+      await sleep(200);
+      const evData = await fetchJson(
+        `${kalshiWorkingBase}/events/${encodeURIComponent(target.eventId)}?with_nested_markets=true`,
+        12000,
+        2
+      );
+      if (evData && evData.event) {
+        const eventObj = {
+          ...evData.event,
+          markets: Array.isArray(evData.event.markets) && evData.event.markets.length > 0
+            ? evData.event.markets
+            : (Array.isArray(evData.markets) ? evData.markets : [])
+        };
+        rawOptions = normalizeKalshiEvents([eventObj], categories, { allowSettledNearEdge: true });
+      }
+    } catch {
+      rawOptions = kalshiMarkets.filter(m => m.eventId === target.eventId);
+    }
+    if (rawOptions.length === 0) {
+      rawOptions = kalshiMarkets.filter(m => m.eventId === target.eventId);
+    }
+  }
+
+  // Deduplicate by marketId, drop completely dead 0% placeholder rows with zero volume, and sort by odds descending
+  const byId = new Map();
+  for (const opt of rawOptions) {
+    if (!opt.marketId || byId.has(opt.marketId)) continue;
+    const isDriver = opt.marketId === target.marketId;
+    if (!isDriver && opt.yesProb <= 0.0005 && opt.volume24h <= 0 && opt.totalVolume <= 0) continue;
+    byId.set(opt.marketId, {
+      outcomeLabel: opt.outcomeLabel && opt.outcomeLabel !== 'Yes' ? opt.outcomeLabel : opt.question,
+      question: opt.question,
+      marketId: opt.marketId,
+      yesProb: opt.yesProb,
+      delta24hPts: opt.delta24hPts,
+      volume24h: opt.volume24h,
+      volume24hUnit: opt.volume24hUnit,
+      totalVolume: opt.totalVolume,
+      isTopMover: isDriver
+    });
+  }
+
+  return [...byId.values()].sort((a, b) => b.yesProb - a.yesProb);
+}
+
 function buildMarkdownReport(report) {
   const lines = [];
   lines.push(`# Market Scanner — Morning 5-Article Brief (${report.dateET})`);
   lines.push('');
   lines.push(`- **Generated:** ${report.generatedAtET}`);
-  lines.push(`- **Daily Target:** Top ${report.topStories.length} moving markets (1 brief per morning article) + cross-platform equivalent check`);
+  lines.push(`- **Daily Target:** Top ${report.topStories.length} moving markets (1 brief per morning article) + full option breakdown + cross-platform High-match check`);
   lines.push(`- **Focus Categories:** ${report.categories.join(', ')}`);
   lines.push(`- **Polymarket Baseline (24h):** Avg ${formatMoney(report.baselines.polymarket.avgVolume24h)} | Median ${formatMoney(report.baselines.polymarket.medianVolume24h)} (${report.baselines.polymarket.totalMarketsScanned.toLocaleString('en-US')} active markets scanned)`);
   lines.push(`- **Kalshi Baseline (24h):** Avg ${formatContracts(report.baselines.kalshi.avgVolume24h)} | Median ${formatContracts(report.baselines.kalshi.medianVolume24h)} (${report.baselines.kalshi.totalMarketsScanned.toLocaleString('en-US')} active markets scanned)`);
@@ -1008,14 +1080,15 @@ function buildMarkdownReport(report) {
   // Quick Newsroom Summary Table
   lines.push('## At-a-Glance: Today\'s 5 Stories');
   lines.push('');
-  lines.push('| # | Category | Story | Primary Platform Odds | Other Platform Equivalent | Odds Spread |');
-  lines.push('| ---: | --- | --- | --- | --- | ---: |');
+  lines.push('| # | Category | Story (Top-Moving Option) | Primary Platform Odds | Options Tracked | Other Platform Equivalent | Odds Spread |');
+  lines.push('| ---: | --- | --- | --- | ---: | --- | ---: |');
   report.topStories.forEach((m, idx) => {
     const label = m.outcomeLabel && m.outcomeLabel !== 'Yes'
       ? `${m.eventTitle} (${m.outcomeLabel})`
       : m.eventTitle;
-    const safeTitle = label.replace(/\|/g, '/').slice(0, 70);
+    const safeTitle = label.replace(/\|/g, '/').slice(0, 68);
     const primaryCell = `${m.platform}: **${formatPct(m.yesProb)}** (${formatDeltaPts(m.delta24hPts)})`;
+    const optCount = Array.isArray(m.allOptions) && m.allOptions.length > 0 ? m.allOptions.length : 1;
     const match = m.crossPlatformMatch;
     const otherCell = match && match.found
       ? `[${match.platform}: **${formatPct(match.yesProb)}**](${match.url})`
@@ -1023,7 +1096,7 @@ function buildMarkdownReport(report) {
     const spreadCell = match && match.found
       ? `${match.absSpreadPts.toFixed(1)} pts`
       : '—';
-    lines.push(`| ${idx + 1} | ${m.category.label} | [${safeTitle}](${m.url}) | ${primaryCell} | ${otherCell} | ${spreadCell} |`);
+    lines.push(`| ${idx + 1} | ${m.category.label} | [${safeTitle}](${m.url}) | ${primaryCell} | ${optCount} | ${otherCell} | ${spreadCell} |`);
   });
   lines.push('');
 
@@ -1031,11 +1104,11 @@ function buildMarkdownReport(report) {
   lines.push('## Detailed Story Briefs (Articles 1–5)');
   lines.push('');
   report.topStories.forEach((m, idx) => {
-    const outcomeNote = m.outcomeLabel && m.outcomeLabel !== 'Yes' ? ` — _${m.outcomeLabel}_` : '';
+    const outcomeNote = m.outcomeLabel && m.outcomeLabel !== 'Yes' ? ` — _Top Mover: ${m.outcomeLabel}_` : '';
     lines.push(`### ${idx + 1}. [${m.category.label}] ${m.eventTitle}${outcomeNote}`);
     lines.push(`- **Primary Source:** ${m.platform} | **Signal:** ${m.signalType}`);
-    lines.push(`- **Current Odds:** ${formatPct(m.yesProb)} (**24h Move:** ${formatDeltaPts(m.delta24hPts)})`);
-    lines.push(`- **24h Activity:** ${formatVolumeLabel(m)} (**${m.vsAvgMultiple.toFixed(1)}x** platform average)`);
+    lines.push(`- **Top-Moving Option:** ${m.outcomeLabel} — **${formatPct(m.yesProb)}** (**24h Move:** ${formatDeltaPts(m.delta24hPts)})`);
+    lines.push(`- **24h Activity (Top Mover):** ${formatVolumeLabel(m)} (**${m.vsAvgMultiple.toFixed(1)}x** platform average)`);
     lines.push(`- **Why It Flagged:** ${m.reasons.join(' • ')}`);
     lines.push(`- **Primary Link:** ${m.url}`);
 
@@ -1049,11 +1122,38 @@ function buildMarkdownReport(report) {
     } else {
       lines.push(`- **Equivalent on ${match?.searchedPlatform || 'Other Platform'}:** _${match?.note || 'No direct equivalent market found today.'}_`);
     }
+
+    // Full Option Breakdown for Primary Platform
+    if (Array.isArray(m.allOptions) && m.allOptions.length > 1) {
+      lines.push('');
+      lines.push(`#### All Options on ${m.platform} (${m.allOptions.length} active options)`);
+      lines.push('| Option | Current Odds | 24h Move | 24h Activity |');
+      lines.push('| --- | ---: | ---: | ---: |');
+      for (const opt of m.allOptions) {
+        const safeOpt = String(opt.outcomeLabel || '').replace(/\|/g, '/');
+        const nameCell = opt.isTopMover ? `**${safeOpt} ⭐ Top Mover**` : safeOpt;
+        lines.push(`| ${nameCell} | ${formatPct(opt.yesProb)} | ${formatDeltaPts(opt.delta24hPts)} | ${formatVolumeLabel(opt)} |`);
+      }
+    }
+
+    // Full Option Breakdown for Equivalent Platform (when High match has multiple options)
+    if (match && match.found && Array.isArray(match.allOptions) && match.allOptions.length > 1) {
+      lines.push('');
+      lines.push(`#### All Options on ${match.platform} Equivalent (${match.allOptions.length} active options)`);
+      lines.push('| Option | Current Odds | 24h Move | 24h Activity |');
+      lines.push('| --- | ---: | ---: | ---: |');
+      for (const opt of match.allOptions) {
+        const safeOpt = String(opt.outcomeLabel || '').replace(/\|/g, '/');
+        const nameCell = opt.isTopMover ? `**${safeOpt} ⭐ Matched Option**` : safeOpt;
+        lines.push(`| ${nameCell} | ${formatPct(opt.yesProb)} | ${formatDeltaPts(opt.delta24hPts)} | ${formatVolumeLabel(opt)} |`);
+      }
+    }
+
     lines.push('');
   });
 
   lines.push('---');
-  lines.push('_Automated by **Market Scanner** (`agents/market-scanner/`) for Public Sentiment HQ. News Researcher, Lead Journalist, Fact-Checker & WordPress Publisher read structured JSON at `reports/market-scanner/latest.json`._');
+  lines.push('_Automated by **Market Scanner** (`agents/market-scanner/`) for Public Sentiment HQ. News Researcher, Graph Agent, Lead Journalist, Fact-Checker & WordPress Publisher read structured JSON (including full option arrays `allOptions`) at `reports/market-scanner/latest.json`._');
   lines.push('');
   return lines.join('\n');
 }
@@ -1119,9 +1219,18 @@ export async function runMarketScan({ writeFiles = true } = {}) {
     kalshiSeriesCatalog = await fetchKalshiSeriesCatalog(kalshiWorkingBase);
   }
 
-  // Enrich all 5 stories with their equivalent market on the opposite platform
+  // Enrich all 5 stories with:
+  //   1. All active options/outcomes in the primary event (for charts & full context)
+  //   2. High-confidence equivalent market on the opposite platform + all its options
   const topStories = [];
   for (const story of selectedStories) {
+    const allOptions = await fetchAllOptionsForEvent(story, {
+      polyMarkets,
+      kalshiMarkets,
+      kalshiWorkingBase,
+      categories: config.categories
+    });
+
     const crossPlatformMatch = limits.crossPlatformMatch !== false
       ? await findCrossPlatformMatch(story, {
           polyMarkets,
@@ -1132,8 +1241,18 @@ export async function runMarketScan({ writeFiles = true } = {}) {
         })
       : { found: false, searchedPlatform: story.platform === 'Polymarket' ? 'Kalshi' : 'Polymarket', note: 'Cross-platform matching disabled.' };
 
+    if (crossPlatformMatch.found) {
+      crossPlatformMatch.allOptions = await fetchAllOptionsForEvent(crossPlatformMatch, {
+        polyMarkets,
+        kalshiMarkets,
+        kalshiWorkingBase,
+        categories: config.categories
+      });
+    }
+
     topStories.push({
       ...story,
+      allOptions,
       crossPlatformMatch
     });
   }
