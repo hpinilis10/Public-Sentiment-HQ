@@ -628,12 +628,14 @@
       <!-- Drawer Header -->
       <div class="px-5 py-4 border-b border-[var(--border)] bg-[var(--card)] space-y-3 shrink-0">
         <div class="flex items-start justify-between gap-3">
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-2 flex-wrap">
-              <h2 id="drawer-agent-name" class="text-base font-semibold text-[var(--foreground)] truncate">Journalist</h2>
-              <span id="drawer-status-pill" class="text-xs px-2 py-0.5 rounded-full font-medium pill-success">Completed</span>
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex items-center gap-2">
+              <label for="drawer-agent-name" class="sr-only">Agent Name</label>
+              <input id="drawer-agent-name" type="text" value="Journalist" title="Click to rename this agent" placeholder="Agent name..." class="min-w-0 flex-1 text-base font-semibold text-[var(--foreground)] bg-transparent border border-transparent hover:border-[var(--border)] focus:border-[var(--primary)] focus:bg-[var(--content)] rounded-md px-1.5 py-0.5 -ml-1.5 focus:outline-none transition-colors" />
+              <span id="drawer-status-pill" class="text-xs px-2 py-0.5 rounded-full font-medium pill-success shrink-0">Completed</span>
             </div>
-            <p id="drawer-agent-role" class="text-xs text-[var(--muted-foreground)] mt-0.5">Financial Beat Writer</p>
+            <label for="drawer-agent-role" class="sr-only">Agent Role</label>
+            <input id="drawer-agent-role" type="text" value="Financial Beat Writer" title="Click to edit role or title" placeholder="Role / title..." class="w-full text-xs text-[var(--muted-foreground)] bg-transparent border border-transparent hover:border-[var(--border)] focus:border-[var(--primary)] focus:bg-[var(--content)] focus:text-[var(--foreground)] rounded-md px-1.5 py-0.5 -ml-1.5 focus:outline-none transition-colors" />
           </div>
 
           <div class="flex items-center gap-1 shrink-0">
@@ -1861,8 +1863,8 @@
         if (!agent) return;
         const meta = statusMeta(agent.status);
 
-        document.getElementById('drawer-agent-name').textContent = agent.name;
-        document.getElementById('drawer-agent-role').textContent = agent.role;
+        document.getElementById('drawer-agent-name').value = agent.name;
+        document.getElementById('drawer-agent-role').value = agent.role;
         document.getElementById('drawer-folder-path').textContent = `agents/${agent.id}/`;
         const statusPill = document.getElementById('drawer-status-pill');
         statusPill.className = `text-xs px-2 py-0.5 rounded-full font-medium ${meta.cls}`;
@@ -2707,6 +2709,41 @@ return [
             else if (state.selectedAgentId) closeDrawer();
           }
         });
+
+        const drawerNameInput = document.getElementById('drawer-agent-name');
+        const drawerRoleInput = document.getElementById('drawer-agent-role');
+        const commitRename = () => {
+          const a = getAgent(state.selectedAgentId);
+          if (!a) return;
+          const nextName = drawerNameInput.value.trim();
+          const nextRole = drawerRoleInput.value.trim();
+          if (!nextName) {
+            drawerNameInput.value = a.name;
+            showToast('Agent name cannot be empty');
+            return;
+          }
+          let changed = false;
+          if (nextName !== a.name) {
+            const prevName = a.name;
+            a.name = nextName;
+            addEvent(a.name, `Renamed from "${prevName}" to "${nextName}"`);
+            changed = true;
+          }
+          if (nextRole !== a.role) {
+            a.role = nextRole || 'Newsroom Agent';
+            changed = true;
+          }
+          if (changed) {
+            saveState(true);
+            renderOrgTree();
+            document.getElementById('ai-helper-agent-title').textContent = a.name;
+            showToast(`Renamed to "${a.name}" — click Save to GitHub to sync`);
+          }
+        };
+        drawerNameInput.addEventListener('change', commitRename);
+        drawerRoleInput.addEventListener('change', commitRename);
+        drawerNameInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); drawerNameInput.blur(); } });
+        drawerRoleInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); drawerRoleInput.blur(); } });
 
         document.getElementById('drawer-parent-select').addEventListener('change', (e) => {
           if (state.selectedAgentId) reparentAgent(state.selectedAgentId, e.target.value || null);
