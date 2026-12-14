@@ -592,14 +592,37 @@ function chooseDefaultTimeframe(driverOutcome) {
 // Interactive 3-View Multi-Outcome WordPress Embed Builder
 // ---------------------------------------------------------------------------
 
+function formatClearTitle(story) {
+  let t = String(story.eventTitle || story.question || 'Market Chart').trim();
+  const ticker = String(story.marketId || story.eventId || '').toUpperCase();
+
+  if (/^Pro Football Champion$/i.test(t)) {
+    return '2027 Pro Football Champion (Super Bowl)';
+  }
+  if (/^Fed Decision in January\??$/i.test(t)) {
+    return 'Federal Reserve Interest Rate Decision (January 2027)';
+  }
+  if (/^Highest grossing movie in 2026\??$/i.test(t)) {
+    return 'Highest-Grossing Movie of 2026';
+  }
+  if (/vs\.?/i.test(t) && ticker.includes('NFL') && !/^NFL:/i.test(t)) {
+    t = 'NFL: ' + t;
+  }
+  if (/^Future:\s*Highest daily view count/i.test(t)) {
+    t = t.replace(/^Future:\s*Highest daily view count/i, 'Artist Future — Highest Daily View Count');
+  }
+  return t;
+}
+
 function buildInteractiveEmbedHtml({ story, storyIndex, polyData, kalshiData, defaultTimeframe, generatedAtET }) {
   const polyDriver = polyData?.outcomes?.find(o => o.isDriver) || polyData?.outcomes?.[0] || null;
   const kalshiDriver = kalshiData?.outcomes?.find(o => o.isDriver) || kalshiData?.outcomes?.[0] || null;
   const primaryPlatform = story.platform;
+  const clearTitle = formatClearTitle(story);
 
   const payload = {
     storyIndex: storyIndex + 1,
-    title: story.eventTitle || story.question,
+    title: clearTitle,
     driverLabel: story.outcomeLabel && story.outcomeLabel.toLowerCase() !== 'yes'
       ? story.outcomeLabel
       : (story.question || 'Yes'),
