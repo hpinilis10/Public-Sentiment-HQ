@@ -3,8 +3,8 @@
 - **Agent ID:** `news-researcher`
 - **Role:** Primary Source & Dossier Desk
 - **Status:** `completed`
-- **Reports To:** Lead Journalist (`lead-journalist`)
-- **Direct Reports:** None
+- **Reports To:** Lead Journalist (`journalist`)
+- **Direct Reports:** Graph Agent (`graph-agent`)
 - **AI Model:** `Gemini 2.5 Pro`
 
 ## Attached Tools
