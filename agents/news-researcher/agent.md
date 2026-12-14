@@ -3,7 +3,7 @@
 - **Agent ID:** `news-researcher`
 - **Role:** Primary Source & Dossier Desk
 - **Status:** `completed`
-- **Reports To:** Market Watcher (`market-watcher`)
+- **Reports To:** Lead Journalist (`journalist`)
 - **Direct Reports:** None
 - **AI Model:** `Gemini 2.5 Pro`
 

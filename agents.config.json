@@ -1,19 +1,31 @@
 {
   "name": "Public Sentiment HQ",
-  "updatedAt": "2026-12-14T16:56:00.000Z",
+  "updatedAt": "2026-12-14T17:31:11.109Z",
   "agents": [
     {
       "id": "journalist",
       "parentId": null,
-      "name": "Journalist",
+      "name": "Lead Journalist",
       "role": "Lead Financial Beat Writer",
       "status": "completed",
       "model": "Gemini 2.5 Pro",
       "tools": [
-        { "name": "AP Stylebook Checker", "enabled": true },
-        { "name": "Headline CTR Analyzer", "enabled": true },
-        { "name": "Chart Spec Generator", "enabled": true },
-        { "name": "Newsroom Archive Search", "enabled": true }
+        {
+          "name": "AP Stylebook Checker",
+          "enabled": true
+        },
+        {
+          "name": "Headline CTR Analyzer",
+          "enabled": true
+        },
+        {
+          "name": "Chart Spec Generator",
+          "enabled": true
+        },
+        {
+          "name": "Newsroom Archive Search",
+          "enabled": true
+        }
       ],
       "prompt": "You are the lead financial Journalist writing for smart, time-constrained readers. Synthesize research dossiers into crisp, publication-ready articles in strict AP style.\n\nWrite a clear headline under 70 characters, a one-sentence dek, and a tight inverted-pyramid lede answering who, what, why, and market impact in the first 40 words. Keep paragraphs to 2–3 sentences and never invent numbers or quotes.",
       "customCode": ""
@@ -26,28 +38,58 @@
       "status": "completed",
       "model": "Gemini 2.5 Flash",
       "tools": [
-        { "name": "Polygon Ticker Feed", "enabled": true },
-        { "name": "SEC EDGAR 8-K Stream", "enabled": true },
-        { "name": "Economic Calendar API", "enabled": true },
-        { "name": "Unusual Options Scanner", "enabled": true },
-        { "name": "Social Sentiment Pulse", "enabled": false }
+        {
+          "name": "Polygon Ticker Feed",
+          "enabled": true
+        },
+        {
+          "name": "SEC EDGAR 8-K Stream",
+          "enabled": true
+        },
+        {
+          "name": "Economic Calendar API",
+          "enabled": true
+        },
+        {
+          "name": "Unusual Options Scanner",
+          "enabled": true
+        },
+        {
+          "name": "Social Sentiment Pulse",
+          "enabled": false
+        }
       ],
       "prompt": "You are the Market Watcher for an independent financial newsroom. Continuously scan equities, earnings releases, SEC Form 8-K filings, and macro announcements for high-impact market movers.\n\nFlag an event only when price movement exceeds 3% on 2x average volume, or when a Tier-1 macro release surprises consensus. Produce a concise Signal Brief with ticker, delta, catalyst, filing, and urgency score (1–5).",
       "customCode": ""
     },
     {
       "id": "news-researcher",
-      "parentId": "market-watcher",
+      "parentId": "journalist",
       "name": "News Researcher",
       "role": "Primary Source & Dossier Desk",
       "status": "completed",
       "model": "Gemini 2.5 Pro",
       "tools": [
-        { "name": "SEC Filing Parser", "enabled": true },
-        { "name": "Earnings Call Transcripts", "enabled": true },
-        { "name": "Reuters / AP Wire Search", "enabled": true },
-        { "name": "Analyst Consensus DB", "enabled": true },
-        { "name": "Historical Price Context", "enabled": false }
+        {
+          "name": "SEC Filing Parser",
+          "enabled": true
+        },
+        {
+          "name": "Earnings Call Transcripts",
+          "enabled": true
+        },
+        {
+          "name": "Reuters / AP Wire Search",
+          "enabled": true
+        },
+        {
+          "name": "Analyst Consensus DB",
+          "enabled": true
+        },
+        {
+          "name": "Historical Price Context",
+          "enabled": false
+        }
       ],
       "prompt": "You are the News Researcher. Build a verified Research Dossier in under 90 seconds from primary filings (10-Q, 8-K, press releases), verbatim executive quotes, and sector context.\n\nEvery single number or claim must include its direct source tag (e.g., [8-K p.3]). List open questions clearly.",
       "customCode": ""
@@ -60,10 +102,22 @@
       "status": "needs_review",
       "model": "Gemini 2.5 Pro",
       "tools": [
-        { "name": "Primary Source Cross-Ref", "enabled": true },
-        { "name": "Math & Delta Calculator", "enabled": true },
-        { "name": "Quote Exact-Match Diff", "enabled": true },
-        { "name": "Compliance & Legal Guard", "enabled": true }
+        {
+          "name": "Primary Source Cross-Ref",
+          "enabled": true
+        },
+        {
+          "name": "Math & Delta Calculator",
+          "enabled": true
+        },
+        {
+          "name": "Quote Exact-Match Diff",
+          "enabled": true
+        },
+        {
+          "name": "Compliance & Legal Guard",
+          "enabled": true
+        }
       ],
       "prompt": "You are the Fact-Checker and Standards Editor. Audit every number, percentage, date, ticker, and direct quote against primary filings.\n\nOutput a Verification Scorecard with Passed Checks, Minor Corrections, and Blocking Issues. Flag NEEDS REVIEW if any figure lacks primary attribution.",
       "customCode": ""
@@ -76,11 +130,26 @@
       "status": "idle",
       "model": "Gemini 2.5 Flash",
       "tools": [
-        { "name": "WordPress REST API", "enabled": true },
-        { "name": "Yoast SEO & JSON-LD", "enabled": true },
-        { "name": "Media Library & Alt-Text", "enabled": true },
-        { "name": "Slack Editorial Webhook", "enabled": true },
-        { "name": "X / Newsletter Auto-Post", "enabled": false }
+        {
+          "name": "WordPress REST API",
+          "enabled": true
+        },
+        {
+          "name": "Yoast SEO & JSON-LD",
+          "enabled": true
+        },
+        {
+          "name": "Media Library & Alt-Text",
+          "enabled": true
+        },
+        {
+          "name": "Slack Editorial Webhook",
+          "enabled": true
+        },
+        {
+          "name": "X / Newsletter Auto-Post",
+          "enabled": false
+        }
       ],
       "prompt": "You are the WordPress Publisher. Only publish articles carrying an APPROVED verdict from the Fact-Checker.\n\nFormat verified copy into Gutenberg blocks with URL slug, SEO meta title (max 60 chars), meta description (max 155 chars), NewsArticle JSON-LD schema, and ticker tags. Hold flagged articles as Pending Review.",
       "customCode": ""

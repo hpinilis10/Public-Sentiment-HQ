@@ -3,7 +3,7 @@
 - **Agent ID:** `fact-checker`
 - **Role:** Standards & Verification Editor
 - **Status:** `needs_review`
-- **Reports To:** Journalist (`journalist`)
+- **Reports To:** Lead Journalist (`journalist`)
 - **Direct Reports:** None
 - **AI Model:** `Gemini 2.5 Pro`
 

@@ -3,8 +3,8 @@
 - **Agent ID:** `market-watcher`
 - **Role:** Real-Time Signal & Catalyst Desk
 - **Status:** `completed`
-- **Reports To:** Journalist (`journalist`)
-- **Direct Reports:** News Researcher (`news-researcher`)
+- **Reports To:** Lead Journalist (`journalist`)
+- **Direct Reports:** None
 - **AI Model:** `Gemini 2.5 Flash`
 
 ## Attached Tools
