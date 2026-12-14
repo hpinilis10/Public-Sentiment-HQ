@@ -31,6 +31,12 @@ const KALSHI_BASES = [
   'https://api.elections.kalshi.com/trade-api/v2'
 ];
 
+const MONTHS = new Set([
+  'january', 'february', 'march', 'april', 'may', 'june',
+  'july', 'august', 'september', 'october', 'november', 'december',
+  'jan', 'feb', 'mar', 'apr', 'jun', 'jul', 'aug', 'sep', 'sept', 'oct', 'nov', 'dec'
+]);
+
 const STOPWORDS = new Set([
   'will', 'the', 'and', 'for', 'from', 'with', 'before', 'after', 'when', 'what', 'who',
   'where', 'how', 'which', 'this', 'that', 'these', 'those', 'into', 'over', 'under',
@@ -41,6 +47,7 @@ const STOPWORDS = new Set([
   'their', 'his', 'her', 'our', 'your', 'about', 'above', 'below', 'between', 'during',
   'day', 'month', 'week', 'total', 'number', 'make', 'get', 'go', 'going', 'become',
   'remain', 'stay', 'take', 'come', 'set', 'run', 'open', 'close',
+  'highest', 'lowest', 'daily', 'weekly', 'monthly', 'count', 'future', 'most', 'best',
   'fc', 'bc', 'cfc', 'fk', 'jk', 'sc', 'cf', 'ac', 'afc', 'club'
 ]);
 
@@ -49,8 +56,22 @@ const SYNONYMS = {
   eth: 'ethereum',
   sol: 'solana',
   fomc: 'fed',
-  'federal': 'fed',
-  bps: 'basis',
+  federal: 'fed',
+  basis: 'bps',
+  increase: 'hike',
+  increases: 'hike',
+  raise: 'hike',
+  raises: 'hike',
+  raising: 'hike',
+  hikes: 'hike',
+  decrease: 'cut',
+  decreases: 'cut',
+  lower: 'cut',
+  lowers: 'cut',
+  cuts: 'cut',
+  hold: 'maintain',
+  unchanged: 'maintain',
+  maintains: 'maintain',
   nyj: 'jets',
   was: 'wizards',
   bos: 'celtics',
@@ -545,10 +566,18 @@ function normalizeText(text) {
     .trim();
 }
 
+const MONTH_CANON = {
+  january: 'jan', jan: 'jan', february: 'feb', feb: 'feb', march: 'mar', mar: 'mar',
+  april: 'apr', apr: 'apr', may: 'may', june: 'jun', jun: 'jun', july: 'jul', jul: 'jul',
+  august: 'aug', aug: 'aug', september: 'sep', sep: 'sep', sept: 'sep',
+  october: 'oct', oct: 'oct', november: 'nov', nov: 'nov', december: 'dec', dec: 'dec'
+};
+
 function extractTokens(text) {
   const norm = normalizeText(text);
   const raw = norm ? norm.split(' ') : [];
   const years = new Set();
+  const months = new Set();
   const tokens = new Set();
 
   for (const w of raw) {
@@ -556,12 +585,23 @@ function extractTokens(text) {
       years.add(w);
       continue;
     }
+    if (MONTHS.has(w)) {
+      months.add(MONTH_CANON[w] || w);
+      continue;
+    }
     const mapped = SYNONYMS[w] || w;
     if (mapped.length < 3) continue;
     if (STOPWORDS.has(mapped)) continue;
     tokens.add(mapped);
   }
-  return { tokens, years, norm };
+  return { tokens, years, months, norm };
+}
+
+function areCategoriesCompatible(catA, catB) {
+  if (!catA || !catB) return false;
+  if (catA.id === catB.id) return true;
+  const pair = [catA.id, catB.id].sort().join(':');
+  return pair === 'finance:politics' || pair === 'finance:tech';
 }
 
 function extractSportsTeams(title) {
@@ -580,6 +620,11 @@ function tokenWeight(tok) {
 }
 
 function computeMarketSimilarity(source, candidate) {
+  // Never match across completely unrelated categories (e.g., Culture vs Weather/unmatched)
+  if (!areCategoriesCompatible(source.category, candidate.category)) {
+    return { score: 0, sharedCount: 0 };
+  }
+
   const srcEvent = extractTokens(source.eventTitle);
   const srcFull = extractTokens(`${source.eventTitle} ${source.outcomeLabel !== 'Yes' ? source.outcomeLabel : ''}`);
   const candEvent = extractTokens(candidate.eventTitle);
@@ -593,7 +638,7 @@ function computeMarketSimilarity(source, candidate) {
     if (!hasA || !hasB) return { score: 0, sharedCount: 0 };
   }
 
-  // Event-level similarity (weighted Dice coefficient on distinctive tokens)
+  // Event-level similarity (weighted Dice coefficient on distinctive topic tokens)
   let sharedEventWeight = 0;
   let sharedEventCount = 0;
   let maxRareLen = 0;
@@ -617,12 +662,20 @@ function computeMarketSimilarity(source, candidate) {
     : 0;
   const srcCoverage = srcWeight > 0 ? sharedEventWeight / srcWeight : 0;
 
-  // Outcome-level alignment (strongly prefer matching the exact same sub-outcome like Team A or Movie X)
+  // Outcome-level alignment (strongly prefer matching the exact same sub-outcome like Team A, Movie X, or Hike 25bps)
   let outcomeBonus = 0;
   if (source.outcomeLabel && source.outcomeLabel !== 'Yes') {
     const srcOut = extractTokens(source.outcomeLabel);
     const candLabelOnly = extractTokens(candidate.outcomeLabel !== 'Yes' ? candidate.outcomeLabel : '');
     const candQuestion = extractTokens(candidate.question);
+
+    // Opposite polarity guard (e.g., "25 bps increase/hike" MUST NOT match "Cut >25bps" or "maintain")
+    const srcDir = srcOut.tokens.has('hike') ? 'hike' : (srcOut.tokens.has('cut') ? 'cut' : (srcOut.tokens.has('maintain') ? 'maintain' : null));
+    const candDirText = new Set([...candLabelOnly.tokens, ...candQuestion.tokens]);
+    const candDir = candDirText.has('hike') ? 'hike' : (candDirText.has('cut') ? 'cut' : (candDirText.has('maintain') ? 'maintain' : null));
+    if (srcDir && candDir && srcDir !== candDir) {
+      return { score: 0, sharedCount: 0 };
+    }
 
     let directHits = 0;
     let questionHits = 0;
@@ -632,7 +685,7 @@ function computeMarketSimilarity(source, candidate) {
     }
     if (srcOut.tokens.size > 0) {
       if (directHits > 0) {
-        outcomeBonus += 0.28 * (directHits / srcOut.tokens.size);
+        outcomeBonus += 0.30 * (directHits / srcOut.tokens.size);
       } else if (questionHits > 0) {
         outcomeBonus += 0.08 * (questionHits / srcOut.tokens.size);
       }
@@ -644,21 +697,34 @@ function computeMarketSimilarity(source, candidate) {
     }
   }
 
-  // Year consistency check: small bonus if matching year, penalty if conflicting years
-  let yearAdj = 0;
-  if (srcFull.years.size > 0 && candFull.years.size > 0) {
-    const overlapYear = [...srcFull.years].some(y => candFull.years.has(y));
-    yearAdj = overlapYear ? 0.06 : -0.18;
+  // Month consistency check
+  let dateAdj = 0;
+  if (srcFull.months.size > 0 && candFull.months.size > 0) {
+    const overlapMonth = [...srcFull.months].some(mo => candFull.months.has(mo));
+    dateAdj += overlapMonth ? 0.08 : -0.25;
   }
 
-  // Require strong overlap so we never produce bogus matches:
-  // Either >= 2 shared distinctive tokens, OR 1 very specific rare word (e.g. "pvsnp", "collatz", "anthropic")
+  // Year consistency check + prefer nearest upcoming year when source omits an explicit year (e.g. "Fed Decision in January?")
+  const currentYear = new Date().getUTCFullYear();
+  if (srcFull.years.size > 0 && candFull.years.size > 0) {
+    const overlapYear = [...srcFull.years].some(y => candFull.years.has(y));
+    dateAdj += overlapYear ? 0.08 : -0.22;
+  } else if (srcFull.years.size === 0 && candFull.years.size > 0) {
+    const minCandYear = Math.min(...[...candFull.years].map(Number));
+    if (minCandYear <= currentYear + 1) dateAdj += 0.06;
+    else dateAdj -= 0.14;
+  }
+
+  // Prefer actively traded contracts over zero-volume dormant contracts on ties
+  const activityAdj = candidate.volume24h > 0 ? 0.04 : -0.05;
+
+  // Require strong core topic overlap so we never produce bogus matches
   const hasRareAnchor = maxRareLen >= 7 || srcEvent.tokens.has('pvsnp');
-  if (sharedEventCount < 2 && !(hasRareAnchor && srcCoverage >= 0.45)) {
+  if (sharedEventCount < 2 && !(hasRareAnchor && srcCoverage >= 0.5)) {
     return { score: 0, sharedCount: sharedEventCount };
   }
 
-  const baseScore = (eventDice * 0.65) + (srcCoverage * 0.35) + outcomeBonus + yearAdj;
+  const baseScore = (eventDice * 0.65) + (srcCoverage * 0.35) + outcomeBonus + dateAdj + activityAdj;
   return {
     score: Number(baseScore.toFixed(3)),
     sharedCount: sharedEventCount
