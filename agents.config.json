@@ -1,6 +1,6 @@
 {
   "name": "Public Sentiment HQ",
-  "updatedAt": "2026-12-14T19:09:56.074Z",
+  "updatedAt": "2026-12-14T19:23:05.028Z",
   "agents": [
     {
       "id": "journalist",
@@ -158,11 +158,32 @@
       "id": "graph-agent",
       "parentId": "news-researcher",
       "name": "Graph Agent",
-      "role": "Custom Newsroom Agent",
-      "status": "idle",
+      "role": "Live Market Chart & Visual Data Desk",
+      "status": "completed",
       "model": "Gemini 2.5 Flash",
-      "tools": [],
-      "prompt": "Once the Market Scanner Agent finds the 5 markets for the day, Pull the live markets (interactive graphs) with links to the market on the respective platform so that we can implement the interactive charts in our article that we publish on our WordPress website.",
+      "tools": [
+        {
+          "name": "Market Scanner Daily Reader (reports/market-scanner/latest.json)",
+          "enabled": true
+        },
+        {
+          "name": "Polymarket Live Price History Feed",
+          "enabled": true
+        },
+        {
+          "name": "Kalshi Live Candlestick Chart Feed",
+          "enabled": true
+        },
+        {
+          "name": "Editorial Chart Renderer (SVG + Retina PNG)",
+          "enabled": true
+        },
+        {
+          "name": "Interactive WordPress HTML Embed Generator (reports/graph-agent/charts/)",
+          "enabled": true
+        }
+      ],
+      "prompt": "You are the Graph Agent for Public Sentiment HQ, reporting to the News Researcher.\n\nEvery morning right after the Market Scanner uploads the Top 5 daily markets to GitHub (reports/market-scanner/latest.json), automatically read those 5 markets and pull their live interactive odds charts with direct links to Polymarket and Kalshi so we can embed them in our WordPress articles.\n\nFor each of the 5 daily stories:\n1. Pull live historical odds across 24-hour, 7-day, and 30-day windows from the market's primary platform (Polymarket or Kalshi).\n2. Whenever the Market Scanner found a matching market on the opposite platform, pull BOTH live series and plot Polymarket and Kalshi together on the same side-by-side comparison chart with the live odds spread clearly shown.\n3. Generate publication-ready visuals ready for WordPress articles: a crisp vector SVG chart, a high-resolution PNG image, and a self-contained interactive HTML chart with hover tooltips, 24H / 7D / 30D buttons, and clickable platform links.\n4. Save the daily visual brief to reports/graph-agent/latest.md, structured chart data to reports/graph-agent/latest.json, and a preview gallery to reports/graph-agent/index.html so every newsroom agent can drop the charts straight into daily articles.",
       "customCode": ""
     }
   ]

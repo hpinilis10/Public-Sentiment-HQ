@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
+  <defs>
+    <linearGradient id="areaGrad-4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0.01" />
+    </linearGradient>
+    <clipPath id="cardClip-4">
+      <rect x="0" y="0" width="800" height="460" rx="14" />
+    </clipPath>
+  </defs>
+
+  <!-- Card Background & Clipped Top Accent Stripe -->
+  <g clip-path="url(#cardClip-4)">
+    <rect x="0" y="0" width="800" height="460" fill="#FFFFFF" />
+    <rect x="0" y="0" width="800" height="5" fill="#2563EB" />
+  </g>
+  <rect x="0.75" y="0.75" width="798.5" height="458.5" rx="13.5" fill="none" stroke="#E2E8F0" stroke-width="1.5" />
+
+  <!-- Eyebrow Pills -->
+  <rect x="32" y="22" width="73.19999999999999" height="22" rx="11" fill="#F1F5F9" />
+  <text x="68.6" y="37" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="#334155">FINANCE</text>
+
+  <rect x="113.19999999999999" y="22" width="102" height="22" rx="11" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1" />
+  <circle cx="125.19999999999999" cy="33" r="3.5" fill="#2563EB" />
+  <text x="134.2" y="37" font-size="11" font-weight="700" fill="#1D4ED8">Polymarket</text>
+
+  
+
+  <text x="768" y="37" text-anchor="end" font-size="11" font-weight="700" letter-spacing="0.8" fill="#94A3B8">PUBLIC SENTIMENT HQ</text>
+
+  <!-- Title & Outcome Subtitle -->
+  <text x="32" y="75" font-size="21" font-weight="800" fill="#0F172A">Will Anthropic’s valuation hit __ by December 31?</text>
+  <text x="32" y="97" font-size="13" font-weight="500" fill="#475569">Outcome: ↑$1.75T (Yes odds)</text>
+
+  <!-- Live Odds KPI (Top Right) -->
+  <text x="768" y="77" text-anchor="end" font-size="30" font-weight="800" fill="#2563EB">85.0%</text>
+  <text x="768" y="97" text-anchor="end" font-size="12.5" font-weight="700" fill="#059669">▲ +27.5 pts (24h)</text>
+
+  <!-- Sub-header / Legend -->
+  
+      <text x="66" y="124" font-size="11.5" font-weight="600" fill="#64748B">7-Day Odds Trend  ·  24h Activity: $44.7K</text>
+    
+
+  <!-- Plot Grid & Axes -->
+  
+      <line x1="66" y1="386.0" x2="736" y2="386.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,4" />
+      <text x="54" y="390.0" text-anchor="end" font-size="11.5" font-weight="500" fill="#64748B">20%</text>
+    
+      <line x1="66" y1="324.0" x2="736" y2="324.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,4" />
+      <text x="54" y="328.0" text-anchor="end" font-size="11.5" font-weight="500" fill="#64748B">40%</text>
+    
+      <line x1="66" y1="262.0" x2="736" y2="262.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,4" />
+      <text x="54" y="266.0" text-anchor="end" font-size="11.5" font-weight="500" fill="#64748B">60%</text>
+    
+      <line x1="66" y1="200.0" x2="736" y2="200.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,4" />
+      <text x="54" y="204.0" text-anchor="end" font-size="11.5" font-weight="500" fill="#64748B">80%</text>
+    
+      <line x1="66" y1="138.0" x2="736" y2="138.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,4" />
+      <text x="54" y="142.0" text-anchor="end" font-size="11.5" font-weight="500" fill="#64748B">100%</text>
+    
+  <line x1="66" y1="386" x2="736" y2="386" stroke="#CBD5E1" stroke-width="1.2" />
+  
+      <line x1="66.0" y1="386" x2="66.0" y2="391" stroke="#CBD5E1" stroke-width="1" />
+      <text x="66.0" y="406" text-anchor="start" font-size="11.5" font-weight="500" fill="#64748B">Dec 7</text>
+    
+      <line x1="233.5" y1="386" x2="233.5" y2="391" stroke="#CBD5E1" stroke-width="1" />
+      <text x="233.5" y="406" text-anchor="middle" font-size="11.5" font-weight="500" fill="#64748B">Dec 9</text>
+    
+      <line x1="401.0" y1="386" x2="401.0" y2="391" stroke="#CBD5E1" stroke-width="1" />
+      <text x="401.0" y="406" text-anchor="middle" font-size="11.5" font-weight="500" fill="#64748B">Dec 11</text>
+    
+      <line x1="568.5" y1="386" x2="568.5" y2="391" stroke="#CBD5E1" stroke-width="1" />
+      <text x="568.5" y="406" text-anchor="middle" font-size="11.5" font-weight="500" fill="#64748B">Dec 12</text>
+    
+      <line x1="736.0" y1="386" x2="736.0" y2="391" stroke="#CBD5E1" stroke-width="1" />
+      <text x="736.0" y="406" text-anchor="end" font-size="11.5" font-weight="500" fill="#64748B">Dec 14</text>
+    
+
+  <!-- Data Series -->
+  
+      <path d="M 66.0,279.1 L 67.3,274.4 L 73.3,286.8 L 73.6,289.9 L 77.0,322.4 L 81.3,311.6 L 85.0,317.8 L 89.3,320.9 L 92.9,289.9 L 96.3,296.1 L 103.2,311.6 L 103.9,308.5 L 105.6,311.6 L 111.2,311.6 L 115.2,305.4 L 118.9,305.4 L 123.5,296.1 L 126.2,296.1 L 131.5,302.3 L 133.8,302.3 L 139.8,303.9 L 141.5,303.9 L 146.5,328.6 L 148.8,324.0 L 155.8,271.3 L 157.1,285.3 L 162.4,302.3 L 163.8,300.8 L 169.1,299.2 L 171.4,299.2 L 179.0,299.2 L 180.7,302.3 L 186.4,300.8 L 193.3,302.3 L 194.0,302.3 L 195.0,310.1 L 201.3,306.9 L 207.6,305.4 L 209.3,305.4 L 214.0,316.3 L 216.6,316.3 L 223.9,316.3 L 230.6,320.9 L 234.6,328.6 L 238.6,303.9 L 238.9,294.6 L 245.2,258.9 L 246.5,262.0 L 251.9,294.6 L 254.9,294.6 L 259.8,285.3 L 261.5,285.3 L 262.8,283.7 L 270.1,283.7 L 271.1,286.8 L 277.5,285.3 L 283.1,289.9 L 284.1,289.9 L 288.8,291.4 L 291.8,289.9 L 293.8,286.8 L 299.1,288.4 L 306.7,288.4 L 314.4,288.4 L 320.4,269.8 L 323.0,266.7 L 325.0,272.9 L 333.0,274.4 L 335.6,249.6 L 336.6,248.0 L 339.6,275.9 L 344.6,268.2 L 350.9,306.9 L 353.3,294.6 L 357.3,306.9 L 360.6,289.9 L 366.2,333.3 L 366.9,333.3 L 368.9,324.0 L 374.2,324.0 L 376.2,345.7 L 381.9,339.5 L 385.2,337.9 L 389.5,337.9 L 396.8,337.9 L 399.8,333.3 L 404.5,336.4 L 407.1,347.3 L 413.1,339.5 L 418.8,327.1 L 422.1,285.3 L 424.4,308.5 L 431.7,310.1 L 433.1,297.6 L 436.1,286.8 L 440.4,316.3 L 442.0,313.1 L 444.7,289.9 L 449.7,294.6 L 456.0,262.0 L 457.0,286.8 L 457.3,294.6 L 465.0,285.3 L 465.3,289.9 L 472.0,286.8 L 477.6,279.1 L 479.6,286.8 L 481.9,260.4 L 486.9,269.8 L 487.3,266.7 L 494.6,266.7 L 501.9,263.6 L 502.2,263.6 L 505.9,266.7 L 510.2,263.6 L 514.9,266.7 L 517.2,263.6 L 518.2,265.1 L 524.8,263.6 L 529.2,260.4 L 532.1,262.0 L 536.5,258.9 L 539.8,258.9 L 547.1,258.9 L 559.1,257.4 L 561.7,263.6 L 563.1,260.4 L 565.1,268.2 L 569.7,268.2 L 574.7,266.7 L 577.4,266.7 L 584.7,266.7 L 592.3,266.7 L 600.0,266.7 L 607.3,268.2 L 614.9,268.2 L 622.3,268.2 L 629.9,268.2 L 637.5,268.2 L 639.2,269.8 L 644.9,269.8 L 652.5,269.8 L 654.5,268.2 L 660.5,266.7 L 665.8,293.0 L 668.1,299.2 L 672.1,285.3 L 675.1,286.8 L 681.8,302.3 L 682.4,299.2 L 682.8,296.1 L 690.1,296.1 L 690.7,280.6 L 700.1,286.8 L 703.7,300.8 L 705.0,300.8 L 708.0,320.9 L 712.7,305.4 L 719.7,206.2 L 720.3,189.2 L 721.7,223.3 L 730.0,224.8 L 734.6,183.0 L 736.0,184.5 L 736.0,386 L 66.0,386 Z" fill="url(#areaGrad-4)" />
+      <path d="M 66.0,279.1 L 67.3,274.4 L 73.3,286.8 L 73.6,289.9 L 77.0,322.4 L 81.3,311.6 L 85.0,317.8 L 89.3,320.9 L 92.9,289.9 L 96.3,296.1 L 103.2,311.6 L 103.9,308.5 L 105.6,311.6 L 111.2,311.6 L 115.2,305.4 L 118.9,305.4 L 123.5,296.1 L 126.2,296.1 L 131.5,302.3 L 133.8,302.3 L 139.8,303.9 L 141.5,303.9 L 146.5,328.6 L 148.8,324.0 L 155.8,271.3 L 157.1,285.3 L 162.4,302.3 L 163.8,300.8 L 169.1,299.2 L 171.4,299.2 L 179.0,299.2 L 180.7,302.3 L 186.4,300.8 L 193.3,302.3 L 194.0,302.3 L 195.0,310.1 L 201.3,306.9 L 207.6,305.4 L 209.3,305.4 L 214.0,316.3 L 216.6,316.3 L 223.9,316.3 L 230.6,320.9 L 234.6,328.6 L 238.6,303.9 L 238.9,294.6 L 245.2,258.9 L 246.5,262.0 L 251.9,294.6 L 254.9,294.6 L 259.8,285.3 L 261.5,285.3 L 262.8,283.7 L 270.1,283.7 L 271.1,286.8 L 277.5,285.3 L 283.1,289.9 L 284.1,289.9 L 288.8,291.4 L 291.8,289.9 L 293.8,286.8 L 299.1,288.4 L 306.7,288.4 L 314.4,288.4 L 320.4,269.8 L 323.0,266.7 L 325.0,272.9 L 333.0,274.4 L 335.6,249.6 L 336.6,248.0 L 339.6,275.9 L 344.6,268.2 L 350.9,306.9 L 353.3,294.6 L 357.3,306.9 L 360.6,289.9 L 366.2,333.3 L 366.9,333.3 L 368.9,324.0 L 374.2,324.0 L 376.2,345.7 L 381.9,339.5 L 385.2,337.9 L 389.5,337.9 L 396.8,337.9 L 399.8,333.3 L 404.5,336.4 L 407.1,347.3 L 413.1,339.5 L 418.8,327.1 L 422.1,285.3 L 424.4,308.5 L 431.7,310.1 L 433.1,297.6 L 436.1,286.8 L 440.4,316.3 L 442.0,313.1 L 444.7,289.9 L 449.7,294.6 L 456.0,262.0 L 457.0,286.8 L 457.3,294.6 L 465.0,285.3 L 465.3,289.9 L 472.0,286.8 L 477.6,279.1 L 479.6,286.8 L 481.9,260.4 L 486.9,269.8 L 487.3,266.7 L 494.6,266.7 L 501.9,263.6 L 502.2,263.6 L 505.9,266.7 L 510.2,263.6 L 514.9,266.7 L 517.2,263.6 L 518.2,265.1 L 524.8,263.6 L 529.2,260.4 L 532.1,262.0 L 536.5,258.9 L 539.8,258.9 L 547.1,258.9 L 559.1,257.4 L 561.7,263.6 L 563.1,260.4 L 565.1,268.2 L 569.7,268.2 L 574.7,266.7 L 577.4,266.7 L 584.7,266.7 L 592.3,266.7 L 600.0,266.7 L 607.3,268.2 L 614.9,268.2 L 622.3,268.2 L 629.9,268.2 L 637.5,268.2 L 639.2,269.8 L 644.9,269.8 L 652.5,269.8 L 654.5,268.2 L 660.5,266.7 L 665.8,293.0 L 668.1,299.2 L 672.1,285.3 L 675.1,286.8 L 681.8,302.3 L 682.4,299.2 L 682.8,296.1 L 690.1,296.1 L 690.7,280.6 L 700.1,286.8 L 703.7,300.8 L 705.0,300.8 L 708.0,320.9 L 712.7,305.4 L 719.7,206.2 L 720.3,189.2 L 721.7,223.3 L 730.0,224.8 L 734.6,183.0 L 736.0,184.5" fill="none" stroke="#2563EB" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"  />
+      <circle cx="736.0" cy="184.5" r="5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2" />
+      <rect x="744.0" y="173.5" width="50" height="22" rx="6" fill="#2563EB" />
+      <text x="769.0" y="188.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">85%</text>
+    
+
+  <!-- Footer -->
+  <line x1="32" y1="422" x2="768" y2="422" stroke="#F1F5F9" stroke-width="1" />
+  <text x="32" y="443" font-size="11" font-weight="500" fill="#64748B">Source: Polymarket live prediction market data  ·  Updated Dec 14, 2026, 2:22 PM EST</text>
+  <text x="768" y="443" text-anchor="end" font-size="11" font-weight="600" fill="#94A3B8">Story #5 of 5</text>
+</svg>

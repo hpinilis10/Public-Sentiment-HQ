@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
+  <defs>
+    <linearGradient id="areaGrad-2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0.01" />
+    </linearGradient>
+    <clipPath id="cardClip-2">
+      <rect x="0" y="0" width="800" height="460" rx="14" />
+    </clipPath>
+  </defs>
+
+  <!-- Card Background & Clipped Top Accent Stripe -->
+  <g clip-path="url(#cardClip-2)">
+    <rect x="0" y="0" width="800" height="460" fill="#FFFFFF" />
+    <rect x="0" y="0" width="800" height="5" fill="#2563EB" />
+  </g>
+  <rect x="0.75" y="0.75" width="798.5" height="458.5" rx="13.5" fill="none" stroke="#E2E8F0" stroke-width="1.5" />
+
+  <!-- Eyebrow Pills -->
+  <rect x="32" y="22" width="80.8" height="22" rx="11" fill="#F1F5F9" />
+  <text x="72.4" y="37" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="#334155">POLITICS</text>
+
+  <rect x="120.8" y="22" width="102" height="22" rx="11" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1" />
+  <circle cx="132.8" cy="33" r="3.5" fill="#2563EB" />
+  <text x="141.8" y="37" font-size="11" font-weight="700" fill="#1D4ED8">Polymarket</text>
+
+  
+  <rect x="230.8" y="22" width="72.4" height="22" rx="11" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1" />
+  <circle cx="242.8" cy="33" r="3.5" fill="#059669" />
+  <text x="251.8" y="37" font-size="11" font-weight="700" fill="#047857">Kalshi</text>
+  
+
+  <text x="768" y="37" text-anchor="end" font-size="11" font-weight="700" letter-spacing="0.8" fill="#94A3B8">PUBLIC SENTIMENT HQ</text>
+
+  <!-- Title & Outcome Subtitle -->
+  <text x="32" y="75" font-size="21" font-weight="800" fill="#0F172A">Fed Decision in January?</text>
+  <text x="32" y="97" font-size="13" font-weight="500" fill="#475569">Outcome: 25 bps increase (Yes odds)</text>
+
+  <!-- Live Odds KPI (Top Right) -->
+  <text x="768" y="77" text-anchor="end" font-size="30" font-weight="800" fill="#2563EB">79.5%</text>
+  <text x="768" y="97" text-anchor="end" font-size="12.5" font-weight="700" fill="#059669">▲ +2.0 pts (24h)</text>
+
+  <!-- Sub-header / Legend -->
+  
+      <g transform="translate(66, 122)">
+        <line x1="0" y1="0" x2="18" y2="0" stroke="#2563EB" stroke-width="3" stroke-linecap="round" />
+        <text x="24" y="4" font-size="11.5" font-weight="600" fill="#1E293B">Polymarket: 79.5%</text>
+        <line x1="168" y1="0" x2="186" y2="0" stroke="#059669" stroke-width="2.5" stroke-dasharray="5,3" stroke-linecap="round" />
+        <text x="192" y="4" font-size="11.5" font-weight="600" fill="#1E293B">Kalshi: 82.0%</text>
+        <text x="348" y="4" font-size="11.5" font-weight="600" fill="#64748B">Spread: 2.5 pts</text>
+      </g>
+    
+
+  <!-- Plot Grid & Axes -->
+  
+      <line x1="66" y1="386.0" x2="736" y2="386.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,4" />
+      <text x="54" y="390.0" text-anchor="end" font-size="11.5" font-weight="500" fill="#64748B">40%</text>
+    
+      <line x1="66" y1="324.0" x2="736" y2="324.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,4" />
+      <text x="54" y="328.0" text-anchor="end" font-size="11.5" font-weight="500" fill="#64748B">55%</text>
+    
+      <line x1="66" y1="262.0" x2="736" y2="262.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,4" />
+      <text x="54" y="266.0" text-anchor="end" font-size="11.5" font-weight="500" fill="#64748B">70%</text>
+    
+      <line x1="66" y1="200.0" x2="736" y2="200.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,4" />
+      <text x="54" y="204.0" text-anchor="end" font-size="11.5" font-weight="500" fill="#64748B">85%</text>
+    
+      <line x1="66" y1="138.0" x2="736" y2="138.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,4" />
+      <text x="54" y="142.0" text-anchor="end" font-size="11.5" font-weight="500" fill="#64748B">100%</text>
+    
+  <line x1="66" y1="386" x2="736" y2="386" stroke="#CBD5E1" stroke-width="1.2" />
+  
+      <line x1="66.0" y1="386" x2="66.0" y2="391" stroke="#CBD5E1" stroke-width="1" />
+      <text x="66.0" y="406" text-anchor="start" font-size="11.5" font-weight="500" fill="#64748B">Dec 7</text>
+    
+      <line x1="233.5" y1="386" x2="233.5" y2="391" stroke="#CBD5E1" stroke-width="1" />
+      <text x="233.5" y="406" text-anchor="middle" font-size="11.5" font-weight="500" fill="#64748B">Dec 9</text>
+    
+      <line x1="401.0" y1="386" x2="401.0" y2="391" stroke="#CBD5E1" stroke-width="1" />
+      <text x="401.0" y="406" text-anchor="middle" font-size="11.5" font-weight="500" fill="#64748B">Dec 11</text>
+    
+      <line x1="568.5" y1="386" x2="568.5" y2="391" stroke="#CBD5E1" stroke-width="1" />
+      <text x="568.5" y="406" text-anchor="middle" font-size="11.5" font-weight="500" fill="#64748B">Dec 12</text>
+    
+      <line x1="736.0" y1="386" x2="736.0" y2="391" stroke="#CBD5E1" stroke-width="1" />
+      <text x="736.0" y="406" text-anchor="end" font-size="11.5" font-weight="500" fill="#64748B">Dec 14</text>
+    
+
+  <!-- Data Series -->
+  
+      
+      <path d="M 66.0,330.2 L 66.3,330.2 L 73.6,330.2 L 81.3,330.2 L 88.6,330.2 L 96.3,330.2 L 103.9,330.2 L 111.2,330.2 L 118.9,330.2 L 123.9,326.1 L 126.2,326.1 L 133.8,326.1 L 140.5,330.2 L 141.5,330.2 L 148.8,336.4 L 155.8,332.3 L 156.4,332.3 L 157.1,330.2 L 163.8,330.2 L 171.1,336.4 L 171.4,336.4 L 174.7,338.5 L 179.1,338.5 L 184.4,330.2 L 186.4,330.2 L 187.4,334.3 L 194.0,334.3 L 200.7,330.2 L 201.3,330.2 L 209.0,330.2 L 211.6,326.1 L 216.6,326.1 L 223.9,326.1 L 231.6,330.2 L 233.2,326.1 L 238.9,326.1 L 242.9,317.8 L 246.5,324.0 L 247.2,317.8 L 254.2,317.8 L 257.9,264.1 L 263.8,280.6 L 264.8,268.2 L 269.2,276.5 L 270.5,272.3 L 276.5,272.3 L 277.8,276.5 L 284.1,276.5 L 284.8,272.3 L 291.8,276.5 L 299.1,276.5 L 306.7,276.5 L 314.4,276.5 L 321.4,272.3 L 321.7,272.3 L 325.4,276.5 L 329.3,280.6 L 336.3,251.7 L 336.7,251.7 L 343.0,270.3 L 344.3,268.2 L 346.3,251.7 L 354.3,272.3 L 355.9,264.1 L 359.3,268.2 L 364.3,293.0 L 366.9,288.9 L 368.9,284.7 L 374.2,284.7 L 375.9,276.5 L 381.9,276.5 L 387.5,272.3 L 389.5,276.5 L 396.8,276.5 L 404.5,276.5 L 411.8,276.5 L 419.4,276.5 L 427.1,276.5 L 430.4,272.3 L 434.4,276.5 L 437.4,264.1 L 442.1,264.1 L 448.7,247.5 L 449.4,247.5 L 451.7,243.4 L 457.0,243.4 L 464.7,243.4 L 472.0,243.4 L 479.6,243.4 L 486.9,243.4 L 494.6,243.4 L 502.2,243.4 L 509.6,243.4 L 517.2,243.4 L 524.9,243.4 L 531.2,247.5 L 532.2,247.5 L 539.8,247.5 L 542.8,239.3 L 547.1,243.4 L 554.8,243.4 L 562.4,243.4 L 569.7,243.4 L 577.4,243.4 L 584.7,243.4 L 592.3,243.4 L 600.0,243.4 L 607.3,243.4 L 615.0,243.4 L 619.9,239.3 L 622.3,239.3 L 629.9,239.3 L 630.6,235.1 L 637.6,235.1 L 640.2,231.0 L 644.9,231.0 L 652.5,231.0 L 659.8,231.0 L 667.5,231.0 L 675.1,231.0 L 682.5,231.0 L 690.1,231.0 L 697.4,231.0 L 705.1,231.0 L 712.7,231.0 L 719.0,218.6 L 720.0,218.6 L 727.7,218.6 L 728.0,226.9 L 736.0,222.7" fill="none" stroke="#2563EB" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"  />
+      <circle cx="736.0" cy="222.7" r="5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2" />
+      <rect x="744.0" y="219.6" width="50" height="22" rx="6" fill="#2563EB" />
+      <text x="769.0" y="234.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">80%</text>
+    
+      
+      <path d="M 68.3,324.0 L 72.3,319.9 L 76.3,319.9 L 80.3,321.9 L 84.3,319.9 L 88.3,321.9 L 92.3,315.7 L 96.3,321.9 L 100.2,319.9 L 104.2,315.7 L 108.2,319.9 L 112.2,321.9 L 116.2,324.0 L 120.2,321.9 L 124.2,321.9 L 128.2,319.9 L 132.2,319.9 L 136.2,319.9 L 140.1,319.9 L 144.1,319.9 L 148.1,332.3 L 152.1,324.0 L 156.1,319.9 L 160.1,315.7 L 164.1,315.7 L 168.1,324.0 L 172.1,328.1 L 176.1,324.0 L 180.0,332.3 L 184.0,324.0 L 188.0,328.1 L 192.0,324.0 L 196.0,319.9 L 200.0,321.9 L 204.0,315.7 L 208.0,315.7 L 212.0,319.9 L 216.0,319.9 L 219.9,315.7 L 223.9,315.7 L 227.9,315.7 L 231.9,315.7 L 235.9,324.0 L 239.9,315.7 L 243.9,315.7 L 247.9,307.5 L 251.9,303.3 L 255.9,303.3 L 259.8,278.5 L 263.8,266.1 L 267.8,270.3 L 271.8,270.3 L 275.8,266.1 L 279.8,266.1 L 283.8,270.3 L 287.8,266.1 L 291.8,270.3 L 295.8,270.3 L 299.7,270.3 L 303.7,278.5 L 307.7,274.4 L 311.7,276.5 L 319.7,274.4 L 323.7,274.4 L 327.7,278.5 L 331.7,257.9 L 335.7,245.5 L 339.6,245.5 L 343.6,257.9 L 347.6,253.7 L 351.6,257.9 L 355.6,266.1 L 359.6,266.1 L 363.6,278.5 L 367.6,286.8 L 371.6,290.9 L 375.6,278.5 L 379.5,274.4 L 383.5,278.5 L 387.5,282.7 L 391.5,282.7 L 395.5,278.5 L 399.5,278.5 L 403.5,280.6 L 407.5,278.5 L 411.5,282.7 L 415.5,286.8 L 419.4,282.7 L 423.4,282.7 L 427.4,286.8 L 431.4,278.5 L 435.4,278.5 L 439.4,274.4 L 443.4,278.5 L 447.4,266.1 L 451.4,249.6 L 455.4,245.5 L 459.3,241.3 L 463.3,245.5 L 467.3,245.5 L 471.3,245.5 L 475.3,253.7 L 479.3,249.6 L 483.3,253.7 L 487.3,241.3 L 491.3,241.3 L 495.3,245.5 L 499.2,245.5 L 503.2,253.7 L 507.2,251.7 L 511.2,251.7 L 515.2,249.6 L 519.2,253.7 L 523.2,245.5 L 527.2,245.5 L 531.2,245.5 L 535.2,249.6 L 539.1,237.2 L 543.1,237.2 L 547.1,245.5 L 551.1,237.2 L 555.1,237.2 L 559.1,237.2 L 563.1,237.2 L 567.1,241.3 L 571.1,237.2 L 575.1,241.3 L 579.0,245.5 L 583.0,245.5 L 587.0,247.5 L 591.0,249.6 L 595.0,245.5 L 603.0,247.5 L 607.0,245.5 L 615.0,247.5 L 618.9,245.5 L 622.9,247.5 L 626.9,249.6 L 630.9,241.3 L 634.9,245.5 L 638.9,241.3 L 642.9,241.3 L 646.9,241.3 L 650.9,241.3 L 654.9,241.3 L 658.8,241.3 L 662.8,241.3 L 666.8,245.5 L 670.8,241.3 L 674.8,241.3 L 678.8,241.3 L 682.8,237.2 L 686.8,241.3 L 690.8,241.3 L 694.8,241.3 L 698.7,237.2 L 702.7,241.3 L 706.7,241.3 L 710.7,237.2 L 714.7,237.2 L 718.7,220.7 L 722.7,220.7 L 726.7,224.8 L 730.7,220.7 L 734.7,212.4" fill="none" stroke="#059669" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,4" />
+      <circle cx="734.7" cy="212.4" r="5" fill="#059669" stroke="#FFFFFF" stroke-width="2" />
+      <rect x="744.0" y="193.6" width="50" height="22" rx="6" fill="#059669" />
+      <text x="769.0" y="208.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">82%</text>
+    
+
+  <!-- Footer -->
+  <line x1="32" y1="422" x2="768" y2="422" stroke="#F1F5F9" stroke-width="1" />
+  <text x="32" y="443" font-size="11" font-weight="500" fill="#64748B">Source: Polymarket &amp; Kalshi live prediction market data  ·  Updated Dec 14, 2026, 2:22 PM EST</text>
+  <text x="768" y="443" text-anchor="end" font-size="11" font-weight="600" fill="#94A3B8">Story #3 of 5</text>
+</svg>

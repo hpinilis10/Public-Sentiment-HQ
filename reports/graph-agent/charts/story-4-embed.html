@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pittsburgh vs Jacksonville — Live Market Chart | Public Sentiment HQ</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: transparent;
+    color: #0F172A;
+    padding: 4px;
+  }
+  .pshq-card {
+    background: #FFFFFF;
+    border: 1.5px solid #E2E8F0;
+    border-top: 4px solid #059669;
+    border-radius: 14px;
+    padding: 18px 20px 14px;
+    max-width: 820px;
+    margin: 0 auto;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .pshq-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .pshq-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .pshq-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .pshq-pill-cat { background: #F1F5F9; color: #334155; text-transform: uppercase; }
+  .pshq-pill-poly { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+  .pshq-pill-kalshi { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+  .pshq-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .pshq-brand { font-size: 11px; font-weight: 700; letter-spacing: 0.8px; color: #94A3B8; }
+  .pshq-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .pshq-title { font-size: 20px; font-weight: 800; line-height: 1.25; color: #0F172A; }
+  .pshq-sub { font-size: 13px; color: #475569; margin-top: 3px; }
+  .pshq-kpi { text-align: right; min-width: 110px; }
+  .pshq-prob { font-size: 28px; font-weight: 800; line-height: 1.1; color: #059669; }
+  .pshq-delta { font-size: 12.5px; font-weight: 700; margin-top: 3px; }
+  .pshq-delta.up { color: #059669; }
+  .pshq-delta.down { color: #DC2626; }
+  .pshq-delta.flat { color: #64748B; }
+  .pshq-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .pshq-meta { font-size: 12px; font-weight: 600; color: #64748B; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .pshq-tabs { display: inline-flex; background: #F1F5F9; padding: 3px; border-radius: 8px; gap: 2px; }
+  .pshq-tab {
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .pshq-tab.active { background: #FFFFFF; color: #0F172A; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1); }
+  .pshq-chart-wrap { position: relative; width: 100%; }
+  .pshq-chart-wrap svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .pshq-tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: rgba(15, 23, 42, 0.94);
+    color: #FFFFFF;
+    padding: 8px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.4;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+    display: none;
+    white-space: nowrap;
+    z-index: 10;
+  }
+  .pshq-tooltip-time { font-size: 11px; color: #CBD5E1; margin-bottom: 2px; }
+  .pshq-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    border-top: 1px solid #F1F5F9;
+    margin-top: 10px;
+    padding-top: 10px;
+    font-size: 11.5px;
+    color: #64748B;
+  }
+  .pshq-links { display: flex; gap: 12px; flex-wrap: wrap; }
+  .pshq-links a { color: #2563EB; text-decoration: none; font-weight: 600; }
+  .pshq-links a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="pshq-card" id="pshq-widget">
+  <div class="pshq-eyebrow">
+    <div class="pshq-pills" id="pshq-pills"></div>
+    <div class="pshq-brand">PUBLIC SENTIMENT HQ</div>
+  </div>
+  <div class="pshq-header">
+    <div>
+      <div class="pshq-title" id="pshq-title"></div>
+      <div class="pshq-sub" id="pshq-sub"></div>
+    </div>
+    <div class="pshq-kpi">
+      <div class="pshq-prob" id="pshq-prob"></div>
+      <div class="pshq-delta" id="pshq-delta"></div>
+    </div>
+  </div>
+  <div class="pshq-toolbar">
+    <div class="pshq-meta" id="pshq-meta"></div>
+    <div class="pshq-tabs" id="pshq-tabs">
+      <button class="pshq-tab" data-tf="24h">24H</button>
+      <button class="pshq-tab" data-tf="7d">7D</button>
+      <button class="pshq-tab" data-tf="30d">30D</button>
+    </div>
+  </div>
+  <div class="pshq-chart-wrap" id="pshq-chart-wrap">
+    <svg id="pshq-svg" viewBox="0 0 760 270"></svg>
+    <div class="pshq-tooltip" id="pshq-tooltip"></div>
+  </div>
+  <div class="pshq-footer">
+    <div id="pshq-source"></div>
+    <div class="pshq-links" id="pshq-links"></div>
+  </div>
+</div>
+<script>
+(function() {
+  const DATA = {"storyIndex":4,"title":"Pittsburgh vs Jacksonville","subtitle":"Outcome: Pittsburgh (Yes odds)","category":"Sports","delta24hPts":2,"volumeLabel":"1.79M contracts","defaultTimeframe":"7d","updatedET":"Dec 14, 2026, 2:22 PM EST","links":[{"platform":"Kalshi","url":"https://kalshi.com/markets/kxnflgame"}],"series":[{"platform":"Kalshi","color":"#059669","currentProb":0.29,"timeframes":{"24h":[{"t":1797192000,"p":0.27},{"t":1797195600,"p":0.28},{"t":1797199200,"p":0.28},{"t":1797202800,"p":0.28},{"t":1797206400,"p":0.28},{"t":1797210000,"p":0.28},{"t":1797213600,"p":0.28},{"t":1797217200,"p":0.28},{"t":1797220800,"p":0.28},{"t":1797224400,"p":0.29},{"t":1797228000,"p":0.29},{"t":1797231600,"p":0.29},{"t":1797235200,"p":0.29},{"t":1797238800,"p":0.28},{"t":1797242400,"p":0.29},{"t":1797246000,"p":0.29},{"t":1797249600,"p":0.29},{"t":1797253200,"p":0.29},{"t":1797256800,"p":0.28},{"t":1797260400,"p":0.3},{"t":1797264000,"p":0.3},{"t":1797267600,"p":0.3},{"t":1797271200,"p":0.3},{"t":1797274800,"p":0.29}],"7d":[{"t":1796673600,"p":0.28},{"t":1796677200,"p":0.28},{"t":1796680800,"p":0.28},{"t":1796684400,"p":0.28},{"t":1796688000,"p":0.28},{"t":1796691600,"p":0.28},{"t":1796695200,"p":0.28},{"t":1796698800,"p":0.28},{"t":1796702400,"p":0.28},{"t":1796706000,"p":0.27},{"t":1796709600,"p":0.28},{"t":1796713200,"p":0.28},{"t":1796716800,"p":0.28},{"t":1796720400,"p":0.28},{"t":1796724000,"p":0.28},{"t":1796727600,"p":0.28},{"t":1796731200,"p":0.28},{"t":1796734800,"p":0.28},{"t":1796738400,"p":0.28},{"t":1796742000,"p":0.28},{"t":1796745600,"p":0.28},{"t":1796749200,"p":0.28},{"t":1796752800,"p":0.27},{"t":1796756400,"p":0.27},{"t":1796760000,"p":0.27},{"t":1796763600,"p":0.27},{"t":1796767200,"p":0.27},{"t":1796770800,"p":0.27},{"t":1796774400,"p":0.28},{"t":1796778000,"p":0.28},{"t":1796781600,"p":0.28},{"t":1796785200,"p":0.28},{"t":1796788800,"p":0.28},{"t":1796792400,"p":0.28},{"t":1796796000,"p":0.28},{"t":1796799600,"p":0.28},{"t":1796803200,"p":0.28},{"t":1796806800,"p":0.28},{"t":1796810400,"p":0.28},{"t":1796814000,"p":0.28},{"t":1796817600,"p":0.28},{"t":1796821200,"p":0.28},{"t":1796824800,"p":0.28},{"t":1796828400,"p":0.28},{"t":1796832000,"p":0.28},{"t":1796835600,"p":0.28},{"t":1796839200,"p":0.28},{"t":1796842800,"p":0.28},{"t":1796846400,"p":0.28},{"t":1796850000,"p":0.27},{"t":1796853600,"p":0.28},{"t":1796857200,"p":0.28},{"t":1796860800,"p":0.28},{"t":1796864400,"p":0.28},{"t":1796868000,"p":0.27},{"t":1796871600,"p":0.27},{"t":1796875200,"p":0.27},{"t":1796878800,"p":0.27},{"t":1796882400,"p":0.28},{"t":1796886000,"p":0.28},{"t":1796889600,"p":0.28},{"t":1796893200,"p":0.275},{"t":1796900400,"p":0.28},{"t":1796904000,"p":0.28},{"t":1796907600,"p":0.28},{"t":1796911200,"p":0.28},{"t":1796914800,"p":0.28},{"t":1796918400,"p":0.28},{"t":1796922000,"p":0.28},{"t":1796925600,"p":0.28},{"t":1796929200,"p":0.28},{"t":1796932800,"p":0.27},{"t":1796936400,"p":0.28},{"t":1796940000,"p":0.28},{"t":1796943600,"p":0.28},{"t":1796947200,"p":0.28},{"t":1796950800,"p":0.28},{"t":1796954400,"p":0.28},{"t":1796958000,"p":0.28},{"t":1796961600,"p":0.28},{"t":1796965200,"p":0.28},{"t":1796968800,"p":0.28},{"t":1796972400,"p":0.28},{"t":1796976000,"p":0.28},{"t":1796979600,"p":0.28},{"t":1796983200,"p":0.28},{"t":1796986800,"p":0.28},{"t":1796990400,"p":0.28},{"t":1796994000,"p":0.28},{"t":1796997600,"p":0.28},{"t":1797001200,"p":0.27},{"t":1797004800,"p":0.27},{"t":1797008400,"p":0.28},{"t":1797012000,"p":0.28},{"t":1797015600,"p":0.28},{"t":1797019200,"p":0.28},{"t":1797022800,"p":0.28},{"t":1797026400,"p":0.27},{"t":1797030000,"p":0.28},{"t":1797033600,"p":0.28},{"t":1797037200,"p":0.28},{"t":1797040800,"p":0.28},{"t":1797044400,"p":0.28},{"t":1797048000,"p":0.28},{"t":1797051600,"p":0.28},{"t":1797055200,"p":0.28},{"t":1797058800,"p":0.28},{"t":1797062400,"p":0.28},{"t":1797066000,"p":0.28},{"t":1797069600,"p":0.28},{"t":1797073200,"p":0.28},{"t":1797076800,"p":0.28},{"t":1797080400,"p":0.28},{"t":1797084000,"p":0.28},{"t":1797087600,"p":0.28},{"t":1797091200,"p":0.28},{"t":1797094800,"p":0.28},{"t":1797098400,"p":0.28},{"t":1797102000,"p":0.28},{"t":1797105600,"p":0.28},{"t":1797109200,"p":0.28},{"t":1797112800,"p":0.28},{"t":1797116400,"p":0.28},{"t":1797120000,"p":0.28},{"t":1797123600,"p":0.28},{"t":1797127200,"p":0.28},{"t":1797130800,"p":0.28},{"t":1797134400,"p":0.28},{"t":1797138000,"p":0.28},{"t":1797141600,"p":0.28},{"t":1797145200,"p":0.28},{"t":1797148800,"p":0.28},{"t":1797152400,"p":0.28},{"t":1797156000,"p":0.28},{"t":1797159600,"p":0.28},{"t":1797163200,"p":0.28},{"t":1797166800,"p":0.28},{"t":1797170400,"p":0.28},{"t":1797174000,"p":0.28},{"t":1797177600,"p":0.28},{"t":1797181200,"p":0.28},{"t":1797184800,"p":0.28},{"t":1797188400,"p":0.28},{"t":1797192000,"p":0.27},{"t":1797195600,"p":0.28},{"t":1797199200,"p":0.28},{"t":1797202800,"p":0.28},{"t":1797206400,"p":0.28},{"t":1797210000,"p":0.28},{"t":1797213600,"p":0.28},{"t":1797217200,"p":0.28},{"t":1797220800,"p":0.28},{"t":1797224400,"p":0.29},{"t":1797228000,"p":0.29},{"t":1797231600,"p":0.29},{"t":1797235200,"p":0.29},{"t":1797238800,"p":0.28},{"t":1797242400,"p":0.29},{"t":1797246000,"p":0.29},{"t":1797249600,"p":0.29},{"t":1797253200,"p":0.29},{"t":1797256800,"p":0.28},{"t":1797260400,"p":0.3},{"t":1797264000,"p":0.3},{"t":1797267600,"p":0.3},{"t":1797271200,"p":0.3},{"t":1797274800,"p":0.29}],"30d":[{"t":1796187600,"p":0.28},{"t":1796274000,"p":0.28},{"t":1796360400,"p":0.29},{"t":1796446800,"p":0.35},{"t":1796533200,"p":0.29},{"t":1796619600,"p":0.33},{"t":1796706000,"p":0.27},{"t":1796792400,"p":0.28},{"t":1796878800,"p":0.27},{"t":1796965200,"p":0.28},{"t":1797051600,"p":0.28},{"t":1797138000,"p":0.28},{"t":1797224400,"p":0.29}]}}]};
+  const svg = document.getElementById('pshq-svg');
+  const tooltip = document.getElementById('pshq-tooltip');
+  const wrap = document.getElementById('pshq-chart-wrap');
+
+  document.getElementById('pshq-title').textContent = DATA.title;
+  document.getElementById('pshq-sub').textContent = DATA.subtitle;
+
+  const pillsEl = document.getElementById('pshq-pills');
+  const catSpan = document.createElement('span');
+  catSpan.className = 'pshq-pill pshq-pill-cat';
+  catSpan.textContent = DATA.category;
+  pillsEl.appendChild(catSpan);
+
+  DATA.series.forEach(s => {
+    const sp = document.createElement('span');
+    sp.className = 'pshq-pill ' + (s.platform === 'Polymarket' ? 'pshq-pill-poly' : 'pshq-pill-kalshi');
+    sp.innerHTML = '<span class="pshq-dot" style="background:' + s.color + '"></span>' + s.platform;
+    pillsEl.appendChild(sp);
+  });
+
+  const primary = DATA.series[0];
+  document.getElementById('pshq-prob').textContent = (primary.currentProb * 100).toFixed(1) + '%';
+  const deltaEl = document.getElementById('pshq-delta');
+  if (DATA.delta24hPts !== null && DATA.delta24hPts !== undefined) {
+    const d = DATA.delta24hPts;
+    deltaEl.className = 'pshq-delta ' + (d > 0.05 ? 'up' : (d < -0.05 ? 'down' : 'flat'));
+    deltaEl.textContent = (d > 0.05 ? '▲ +' : (d < -0.05 ? '▼ ' : '• ')) + d.toFixed(1) + ' pts (24h)';
+  }
+
+  const metaEl = document.getElementById('pshq-meta');
+  if (DATA.series.length > 1) {
+    const spread = Math.abs((DATA.series[0].currentProb - DATA.series[1].currentProb) * 100).toFixed(1);
+    metaEl.innerHTML = DATA.series.map(s =>
+      '<span style="display:inline-flex;align-items:center;gap:5px"><span class="pshq-dot" style="background:' + s.color + '"></span>' +
+      s.platform + ': <strong>' + (s.currentProb * 100).toFixed(1) + '%</strong></span>'
+    ).join('') + '<span>Spread: <strong>' + spread + ' pts</strong></span>';
+  } else {
+    metaEl.textContent = '24h Activity: ' + DATA.volumeLabel;
+  }
+
+  document.getElementById('pshq-source').textContent =
+    'Source: ' + DATA.series.map(s => s.platform).join(' & ') + ' live data · Updated ' + DATA.updatedET;
+
+  const linksEl = document.getElementById('pshq-links');
+  DATA.links.forEach(l => {
+    const a = document.createElement('a');
+    a.href = l.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = 'View on ' + l.platform + ' ↗';
+    linksEl.appendChild(a);
+  });
+
+  function fmtTick(ts, span) {
+    const d = new Date(ts * 1000);
+    if (span <= 36 * 3600) {
+      return d.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
+    }
+    return d.toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric' });
+  }
+
+  function fmtFull(ts) {
+    return new Date(ts * 1000).toLocaleString('en-US', {
+      timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
+    });
+  }
+
+  function render(tf) {
+    document.querySelectorAll('.pshq-tab').forEach(b => {
+      b.classList.toggle('active', b.dataset.tf === tf);
+    });
+
+    const active = DATA.series.map(s => ({
+      ...s,
+      pts: (s.timeframes[tf] && s.timeframes[tf].length >= 2)
+        ? s.timeframes[tf]
+        : (s.timeframes['7d']?.length ? s.timeframes['7d'] : (s.timeframes['30d'] || s.timeframes['24h'] || []))
+    })).filter(s => s.pts.length >= 1);
+
+    const allPts = active.flatMap(s => s.pts);
+    const W = 760, H = 270;
+    const pad = { left: 48, right: 56, top: 14, bottom: 32 };
+    const pw = W - pad.left - pad.right;
+    const ph = H - pad.top - pad.bottom;
+
+    const minV = allPts.length ? Math.min(...allPts.map(p => p.p)) : 0;
+    const maxV = allPts.length ? Math.max(...allPts.map(p => p.p)) : 1;
+    const pPad = Math.max(0.04, (maxV - minV) * 0.16);
+    const rawMin = Math.max(0, minV - pPad);
+    const rawMax = Math.min(1, maxV + pPad);
+    const rawSpan = Math.max(0.16, rawMax - rawMin);
+    const step = [0.05, 0.10, 0.15, 0.20, 0.25].find(s => s * 4 >= rawSpan) || 0.25;
+    const spanY = step * 4;
+    let minY = Math.floor(rawMin / step) * step;
+    if (minY <= step * 0.6) minY = 0;
+    let maxY = minY + spanY;
+    if (maxY < rawMax) {
+      minY = Math.min(1 - spanY, Math.ceil((rawMax - spanY) / step) * step);
+      maxY = minY + spanY;
+    }
+    if (maxY > 1) {
+      maxY = 1;
+      minY = Math.max(0, Number((1 - spanY).toFixed(4)));
+    }
+
+    const minT = allPts.length ? Math.min(...allPts.map(p => p.t)) : 0;
+    const maxT = allPts.length ? Math.max(...allPts.map(p => p.t)) : 1;
+    const spanT = Math.max(60, maxT - minT);
+
+    const xOf = t => pad.left + ((t - minT) / spanT) * pw;
+    const yOf = p => pad.top + ph - ((p - minY) / Math.max(0.001, maxY - minY)) * ph;
+
+    let html = '<defs><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="' + active[0].color + '" stop-opacity="0.18"/>' +
+      '<stop offset="100%" stop-color="' + active[0].color + '" stop-opacity="0.01"/>' +
+      '</linearGradient></defs>';
+
+    for (let i = 0; i <= 4; i++) {
+      const val = minY + ((maxY - minY) * i) / 4;
+      const y = yOf(val).toFixed(1);
+      html += '<line x1="' + pad.left + '" y1="' + y + '" x2="' + (W - pad.right) + '" y2="' + y + '" stroke="#E2E8F0" stroke-dasharray="3,4"/>';
+      html += '<text x="' + (pad.left - 8) + '" y="' + (Number(y) + 4) + '" text-anchor="end" font-size="11" fill="#64748B">' + Math.round(val * 100) + '%</text>';
+    }
+
+    html += '<line x1="' + pad.left + '" y1="' + (pad.top + ph) + '" x2="' + (W - pad.right) + '" y2="' + (pad.top + ph) + '" stroke="#CBD5E1"/>';
+    for (let i = 0; i <= 4; i++) {
+      const ts = Math.round(minT + (spanT * i) / 4);
+      const x = xOf(ts).toFixed(1);
+      const anc = i === 0 ? 'start' : (i === 4 ? 'end' : 'middle');
+      html += '<text x="' + x + '" y="' + (H - 8) + '" text-anchor="' + anc + '" font-size="11" fill="#64748B">' + fmtTick(ts, spanT) + '</text>';
+    }
+
+    const pillYs = active.map(s => {
+      const last = s.pts[s.pts.length - 1];
+      return Math.max(pad.top + 10, Math.min(pad.top + ph - 10, yOf(last.p)));
+    });
+    if (pillYs.length === 2) {
+      const topIdx = pillYs[0] <= pillYs[1] ? 0 : 1;
+      const botIdx = 1 - topIdx;
+      const minGap = 24;
+      if (pillYs[botIdx] - pillYs[topIdx] < minGap) {
+        const mid = (pillYs[topIdx] + pillYs[botIdx]) / 2;
+        let topY = Math.max(pad.top + 10, mid - minGap / 2);
+        let botY = topY + minGap;
+        if (botY > pad.top + ph - 10) {
+          botY = pad.top + ph - 10;
+          topY = botY - minGap;
+        }
+        pillYs[topIdx] = topY;
+        pillYs[botIdx] = botY;
+      }
+    }
+
+    active.forEach((s, idx) => {
+      const coords = s.pts.map(pt => xOf(pt.t).toFixed(1) + ',' + yOf(pt.p).toFixed(1));
+      const d = 'M ' + coords.join(' L ');
+      if (idx === 0 && active.length === 1 && coords.length > 1) {
+        html += '<path d="' + d + ' L ' + xOf(s.pts[s.pts.length - 1].t).toFixed(1) + ',' + (pad.top + ph) + ' L ' + xOf(s.pts[0].t).toFixed(1) + ',' + (pad.top + ph) + ' Z" fill="url(#gArea)"/>';
+      }
+      html += '<path d="' + d + '" fill="none" stroke="' + s.color + '" stroke-width="' + (idx === 0 ? 2.6 : 2.2) + '" stroke-linejoin="round" stroke-linecap="round"' + (idx === 1 ? ' stroke-dasharray="6,4"' : '') + '/>';
+      const last = s.pts[s.pts.length - 1];
+      const lx = xOf(last.t), ly = yOf(last.p);
+      const py = pillYs[idx];
+      html += '<circle cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="4.5" fill="' + s.color + '" stroke="#fff" stroke-width="2"/>';
+      html += '<rect x="' + (W - pad.right + 6) + '" y="' + (py - 10).toFixed(1) + '" width="44" height="20" rx="5" fill="' + s.color + '"/>';
+      html += '<text x="' + (W - pad.right + 28) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">' + (last.p * 100).toFixed(0) + '%</text>';
+    });
+
+    html += '<line id="pshq-crosshair" x1="0" y1="' + pad.top + '" x2="0" y2="' + (pad.top + ph) + '" stroke="#94A3B8" stroke-dasharray="3,3" style="display:none"/>';
+    html += '<g id="pshq-hover-dots"></g>';
+    html += '<rect id="pshq-hit" x="' + pad.left + '" y="' + pad.top + '" width="' + pw + '" height="' + ph + '" fill="transparent" style="cursor:crosshair"/>';
+
+    svg.innerHTML = html;
+
+    const hit = document.getElementById('pshq-hit');
+    const cross = document.getElementById('pshq-crosshair');
+    const dotsG = document.getElementById('pshq-hover-dots');
+
+    function nearestPoint(pts, targetT) {
+      let lo = 0, hi = pts.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (pts[mid].t < targetT) lo = mid + 1;
+        else hi = mid;
+      }
+      if (lo > 0 && Math.abs(pts[lo - 1].t - targetT) < Math.abs(pts[lo].t - targetT)) return pts[lo - 1];
+      return pts[lo];
+    }
+
+    hit.addEventListener('mousemove', e => {
+      const rect = svg.getBoundingClientRect();
+      const svgX = ((e.clientX - rect.left) / rect.width) * W;
+      const clampedX = Math.max(pad.left, Math.min(W - pad.right, svgX));
+      const hoverT = minT + ((clampedX - pad.left) / pw) * spanT;
+
+      const matches = active.map(s => ({ s, pt: nearestPoint(s.pts, hoverT) })).filter(m => m.pt);
+      if (!matches.length) return;
+
+      const snapX = xOf(matches[0].pt.t);
+      cross.setAttribute('x1', snapX.toFixed(1));
+      cross.setAttribute('x2', snapX.toFixed(1));
+      cross.style.display = 'block';
+
+      dotsG.innerHTML = matches.map(m =>
+        '<circle cx="' + xOf(m.pt.t).toFixed(1) + '" cy="' + yOf(m.pt.p).toFixed(1) + '" r="5" fill="' + m.s.color + '" stroke="#fff" stroke-width="2"/>'
+      ).join('');
+
+      tooltip.innerHTML = '<div class="pshq-tooltip-time">' + fmtFull(matches[0].pt.t) + '</div>' +
+        matches.map(m => '<div><span style="color:' + m.s.color + '">●</span> ' + m.s.platform + ': <strong>' + (m.pt.p * 100).toFixed(1) + '%</strong></div>').join('');
+      tooltip.style.display = 'block';
+
+      const wrapRect = wrap.getBoundingClientRect();
+      const leftPx = (snapX / W) * wrapRect.width;
+      const tipW = tooltip.offsetWidth || 150;
+      const posX = leftPx + tipW + 16 > wrapRect.width ? Math.max(4, leftPx - tipW - 12) : leftPx + 12;
+      tooltip.style.left = posX + 'px';
+      tooltip.style.top = '14px';
+    });
+
+    hit.addEventListener('mouseleave', () => {
+      cross.style.display = 'none';
+      dotsG.innerHTML = '';
+      tooltip.style.display = 'none';
+    });
+  }
+
+  document.querySelectorAll('.pshq-tab').forEach(btn => {
+    btn.addEventListener('click', () => render(btn.dataset.tf));
+  });
+
+  render(DATA.defaultTimeframe || '7d');
+})();
+</script>
+</body>
+</html>

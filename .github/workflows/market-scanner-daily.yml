@@ -52,17 +52,25 @@ jobs:
         if: steps.time_check.outputs.should_run == 'true'
         run: node agents/market-scanner/scanner.mjs
 
-      - name: Save latest morning brief to GitHub
+      - name: Install SVG-to-PNG renderer for Graph Agent
+        if: steps.time_check.outputs.should_run == 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin fonts-dejavu-core
+
+      - name: Generate live Polymarket & Kalshi article charts (Graph Agent)
+        if: steps.time_check.outputs.should_run == 'true'
+        run: node agents/graph-agent/grapher.mjs
+
+      - name: Save latest morning brief & live charts to GitHub
         if: steps.time_check.outputs.should_run == 'true'
         run: |
-          git config user.name "Market Scanner Bot"
-          git config user.email "market-scanner[bot]@users.noreply.github.com"
-          git add -A reports/market-scanner
+          git config user.name "Public Sentiment HQ Bot"
+          git config user.email "public-sentiment-hq[bot]@users.noreply.github.com"
+          git add -A reports/market-scanner reports/graph-agent
           if git diff --cached --quiet; then
-            echo "No changes in morning report."
+            echo "No changes in morning report or charts."
             exit 0
           fi
           TODAY_ET=$(TZ="America/New_York" date +%Y-%m-%d)
-          git commit -m "Market Scanner morning brief (${TODAY_ET} 6:00 AM ET)"
+          git commit -m "Morning brief & live charts (${TODAY_ET} 6:00 AM ET)"
           git pull --rebase origin main
           git push origin main
