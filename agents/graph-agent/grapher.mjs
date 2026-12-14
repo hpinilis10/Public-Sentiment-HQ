@@ -609,6 +609,7 @@ function buildInteractiveEmbedHtml({ story, storyIndex, polyData, kalshiData, de
     defaultTimeframe,
     updatedET: generatedAtET,
     polymarket: polyData ? {
+      eventId: polyData.eventId,
       eventTitle: polyData.eventTitle,
       url: polyData.url,
       volumeLabel: formatVolume(polyData.volume24h, 'usd'),
@@ -617,6 +618,7 @@ function buildInteractiveEmbedHtml({ story, storyIndex, polyData, kalshiData, de
       outcomes: polyData.outcomes
     } : null,
     kalshi: kalshiData ? {
+      eventId: kalshiData.eventId,
       eventTitle: kalshiData.eventTitle,
       url: kalshiData.url,
       volumeLabel: formatVolume(kalshiData.volume24h, 'contracts'),
@@ -912,6 +914,175 @@ function buildInteractiveEmbedHtml({ story, storyIndex, polyData, kalshiData, de
   .pshq-links { display: flex; gap: 12px; flex-wrap: wrap; }
   .pshq-links a { color: #2563EB; text-decoration: none; font-weight: 700; }
   .pshq-links a:hover { text-decoration: underline; }
+  .pshq-live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #059669;
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .pshq-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10B981;
+    animation: pshq-pulse 1.8s infinite;
+  }
+  @keyframes pshq-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  .pshq-refresh-btn {
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 6px;
+  }
+  .pshq-refresh-btn:hover { background: #F1F5F9; }
+  .pshq-calc {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+  }
+  .pshq-calc-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .pshq-calc-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0F172A;
+  }
+  .pshq-calc-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .pshq-bet-wrap {
+    display: inline-flex;
+    align-items: center;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    padding: 0 8px;
+    height: 32px;
+  }
+  .pshq-bet-wrap span {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #64748B;
+    margin-right: 3px;
+  }
+  .pshq-bet-input {
+    width: 68px;
+    border: none;
+    outline: none;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0F172A;
+    background: transparent;
+  }
+  .pshq-calc-select {
+    flex: 1 1 200px;
+    height: 32px;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    padding: 0 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0F172A;
+    background: #FFFFFF;
+  }
+  .pshq-side-toggle {
+    display: inline-flex;
+    background: #E2E8F0;
+    border-radius: 7px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .pshq-side-btn {
+    border: none;
+    background: transparent;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .pshq-side-btn.active[data-side="yes"] {
+    background: #059669;
+    color: #FFFFFF;
+  }
+  .pshq-side-btn.active[data-side="no"] {
+    background: #E11D48;
+    color: #FFFFFF;
+  }
+  .pshq-payout-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+  }
+  .pshq-payout-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 9px 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .pshq-payout-card.poly { border-left: 3px solid #2563EB; }
+  .pshq-payout-card.kalshi { border-left: 3px solid #059669; }
+  .pshq-payout-plat {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #475569;
+  }
+  .pshq-payout-odds {
+    font-size: 11.5px;
+    color: #64748B;
+    margin-top: 2px;
+  }
+  .pshq-payout-win {
+    text-align: right;
+  }
+  .pshq-payout-total {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0F172A;
+  }
+  .pshq-payout-profit {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #059669;
+  }
+  .pshq-payout-na {
+    font-size: 12px;
+    color: #94A3B8;
+    font-style: italic;
+  }
 </style>
 </head>
 <body>
@@ -963,8 +1134,35 @@ function buildInteractiveEmbedHtml({ story, storyIndex, polyData, kalshiData, de
     <div class="pshq-options-grid" id="pshq-options-grid"></div>
   </div>
 
+  <div class="pshq-calc" id="pshq-calc">
+    <div class="pshq-calc-head">
+      <div class="pshq-calc-title">Hypothetical Bet &amp; Payout Calculator</div>
+      <div style="display:flex;gap:4px;align-items:center;">
+        <button class="pshq-mini-btn pshq-bet-preset" data-amt="10">$10</button>
+        <button class="pshq-mini-btn pshq-bet-preset" data-amt="25">$25</button>
+        <button class="pshq-mini-btn pshq-bet-preset" data-amt="100">$100</button>
+      </div>
+    </div>
+    <div class="pshq-calc-controls">
+      <div class="pshq-bet-wrap">
+        <span>$</span>
+        <input type="number" id="pshq-bet-amt" class="pshq-bet-input" value="10" min="1" step="1" aria-label="Bet amount in dollars" />
+      </div>
+      <select id="pshq-bet-outcome" class="pshq-calc-select" aria-label="Select outcome"></select>
+      <div class="pshq-side-toggle">
+        <button type="button" class="pshq-side-btn active" data-side="yes" id="btn-side-yes">Yes</button>
+        <button type="button" class="pshq-side-btn" data-side="no" id="btn-side-no">No</button>
+      </div>
+    </div>
+    <div class="pshq-payout-grid" id="pshq-payout-grid"></div>
+  </div>
+
   <div class="pshq-footer">
-    <div id="pshq-source"></div>
+    <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
+      <span class="pshq-live-pill" id="pshq-live-pill"><span class="pshq-live-dot"></span><span id="pshq-live-text">Live</span></span>
+      <button type="button" class="pshq-refresh-btn" id="pshq-refresh-btn" title="Fetch latest live odds">↻ Refresh</button>
+      <span id="pshq-source"></span>
+    </div>
     <div class="pshq-links" id="pshq-links"></div>
   </div>
 </div>
@@ -1537,7 +1735,195 @@ function buildInteractiveEmbedHtml({ story, storyIndex, polyData, kalshiData, de
     renderOptionsPanel(state.mode);
   });
 
+  const betAmtInput = document.getElementById('pshq-bet-amt');
+  const betOutcomeSelect = document.getElementById('pshq-bet-outcome');
+  const payoutGrid = document.getElementById('pshq-payout-grid');
+  const liveTextEl = document.getElementById('pshq-live-text');
+  const refreshBtn = document.getElementById('pshq-refresh-btn');
+  let betSide = 'yes';
+
+  function normLabel(s) {
+    return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  function getMergedOutcomes() {
+    const map = new Map();
+    const addList = (platKey, list) => {
+      for (const o of (list || [])) {
+        const key = normLabel(o.label);
+        if (!map.has(key)) {
+          map.set(key, {
+            key,
+            label: o.label,
+            isDriver: !!o.isDriver,
+            polyProb: null,
+            kalshiProb: null
+          });
+        }
+        const entry = map.get(key);
+        if (o.isDriver) entry.isDriver = true;
+        if (platKey === 'polymarket' && Number.isFinite(o.currentProb)) entry.polyProb = o.currentProb;
+        if (platKey === 'kalshi' && Number.isFinite(o.currentProb)) entry.kalshiProb = o.currentProb;
+      }
+    };
+    addList('polymarket', DATA.polymarket?.outcomes);
+    addList('kalshi', DATA.kalshi?.outcomes);
+    return Array.from(map.values()).sort((a, b) => {
+      if (a.isDriver !== b.isDriver) return a.isDriver ? -1 : 1;
+      const maxA = Math.max(a.polyProb ?? 0, a.kalshiProb ?? 0);
+      const maxB = Math.max(b.polyProb ?? 0, b.kalshiProb ?? 0);
+      return maxB - maxA;
+    });
+  }
+
+  function populateBetOutcomes() {
+    const prev = betOutcomeSelect.value;
+    const items = getMergedOutcomes();
+    betOutcomeSelect.innerHTML = '';
+    items.forEach((item, idx) => {
+      const opt = document.createElement('option');
+      opt.value = item.key;
+      opt.textContent = (item.isDriver ? '★ ' : '') + item.label + (item.isDriver ? ' (Top Mover)' : '');
+      if (prev ? item.key === prev : idx === 0) opt.selected = true;
+      betOutcomeSelect.appendChild(opt);
+    });
+  }
+
+  function formatUsd(n) {
+    return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function renderPayoutCard(platName, cssClass, yesProb, betAmt, unitName) {
+    if (!Number.isFinite(yesProb)) {
+      return '<div class="pshq-payout-card ' + cssClass + '">' +
+        '<div><div class="pshq-payout-plat">' + platName + '</div>' +
+        '<div class="pshq-payout-na">Not listed on ' + platName + '</div></div>' +
+        '</div>';
+    }
+    const price = betSide === 'yes' ? yesProb : (1 - yesProb);
+    const clamped = Math.max(0.005, Math.min(0.995, price));
+    const shares = betAmt / clamped;
+    const payout = shares;
+    const profit = payout - betAmt;
+    const roi = betAmt > 0 ? (profit / betAmt) * 100 : 0;
+    const cents = (clamped * 100).toFixed(1) + '¢';
+    return '<div class="pshq-payout-card ' + cssClass + '">' +
+      '<div>' +
+        '<div class="pshq-payout-plat">' + platName + ' · ' + betSide.toUpperCase() + '</div>' +
+        '<div class="pshq-payout-odds">' + cents + ' (' + (clamped * 100).toFixed(1) + '%) · ' + shares.toFixed(2) + ' ' + unitName + '</div>' +
+      '</div>' +
+      '<div class="pshq-payout-win">' +
+        '<div class="pshq-payout-total">' + formatUsd(payout) + '</div>' +
+        '<div class="pshq-payout-profit">+' + formatUsd(profit) + ' (+' + roi.toFixed(0) + '%)</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderPayout() {
+    const betAmt = Math.max(0, parseFloat(betAmtInput.value) || 0);
+    const items = getMergedOutcomes();
+    const selected = items.find(i => i.key === betOutcomeSelect.value) || items[0];
+    if (!selected) {
+      payoutGrid.innerHTML = '';
+      return;
+    }
+    payoutGrid.innerHTML =
+      renderPayoutCard('Polymarket', 'poly', selected.polyProb, betAmt, 'shares') +
+      renderPayoutCard('Kalshi', 'kalshi', selected.kalshiProb, betAmt, 'contracts');
+  }
+
+  betAmtInput.addEventListener('input', renderPayout);
+  betOutcomeSelect.addEventListener('change', renderPayout);
+  document.querySelectorAll('.pshq-bet-preset').forEach(btn => {
+    btn.addEventListener('click', () => {
+      betAmtInput.value = btn.dataset.amt;
+      renderPayout();
+    });
+  });
+  document.querySelectorAll('.pshq-side-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      betSide = btn.dataset.side;
+      document.querySelectorAll('.pshq-side-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderPayout();
+    });
+  });
+
+  async function refreshLiveOdds() {
+    if (liveTextEl) liveTextEl.textContent = 'Updating...';
+    let updatedAny = false;
+    try {
+      if (DATA.polymarket?.eventId) {
+        const evRes = await fetch('https://gamma-api.polymarket.com/events/' + encodeURIComponent(DATA.polymarket.eventId));
+        if (evRes.ok) {
+          const ev = await evRes.json();
+          const markets = Array.isArray(ev?.markets) ? ev.markets : [];
+          for (const m of markets) {
+            const out = DATA.polymarket.outcomes.find(o => String(o.id) === String(m.id));
+            if (!out) continue;
+            let prices = m.outcomePrices;
+            if (typeof prices === 'string') { try { prices = JSON.parse(prices); } catch {} }
+            const p = Array.isArray(prices) ? Number(prices[0]) : NaN;
+            if (Number.isFinite(p) && p >= 0 && p <= 1) {
+              out.currentProb = p;
+              updatedAny = true;
+            }
+          }
+          const tfParam = state.tf === '24h' ? '1d' : state.tf === '30d' ? '1m' : '1w';
+          const visibleOuts = DATA.polymarket.outcomes.filter(o => o.tokenId && (o.isDriver || state.selectedIds.polymarket.has(o.id))).slice(0, 6);
+          await Promise.all(visibleOuts.map(async o => {
+            try {
+              const hRes = await fetch('https://data-api.polymarket.com/v2/prices-history?tokenId=' + encodeURIComponent(o.tokenId) + '&interval=' + tfParam);
+              if (!hRes.ok) return;
+              const hJson = await hRes.json();
+              const pts = (Array.isArray(hJson?.data) ? hJson.data : [])
+                .map(d => ({ t: Number(d.timestamp), p: Number(d.price) }))
+                .filter(d => Number.isFinite(d.t) && Number.isFinite(d.p));
+              if (pts.length >= 2) {
+                o.timeframes[state.tf] = pts;
+                o.currentProb = pts[pts.length - 1].p;
+                updatedAny = true;
+              }
+            } catch {}
+          }));
+        }
+      }
+      if (DATA.kalshi?.eventId) {
+        try {
+          const kRes = await fetch('https://api.elections.kalshi.com/trade-api/v2/events/' + encodeURIComponent(DATA.kalshi.eventId) + '?with_nested_markets=true');
+          if (kRes.ok) {
+            const kJson = await kRes.json();
+            const kMarkets = Array.isArray(kJson?.markets) ? kJson.markets : (Array.isArray(kJson?.event?.markets) ? kJson.event.markets : []);
+            for (const km of kMarkets) {
+              const out = DATA.kalshi.outcomes.find(o => String(o.id) === String(km.ticker));
+              if (!out) continue;
+              const p = Number.isFinite(Number(km.last_price)) ? Number(km.last_price) / 100 : NaN;
+              if (Number.isFinite(p) && p >= 0 && p <= 1) {
+                out.currentProb = p;
+                updatedAny = true;
+              }
+            }
+          }
+        } catch {}
+      }
+    } catch {}
+    if (updatedAny) {
+      const nowStr = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+      if (liveTextEl) liveTextEl.textContent = 'Live · ' + nowStr;
+      populateBetOutcomes();
+      render();
+      renderPayout();
+    } else if (liveTextEl) {
+      liveTextEl.textContent = 'Live';
+    }
+  }
+
+  if (refreshBtn) refreshBtn.addEventListener('click', refreshLiveOdds);
+
+  populateBetOutcomes();
   render();
+  renderPayout();
+  refreshLiveOdds();
+  setInterval(() => { if (!document.hidden) refreshLiveOdds(); }, 60000);
 })();
 </script>
 </body>
@@ -1551,7 +1937,7 @@ function buildInteractiveEmbedHtml({ story, storyIndex, polyData, kalshiData, de
 
 function buildGalleryHtml(report) {
   const cards = report.charts.map(c => {
-    const iframeCode = `<iframe src="${c.urls.embedUrl}" style="width:100%;height:640px;border:0;border-radius:14px;" loading="lazy" title="${escapeHtml(c.eventTitle)} interactive chart"></iframe>`;
+    const iframeCode = `<iframe src="${c.urls.embedUrl}" style="width:100%;height:760px;border:0;border-radius:14px;" loading="lazy" title="${escapeHtml(c.eventTitle)} interactive chart"></iframe>`;
     const platSummary = c.platforms.join(' + ');
     return `
       <section class="story-card">

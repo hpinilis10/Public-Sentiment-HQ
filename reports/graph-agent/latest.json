@@ -2,8 +2,8 @@
   "agentId": "graph-agent",
   "agentName": "Graph Agent",
   "dateET": "2026-12-14",
-  "generatedAtISO": "2026-12-14T19:41:18.432Z",
-  "generatedAtET": "Dec 14, 2026, 2:41 PM EST",
+  "generatedAtISO": "2026-12-14T21:44:38.051Z",
+  "generatedAtET": "Dec 14, 2026, 4:44 PM EST",
   "sourceReportDateET": "2026-12-14",
   "galleryUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/",
   "warnings": [],
@@ -29,19 +29,19 @@
         "url": "https://polymarket.com/event/highest-grossing-movie-in-2026",
         "optionCount": 19,
         "driverOption": "Avengers: Doomsday",
-        "driverProb": 0.269,
+        "driverProb": 0.286,
         "topOptions": [
           {
             "label": "Spider-Man: Brand New Day",
             "isDriver": false,
-            "currentProb": 0.715,
-            "delta24hPts": 21
+            "currentProb": 0.72,
+            "delta24hPts": 21.5
           },
           {
             "label": "Avengers: Doomsday",
             "isDriver": true,
-            "currentProb": 0.269,
-            "delta24hPts": -22.2
+            "currentProb": 0.286,
+            "delta24hPts": -22
           },
           {
             "label": "Wicked: For Good",
@@ -104,8 +104,8 @@
           {
             "label": "San Francisco 49ers",
             "isDriver": false,
-            "currentProb": 0.2745,
-            "delta24hPts": 1.9
+            "currentProb": 0.274,
+            "delta24hPts": 1.2
           },
           {
             "label": "Buffalo Bills",
@@ -117,13 +117,13 @@
             "label": "Chicago Bears",
             "isDriver": false,
             "currentProb": 0.1065,
-            "delta24hPts": -1.1
+            "delta24hPts": -1.2
           },
           {
             "label": "Kansas City Chiefs",
             "isDriver": false,
             "currentProb": 0.0905,
-            "delta24hPts": -1.6
+            "delta24hPts": 0
           },
           {
             "label": "Jacksonville Jaguars",
@@ -134,8 +134,8 @@
           {
             "label": "Cincinnati Bengals",
             "isDriver": false,
-            "currentProb": 0.0585,
-            "delta24hPts": 0.7
+            "currentProb": 0.059,
+            "delta24hPts": 0.2
           }
         ]
       },
@@ -150,7 +150,7 @@
             "label": "San Francisco",
             "isDriver": false,
             "currentProb": 0.3,
-            "delta24hPts": 5
+            "delta24hPts": 3
           },
           {
             "label": "Buffalo",
@@ -162,25 +162,25 @@
             "label": "Chicago",
             "isDriver": false,
             "currentProb": 0.1,
-            "delta24hPts": -2
+            "delta24hPts": -1
           },
           {
             "label": "Kansas City",
             "isDriver": false,
             "currentProb": 0.09,
-            "delta24hPts": -2
+            "delta24hPts": 1
           },
           {
             "label": "Cincinnati",
             "isDriver": false,
             "currentProb": 0.07,
-            "delta24hPts": 0
+            "delta24hPts": 1
           },
           {
             "label": "Jacksonville",
             "isDriver": false,
-            "currentProb": 0.07,
-            "delta24hPts": 1
+            "currentProb": 0.06,
+            "delta24hPts": 0
           }
         ]
       },
@@ -213,13 +213,13 @@
         "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
         "optionCount": 5,
         "driverOption": "25 bps increase",
-        "driverProb": 0.795,
+        "driverProb": 0.785,
         "topOptions": [
           {
             "label": "25 bps increase",
             "isDriver": true,
-            "currentProb": 0.795,
-            "delta24hPts": 2
+            "currentProb": 0.785,
+            "delta24hPts": 1
           },
           {
             "label": "No change",
@@ -230,8 +230,8 @@
           {
             "label": "50+ bps increase",
             "isDriver": false,
-            "currentProb": 0.0155,
-            "delta24hPts": 0.5
+            "currentProb": 0.014,
+            "delta24hPts": 0.3
           },
           {
             "label": "50+ bps decrease",
@@ -263,26 +263,26 @@
           {
             "label": "Fed maintains rate",
             "isDriver": false,
-            "currentProb": 0.19,
-            "delta24hPts": -4
-          },
-          {
-            "label": "Cut 25bps",
-            "isDriver": false,
-            "currentProb": 0.01,
-            "delta24hPts": 0.5
+            "currentProb": 0.2,
+            "delta24hPts": -2
           },
           {
             "label": "Hike >25bps",
             "isDriver": false,
             "currentProb": 0.01,
-            "delta24hPts": -2
+            "delta24hPts": -1
           },
           {
             "label": "Cut >25bps",
             "isDriver": false,
             "currentProb": 0.005,
             "delta24hPts": 0
+          },
+          {
+            "label": "Cut 25bps",
+            "isDriver": false,
+            "currentProb": 0.005,
+            "delta24hPts": -0.5
           }
         ]
       },
@@ -315,7 +315,7 @@
         "url": "https://kalshi.com/markets/kxnflgame",
         "optionCount": 2,
         "driverOption": "Pittsburgh",
-        "driverProb": 0.29,
+        "driverProb": 0.3,
         "topOptions": [
           {
             "label": "Jacksonville",
@@ -326,7 +326,7 @@
           {
             "label": "Pittsburgh",
             "isDriver": true,
-            "currentProb": 0.29,
+            "currentProb": 0.3,
             "delta24hPts": 2
           }
         ]
@@ -360,31 +360,31 @@
         "url": "https://kalshi.com/markets/kxytviewsw",
         "optionCount": 4,
         "driverOption": "Above 8M",
-        "driverProb": 0.98,
+        "driverProb": 0.89,
         "topOptions": [
           {
             "label": "Above 8M",
             "isDriver": true,
-            "currentProb": 0.98,
-            "delta24hPts": 85
+            "currentProb": 0.89,
+            "delta24hPts": -10
           },
           {
             "label": "Above 9M",
             "isDriver": false,
-            "currentProb": 0.96,
-            "delta24hPts": 91
-          },
-          {
-            "label": "Above 8.5M",
-            "isDriver": false,
-            "currentProb": 0.96,
-            "delta24hPts": 92
+            "currentProb": 0.395,
+            "delta24hPts": 34.5
           },
           {
             "label": "Above 9.5M",
             "isDriver": false,
-            "currentProb": 0.4,
-            "delta24hPts": null
+            "currentProb": 0.035,
+            "delta24hPts": -36.5
+          },
+          {
+            "label": "Above 8.5M",
+            "isDriver": false,
+            "currentProb": 0.025,
+            "delta24hPts": -1.5
           }
         ]
       },
