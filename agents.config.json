@@ -1,6 +1,6 @@
 {
   "name": "Public Sentiment HQ",
-  "updatedAt": "2026-12-15T04:09:00.000Z",
+  "updatedAt": "2026-12-15T04:12:00.000Z",
   "agents": [
     {
       "id": "lead-journalist",
@@ -167,15 +167,31 @@
       "model": "Gemini 2.5 Pro",
       "tools": [
         {
+          "name": "Reuters / AP Wire Search",
+          "enabled": true
+        },
+        {
+          "name": "X (Twitter) Public Search",
+          "enabled": true
+        },
+        {
+          "name": "Reddit Public Search",
+          "enabled": true
+        },
+        {
+          "name": "Discord Public Search",
+          "enabled": true
+        },
+        {
+          "name": "Web Search & Source Verifier",
+          "enabled": true
+        },
+        {
           "name": "SEC Filing Parser",
           "enabled": true
         },
         {
           "name": "Earnings Call Transcripts",
-          "enabled": true
-        },
-        {
-          "name": "Reuters / AP Wire Search",
           "enabled": true
         },
         {

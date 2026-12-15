@@ -8,9 +8,13 @@
 - **AI Model:** `Gemini 2.5 Pro`
 
 ## Attached Tools
+- [x] Reuters / AP Wire Search
+- [x] X (Twitter) Public Search
+- [x] Reddit Public Search
+- [x] Discord Public Search
+- [x] Web Search & Source Verifier
 - [x] SEC Filing Parser
 - [x] Earnings Call Transcripts
-- [x] Reuters / AP Wire Search
 - [x] Analyst Consensus DB
 - [ ] Historical Price Context
 
