@@ -36,27 +36,40 @@ async function callGemini(systemPrompt, userPrompt) {
     throw new Error('GEMINI_API_KEY is not set. Add it in GitHub Repo Settings -> Secrets and variables -> Actions.');
   }
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      system_instruction: { parts: [{ text: systemPrompt }] },
-      contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-      generationConfig: {
-        temperature: 0.3,
-        responseMimeType: 'application/json'
-      }
-    })
+  const body = JSON.stringify({
+    system_instruction: { parts: [{ text: systemPrompt }] },
+    contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+    generationConfig: {
+      temperature: 0.3,
+      responseMimeType: 'application/json'
+    }
   });
 
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error(`Gemini API error (${res.status}): ${data?.error?.message || JSON.stringify(data)}`);
-  }
+  let lastErr;
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body
+    });
 
-  const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-  if (!text) throw new Error('Gemini returned an empty response.');
-  return JSON.parse(text);
+    const data = await res.json().catch(() => ({}));
+    if (res.ok) {
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      if (!text) throw new Error('Gemini returned an empty response.');
+      return JSON.parse(text);
+    }
+
+    lastErr = new Error(`Gemini API error (${res.status}): ${data?.error?.message || JSON.stringify(data)}`);
+    if ((res.status === 503 || res.status === 429 || res.status === 500) && attempt < 4) {
+      const waitMs = 3000 * attempt;
+      console.log(`Gemini busy (${res.status}), retrying in ${waitMs / 1000}s (attempt ${attempt}/4)...`);
+      await new Promise((r) => setTimeout(r, waitMs));
+      continue;
+    }
+    throw lastErr;
+  }
+  throw lastErr;
 }
 
 async function main() {
