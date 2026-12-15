@@ -2416,14 +2416,14 @@
         const apiBase = `https://api.github.com/repos/${repo}`;
 
         try {
-          // 1. Get latest commit SHA on branch
-          const refRes = await fetch(`${apiBase}/git/ref/heads/${encodeURIComponent(branch)}`, { headers });
+          // 1. Get latest commit SHA on branch (no-store prevents stale browser cache)
+          const refRes = await fetch(`${apiBase}/git/ref/heads/${encodeURIComponent(branch)}`, { headers, cache: 'no-store' });
           const refData = await refRes.json().catch(() => ({}));
           if (!refRes.ok) throw new Error(refData.message || `Could not read branch "${branch}" (${refRes.status})`);
           const latestCommitSha = refData.object.sha;
 
           // 2. Get base tree SHA and existing paths so we never overwrite existing HANDOFF.md or custom handler.js
-          const commitRes = await fetch(`${apiBase}/git/commits/${latestCommitSha}`, { headers });
+          const commitRes = await fetch(`${apiBase}/git/commits/${latestCommitSha}`, { headers, cache: 'no-store' });
           const commitData = await commitRes.json().catch(() => ({}));
           if (!commitRes.ok) throw new Error(commitData.message || `Could not read latest commit (${commitRes.status})`);
           const baseTreeSha = commitData.tree.sha;
