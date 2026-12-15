@@ -4,9 +4,9 @@
  * Flow:
  *   1. Reads Market Scanner output (reports/market-scanner/latest.json)
  *      and Graph Agent output (reports/graph-agent/latest.json)
- *   2. News Researcher (Gemini) -> builds verified dossiers for top stories
- *   3. Article Writer (Gemini) -> writes articles + embeds Graph Agent charts
- *   4. Fact-Checker (Gemini) -> audits & fixes minor issues, sets verdict
+ *   2. News Researcher (Gemini + Google Search grounding) -> builds verified dossier + Public Chatter
+ *   3. Article Writer (Gemini) -> writes WSJ/Morning Brew style article + embeds live Graph Agent chart
+ *   4. Fact-Checker (Gemini) -> audits & auto-fixes minor issues, sets APPROVED or NEEDS REVIEW
  *   5. WordPress Publisher (agents/wordpress-publisher/handler.js) -> publishes to publicsentiment.news
  */
 
@@ -16,8 +16,17 @@ import { runAgent as publishToWordPress } from '../agents/wordpress-publisher/ha
 
 const ROOT = process.cwd();
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
-const MAX_STORIES = Number(process.env.MAX_STORIES || 3);
+
+// Prioritized list of active Google AI Studio models; automatically fails over on 503/429/404.
+const MODEL_CANDIDATES = [
+  ...(process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : []),
+  'gemini-3.6-flash',
+  'gemini-3.8-flash',
+  'gemini-3.5-flash-lite',
+  'gemini-3.1-flash-lite'
+].filter((m, idx, arr) => m && arr.indexOf(m) === idx);
+
+let activeModel = MODEL_CANDIDATES[0];
 
 function readJson(relPath) {
   const full = path.join(ROOT, relPath);
@@ -31,45 +40,160 @@ function readAgentPrompt(agentId) {
   return fs.readFileSync(full, 'utf8');
 }
 
-async function callGemini(systemPrompt, userPrompt) {
-  if (!GEMINI_API_KEY) {
-    throw new Error('GEMINI_API_KEY is not set. Add it in GitHub Repo Settings -> Secrets and variables -> Actions.');
+function extractJson(rawText) {
+  const cleaned = String(rawText || '')
+    .trim()
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim();
+
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    const firstBrace = cleaned.indexOf('{');
+    const lastBrace = cleaned.lastIndexOf('}');
+    if (firstBrace !== -1 && lastBrace > firstBrace) {
+      return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+    }
+    throw new Error(`Model did not return valid JSON. Preview: ${cleaned.slice(0, 180)}`);
   }
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
-  const body = JSON.stringify({
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function callGeminiSingle(model, systemPrompt, userPrompt, { useSearch = false, forceJsonMime = true } = {}) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
+  const payload = {
     system_instruction: { parts: [{ text: systemPrompt }] },
     contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
     generationConfig: {
-      temperature: 0.3,
-      responseMimeType: 'application/json'
-    }
+      temperature: 0.35,
+      ...(forceJsonMime && !useSearch ? { responseMimeType: 'application/json' } : {})
+    },
+    ...(useSearch ? { tools: [{ google_search: {} }] } : {})
+  };
+
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
   });
 
-  let lastErr;
-  for (let attempt = 1; attempt <= 4; attempt++) {
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body
-    });
-
-    const data = await res.json().catch(() => ({}));
-    if (res.ok) {
-      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-      if (!text) throw new Error('Gemini returned an empty response.');
-      return JSON.parse(text);
-    }
-
-    lastErr = new Error(`Gemini API error (${res.status}): ${data?.error?.message || JSON.stringify(data)}`);
-    if ((res.status === 503 || res.status === 429 || res.status === 500) && attempt < 4) {
-      const waitMs = 3000 * attempt;
-      console.log(`Gemini busy (${res.status}), retrying in ${waitMs / 1000}s (attempt ${attempt}/4)...`);
-      await new Promise((r) => setTimeout(r, waitMs));
-      continue;
-    }
-    throw lastErr;
+  const textBody = await res.text();
+  let data = {};
+  try {
+    data = JSON.parse(textBody);
+  } catch {
+    data = { raw: textBody.slice(0, 300) };
   }
-  throw lastErr;
+
+  if (!res.ok) {
+    const err = new Error(`Gemini API error (${res.status}) on ${model}: ${data?.error?.message || JSON.stringify(data)}`);
+    err.status = res.status;
+    throw err;
+  }
+
+  const parts = data?.candidates?.[0]?.content?.parts || [];
+  const text = parts.map((p) => p.text || '').join('\n').trim();
+  if (!text) {
+    const err = new Error(`Gemini (${model}) returned an empty response.`);
+    err.status = 502;
+    throw err;
+  }
+
+  return extractJson(text);
+}
+
+async function callGemini(systemPrompt, userPrompt, { useSearch = false } = {}) {
+  if (!GEMINI_API_KEY) {
+    throw new Error('GEMINI_API_KEY is not set. Add it in GitHub Repo Settings -> Secrets and variables -> Actions.');
+  }
+
+  // Always try the last known healthy model first, then fail over across the rest of the list
+  const orderedModels = [activeModel, ...MODEL_CANDIDATES.filter((m) => m !== activeModel)];
+  let lastErr;
+
+  for (const model of orderedModels) {
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const result = await callGeminiSingle(model, systemPrompt, userPrompt, { useSearch });
+        activeModel = model;
+        return { data: result, model };
+      } catch (err) {
+        lastErr = err;
+        const status = err.status || 0;
+
+        // If google_search tool isn't supported on this model/config, retry cleanly without search
+        if (useSearch && status === 400) {
+          console.log(`Search grounding rejected by ${model} (400), retrying without search tool...`);
+          try {
+            const fallbackResult = await callGeminiSingle(model, systemPrompt, userPrompt, { useSearch: false });
+            activeModel = model;
+            return { data: fallbackResult, model };
+          } catch (innerErr) {
+            lastErr = innerErr;
+          }
+        }
+
+        // Retired or unknown model -> immediately fail over to next model
+        if (status === 404) {
+          console.log(`Model ${model} unavailable (404), trying next Gemini model...`);
+          break;
+        }
+
+        // Temporary spike or rate limit -> short wait, then try next attempt or next model
+        if (status === 503 || status === 429 || status === 500 || status === 502) {
+          if (attempt < 2) {
+            console.log(`${model} busy (${status}), retrying in 3s...`);
+            await sleep(3000);
+            continue;
+          }
+          console.log(`${model} still busy (${status}), failing over to next Gemini model...`);
+          break;
+        }
+
+        // JSON parse glitch -> retry once
+        if (attempt < 2) {
+          console.log(`Retrying ${model} after error: ${err.message}`);
+          await sleep(1500);
+          continue;
+        }
+        break;
+      }
+    }
+  }
+
+  throw lastErr || new Error('All Gemini models failed.');
+}
+
+function summarizeStoryForPrompt(story) {
+  return {
+    platform: story.platform,
+    eventTitle: story.eventTitle,
+    question: story.question,
+    outcomeLabel: story.outcomeLabel,
+    category: story.category?.label || story.category || 'Finance',
+    yesProbabilityPct: typeof story.yesProb === 'number' ? Number((story.yesProb * 100).toFixed(1)) : null,
+    change24hPts: typeof story.delta24hPts === 'number' ? Number(story.delta24hPts.toFixed(1)) : null,
+    change1hPts: typeof story.delta1hPts === 'number' ? Number(story.delta1hPts.toFixed(1)) : null,
+    volume24h: story.volume24h,
+    totalVolume: story.totalVolume,
+    url: story.url,
+    reasons: story.reasons || [],
+    crossPlatformMatch: story.crossPlatformMatch || null
+  };
+}
+
+function matchChartForStory(story, index, charts) {
+  if (!Array.isArray(charts) || charts.length === 0) return null;
+  return (
+    charts.find((c) => c.storyIndex === index + 1) ||
+    charts.find((c) => c.eventTitle && story.eventTitle && c.eventTitle === story.eventTitle) ||
+    charts[index] ||
+    null
+  );
 }
 
 async function main() {
@@ -81,99 +205,166 @@ async function main() {
   }
   const graphData = readJson('reports/graph-agent/latest.json') || { charts: [] };
 
-  // Pick top stories from Market Scanner
   const rawStories = Array.isArray(scannerData.topStories)
     ? scannerData.topStories
     : Array.isArray(scannerData.topOverall)
       ? scannerData.topOverall
-      : Array.isArray(scannerData.topMovers)
-        ? scannerData.topMovers
-        : Array.isArray(scannerData.markets)
-          ? scannerData.markets
-          : Array.isArray(scannerData.stories)
-            ? scannerData.stories
-            : [];
+      : [];
 
-  const stories = rawStories.slice(0, MAX_STORIES);
+  const targetCount = Number(process.env.MAX_STORIES || scannerData.dailyArticleTarget || 5);
+  const stories = rawStories.slice(0, targetCount);
+
   if (stories.length === 0) {
-    console.log('No market stories found in latest.json. Exiting cleanly.');
+    console.log('No market stories found in reports/market-scanner/latest.json. Exiting cleanly.');
     return;
   }
 
+  const todayET = scannerData.dateET || new Date().toISOString().slice(0, 10);
   const researcherPrompt = readAgentPrompt('news-researcher');
   const writerPrompt = readAgentPrompt('article-writer');
   const checkerPrompt = readAgentPrompt('fact-checker');
 
   const results = [];
+  let succeededCount = 0;
 
   for (let i = 0; i < stories.length; i++) {
     const story = stories[i];
-    const chart = (graphData.charts || [])[i] || null;
-    const title = story.question || story.title || story.topic || `Market Story ${i + 1}`;
-    console.log(`\n--- Story ${i + 1}/${stories.length}: ${title} ---`);
+    const cleanStory = summarizeStoryForPrompt(story);
+    const chart = matchChartForStory(story, i, graphData.charts);
+    const chartEmbedUrl = chart?.urls?.embedUrl || '';
+    const topicTitle = cleanStory.eventTitle || cleanStory.question || `Market Story ${i + 1}`;
+    const storyCategory = cleanStory.category || chart?.category || 'Finance';
 
-    // 1. News Researcher
-    console.log('[1/4] News Researcher building dossier...');
-    const dossier = await callGemini(
-      researcherPrompt,
-      `Research this market mover and return JSON with keys: { "topic": string, "summary": string, "keyNumbers": string[], "sources": string[], "context": string }.\n\nMarket Data:\n${JSON.stringify(story, null, 2)}`
-    );
+    console.log(`\n--- Story ${i + 1}/${stories.length}: ${topicTitle} [${storyCategory}] ---`);
 
-    // 2. Article Writer
-    console.log('[2/4] Article Writer drafting article...');
-    const chartNote = chart
-      ? `Embed chart reference: ${chart.embedPath || chart.title || 'Live Market Chart'} (${chart.url || ''})`
-      : 'No chart available.';
-    const draft = await callGemini(
-      writerPrompt,
-      `Write a publication-ready article from this dossier and chart info. Return JSON with keys: { "headline": string, "dek": string, "body": string, "category": "Politics"|"Culture"|"Finance"|"Tech"|"Sports", "tags": string[] }.\n\nDossier:\n${JSON.stringify(dossier, null, 2)}\n\nChart:\n${chartNote}`
-    );
+    try {
+      // 1. News Researcher (with live Google Search grounding when available)
+      console.log('[1/4] News Researcher building dossier...');
+      const researchRes = await callGemini(
+        researcherPrompt,
+        `Today's date is ${todayET}. Research why this prediction market is moving or getting heavy attention.\nReturn ONLY valid JSON with keys:\n{ "topic": string, "verifiedFacts": string[], "whyOddsMoved": string, "publicChatter": string, "sources": string[], "context": string }\n\nMarket Data:\n${JSON.stringify(cleanStory, null, 2)}`,
+        { useSearch: true }
+      );
+      const dossier = researchRes.data;
+      console.log(`      Research done via ${researchRes.model}`);
 
-    // 3. Fact-Checker
-    console.log('[3/4] Fact-Checker auditing draft...');
-    const checked = await callGemini(
-      checkerPrompt,
-      `Audit this draft against the source market data and dossier. Fix any minor issues directly in the text. Return JSON with keys: { "verdict": "APPROVED"|"NEEDS REVIEW", "notes": string[], "headline": string, "dek": string, "body": string, "category": string, "tags": string[] }.\n\nMarket Data:\n${JSON.stringify(story, null, 2)}\n\nDossier:\n${JSON.stringify(dossier, null, 2)}\n\nDraft:\n${JSON.stringify(draft, null, 2)}`
-    );
+      // 2. Article Writer
+      console.log('[2/4] Article Writer drafting article...');
+      const chartContext = chart
+        ? {
+            title: chart.eventTitle,
+            platforms: chart.platforms,
+            embedUrl: chartEmbedUrl,
+            polymarketUrl: chart.polymarketSummary?.url || null,
+            kalshiUrl: chart.kalshiSummary?.url || null
+          }
+        : null;
 
-    // 4. WordPress Publisher
-    console.log(`[4/4] WordPress Publisher (${checked.verdict})...`);
-    const wpResult = await publishToWordPress({
-      verdict: checked.verdict || 'APPROVED',
-      headline: checked.headline || draft.headline,
-      dek: checked.dek || draft.dek,
-      body: checked.body || draft.body,
-      category: checked.category || draft.category,
-      tags: checked.tags || draft.tags || []
-    });
+      const writerRes = await callGemini(
+        writerPrompt,
+        `Today's date is ${todayET}. Write a medium-length, engaging WSJ/Morning Brew style article based on this market data and research dossier.\nInclude a "## Public Chatter" section if applicable, and end with a short paragraph referencing the prediction market responsibly.\nPut a standalone line "[CHART]" right after the opening paragraph where the interactive market chart should appear.\nReturn ONLY valid JSON with keys:\n{ "headline": string, "dek": string, "body": string, "category": "Politics"|"Culture"|"Finance"|"Tech"|"Sports", "tags": string[] }\n\nCategory Hint: ${storyCategory}\n\nMarket Data:\n${JSON.stringify(cleanStory, null, 2)}\n\nResearch Dossier:\n${JSON.stringify(dossier, null, 2)}\n\nLive Chart Info:\n${JSON.stringify(chartContext, null, 2)}`
+      );
+      const draft = writerRes.data;
+      console.log(`      Draft done via ${writerRes.model}`);
 
-    console.log(`WordPress result: ${wpResult.status} -> ${wpResult.postUrl || wpResult.message || 'Done'}`);
-    results.push({
-      topic: title,
-      verdict: checked.verdict,
-      wpStatus: wpResult.status,
-      postUrl: wpResult.postUrl || null
-    });
+      // 3. Fact-Checker
+      console.log('[3/4] Fact-Checker auditing draft...');
+      const checkRes = await callGemini(
+        checkerPrompt,
+        `Today's date is ${todayET}. Audit this draft against the market data and dossier. Fix minor factual, math, timestamp, or style issues directly in the returned headline/dek/body. Auto-approve if confident; use "NEEDS REVIEW" only if there is a major unresolved error.\nKeep the standalone "[CHART]" line in the body so the live chart stays embedded.\nReturn ONLY valid JSON with keys:\n{ "verdict": "APPROVED"|"NEEDS REVIEW", "notes": string[], "headline": string, "dek": string, "body": string, "category": "Politics"|"Culture"|"Finance"|"Tech"|"Sports", "tags": string[] }\n\nMarket Data:\n${JSON.stringify(cleanStory, null, 2)}\n\nResearch Dossier:\n${JSON.stringify(dossier, null, 2)}\n\nDraft Article:\n${JSON.stringify(draft, null, 2)}`
+      );
+      const checked = checkRes.data;
+      const verdict = String(checked.verdict || 'APPROVED').toUpperCase();
+      console.log(`      Fact-Check verdict: ${verdict} (via ${checkRes.model})`);
+
+      // 4. WordPress Publisher
+      console.log(`[4/4] WordPress Publisher (${verdict})...`);
+      const wpResult = await publishToWordPress({
+        verdict,
+        headline: checked.headline || draft.headline || topicTitle,
+        dek: checked.dek || draft.dek || '',
+        body: checked.body || draft.body || '',
+        category: checked.category || draft.category || storyCategory,
+        tags: checked.tags || draft.tags || [],
+        chartEmbedUrl,
+        chartTitle: chart?.eventTitle || topicTitle
+      });
+
+      if (!wpResult.ok) {
+        const errDetail = typeof wpResult.error === 'string'
+          ? wpResult.error
+          : JSON.stringify(wpResult.error || {}).slice(0, 260);
+        throw new Error(`WordPress upload failed (${wpResult.status || 'error'}): ${errDetail}`);
+      }
+
+      const postUrl = wpResult.link || wpResult.postUrl || null;
+      console.log(`      Published (${wpResult.status}${wpResult.updatedExisting ? ', updated existing' : ''}): ${postUrl}`);
+      succeededCount++;
+
+      results.push({
+        storyIndex: i + 1,
+        topic: topicTitle,
+        headline: checked.headline || draft.headline || topicTitle,
+        category: wpResult.category || storyCategory,
+        verdict,
+        modelUsed: activeModel,
+        wpStatus: wpResult.status,
+        postId: wpResult.postId || null,
+        postUrl,
+        chartEmbedUrl: chartEmbedUrl || null,
+        ok: true
+      });
+    } catch (storyErr) {
+      console.error(`      ERROR on Story ${i + 1}: ${storyErr.message}`);
+      results.push({
+        storyIndex: i + 1,
+        topic: topicTitle,
+        category: storyCategory,
+        ok: false,
+        error: storyErr.message
+      });
+    }
+
+    // Small pause between stories to stay well below burst rate limits
+    if (i < stories.length - 1) {
+      await sleep(1500);
+    }
   }
 
-  // Save run report
+  // Save morning run report
   const outDir = path.join(ROOT, 'reports', 'newsroom');
   fs.mkdirSync(outDir, { recursive: true });
   const summary = {
+    dateET: todayET,
     ranAt: new Date().toISOString(),
-    model: GEMINI_MODEL,
-    storiesProcessed: results.length,
+    activeModel,
+    storiesAttempted: stories.length,
+    storiesPublished: succeededCount,
     results
   };
   fs.writeFileSync(path.join(outDir, 'latest.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
-  fs.writeFileSync(
-    path.join(outDir, 'latest.md'),
-    `# Morning Newsroom Run (${summary.ranAt})\n\n` +
-      results.map((r, idx) => `${idx + 1}. **${r.topic}** — Verdict: \`${r.verdict}\` · WordPress: \`${r.wpStatus}\`${r.postUrl ? ` ([View](${r.postUrl}))` : ''}`).join('\n') +
-      '\n',
-    'utf8'
-  );
-  console.log('\n=== Morning Newsroom Pipeline Complete ===');
+
+  const mdLines = [
+    `# Morning Newsroom Run (${todayET})`,
+    '',
+    `- **Completed:** ${summary.ranAt}`,
+    `- **Model Used:** \`${activeModel}\``,
+    `- **Published:** ${succeededCount}/${stories.length} stories`,
+    '',
+    '## Stories',
+    ...results.map((r) =>
+      r.ok
+        ? `${r.storyIndex}. **${r.headline}** (${r.category}) — Verdict: \`${r.verdict}\` · WordPress: \`${r.wpStatus}\`${r.postUrl ? ` · [Open Post](${r.postUrl})` : ''}`
+        : `${r.storyIndex}. **${r.topic}** (${r.category}) — **Failed:** ${r.error}`
+    ),
+    ''
+  ];
+  fs.writeFileSync(path.join(outDir, 'latest.md'), mdLines.join('\n'), 'utf8');
+
+  console.log(`\n=== Morning Newsroom Pipeline Complete (${succeededCount}/${stories.length} published) ===`);
+  if (succeededCount === 0) {
+    process.exit(1);
+  }
 }
 
 main().catch((err) => {

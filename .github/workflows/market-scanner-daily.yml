@@ -56,6 +56,19 @@ jobs:
         if: steps.time_check.outputs.should_run == 'true'
         run: node agents/graph-agent/grapher.mjs
 
+      - name: Save morning brief & live charts to GitHub (so live chart embeds deploy immediately)
+        if: steps.time_check.outputs.should_run == 'true'
+        run: |
+          git config user.name "Public Sentiment HQ Bot"
+          git config user.email "public-sentiment-hq[bot]@users.noreply.github.com"
+          git add -A reports/market-scanner reports/graph-agent
+          if ! git diff --cached --quiet; then
+            TODAY_ET=$(TZ="America/New_York" date +%Y-%m-%d)
+            git commit -m "Morning brief & live charts (${TODAY_ET} 6:00 AM ET)"
+            git pull --rebase origin main
+            git push origin main
+          fi
+
       - name: Run News Researcher -> Article Writer -> Fact-Checker -> WordPress Publisher
         if: steps.time_check.outputs.should_run == 'true'
         env:
@@ -65,17 +78,17 @@ jobs:
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
         run: node scripts/run-morning-newsroom.mjs
 
-      - name: Save latest morning brief & live charts to GitHub
+      - name: Save morning newsroom publish report to GitHub
         if: steps.time_check.outputs.should_run == 'true'
         run: |
           git config user.name "Public Sentiment HQ Bot"
           git config user.email "public-sentiment-hq[bot]@users.noreply.github.com"
           git add -A reports/
           if git diff --cached --quiet; then
-            echo "No changes in morning report or charts."
+            echo "No changes in morning newsroom report."
             exit 0
           fi
           TODAY_ET=$(TZ="America/New_York" date +%Y-%m-%d)
-          git commit -m "Morning brief & live charts (${TODAY_ET} 6:00 AM ET)"
+          git commit -m "Morning newsroom published (${TODAY_ET} 6:00 AM ET)"
           git pull --rebase origin main
           git push origin main
