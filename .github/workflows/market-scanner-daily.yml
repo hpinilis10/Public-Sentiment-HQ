@@ -18,6 +18,7 @@ concurrency:
 jobs:
   scan-prediction-markets:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Check if it is 6:00 AM Eastern Time
         id: time_check
@@ -65,8 +66,7 @@ jobs:
           if ! git diff --cached --quiet; then
             TODAY_ET=$(TZ="America/New_York" date +%Y-%m-%d)
             git commit -m "Morning brief & live charts (${TODAY_ET} 6:00 AM ET)"
-            git pull --rebase origin main
-            git push origin main
+            git pull --rebase origin main && git push origin main || (git pull --rebase origin main && git push origin main)
           fi
 
       - name: Run News Researcher -> Article Writer -> Fact-Checker -> WordPress Publisher
@@ -79,7 +79,7 @@ jobs:
         run: node scripts/run-morning-newsroom.mjs
 
       - name: Save morning newsroom publish report to GitHub
-        if: steps.time_check.outputs.should_run == 'true'
+        if: (success() || failure()) && steps.time_check.outputs.should_run == 'true'
         run: |
           git config user.name "Public Sentiment HQ Bot"
           git config user.email "public-sentiment-hq[bot]@users.noreply.github.com"
@@ -90,5 +90,4 @@ jobs:
           fi
           TODAY_ET=$(TZ="America/New_York" date +%Y-%m-%d)
           git commit -m "Morning newsroom published (${TODAY_ET} 6:00 AM ET)"
-          git pull --rebase origin main
-          git push origin main
+          git pull --rebase origin main && git push origin main || (git pull --rebase origin main && git push origin main)

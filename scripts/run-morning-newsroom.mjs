@@ -18,16 +18,17 @@ import { runAgent as publishToWordPress } from '../agents/wordpress-publisher/ha
 const ROOT = process.cwd();
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 
-// Start with gemini-3.5-flash-lite (works on free & paid keys) and automatically fail over on 503/429/404.
+// Start with gemini-3.6-flash (reliable & fast with low thinking) and automatically fail over on 503/429/404.
 const MODEL_CANDIDATES = [
   ...(process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : []),
-  'gemini-3.5-flash-lite',
   'gemini-3.6-flash',
   'gemini-3.8-flash',
+  'gemini-3.5-flash-lite',
   'gemini-3.1-flash-lite'
 ].filter((m, idx, arr) => m && arr.indexOf(m) === idx);
 
 let activeModel = MODEL_CANDIDATES[0];
+const noThinkingModels = new Set();
 
 function readJson(relPath) {
   const full = path.join(ROOT, relPath);
@@ -64,13 +65,16 @@ function decodeXml(str = '') {
 async function fetchLiveNewsHeadlines(query) {
   try {
     const cleanQuery = String(query || '')
-      .replace(/[?!?:]/g, ' ')
+      .replace(/_+/g, ' ')
+      .replace(/[?!:."()]/g, ' ')
+      .replace(/\b(by|will|the)\b/gi, ' ')
       .replace(/\s+/g, ' ')
       .trim()
-      .slice(0, 90);
+      .slice(0, 80);
     const url = `https://news.google.com/rss/search?q=${encodeURIComponent(cleanQuery)}&hl=en-US&gl=US&ceid=US:en`;
     const res = await fetch(url, {
-      headers: { 'User-Agent': 'PublicSentimentHQ/1.0 (+https://publicsentiment.news)' }
+      headers: { 'User-Agent': 'PublicSentimentHQ/1.0 (+https://publicsentiment.news)' },
+      signal: AbortSignal.timeout(15000)
     });
     if (!res.ok) return [];
     const xml = await res.text();
@@ -112,19 +116,24 @@ function extractJson(rawText) {
 
 async function callGeminiSingle(model, systemPrompt, userPrompt) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
+  const useThinking = !noThinkingModels.has(model);
+  const generationConfig = {
+    temperature: 0.35,
+    maxOutputTokens: 8192,
+    responseMimeType: 'application/json',
+    ...(useThinking ? { thinkingConfig: { thinkingLevel: 'low' } } : {})
+  };
   const payload = {
     system_instruction: { parts: [{ text: systemPrompt }] },
     contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-    generationConfig: {
-      temperature: 0.35,
-      responseMimeType: 'application/json'
-    }
+    generationConfig
   };
 
   const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(90000)
   });
 
   const textBody = await res.text();
@@ -137,14 +146,31 @@ async function callGeminiSingle(model, systemPrompt, userPrompt) {
 
   if (!res.ok) {
     const message = data?.error?.message || JSON.stringify(data);
+    // If a model does not accept thinkingConfig, disable it for this model and retry once cleanly.
+    if (res.status === 400 && useThinking && /thinking|unknown name|invalid json payload/i.test(message)) {
+      console.log(`${model} does not support thinkingConfig, retrying with standard config...`);
+      noThinkingModels.add(model);
+      return callGeminiSingle(model, systemPrompt, userPrompt);
+    }
     const err = new Error(`Gemini API error (${res.status}) on ${model}: ${message}`);
     err.status = res.status;
     err.isHardQuotaZero = /limit:\s*0|quota.*billing|exceeded your current quota/i.test(message);
     throw err;
   }
 
-  const parts = data?.candidates?.[0]?.content?.parts || [];
-  const text = parts.map((p) => p.text || '').join('\n').trim();
+  const candidate = data?.candidates?.[0];
+  if (candidate?.finishReason === 'MAX_TOKENS') {
+    console.warn(`Warning: ${model} hit MAX_TOKENS limit.`);
+  }
+
+  const parts = candidate?.content?.parts || [];
+  // Exclude internal reasoning/thought parts so JSON parsing reads only the final answer.
+  const outputParts = parts.filter((p) => !p.thought && typeof p.text === 'string');
+  const text = (outputParts.length > 0 ? outputParts : parts)
+    .map((p) => p.text || '')
+    .join('\n')
+    .trim();
+
   if (!text) {
     const err = new Error(`Gemini (${model}) returned an empty response.`);
     err.status = 502;
@@ -171,10 +197,22 @@ async function callGemini(systemPrompt, userPrompt) {
       } catch (err) {
         lastErr = err;
         const status = err.status || 0;
+        const isTimeout = err.name === 'TimeoutError' || err.name === 'AbortError';
 
         // Model retired or not enabled on this API plan -> move to next model immediately
         if (status === 404 || (status === 429 && err.isHardQuotaZero)) {
           console.log(`${model} unavailable on this plan (${status}), trying next Gemini model...`);
+          break;
+        }
+
+        // Timeout -> retry once, then fail over to next model
+        if (isTimeout) {
+          if (attempt < 2) {
+            console.log(`${model} timed out after 90s, retrying once...`);
+            await sleep(3000);
+            continue;
+          }
+          console.log(`${model} timed out twice, trying next Gemini model...`);
           break;
         }
 

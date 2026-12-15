@@ -67,6 +67,12 @@ function buildChartBlock(article = {}) {
   ].join('\n');
 }
 
+function formatInlineMarkdown(text = '') {
+  return escapeHtml(text)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+}
+
 export function toGutenbergBlocks(article = {}) {
   const chunks = String(article.body || '')
     .split(/\n{2,}/)
@@ -81,7 +87,7 @@ export function toGutenbergBlocks(article = {}) {
     const chunk = chunks[i];
 
     // Explicit [CHART] placeholder
-    if (/^\[?CHART\]?$/i.test(chunk)) {
+    if (/^(?:\*\*)?\[CHART\](?:\*\*)?$/i.test(chunk)) {
       if (chartBlock && !chartInserted) {
         blocks.push(chartBlock);
         chartInserted = true;
@@ -100,16 +106,16 @@ export function toGutenbergBlocks(article = {}) {
 
     // Bullet list block
     const lines = chunk.split('\n').map((l) => l.trim()).filter(Boolean);
-    if (lines.length > 1 && lines.every((l) => /^[-*•]\s+/.test(l))) {
+    if (lines.length >= 1 && lines.every((l) => /^[-*•]\s+/.test(l))) {
       const items = lines
-        .map((l) => `<li>${escapeHtml(l.replace(/^[-*•]\s+/, ''))}</li>`)
+        .map((l) => `<li>${formatInlineMarkdown(l.replace(/^[-*•]\s+/, ''))}</li>`)
         .join('\n');
       blocks.push(`<!-- wp:list -->\n<ul>\n${items}\n</ul>\n<!-- /wp:list -->`);
       continue;
     }
 
-    // Standard paragraph (preserve bold **text** cleanly)
-    const formatted = escapeHtml(chunk).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    // Standard paragraph (preserve bold **text** and links cleanly)
+    const formatted = formatInlineMarkdown(chunk);
     blocks.push(`<!-- wp:paragraph -->\n<p>${formatted}</p>\n<!-- /wp:paragraph -->`);
 
     // Automatically place live chart right after the opening paragraph if no explicit placeholder was used
@@ -129,9 +135,11 @@ export function toGutenbergBlocks(article = {}) {
 export function buildSlug(headline = '') {
   return String(headline)
     .toLowerCase()
+    .replace(/[/—–]+/g, ' ')
     .replace(/[^a-z0-9\s-]/g, '')
     .trim()
     .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
     .slice(0, 70);
 }
 
@@ -142,6 +150,10 @@ async function safeJson(res) {
   } catch {
     return { rawBody: text.slice(0, 400) };
   }
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 export async function runAgent(input = {}, tools = {}, agent = {}) {
@@ -192,7 +204,8 @@ export async function runAgent(input = {}, tools = {}, agent = {}) {
   let categoryId = null;
   try {
     const catRes = await fetch(`${siteUrl}/wp-json/wp/v2/categories?search=${encodeURIComponent(category)}&per_page=20`, {
-      headers: { Authorization: authHeader }
+      headers: { Authorization: authHeader },
+      signal: AbortSignal.timeout(20000)
     });
     const categories = catRes.ok ? await safeJson(catRes) : [];
     const matchedCat = Array.isArray(categories)
@@ -205,7 +218,8 @@ export async function runAgent(input = {}, tools = {}, agent = {}) {
       const createCatRes = await fetch(`${siteUrl}/wp-json/wp/v2/categories`, {
         method: 'POST',
         headers: { Authorization: authHeader, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: category })
+        body: JSON.stringify({ name: category }),
+        signal: AbortSignal.timeout(20000)
       });
       if (createCatRes.ok) {
         const created = await safeJson(createCatRes);
@@ -216,16 +230,41 @@ export async function runAgent(input = {}, tools = {}, agent = {}) {
     // Non-fatal: WordPress will use default category
   }
 
-  // 2. Check if a post with this exact slug already exists (prevents duplicate posts on re-runs)
+  // 2. Check if a post with this exact slug OR today's same chart story already exists (prevents duplicates on re-runs)
   let existingPostId = null;
   try {
     const dupRes = await fetch(`${siteUrl}/wp-json/wp/v2/posts?slug=${encodeURIComponent(slug)}&status=publish,draft,pending`, {
-      headers: { Authorization: authHeader }
+      headers: { Authorization: authHeader },
+      signal: AbortSignal.timeout(20000)
     });
     if (dupRes.ok) {
       const existing = await safeJson(dupRes);
       if (Array.isArray(existing) && existing.length > 0 && existing[0]?.id) {
         existingPostId = existing[0].id;
+      }
+    }
+
+    if (!existingPostId && input.chartTitle) {
+      const sinceIso = new Date(Date.now() - 20 * 60 * 60 * 1000).toISOString().replace(/\.\d+Z$/, '');
+      const recentRes = await fetch(
+        `${siteUrl}/wp-json/wp/v2/posts?after=${encodeURIComponent(sinceIso)}&per_page=20&status=publish,draft,pending`,
+        {
+          headers: { Authorization: authHeader },
+          signal: AbortSignal.timeout(20000)
+        }
+      );
+      if (recentRes.ok) {
+        const recentPosts = await safeJson(recentRes);
+        const expectedTitleAttr = `title="${escapeHtml(input.chartTitle)}"`;
+        if (Array.isArray(recentPosts)) {
+          const matchedRecent = recentPosts.find((p) => {
+            const html = String(p?.content?.rendered || '');
+            return html.includes(expectedTitleAttr);
+          });
+          if (matchedRecent?.id) {
+            existingPostId = matchedRecent.id;
+          }
+        }
       }
     }
   } catch {
@@ -236,25 +275,44 @@ export async function runAgent(input = {}, tools = {}, agent = {}) {
     ? `${siteUrl}/wp-json/wp/v2/posts/${existingPostId}`
     : `${siteUrl}/wp-json/wp/v2/posts`;
 
-  const postRes = await fetch(endpoint, {
-    method: 'POST',
-    headers: {
-      Authorization: authHeader,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      title: payload.title,
-      slug: payload.slug,
-      excerpt: payload.excerpt,
-      content: payload.content,
-      status: payload.status,
-      ...(categoryId ? { categories: [categoryId] } : {})
-    })
+  const requestBody = JSON.stringify({
+    title: payload.title,
+    slug: payload.slug,
+    excerpt: payload.excerpt,
+    content: payload.content,
+    status: payload.status,
+    ...(categoryId ? { categories: [categoryId] } : {})
   });
 
-  const postData = await safeJson(postRes);
-  if (!postRes.ok) {
-    return { ok: false, status: postRes.status, error: postData, payload };
+  // 3. Publish (with 1 automatic retry on transient 5xx or timeout errors)
+  let postRes;
+  let postData;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      postRes = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          Authorization: authHeader,
+          'Content-Type': 'application/json'
+        },
+        body: requestBody,
+        signal: AbortSignal.timeout(30000)
+      });
+      postData = await safeJson(postRes);
+      if (postRes.ok || postRes.status < 500 || attempt === 2) {
+        break;
+      }
+      await sleep(3000);
+    } catch (err) {
+      if (attempt === 2) {
+        return { ok: false, status: 'network_error', error: err.message || String(err), payload };
+      }
+      await sleep(3000);
+    }
+  }
+
+  if (!postRes?.ok) {
+    return { ok: false, status: postRes?.status || 'error', error: postData, payload };
   }
 
   return {
