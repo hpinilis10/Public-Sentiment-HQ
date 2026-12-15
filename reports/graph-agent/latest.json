@@ -2,8 +2,8 @@
   "agentId": "graph-agent",
   "agentName": "Graph Agent",
   "dateET": "2026-12-15",
-  "generatedAtISO": "2026-12-15T17:27:15.832Z",
-  "generatedAtET": "Dec 15, 2026, 12:27 PM EST",
+  "generatedAtISO": "2026-12-15T17:30:59.414Z",
+  "generatedAtET": "Dec 15, 2026, 12:30 PM EST",
   "sourceReportDateET": "2026-12-15",
   "galleryUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/",
   "warnings": [],
@@ -30,19 +30,19 @@
         "url": "https://polymarket.com/event/anthropic-announces-a-millennium-prize-solution-byptptpt",
         "optionCount": 2,
         "driverOption": "December 31, 2026",
-        "driverProb": 0.7255,
+        "driverProb": 0.709,
         "topOptions": [
           {
             "label": "December 31, 2027",
             "isDriver": false,
-            "currentProb": 0.876,
-            "delta24hPts": 18.1
+            "currentProb": 0.8755,
+            "delta24hPts": 18
           },
           {
             "label": "December 31, 2026",
             "isDriver": true,
-            "currentProb": 0.7255,
-            "delta24hPts": 47.3
+            "currentProb": 0.709,
+            "delta24hPts": 45.6
           }
         ]
       },
@@ -96,37 +96,37 @@
         "url": "https://polymarket.com/event/avengers-doomsday-popcornmeter-score-20261221",
         "optionCount": 5,
         "driverOption": "75+",
-        "driverProb": 0.879,
+        "driverProb": 0.877,
         "topOptions": [
           {
             "label": "80+",
             "isDriver": false,
-            "currentProb": 0.9045,
-            "delta24hPts": -3.5
+            "currentProb": 0.886,
+            "delta24hPts": -5.4
           },
           {
             "label": "75+",
             "isDriver": true,
-            "currentProb": 0.879,
-            "delta24hPts": -9.3
+            "currentProb": 0.877,
+            "delta24hPts": -9.5
           },
           {
             "label": "85+",
             "isDriver": false,
-            "currentProb": 0.815,
-            "delta24hPts": -9.5
+            "currentProb": 0.81,
+            "delta24hPts": -10
           },
           {
             "label": "90+",
             "isDriver": false,
-            "currentProb": 0.765,
-            "delta24hPts": 1.5
+            "currentProb": 0.75,
+            "delta24hPts": 0
           },
           {
             "label": "95+",
             "isDriver": false,
-            "currentProb": 0.39,
-            "delta24hPts": -2.5
+            "currentProb": 0.37,
+            "delta24hPts": -4.5
           }
         ]
       },
@@ -184,6 +184,51 @@
     },
     {
       "storyIndex": 3,
+      "eventTitle": "Will Variational launch a token by ___ ?",
+      "question": "Will Variational launch a token by December 31, 2026?",
+      "driverLabel": "December 31, 2026",
+      "category": "Finance",
+      "platforms": [
+        "Polymarket"
+      ],
+      "isDualPlatform": false,
+      "defaultTimeframe": "7d",
+      "views": [
+        "Top Mover: Polymarket vs. Kalshi",
+        "Polymarket (All Options)",
+        "Kalshi (All Options)"
+      ],
+      "polymarketSummary": {
+        "eventId": "73902",
+        "url": "https://polymarket.com/event/will-variational-launch-a-token-in-2025",
+        "optionCount": 2,
+        "driverOption": "Yes",
+        "driverProb": 0.3345,
+        "topOptions": [
+          {
+            "label": "Yes",
+            "isDriver": true,
+            "currentProb": 0.3345,
+            "delta24hPts": -35.9
+          },
+          {
+            "label": "No",
+            "isDriver": false,
+            "currentProb": 0.6655,
+            "delta24hPts": 35.9
+          }
+        ]
+      },
+      "kalshiSummary": null,
+      "files": {
+        "embedHtml": "reports/graph-agent/charts/story-3-embed.html"
+      },
+      "urls": {
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-3-embed.html"
+      }
+    },
+    {
+      "storyIndex": 4,
       "eventTitle": "Jacksonville vs Houston",
       "question": "Houston wins",
       "driverLabel": "Houston",
@@ -221,51 +266,6 @@
         ]
       },
       "files": {
-        "embedHtml": "reports/graph-agent/charts/story-3-embed.html"
-      },
-      "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-3-embed.html"
-      }
-    },
-    {
-      "storyIndex": 4,
-      "eventTitle": "Iran full airspace closure by...?",
-      "question": "Iran full airspace closure by December 15, 2026?",
-      "driverLabel": "December 15, 2026",
-      "category": "Politics",
-      "platforms": [
-        "Polymarket"
-      ],
-      "isDualPlatform": false,
-      "defaultTimeframe": "7d",
-      "views": [
-        "Top Mover: Polymarket vs. Kalshi",
-        "Polymarket (All Options)",
-        "Kalshi (All Options)"
-      ],
-      "polymarketSummary": {
-        "eventId": "634802",
-        "url": "https://polymarket.com/event/iran-full-airspace-closure-byptptpt-20260625195253028",
-        "optionCount": 2,
-        "driverOption": "December 15, 2026",
-        "driverProb": 0.007,
-        "topOptions": [
-          {
-            "label": "December 31, 2026",
-            "isDriver": false,
-            "currentProb": 0.042,
-            "delta24hPts": -22.3
-          },
-          {
-            "label": "December 15, 2026",
-            "isDriver": true,
-            "currentProb": 0.007,
-            "delta24hPts": -23.3
-          }
-        ]
-      },
-      "kalshiSummary": null,
-      "files": {
         "embedHtml": "reports/graph-agent/charts/story-4-embed.html"
       },
       "urls": {
@@ -294,14 +294,8 @@
         "url": "https://polymarket.com/event/which-characters-will-appear-in-avengers-doomsday",
         "optionCount": 19,
         "driverOption": "Halle Berry as Storm",
-        "driverProb": 0.113,
+        "driverProb": 0.102,
         "topOptions": [
-          {
-            "label": "Ryan Reynolds as Deadpool",
-            "isDriver": false,
-            "currentProb": 0.9915,
-            "delta24hPts": 2.9
-          },
           {
             "label": "Hugh Jackman as Wolverine",
             "isDriver": false,
@@ -311,26 +305,32 @@
           {
             "label": "Tobey Maguire as Spider-Man",
             "isDriver": false,
-            "currentProb": 0.9865,
-            "delta24hPts": 4.3
+            "currentProb": 0.988,
+            "delta24hPts": 4.4
+          },
+          {
+            "label": "Ryan Reynolds as Deadpool",
+            "isDriver": false,
+            "currentProb": 0.9845,
+            "delta24hPts": 2.2
           },
           {
             "label": "Elizabeth Olsen as Scarlet Witch",
             "isDriver": false,
-            "currentProb": 0.9725,
-            "delta24hPts": 0.2
+            "currentProb": 0.972,
+            "delta24hPts": 0.1
           },
           {
             "label": "Benedict Cumberbatch as Doctor Strange",
             "isDriver": false,
-            "currentProb": 0.948,
-            "delta24hPts": 1.2
+            "currentProb": 0.9565,
+            "delta24hPts": 2
           },
           {
             "label": "Robert Downey Jr. as Iron Man",
             "isDriver": false,
             "currentProb": 0.905,
-            "delta24hPts": 54.5
+            "delta24hPts": 56
           }
         ]
       },
@@ -354,16 +354,16 @@
             "delta24hPts": 3
           },
           {
-            "label": "Benedict Cumberbatch as Doctor Strange?",
-            "isDriver": false,
-            "currentProb": 0.98,
-            "delta24hPts": 6
-          },
-          {
             "label": "Ryan Reynolds as Deadpool?",
             "isDriver": false,
             "currentProb": 0.98,
             "delta24hPts": 1
+          },
+          {
+            "label": "Benedict Cumberbatch as Doctor Strange?",
+            "isDriver": false,
+            "currentProb": 0.98,
+            "delta24hPts": 6
           },
           {
             "label": "Mark Ruffalo as Hulk?",

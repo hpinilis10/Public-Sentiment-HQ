@@ -2,8 +2,8 @@
   "agentId": "market-scanner",
   "agentName": "Market Scanner",
   "dateET": "2026-12-15",
-  "generatedAtISO": "2026-12-15T17:27:15.707Z",
-  "generatedAtET": "Tuesday, December 15, 2026 at 12:27 PM EST",
+  "generatedAtISO": "2026-12-15T17:30:59.301Z",
+  "generatedAtET": "Tuesday, December 15, 2026 at 12:30 PM EST",
   "dailyArticleTarget": 5,
   "categories": [
     "Politics",
@@ -16,13 +16,13 @@
   "baselines": {
     "polymarket": {
       "totalMarketsScanned": 6547,
-      "activeMarketsWithVolume": 2422,
-      "avgVolume24h": 7403.23,
-      "medianVolume24h": 1254.84,
+      "activeMarketsWithVolume": 2430,
+      "avgVolume24h": 7487.16,
+      "medianVolume24h": 1259.58,
       "unit": "usd"
     },
     "kalshi": {
-      "totalMarketsScanned": 111008,
+      "totalMarketsScanned": 111013,
       "activeMarketsWithVolume": 13579,
       "avgVolume24h": 2494.05,
       "medianVolume24h": 91.39,
@@ -41,35 +41,35 @@
         "id": "tech",
         "label": "Tech"
       },
-      "yesProb": 0.74,
-      "delta24hPts": 48.85,
-      "delta1hPts": 3.75,
-      "volume24h": 139639.547945,
+      "yesProb": 0.709,
+      "delta24hPts": 45.75,
+      "delta1hPts": 4.15,
+      "volume24h": 149321.627944,
       "volume24hUnit": "usd",
-      "totalVolume": 351778.374761,
-      "liquidity": 25318.756141282,
+      "totalVolume": 361460.45476,
+      "liquidity": 18674.46949,
       "gameStartTime": null,
       "endDate": "2027-01-01T04:59:00Z",
       "isLiveFlag": false,
       "isEndedFlag": false,
       "sportsMarketType": null,
       "url": "https://polymarket.com/event/anthropic-announces-a-millennium-prize-solution-byptptpt",
-      "vsAvgMultiple": 18.86,
-      "vsMedianMultiple": 111.3,
-      "abs24hSwing": 48.9,
-      "score": 182.26,
+      "vsAvgMultiple": 19.94,
+      "vsMedianMultiple": 118.5,
+      "abs24hSwing": 45.8,
+      "score": 186.91,
       "signalType": "Breakout (Heavy Money + Sharp Swing)",
       "reasons": [
-        "Heavy Activity (18.9x platform avg)",
-        "Sharp Odds Swing (+48.9 pts in 24h)"
+        "Heavy Activity (19.9x platform avg)",
+        "Sharp Odds Swing (+45.8 pts in 24h)"
       ],
       "allOptions": [
         {
           "outcomeLabel": "December 31, 2027",
           "question": "Will Anthropic announce a Millennium Prize solution by December 31, 2027?",
           "marketId": "4412299",
-          "yesProb": 0.877,
-          "delta24hPts": 18.15,
+          "yesProb": 0.876,
+          "delta24hPts": 18.05,
           "volume24h": 4596.964495,
           "volume24hUnit": "usd",
           "totalVolume": 51261.365496,
@@ -79,11 +79,11 @@
           "outcomeLabel": "December 31, 2026",
           "question": "Will Anthropic announce a Millennium Prize solution by December 31, 2026?",
           "marketId": "4412298",
-          "yesProb": 0.7395,
-          "delta24hPts": 48.8,
-          "volume24h": 140862.468245,
+          "yesProb": 0.709,
+          "delta24hPts": 45.75,
+          "volume24h": 149321.627944,
           "volume24hUnit": "usd",
-          "totalVolume": 353001.295061,
+          "totalVolume": 361460.45476,
           "isTopMover": true
         }
       ],
@@ -100,8 +100,8 @@
         "volume24h": 2277.02,
         "volume24hUnit": "contracts",
         "url": "https://kalshi.com/markets/kxanthropicmillennium",
-        "oddsSpreadPts": -16,
-        "absSpreadPts": 16,
+        "oddsSpreadPts": -19.1,
+        "absSpreadPts": 19.1,
         "similarityScore": 0.87,
         "matchConfidence": "High",
         "allOptions": [
@@ -201,11 +201,11 @@
           "outcomeLabel": "Above 55",
           "question": "Avengers: Doomsday Rotten Tomatoes score?",
           "marketId": "KXRT-AVE-55",
-          "yesProb": 0.66,
-          "delta24hPts": -27,
+          "yesProb": 0.65,
+          "delta24hPts": -28.000000000000004,
           "volume24h": 91283.88,
           "volume24hUnit": "contracts",
-          "totalVolume": 162795.99,
+          "totalVolume": 162803.49,
           "isTopMover": false
         },
         {
@@ -227,40 +227,40 @@
           "delta24hPts": -40,
           "volume24h": 117333.39,
           "volume24hUnit": "contracts",
-          "totalVolume": 239805.92,
+          "totalVolume": 239906.14,
           "isTopMover": false
         },
         {
           "outcomeLabel": "Above 62",
           "question": "Avengers: Doomsday Rotten Tomatoes score?",
           "marketId": "KXRT-AVE-62",
-          "yesProb": 0.43,
+          "yesProb": 0.44,
           "delta24hPts": null,
           "volume24h": 28605.4,
           "volume24hUnit": "contracts",
-          "totalVolume": 29927.22,
+          "totalVolume": 30140.03,
           "isTopMover": false
         },
         {
           "outcomeLabel": "Above 65",
           "question": "Avengers: Doomsday Rotten Tomatoes score?",
           "marketId": "KXRT-AVE-65",
-          "yesProb": 0.27,
-          "delta24hPts": -55.99999999999999,
+          "yesProb": 0.24,
+          "delta24hPts": -59,
           "volume24h": 143958.67,
           "volume24hUnit": "contracts",
-          "totalVolume": 282326.59,
+          "totalVolume": 283958.43,
           "isTopMover": false
         },
         {
           "outcomeLabel": "Above 67",
           "question": "Avengers: Doomsday Rotten Tomatoes score?",
           "marketId": "KXRT-AVE-67",
-          "yesProb": 0.23,
+          "yesProb": 0.24,
           "delta24hPts": null,
           "volume24h": 9397.38,
           "volume24hUnit": "contracts",
-          "totalVolume": 10272.78,
+          "totalVolume": 10877.04,
           "isTopMover": false
         },
         {
@@ -271,29 +271,29 @@
           "delta24hPts": -59.00000000000001,
           "volume24h": 195075.58,
           "volume24hUnit": "contracts",
-          "totalVolume": 363976.68,
+          "totalVolume": 365165.34,
           "isTopMover": false
         },
         {
           "outcomeLabel": "Above 72",
           "question": "Avengers: Doomsday Rotten Tomatoes score?",
           "marketId": "KXRT-AVE-72",
-          "yesProb": 0.12,
-          "delta24hPts": -61,
+          "yesProb": 0.11,
+          "delta24hPts": -62,
           "volume24h": 149484.97,
           "volume24hUnit": "contracts",
-          "totalVolume": 229501.24,
+          "totalVolume": 229888.37,
           "isTopMover": false
         },
         {
           "outcomeLabel": "Above 75",
           "question": "Avengers: Doomsday Rotten Tomatoes score?",
           "marketId": "KXRT-AVE-75",
-          "yesProb": 0.09,
-          "delta24hPts": -52,
+          "yesProb": 0.11,
+          "delta24hPts": -50,
           "volume24h": 155354.4,
           "volume24hUnit": "contracts",
-          "totalVolume": 391434.9,
+          "totalVolume": 392515.94,
           "isTopMover": false
         },
         {
@@ -304,18 +304,18 @@
           "delta24hPts": -51,
           "volume24h": 201341.38,
           "volume24hUnit": "contracts",
-          "totalVolume": 373687.45,
+          "totalVolume": 374089.82,
           "isTopMover": false
         },
         {
           "outcomeLabel": "Above 80",
           "question": "Avengers: Doomsday Rotten Tomatoes score?",
           "marketId": "KXRT-AVE-80",
-          "yesProb": 0.07,
-          "delta24hPts": -45,
+          "yesProb": 0.05,
+          "delta24hPts": -47,
           "volume24h": 394026.92,
           "volume24hUnit": "contracts",
-          "totalVolume": 971324.9,
+          "totalVolume": 972900.13,
           "isTopMover": false
         },
         {
@@ -337,7 +337,7 @@
           "delta24hPts": -26,
           "volume24h": 760589.25,
           "volume24hUnit": "contracts",
-          "totalVolume": 1273864.31,
+          "totalVolume": 1274176.44,
           "isTopMover": false
         },
         {
@@ -348,7 +348,7 @@
           "delta24hPts": -18.000000000000004,
           "volume24h": 701747.79,
           "volume24hUnit": "contracts",
-          "totalVolume": 898654.37,
+          "totalVolume": 898888.32,
           "isTopMover": false
         },
         {
@@ -359,7 +359,7 @@
           "delta24hPts": -12.000000000000002,
           "volume24h": 617198.29,
           "volume24hUnit": "contracts",
-          "totalVolume": 1398888.47,
+          "totalVolume": 1409643.12,
           "isTopMover": false
         },
         {
@@ -382,13 +382,13 @@
         "eventTitle": "\"Avengers: Doomsday\" Popcornmeter Score?",
         "question": "Will \"Avengers: Doomsday\" score at least 75 on the Rotten Tomatoes Popcornmeter?",
         "outcomeLabel": "75+",
-        "yesProb": 0.8785,
-        "delta24hPts": -9.3,
+        "yesProb": 0.8795,
+        "delta24hPts": -9.2,
         "volume24h": 755.96425,
         "volume24hUnit": "usd",
         "url": "https://polymarket.com/event/avengers-doomsday-popcornmeter-score-20261221",
-        "oddsSpreadPts": -83.8,
-        "absSpreadPts": 83.8,
+        "oddsSpreadPts": -83.9,
+        "absSpreadPts": 83.9,
         "similarityScore": 1.103,
         "matchConfidence": "High",
         "allOptions": [
@@ -396,8 +396,8 @@
             "outcomeLabel": "80+",
             "question": "Will \"Avengers: Doomsday\" score at least 80 on the Rotten Tomatoes Popcornmeter?",
             "marketId": "7206138",
-            "yesProb": 0.891,
-            "delta24hPts": -4.9,
+            "yesProb": 0.881,
+            "delta24hPts": -5.8999999999999995,
             "volume24h": 1369.747588,
             "volume24hUnit": "usd",
             "totalVolume": 5466.073657,
@@ -407,8 +407,8 @@
             "outcomeLabel": "75+",
             "question": "Will \"Avengers: Doomsday\" score at least 75 on the Rotten Tomatoes Popcornmeter?",
             "marketId": "7206137",
-            "yesProb": 0.8785,
-            "delta24hPts": -9.3,
+            "yesProb": 0.8795,
+            "delta24hPts": -9.2,
             "volume24h": 755.96425,
             "volume24hUnit": "usd",
             "totalVolume": 3545.367423,
@@ -418,8 +418,8 @@
             "outcomeLabel": "85+",
             "question": "Will \"Avengers: Doomsday\" score at least 85 on the Rotten Tomatoes Popcornmeter?",
             "marketId": "7206139",
-            "yesProb": 0.82,
-            "delta24hPts": -9,
+            "yesProb": 0.81,
+            "delta24hPts": -10,
             "volume24h": 351.109092,
             "volume24hUnit": "usd",
             "totalVolume": 4670.841145,
@@ -429,8 +429,8 @@
             "outcomeLabel": "90+",
             "question": "Will \"Avengers: Doomsday\" score at least 90 on the Rotten Tomatoes Popcornmeter?",
             "marketId": "7206140",
-            "yesProb": 0.775,
-            "delta24hPts": 3,
+            "yesProb": 0.755,
+            "delta24hPts": 1,
             "volume24h": 174.314805,
             "volume24hUnit": "usd",
             "totalVolume": 2873.142684,
@@ -440,14 +440,66 @@
             "outcomeLabel": "95+",
             "question": "Will \"Avengers: Doomsday\" score at least 95 on the Rotten Tomatoes Popcornmeter?",
             "marketId": "7206141",
-            "yesProb": 0.4,
-            "delta24hPts": -1.5,
+            "yesProb": 0.37,
+            "delta24hPts": -4.5,
             "volume24h": 0,
             "volume24hUnit": "usd",
             "totalVolume": 992.0787989999999,
             "isTopMover": false
           }
         ]
+      }
+    },
+    {
+      "platform": "Polymarket",
+      "eventId": "73902",
+      "marketId": "690683",
+      "eventTitle": "Will Variational launch a token by ___ ?",
+      "question": "Will Variational launch a token by December 31, 2026?",
+      "outcomeLabel": "December 31, 2026",
+      "category": {
+        "id": "finance",
+        "label": "Finance"
+      },
+      "yesProb": 0.3385,
+      "delta24hPts": -35.55,
+      "delta1hPts": -16.3,
+      "volume24h": 91269.607236,
+      "volume24hUnit": "usd",
+      "totalVolume": 1010363.947743,
+      "liquidity": 37570.1854944,
+      "gameStartTime": null,
+      "endDate": "2027-01-01T04:59:00Z",
+      "isLiveFlag": false,
+      "isEndedFlag": false,
+      "sportsMarketType": null,
+      "url": "https://polymarket.com/event/will-variational-launch-a-token-in-2025",
+      "vsAvgMultiple": 12.19,
+      "vsMedianMultiple": 72.5,
+      "abs24hSwing": 35.5,
+      "score": 173.43,
+      "signalType": "Breakout (Heavy Money + Sharp Swing)",
+      "reasons": [
+        "Heavy Activity (12.2x platform avg)",
+        "Sharp Odds Swing (-35.5 pts in 24h)"
+      ],
+      "allOptions": [
+        {
+          "outcomeLabel": "December 31, 2026",
+          "question": "Will Variational launch a token by December 31, 2026?",
+          "marketId": "690683",
+          "yesProb": 0.328,
+          "delta24hPts": -36.6,
+          "volume24h": 90620.044445,
+          "volume24hUnit": "usd",
+          "totalVolume": 1009714.384952,
+          "isTopMover": true
+        }
+      ],
+      "crossPlatformMatch": {
+        "found": false,
+        "searchedPlatform": "Kalshi",
+        "note": "No direct equivalent market found on Kalshi today."
       }
     },
     {
@@ -466,8 +518,8 @@
       "delta1hPts": null,
       "volume24h": 448150.51,
       "volume24hUnit": "contracts",
-      "totalVolume": 450239.5,
-      "openInterest": 417149.81,
+      "totalVolume": 450240.83,
+      "openInterest": 417151.14,
       "gameStartTime": null,
       "endDate": "2026-12-20T21:00:00Z",
       "isLiveFlag": false,
@@ -492,7 +544,7 @@
           "delta24hPts": 21.000000000000004,
           "volume24h": 448150.51,
           "volume24hUnit": "contracts",
-          "totalVolume": 450239.5,
+          "totalVolume": 450240.83,
           "isTopMover": true
         },
         {
@@ -503,7 +555,7 @@
           "delta24hPts": -20.999999999999996,
           "volume24h": 243358.82,
           "volume24hUnit": "contracts",
-          "totalVolume": 250694.1,
+          "totalVolume": 251739.81,
           "isTopMover": false
         }
       ],
@@ -511,69 +563,6 @@
         "found": false,
         "searchedPlatform": "Polymarket",
         "note": "No direct equivalent market found on Polymarket today."
-      }
-    },
-    {
-      "platform": "Polymarket",
-      "eventId": "634802",
-      "marketId": "7393476",
-      "eventTitle": "Iran full airspace closure by...?",
-      "question": "Iran full airspace closure by December 15, 2026?",
-      "outcomeLabel": "December 15, 2026",
-      "category": {
-        "id": "politics",
-        "label": "Politics"
-      },
-      "yesProb": 0.007,
-      "delta24hPts": -23.35,
-      "delta1hPts": 0.05,
-      "volume24h": 198053.750162,
-      "volume24hUnit": "usd",
-      "totalVolume": 1144898.181521,
-      "liquidity": 56962.068012105,
-      "gameStartTime": null,
-      "endDate": "2026-12-16T04:59:00Z",
-      "isLiveFlag": false,
-      "isEndedFlag": false,
-      "sportsMarketType": null,
-      "url": "https://polymarket.com/event/iran-full-airspace-closure-byptptpt-20260625195253028",
-      "vsAvgMultiple": 26.75,
-      "vsMedianMultiple": 157.8,
-      "abs24hSwing": 23.4,
-      "score": 166.54,
-      "signalType": "Breakout (Heavy Money + Sharp Swing)",
-      "reasons": [
-        "Heavy Activity (26.8x platform avg)",
-        "Sharp Odds Swing (-23.4 pts in 24h)"
-      ],
-      "allOptions": [
-        {
-          "outcomeLabel": "December 31, 2026",
-          "question": "Iran full airspace closure by December 31?",
-          "marketId": "3128768",
-          "yesProb": 0.042,
-          "delta24hPts": -21.8,
-          "volume24h": 81211.084568,
-          "volume24hUnit": "usd",
-          "totalVolume": 2141728.97309,
-          "isTopMover": false
-        },
-        {
-          "outcomeLabel": "December 15, 2026",
-          "question": "Iran full airspace closure by December 15, 2026?",
-          "marketId": "7393476",
-          "yesProb": 0.007,
-          "delta24hPts": -23.35,
-          "volume24h": 197976.660162,
-          "volume24hUnit": "usd",
-          "totalVolume": 1144898.181521,
-          "isTopMover": true
-        }
-      ],
-      "crossPlatformMatch": {
-        "found": false,
-        "searchedPlatform": "Kalshi",
-        "note": "No direct equivalent market found on Kalshi today."
       }
     },
     {
@@ -587,13 +576,13 @@
         "id": "culture",
         "label": "Culture"
       },
-      "yesProb": 0.03,
-      "delta24hPts": -49,
+      "yesProb": 0.05,
+      "delta24hPts": -47,
       "delta1hPts": null,
       "volume24h": 77102.15,
       "volume24hUnit": "contracts",
-      "totalVolume": 293984.6,
-      "openInterest": 115281.8,
+      "totalVolume": 294316.13,
+      "openInterest": 115563.08,
       "gameStartTime": null,
       "endDate": "2027-01-02T04:59:00Z",
       "isLiveFlag": false,
@@ -602,12 +591,12 @@
       "url": "https://kalshi.com/markets/kxroleinproductiondoomsday",
       "vsAvgMultiple": 30.91,
       "vsMedianMultiple": 843.7,
-      "abs24hSwing": 49,
+      "abs24hSwing": 47,
       "score": 187.72,
       "signalType": "Breakout (Heavy Money + Sharp Swing)",
       "reasons": [
         "Heavy Activity (30.9x platform avg)",
-        "Sharp Odds Swing (-49.0 pts in 24h)"
+        "Sharp Odds Swing (-47.0 pts in 24h)"
       ],
       "allOptions": [
         {
@@ -622,28 +611,6 @@
           "isTopMover": false
         },
         {
-          "outcomeLabel": "Benedict Cumberbatch as Doctor Strange?",
-          "question": "Will Benedict Cumberbatch perform as Doctor Strange in Avengers: Doomsday?",
-          "marketId": "KXROLEINPRODUCTIONDOOMSDAY-BEN",
-          "yesProb": 0.99,
-          "delta24hPts": 6.999999999999995,
-          "volume24h": 20150.6,
-          "volume24hUnit": "contracts",
-          "totalVolume": 124988.48,
-          "isTopMover": false
-        },
-        {
-          "outcomeLabel": "Ryan Reynolds as Deadpool?",
-          "question": "Will Ryan Reynolds perform as Deadpool in Avengers: Doomsday?",
-          "marketId": "KXROLEINPRODUCTIONDOOMSDAY-RYA",
-          "yesProb": 0.99,
-          "delta24hPts": 2.0000000000000018,
-          "volume24h": 15285.09,
-          "volume24hUnit": "contracts",
-          "totalVolume": 109985.38,
-          "isTopMover": false
-        },
-        {
           "outcomeLabel": "Hugh Jackman as Wolverine?",
           "question": "Will Hugh Jackman perform as Wolverine in Avengers: Doomsday?",
           "marketId": "KXROLEINPRODUCTIONDOOMSDAY-HUG",
@@ -651,29 +618,51 @@
           "delta24hPts": 2.0000000000000018,
           "volume24h": 15592.1,
           "volume24hUnit": "contracts",
-          "totalVolume": 106766.2,
+          "totalVolume": 106816.2,
+          "isTopMover": false
+        },
+        {
+          "outcomeLabel": "Ryan Reynolds as Deadpool?",
+          "question": "Will Ryan Reynolds perform as Deadpool in Avengers: Doomsday?",
+          "marketId": "KXROLEINPRODUCTIONDOOMSDAY-RYA",
+          "yesProb": 0.98,
+          "delta24hPts": 1.0000000000000009,
+          "volume24h": 15285.09,
+          "volume24hUnit": "contracts",
+          "totalVolume": 110035.84,
+          "isTopMover": false
+        },
+        {
+          "outcomeLabel": "Benedict Cumberbatch as Doctor Strange?",
+          "question": "Will Benedict Cumberbatch perform as Doctor Strange in Avengers: Doomsday?",
+          "marketId": "KXROLEINPRODUCTIONDOOMSDAY-BEN",
+          "yesProb": 0.93,
+          "delta24hPts": 1.0000000000000009,
+          "volume24h": 20150.6,
+          "volume24hUnit": "contracts",
+          "totalVolume": 125019.16,
           "isTopMover": false
         },
         {
           "outcomeLabel": "Benedict Wong as Wong?",
           "question": "Will Benedict Wong perform as Wong in Avengers: Doomsday?",
           "marketId": "KXROLEINPRODUCTIONDOOMSDAY-BENE",
-          "yesProb": 0.76,
-          "delta24hPts": -6.999999999999995,
+          "yesProb": 0.81,
+          "delta24hPts": -1.9999999999999907,
           "volume24h": 4095.13,
           "volume24hUnit": "contracts",
-          "totalVolume": 68424.41,
+          "totalVolume": 68646.08,
           "isTopMover": false
         },
         {
           "outcomeLabel": "Brie Larson as Captain Marvel?",
           "question": "Will Brie Larson perform as Captain Marvel in Avengers: Doomsday?",
           "marketId": "KXROLEINPRODUCTIONDOOMSDAY-BRI",
-          "yesProb": 0.69,
-          "delta24hPts": 2.9999999999999916,
+          "yesProb": 0.68,
+          "delta24hPts": 2.0000000000000018,
           "volume24h": 51932.65,
           "volume24hUnit": "contracts",
-          "totalVolume": 242833.41,
+          "totalVolume": 242916.44,
           "isTopMover": false
         },
         {
@@ -706,7 +695,7 @@
           "delta24hPts": -14.000000000000002,
           "volume24h": 34161.06,
           "volume24hUnit": "contracts",
-          "totalVolume": 93865.49,
+          "totalVolume": 93995.06,
           "isTopMover": false
         },
         {
@@ -721,26 +710,37 @@
           "isTopMover": false
         },
         {
-          "outcomeLabel": "Jon Favreau as Happy Hogan?",
-          "question": "Will Jon Favreau perform as Happy Hogan in Avengers: Doomsday?",
-          "marketId": "KXROLEINPRODUCTIONDOOMSDAY-JONF",
-          "yesProb": 0.04,
-          "delta24hPts": -22,
-          "volume24h": 10866.19,
+          "outcomeLabel": "Gwyneth Paltrow as Pepper Potts?",
+          "question": "Will Gwyneth Paltrow perform as Pepper Potts in Avengers: Doomsday?",
+          "marketId": "KXROLEINPRODUCTIONDOOMSDAY-GWY",
+          "yesProb": 0.05,
+          "delta24hPts": -51,
+          "volume24h": 45884.73,
           "volume24hUnit": "contracts",
-          "totalVolume": 60924.37,
+          "totalVolume": 185105.66,
           "isTopMover": false
         },
         {
           "outcomeLabel": "Halle Berry as Storm?",
           "question": "Will Halle Berry perform as Storm in Avengers: Doomsday?",
           "marketId": "KXROLEINPRODUCTIONDOOMSDAY-HAL",
-          "yesProb": 0.03,
-          "delta24hPts": -49,
+          "yesProb": 0.05,
+          "delta24hPts": -47,
           "volume24h": 77102.15,
           "volume24hUnit": "contracts",
-          "totalVolume": 293984.6,
+          "totalVolume": 294316.13,
           "isTopMover": true
+        },
+        {
+          "outcomeLabel": "Jon Favreau as Happy Hogan?",
+          "question": "Will Jon Favreau perform as Happy Hogan in Avengers: Doomsday?",
+          "marketId": "KXROLEINPRODUCTIONDOOMSDAY-JONF",
+          "yesProb": 0.03,
+          "delta24hPts": -23,
+          "volume24h": 10866.19,
+          "volume24hUnit": "contracts",
+          "totalVolume": 60974.37,
+          "isTopMover": false
         },
         {
           "outcomeLabel": "Jonathan Majors as Kang?",
@@ -785,17 +785,6 @@
           "volume24hUnit": "contracts",
           "totalVolume": 53586.57,
           "isTopMover": false
-        },
-        {
-          "outcomeLabel": "Gwyneth Paltrow as Pepper Potts?",
-          "question": "Will Gwyneth Paltrow perform as Pepper Potts in Avengers: Doomsday?",
-          "marketId": "KXROLEINPRODUCTIONDOOMSDAY-GWY",
-          "yesProb": 0.01,
-          "delta24hPts": -55.00000000000001,
-          "volume24h": 45884.73,
-          "volume24hUnit": "contracts",
-          "totalVolume": 185103.48,
-          "isTopMover": false
         }
       ],
       "crossPlatformMatch": {
@@ -806,13 +795,13 @@
         "eventTitle": "Which characters will appear in Avengers: Doomsday?",
         "question": "Halle Berry as Storm?",
         "outcomeLabel": "Halle Berry as Storm",
-        "yesProb": 0.0595,
-        "delta24hPts": -49.55,
-        "volume24h": 9635.338793,
+        "yesProb": 0.101,
+        "delta24hPts": -45.4,
+        "volume24h": 9685.338793,
         "volume24hUnit": "usd",
         "url": "https://polymarket.com/event/which-characters-will-appear-in-avengers-doomsday",
-        "oddsSpreadPts": -2.9,
-        "absSpreadPts": 2.9,
+        "oddsSpreadPts": -5.1,
+        "absSpreadPts": 5.1,
         "similarityScore": 1.036,
         "matchConfidence": "High",
         "allOptions": [
@@ -853,19 +842,19 @@
             "outcomeLabel": "Elizabeth Olsen as Scarlet Witch",
             "question": "Elizabeth Olsen as Scarlet Witch?",
             "marketId": "2926644",
-            "yesProb": 0.9755,
-            "delta24hPts": 0.5,
-            "volume24h": 773.966086,
+            "yesProb": 0.972,
+            "delta24hPts": 0.15,
+            "volume24h": 792.776086,
             "volume24hUnit": "usd",
-            "totalVolume": 12522.32159,
+            "totalVolume": 12541.13159,
             "isTopMover": false
           },
           {
             "outcomeLabel": "Benedict Cumberbatch as Doctor Strange",
             "question": "Benedict Cumberbatch as Doctor Strange?",
             "marketId": "1818696",
-            "yesProb": 0.956,
-            "delta24hPts": 2,
+            "yesProb": 0.95,
+            "delta24hPts": 1.4000000000000001,
             "volume24h": 8089.074764,
             "volume24hUnit": "usd",
             "totalVolume": 27247.899663,
@@ -877,7 +866,7 @@
             "marketId": "7730636",
             "yesProb": 0.905,
             "delta24hPts": 57.49999999999999,
-            "volume24h": 9534.179523,
+            "volume24h": 9395.939791,
             "volume24hUnit": "usd",
             "totalVolume": 16006.077491,
             "isTopMover": false
@@ -886,30 +875,19 @@
             "outcomeLabel": "Benedict Wong as Wong",
             "question": "Benedict Wong as Wong?",
             "marketId": "1818691",
-            "yesProb": 0.87,
-            "delta24hPts": 3,
+            "yesProb": 0.865,
+            "delta24hPts": 2.5,
             "volume24h": 2408.371065,
             "volume24hUnit": "usd",
             "totalVolume": 22099.860186,
             "isTopMover": false
           },
           {
-            "outcomeLabel": "Teyonah Parris as Monica Rambeau",
-            "question": "Teyonah Parris as Monica Rambeau?",
-            "marketId": "1818695",
-            "yesProb": 0.72,
-            "delta24hPts": 6,
-            "volume24h": 2891.120399,
-            "volume24hUnit": "usd",
-            "totalVolume": 20151.193176,
-            "isTopMover": false
-          },
-          {
             "outcomeLabel": "Mark Ruffalo as Hulk",
             "question": "Mark Ruffalo as Hulk?",
             "marketId": "1818700",
-            "yesProb": 0.682,
-            "delta24hPts": -24,
+            "yesProb": 0.6875,
+            "delta24hPts": -23.45,
             "volume24h": 6343.803904,
             "volume24hUnit": "usd",
             "totalVolume": 39230.406699,
@@ -927,11 +905,22 @@
             "isTopMover": false
           },
           {
+            "outcomeLabel": "Teyonah Parris as Monica Rambeau",
+            "question": "Teyonah Parris as Monica Rambeau?",
+            "marketId": "1818695",
+            "yesProb": 0.595,
+            "delta24hPts": -6.5,
+            "volume24h": 3109.560396,
+            "volume24hUnit": "usd",
+            "totalVolume": 20369.633173,
+            "isTopMover": false
+          },
+          {
             "outcomeLabel": "Tom Holland as Spider-Man",
             "question": "Tom Holland as Spider-Man?",
             "marketId": "1818702",
-            "yesProb": 0.51,
-            "delta24hPts": -4.5,
+            "yesProb": 0.52,
+            "delta24hPts": -3.5000000000000004,
             "volume24h": 26380.90281,
             "volume24hUnit": "usd",
             "totalVolume": 81262.725892,
@@ -941,45 +930,34 @@
             "outcomeLabel": "Xochitl Gomez as America Chavez",
             "question": "Xochitl Gomez as America Chavez?",
             "marketId": "1818693",
-            "yesProb": 0.1,
-            "delta24hPts": -30,
+            "yesProb": 0.11,
+            "delta24hPts": -28.999999999999996,
             "volume24h": 3938.473238,
             "volume24hUnit": "usd",
             "totalVolume": 14091.144747,
             "isTopMover": false
           },
           {
-            "outcomeLabel": "Evangeline Lilly as the Wasp",
-            "question": "Evangeline Lilly as the Wasp?",
-            "marketId": "1818706",
-            "yesProb": 0.061,
-            "delta24hPts": -2.4,
-            "volume24h": 884.161271,
+            "outcomeLabel": "Halle Berry as Storm",
+            "question": "Halle Berry as Storm?",
+            "marketId": "1818707",
+            "yesProb": 0.101,
+            "delta24hPts": -45.4,
+            "volume24h": 9685.338793,
             "volume24hUnit": "usd",
-            "totalVolume": 14038.428234,
-            "isTopMover": false
+            "totalVolume": 80025.82981,
+            "isTopMover": true
           },
           {
             "outcomeLabel": "Don Cheadle as James Rhodes / War Machine",
             "question": "Don Cheadle as James Rhodes / War Machine?",
             "marketId": "1818703",
-            "yesProb": 0.06,
-            "delta24hPts": -17.5,
+            "yesProb": 0.045,
+            "delta24hPts": -19,
             "volume24h": 137.649772,
             "volume24hUnit": "usd",
             "totalVolume": 10302.840217,
             "isTopMover": false
-          },
-          {
-            "outcomeLabel": "Halle Berry as Storm",
-            "question": "Halle Berry as Storm?",
-            "marketId": "1818707",
-            "yesProb": 0.0515,
-            "delta24hPts": -50.349999999999994,
-            "volume24h": 9685.338793,
-            "volume24hUnit": "usd",
-            "totalVolume": 80025.82981,
-            "isTopMover": true
           },
           {
             "outcomeLabel": "Jon Favreau as Happy Hogan",
@@ -987,20 +965,42 @@
             "marketId": "1818708",
             "yesProb": 0.045,
             "delta24hPts": -21,
-            "volume24h": 2442.089745,
+            "volume24h": 2502.089745,
             "volume24hUnit": "usd",
-            "totalVolume": 14862.326505,
+            "totalVolume": 14922.326505,
+            "isTopMover": false
+          },
+          {
+            "outcomeLabel": "Evangeline Lilly as the Wasp",
+            "question": "Evangeline Lilly as the Wasp?",
+            "marketId": "1818706",
+            "yesProb": 0.041,
+            "delta24hPts": -4.3999999999999995,
+            "volume24h": 884.161271,
+            "volume24hUnit": "usd",
+            "totalVolume": 14038.428234,
             "isTopMover": false
           },
           {
             "outcomeLabel": "Andrew Garfield as Spider-Man",
             "question": "Andrew Garfield as Spider-Man?",
             "marketId": "1818705",
-            "yesProb": 0.035,
-            "delta24hPts": -7.5,
+            "yesProb": 0.04,
+            "delta24hPts": -7.000000000000001,
             "volume24h": 2742.846216,
             "volume24hUnit": "usd",
             "totalVolume": 21359.525571,
+            "isTopMover": false
+          },
+          {
+            "outcomeLabel": "Jonathan Majors as Kang",
+            "question": "Jonathan Majors as Kang?",
+            "marketId": "1818709",
+            "yesProb": 0.015,
+            "delta24hPts": -2.3,
+            "volume24h": 5816.792721,
+            "volume24hUnit": "usd",
+            "totalVolume": 29335.189149,
             "isTopMover": false
           },
           {
@@ -1009,20 +1009,9 @@
             "marketId": "1818704",
             "yesProb": 0.0145,
             "delta24hPts": -53.55,
-            "volume24h": 13123.341272,
+            "volume24h": 13143.331272,
             "volume24hUnit": "usd",
-            "totalVolume": 72386.51329,
-            "isTopMover": false
-          },
-          {
-            "outcomeLabel": "Jonathan Majors as Kang",
-            "question": "Jonathan Majors as Kang?",
-            "marketId": "1818709",
-            "yesProb": 0.0145,
-            "delta24hPts": -2.35,
-            "volume24h": 5816.792721,
-            "volume24hUnit": "usd",
-            "totalVolume": 29335.189149,
+            "totalVolume": 72406.50329,
             "isTopMover": false
           }
         ]
@@ -1041,35 +1030,35 @@
         "id": "tech",
         "label": "Tech"
       },
-      "yesProb": 0.74,
-      "delta24hPts": 48.85,
-      "delta1hPts": 3.75,
-      "volume24h": 139639.547945,
+      "yesProb": 0.709,
+      "delta24hPts": 45.75,
+      "delta1hPts": 4.15,
+      "volume24h": 149321.627944,
       "volume24hUnit": "usd",
-      "totalVolume": 351778.374761,
-      "liquidity": 25318.756141282,
+      "totalVolume": 361460.45476,
+      "liquidity": 18674.46949,
       "gameStartTime": null,
       "endDate": "2027-01-01T04:59:00Z",
       "isLiveFlag": false,
       "isEndedFlag": false,
       "sportsMarketType": null,
       "url": "https://polymarket.com/event/anthropic-announces-a-millennium-prize-solution-byptptpt",
-      "vsAvgMultiple": 18.86,
-      "vsMedianMultiple": 111.3,
-      "abs24hSwing": 48.9,
-      "score": 182.26,
+      "vsAvgMultiple": 19.94,
+      "vsMedianMultiple": 118.5,
+      "abs24hSwing": 45.8,
+      "score": 186.91,
       "signalType": "Breakout (Heavy Money + Sharp Swing)",
       "reasons": [
-        "Heavy Activity (18.9x platform avg)",
-        "Sharp Odds Swing (+48.9 pts in 24h)"
+        "Heavy Activity (19.9x platform avg)",
+        "Sharp Odds Swing (+45.8 pts in 24h)"
       ],
       "allOptions": [
         {
           "outcomeLabel": "December 31, 2027",
           "question": "Will Anthropic announce a Millennium Prize solution by December 31, 2027?",
           "marketId": "4412299",
-          "yesProb": 0.877,
-          "delta24hPts": 18.15,
+          "yesProb": 0.876,
+          "delta24hPts": 18.05,
           "volume24h": 4596.964495,
           "volume24hUnit": "usd",
           "totalVolume": 51261.365496,
@@ -1079,11 +1068,11 @@
           "outcomeLabel": "December 31, 2026",
           "question": "Will Anthropic announce a Millennium Prize solution by December 31, 2026?",
           "marketId": "4412298",
-          "yesProb": 0.7395,
-          "delta24hPts": 48.8,
-          "volume24h": 140862.468245,
+          "yesProb": 0.709,
+          "delta24hPts": 45.75,
+          "volume24h": 149321.627944,
           "volume24hUnit": "usd",
-          "totalVolume": 353001.295061,
+          "totalVolume": 361460.45476,
           "isTopMover": true
         }
       ],
@@ -1100,8 +1089,8 @@
         "volume24h": 2277.02,
         "volume24hUnit": "contracts",
         "url": "https://kalshi.com/markets/kxanthropicmillennium",
-        "oddsSpreadPts": -16,
-        "absSpreadPts": 16,
+        "oddsSpreadPts": -19.1,
+        "absSpreadPts": 19.1,
         "similarityScore": 0.87,
         "matchConfidence": "High",
         "allOptions": [
@@ -1201,11 +1190,11 @@
           "outcomeLabel": "Above 55",
           "question": "Avengers: Doomsday Rotten Tomatoes score?",
           "marketId": "KXRT-AVE-55",
-          "yesProb": 0.66,
-          "delta24hPts": -27,
+          "yesProb": 0.65,
+          "delta24hPts": -28.000000000000004,
           "volume24h": 91283.88,
           "volume24hUnit": "contracts",
-          "totalVolume": 162795.99,
+          "totalVolume": 162803.49,
           "isTopMover": false
         },
         {
@@ -1227,40 +1216,40 @@
           "delta24hPts": -40,
           "volume24h": 117333.39,
           "volume24hUnit": "contracts",
-          "totalVolume": 239805.92,
+          "totalVolume": 239906.14,
           "isTopMover": false
         },
         {
           "outcomeLabel": "Above 62",
           "question": "Avengers: Doomsday Rotten Tomatoes score?",
           "marketId": "KXRT-AVE-62",
-          "yesProb": 0.43,
+          "yesProb": 0.44,
           "delta24hPts": null,
           "volume24h": 28605.4,
           "volume24hUnit": "contracts",
-          "totalVolume": 29927.22,
+          "totalVolume": 30140.03,
           "isTopMover": false
         },
         {
           "outcomeLabel": "Above 65",
           "question": "Avengers: Doomsday Rotten Tomatoes score?",
           "marketId": "KXRT-AVE-65",
-          "yesProb": 0.27,
-          "delta24hPts": -55.99999999999999,
+          "yesProb": 0.24,
+          "delta24hPts": -59,
           "volume24h": 143958.67,
           "volume24hUnit": "contracts",
-          "totalVolume": 282326.59,
+          "totalVolume": 283958.43,
           "isTopMover": false
         },
         {
           "outcomeLabel": "Above 67",
           "question": "Avengers: Doomsday Rotten Tomatoes score?",
           "marketId": "KXRT-AVE-67",
-          "yesProb": 0.23,
+          "yesProb": 0.24,
           "delta24hPts": null,
           "volume24h": 9397.38,
           "volume24hUnit": "contracts",
-          "totalVolume": 10272.78,
+          "totalVolume": 10877.04,
           "isTopMover": false
         },
         {
@@ -1271,29 +1260,29 @@
           "delta24hPts": -59.00000000000001,
           "volume24h": 195075.58,
           "volume24hUnit": "contracts",
-          "totalVolume": 363976.68,
+          "totalVolume": 365165.34,
           "isTopMover": false
         },
         {
           "outcomeLabel": "Above 72",
           "question": "Avengers: Doomsday Rotten Tomatoes score?",
           "marketId": "KXRT-AVE-72",
-          "yesProb": 0.12,
-          "delta24hPts": -61,
+          "yesProb": 0.11,
+          "delta24hPts": -62,
           "volume24h": 149484.97,
           "volume24hUnit": "contracts",
-          "totalVolume": 229501.24,
+          "totalVolume": 229888.37,
           "isTopMover": false
         },
         {
           "outcomeLabel": "Above 75",
           "question": "Avengers: Doomsday Rotten Tomatoes score?",
           "marketId": "KXRT-AVE-75",
-          "yesProb": 0.09,
-          "delta24hPts": -52,
+          "yesProb": 0.11,
+          "delta24hPts": -50,
           "volume24h": 155354.4,
           "volume24hUnit": "contracts",
-          "totalVolume": 391434.9,
+          "totalVolume": 392515.94,
           "isTopMover": false
         },
         {
@@ -1304,18 +1293,18 @@
           "delta24hPts": -51,
           "volume24h": 201341.38,
           "volume24hUnit": "contracts",
-          "totalVolume": 373687.45,
+          "totalVolume": 374089.82,
           "isTopMover": false
         },
         {
           "outcomeLabel": "Above 80",
           "question": "Avengers: Doomsday Rotten Tomatoes score?",
           "marketId": "KXRT-AVE-80",
-          "yesProb": 0.07,
-          "delta24hPts": -45,
+          "yesProb": 0.05,
+          "delta24hPts": -47,
           "volume24h": 394026.92,
           "volume24hUnit": "contracts",
-          "totalVolume": 971324.9,
+          "totalVolume": 972900.13,
           "isTopMover": false
         },
         {
@@ -1337,7 +1326,7 @@
           "delta24hPts": -26,
           "volume24h": 760589.25,
           "volume24hUnit": "contracts",
-          "totalVolume": 1273864.31,
+          "totalVolume": 1274176.44,
           "isTopMover": false
         },
         {
@@ -1348,7 +1337,7 @@
           "delta24hPts": -18.000000000000004,
           "volume24h": 701747.79,
           "volume24hUnit": "contracts",
-          "totalVolume": 898654.37,
+          "totalVolume": 898888.32,
           "isTopMover": false
         },
         {
@@ -1359,7 +1348,7 @@
           "delta24hPts": -12.000000000000002,
           "volume24h": 617198.29,
           "volume24hUnit": "contracts",
-          "totalVolume": 1398888.47,
+          "totalVolume": 1409643.12,
           "isTopMover": false
         },
         {
@@ -1382,13 +1371,13 @@
         "eventTitle": "\"Avengers: Doomsday\" Popcornmeter Score?",
         "question": "Will \"Avengers: Doomsday\" score at least 75 on the Rotten Tomatoes Popcornmeter?",
         "outcomeLabel": "75+",
-        "yesProb": 0.8785,
-        "delta24hPts": -9.3,
+        "yesProb": 0.8795,
+        "delta24hPts": -9.2,
         "volume24h": 755.96425,
         "volume24hUnit": "usd",
         "url": "https://polymarket.com/event/avengers-doomsday-popcornmeter-score-20261221",
-        "oddsSpreadPts": -83.8,
-        "absSpreadPts": 83.8,
+        "oddsSpreadPts": -83.9,
+        "absSpreadPts": 83.9,
         "similarityScore": 1.103,
         "matchConfidence": "High",
         "allOptions": [
@@ -1396,8 +1385,8 @@
             "outcomeLabel": "80+",
             "question": "Will \"Avengers: Doomsday\" score at least 80 on the Rotten Tomatoes Popcornmeter?",
             "marketId": "7206138",
-            "yesProb": 0.891,
-            "delta24hPts": -4.9,
+            "yesProb": 0.881,
+            "delta24hPts": -5.8999999999999995,
             "volume24h": 1369.747588,
             "volume24hUnit": "usd",
             "totalVolume": 5466.073657,
@@ -1407,8 +1396,8 @@
             "outcomeLabel": "75+",
             "question": "Will \"Avengers: Doomsday\" score at least 75 on the Rotten Tomatoes Popcornmeter?",
             "marketId": "7206137",
-            "yesProb": 0.8785,
-            "delta24hPts": -9.3,
+            "yesProb": 0.8795,
+            "delta24hPts": -9.2,
             "volume24h": 755.96425,
             "volume24hUnit": "usd",
             "totalVolume": 3545.367423,
@@ -1418,8 +1407,8 @@
             "outcomeLabel": "85+",
             "question": "Will \"Avengers: Doomsday\" score at least 85 on the Rotten Tomatoes Popcornmeter?",
             "marketId": "7206139",
-            "yesProb": 0.82,
-            "delta24hPts": -9,
+            "yesProb": 0.81,
+            "delta24hPts": -10,
             "volume24h": 351.109092,
             "volume24hUnit": "usd",
             "totalVolume": 4670.841145,
@@ -1429,8 +1418,8 @@
             "outcomeLabel": "90+",
             "question": "Will \"Avengers: Doomsday\" score at least 90 on the Rotten Tomatoes Popcornmeter?",
             "marketId": "7206140",
-            "yesProb": 0.775,
-            "delta24hPts": 3,
+            "yesProb": 0.755,
+            "delta24hPts": 1,
             "volume24h": 174.314805,
             "volume24hUnit": "usd",
             "totalVolume": 2873.142684,
@@ -1440,14 +1429,66 @@
             "outcomeLabel": "95+",
             "question": "Will \"Avengers: Doomsday\" score at least 95 on the Rotten Tomatoes Popcornmeter?",
             "marketId": "7206141",
-            "yesProb": 0.4,
-            "delta24hPts": -1.5,
+            "yesProb": 0.37,
+            "delta24hPts": -4.5,
             "volume24h": 0,
             "volume24hUnit": "usd",
             "totalVolume": 992.0787989999999,
             "isTopMover": false
           }
         ]
+      }
+    },
+    {
+      "platform": "Polymarket",
+      "eventId": "73902",
+      "marketId": "690683",
+      "eventTitle": "Will Variational launch a token by ___ ?",
+      "question": "Will Variational launch a token by December 31, 2026?",
+      "outcomeLabel": "December 31, 2026",
+      "category": {
+        "id": "finance",
+        "label": "Finance"
+      },
+      "yesProb": 0.3385,
+      "delta24hPts": -35.55,
+      "delta1hPts": -16.3,
+      "volume24h": 91269.607236,
+      "volume24hUnit": "usd",
+      "totalVolume": 1010363.947743,
+      "liquidity": 37570.1854944,
+      "gameStartTime": null,
+      "endDate": "2027-01-01T04:59:00Z",
+      "isLiveFlag": false,
+      "isEndedFlag": false,
+      "sportsMarketType": null,
+      "url": "https://polymarket.com/event/will-variational-launch-a-token-in-2025",
+      "vsAvgMultiple": 12.19,
+      "vsMedianMultiple": 72.5,
+      "abs24hSwing": 35.5,
+      "score": 173.43,
+      "signalType": "Breakout (Heavy Money + Sharp Swing)",
+      "reasons": [
+        "Heavy Activity (12.2x platform avg)",
+        "Sharp Odds Swing (-35.5 pts in 24h)"
+      ],
+      "allOptions": [
+        {
+          "outcomeLabel": "December 31, 2026",
+          "question": "Will Variational launch a token by December 31, 2026?",
+          "marketId": "690683",
+          "yesProb": 0.328,
+          "delta24hPts": -36.6,
+          "volume24h": 90620.044445,
+          "volume24hUnit": "usd",
+          "totalVolume": 1009714.384952,
+          "isTopMover": true
+        }
+      ],
+      "crossPlatformMatch": {
+        "found": false,
+        "searchedPlatform": "Kalshi",
+        "note": "No direct equivalent market found on Kalshi today."
       }
     },
     {
@@ -1466,8 +1507,8 @@
       "delta1hPts": null,
       "volume24h": 448150.51,
       "volume24hUnit": "contracts",
-      "totalVolume": 450239.5,
-      "openInterest": 417149.81,
+      "totalVolume": 450240.83,
+      "openInterest": 417151.14,
       "gameStartTime": null,
       "endDate": "2026-12-20T21:00:00Z",
       "isLiveFlag": false,
@@ -1492,7 +1533,7 @@
           "delta24hPts": 21.000000000000004,
           "volume24h": 448150.51,
           "volume24hUnit": "contracts",
-          "totalVolume": 450239.5,
+          "totalVolume": 450240.83,
           "isTopMover": true
         },
         {
@@ -1503,7 +1544,7 @@
           "delta24hPts": -20.999999999999996,
           "volume24h": 243358.82,
           "volume24hUnit": "contracts",
-          "totalVolume": 250694.1,
+          "totalVolume": 251739.81,
           "isTopMover": false
         }
       ],
@@ -1511,69 +1552,6 @@
         "found": false,
         "searchedPlatform": "Polymarket",
         "note": "No direct equivalent market found on Polymarket today."
-      }
-    },
-    {
-      "platform": "Polymarket",
-      "eventId": "634802",
-      "marketId": "7393476",
-      "eventTitle": "Iran full airspace closure by...?",
-      "question": "Iran full airspace closure by December 15, 2026?",
-      "outcomeLabel": "December 15, 2026",
-      "category": {
-        "id": "politics",
-        "label": "Politics"
-      },
-      "yesProb": 0.007,
-      "delta24hPts": -23.35,
-      "delta1hPts": 0.05,
-      "volume24h": 198053.750162,
-      "volume24hUnit": "usd",
-      "totalVolume": 1144898.181521,
-      "liquidity": 56962.068012105,
-      "gameStartTime": null,
-      "endDate": "2026-12-16T04:59:00Z",
-      "isLiveFlag": false,
-      "isEndedFlag": false,
-      "sportsMarketType": null,
-      "url": "https://polymarket.com/event/iran-full-airspace-closure-byptptpt-20260625195253028",
-      "vsAvgMultiple": 26.75,
-      "vsMedianMultiple": 157.8,
-      "abs24hSwing": 23.4,
-      "score": 166.54,
-      "signalType": "Breakout (Heavy Money + Sharp Swing)",
-      "reasons": [
-        "Heavy Activity (26.8x platform avg)",
-        "Sharp Odds Swing (-23.4 pts in 24h)"
-      ],
-      "allOptions": [
-        {
-          "outcomeLabel": "December 31, 2026",
-          "question": "Iran full airspace closure by December 31?",
-          "marketId": "3128768",
-          "yesProb": 0.042,
-          "delta24hPts": -21.8,
-          "volume24h": 81211.084568,
-          "volume24hUnit": "usd",
-          "totalVolume": 2141728.97309,
-          "isTopMover": false
-        },
-        {
-          "outcomeLabel": "December 15, 2026",
-          "question": "Iran full airspace closure by December 15, 2026?",
-          "marketId": "7393476",
-          "yesProb": 0.007,
-          "delta24hPts": -23.35,
-          "volume24h": 197976.660162,
-          "volume24hUnit": "usd",
-          "totalVolume": 1144898.181521,
-          "isTopMover": true
-        }
-      ],
-      "crossPlatformMatch": {
-        "found": false,
-        "searchedPlatform": "Kalshi",
-        "note": "No direct equivalent market found on Kalshi today."
       }
     },
     {
@@ -1587,13 +1565,13 @@
         "id": "culture",
         "label": "Culture"
       },
-      "yesProb": 0.03,
-      "delta24hPts": -49,
+      "yesProb": 0.05,
+      "delta24hPts": -47,
       "delta1hPts": null,
       "volume24h": 77102.15,
       "volume24hUnit": "contracts",
-      "totalVolume": 293984.6,
-      "openInterest": 115281.8,
+      "totalVolume": 294316.13,
+      "openInterest": 115563.08,
       "gameStartTime": null,
       "endDate": "2027-01-02T04:59:00Z",
       "isLiveFlag": false,
@@ -1602,12 +1580,12 @@
       "url": "https://kalshi.com/markets/kxroleinproductiondoomsday",
       "vsAvgMultiple": 30.91,
       "vsMedianMultiple": 843.7,
-      "abs24hSwing": 49,
+      "abs24hSwing": 47,
       "score": 187.72,
       "signalType": "Breakout (Heavy Money + Sharp Swing)",
       "reasons": [
         "Heavy Activity (30.9x platform avg)",
-        "Sharp Odds Swing (-49.0 pts in 24h)"
+        "Sharp Odds Swing (-47.0 pts in 24h)"
       ],
       "allOptions": [
         {
@@ -1622,28 +1600,6 @@
           "isTopMover": false
         },
         {
-          "outcomeLabel": "Benedict Cumberbatch as Doctor Strange?",
-          "question": "Will Benedict Cumberbatch perform as Doctor Strange in Avengers: Doomsday?",
-          "marketId": "KXROLEINPRODUCTIONDOOMSDAY-BEN",
-          "yesProb": 0.99,
-          "delta24hPts": 6.999999999999995,
-          "volume24h": 20150.6,
-          "volume24hUnit": "contracts",
-          "totalVolume": 124988.48,
-          "isTopMover": false
-        },
-        {
-          "outcomeLabel": "Ryan Reynolds as Deadpool?",
-          "question": "Will Ryan Reynolds perform as Deadpool in Avengers: Doomsday?",
-          "marketId": "KXROLEINPRODUCTIONDOOMSDAY-RYA",
-          "yesProb": 0.99,
-          "delta24hPts": 2.0000000000000018,
-          "volume24h": 15285.09,
-          "volume24hUnit": "contracts",
-          "totalVolume": 109985.38,
-          "isTopMover": false
-        },
-        {
           "outcomeLabel": "Hugh Jackman as Wolverine?",
           "question": "Will Hugh Jackman perform as Wolverine in Avengers: Doomsday?",
           "marketId": "KXROLEINPRODUCTIONDOOMSDAY-HUG",
@@ -1651,29 +1607,51 @@
           "delta24hPts": 2.0000000000000018,
           "volume24h": 15592.1,
           "volume24hUnit": "contracts",
-          "totalVolume": 106766.2,
+          "totalVolume": 106816.2,
+          "isTopMover": false
+        },
+        {
+          "outcomeLabel": "Ryan Reynolds as Deadpool?",
+          "question": "Will Ryan Reynolds perform as Deadpool in Avengers: Doomsday?",
+          "marketId": "KXROLEINPRODUCTIONDOOMSDAY-RYA",
+          "yesProb": 0.98,
+          "delta24hPts": 1.0000000000000009,
+          "volume24h": 15285.09,
+          "volume24hUnit": "contracts",
+          "totalVolume": 110035.84,
+          "isTopMover": false
+        },
+        {
+          "outcomeLabel": "Benedict Cumberbatch as Doctor Strange?",
+          "question": "Will Benedict Cumberbatch perform as Doctor Strange in Avengers: Doomsday?",
+          "marketId": "KXROLEINPRODUCTIONDOOMSDAY-BEN",
+          "yesProb": 0.93,
+          "delta24hPts": 1.0000000000000009,
+          "volume24h": 20150.6,
+          "volume24hUnit": "contracts",
+          "totalVolume": 125019.16,
           "isTopMover": false
         },
         {
           "outcomeLabel": "Benedict Wong as Wong?",
           "question": "Will Benedict Wong perform as Wong in Avengers: Doomsday?",
           "marketId": "KXROLEINPRODUCTIONDOOMSDAY-BENE",
-          "yesProb": 0.76,
-          "delta24hPts": -6.999999999999995,
+          "yesProb": 0.81,
+          "delta24hPts": -1.9999999999999907,
           "volume24h": 4095.13,
           "volume24hUnit": "contracts",
-          "totalVolume": 68424.41,
+          "totalVolume": 68646.08,
           "isTopMover": false
         },
         {
           "outcomeLabel": "Brie Larson as Captain Marvel?",
           "question": "Will Brie Larson perform as Captain Marvel in Avengers: Doomsday?",
           "marketId": "KXROLEINPRODUCTIONDOOMSDAY-BRI",
-          "yesProb": 0.69,
-          "delta24hPts": 2.9999999999999916,
+          "yesProb": 0.68,
+          "delta24hPts": 2.0000000000000018,
           "volume24h": 51932.65,
           "volume24hUnit": "contracts",
-          "totalVolume": 242833.41,
+          "totalVolume": 242916.44,
           "isTopMover": false
         },
         {
@@ -1706,7 +1684,7 @@
           "delta24hPts": -14.000000000000002,
           "volume24h": 34161.06,
           "volume24hUnit": "contracts",
-          "totalVolume": 93865.49,
+          "totalVolume": 93995.06,
           "isTopMover": false
         },
         {
@@ -1721,26 +1699,37 @@
           "isTopMover": false
         },
         {
-          "outcomeLabel": "Jon Favreau as Happy Hogan?",
-          "question": "Will Jon Favreau perform as Happy Hogan in Avengers: Doomsday?",
-          "marketId": "KXROLEINPRODUCTIONDOOMSDAY-JONF",
-          "yesProb": 0.04,
-          "delta24hPts": -22,
-          "volume24h": 10866.19,
+          "outcomeLabel": "Gwyneth Paltrow as Pepper Potts?",
+          "question": "Will Gwyneth Paltrow perform as Pepper Potts in Avengers: Doomsday?",
+          "marketId": "KXROLEINPRODUCTIONDOOMSDAY-GWY",
+          "yesProb": 0.05,
+          "delta24hPts": -51,
+          "volume24h": 45884.73,
           "volume24hUnit": "contracts",
-          "totalVolume": 60924.37,
+          "totalVolume": 185105.66,
           "isTopMover": false
         },
         {
           "outcomeLabel": "Halle Berry as Storm?",
           "question": "Will Halle Berry perform as Storm in Avengers: Doomsday?",
           "marketId": "KXROLEINPRODUCTIONDOOMSDAY-HAL",
-          "yesProb": 0.03,
-          "delta24hPts": -49,
+          "yesProb": 0.05,
+          "delta24hPts": -47,
           "volume24h": 77102.15,
           "volume24hUnit": "contracts",
-          "totalVolume": 293984.6,
+          "totalVolume": 294316.13,
           "isTopMover": true
+        },
+        {
+          "outcomeLabel": "Jon Favreau as Happy Hogan?",
+          "question": "Will Jon Favreau perform as Happy Hogan in Avengers: Doomsday?",
+          "marketId": "KXROLEINPRODUCTIONDOOMSDAY-JONF",
+          "yesProb": 0.03,
+          "delta24hPts": -23,
+          "volume24h": 10866.19,
+          "volume24hUnit": "contracts",
+          "totalVolume": 60974.37,
+          "isTopMover": false
         },
         {
           "outcomeLabel": "Jonathan Majors as Kang?",
@@ -1785,17 +1774,6 @@
           "volume24hUnit": "contracts",
           "totalVolume": 53586.57,
           "isTopMover": false
-        },
-        {
-          "outcomeLabel": "Gwyneth Paltrow as Pepper Potts?",
-          "question": "Will Gwyneth Paltrow perform as Pepper Potts in Avengers: Doomsday?",
-          "marketId": "KXROLEINPRODUCTIONDOOMSDAY-GWY",
-          "yesProb": 0.01,
-          "delta24hPts": -55.00000000000001,
-          "volume24h": 45884.73,
-          "volume24hUnit": "contracts",
-          "totalVolume": 185103.48,
-          "isTopMover": false
         }
       ],
       "crossPlatformMatch": {
@@ -1806,13 +1784,13 @@
         "eventTitle": "Which characters will appear in Avengers: Doomsday?",
         "question": "Halle Berry as Storm?",
         "outcomeLabel": "Halle Berry as Storm",
-        "yesProb": 0.0595,
-        "delta24hPts": -49.55,
-        "volume24h": 9635.338793,
+        "yesProb": 0.101,
+        "delta24hPts": -45.4,
+        "volume24h": 9685.338793,
         "volume24hUnit": "usd",
         "url": "https://polymarket.com/event/which-characters-will-appear-in-avengers-doomsday",
-        "oddsSpreadPts": -2.9,
-        "absSpreadPts": 2.9,
+        "oddsSpreadPts": -5.1,
+        "absSpreadPts": 5.1,
         "similarityScore": 1.036,
         "matchConfidence": "High",
         "allOptions": [
@@ -1853,19 +1831,19 @@
             "outcomeLabel": "Elizabeth Olsen as Scarlet Witch",
             "question": "Elizabeth Olsen as Scarlet Witch?",
             "marketId": "2926644",
-            "yesProb": 0.9755,
-            "delta24hPts": 0.5,
-            "volume24h": 773.966086,
+            "yesProb": 0.972,
+            "delta24hPts": 0.15,
+            "volume24h": 792.776086,
             "volume24hUnit": "usd",
-            "totalVolume": 12522.32159,
+            "totalVolume": 12541.13159,
             "isTopMover": false
           },
           {
             "outcomeLabel": "Benedict Cumberbatch as Doctor Strange",
             "question": "Benedict Cumberbatch as Doctor Strange?",
             "marketId": "1818696",
-            "yesProb": 0.956,
-            "delta24hPts": 2,
+            "yesProb": 0.95,
+            "delta24hPts": 1.4000000000000001,
             "volume24h": 8089.074764,
             "volume24hUnit": "usd",
             "totalVolume": 27247.899663,
@@ -1877,7 +1855,7 @@
             "marketId": "7730636",
             "yesProb": 0.905,
             "delta24hPts": 57.49999999999999,
-            "volume24h": 9534.179523,
+            "volume24h": 9395.939791,
             "volume24hUnit": "usd",
             "totalVolume": 16006.077491,
             "isTopMover": false
@@ -1886,30 +1864,19 @@
             "outcomeLabel": "Benedict Wong as Wong",
             "question": "Benedict Wong as Wong?",
             "marketId": "1818691",
-            "yesProb": 0.87,
-            "delta24hPts": 3,
+            "yesProb": 0.865,
+            "delta24hPts": 2.5,
             "volume24h": 2408.371065,
             "volume24hUnit": "usd",
             "totalVolume": 22099.860186,
             "isTopMover": false
           },
           {
-            "outcomeLabel": "Teyonah Parris as Monica Rambeau",
-            "question": "Teyonah Parris as Monica Rambeau?",
-            "marketId": "1818695",
-            "yesProb": 0.72,
-            "delta24hPts": 6,
-            "volume24h": 2891.120399,
-            "volume24hUnit": "usd",
-            "totalVolume": 20151.193176,
-            "isTopMover": false
-          },
-          {
             "outcomeLabel": "Mark Ruffalo as Hulk",
             "question": "Mark Ruffalo as Hulk?",
             "marketId": "1818700",
-            "yesProb": 0.682,
-            "delta24hPts": -24,
+            "yesProb": 0.6875,
+            "delta24hPts": -23.45,
             "volume24h": 6343.803904,
             "volume24hUnit": "usd",
             "totalVolume": 39230.406699,
@@ -1927,11 +1894,22 @@
             "isTopMover": false
           },
           {
+            "outcomeLabel": "Teyonah Parris as Monica Rambeau",
+            "question": "Teyonah Parris as Monica Rambeau?",
+            "marketId": "1818695",
+            "yesProb": 0.595,
+            "delta24hPts": -6.5,
+            "volume24h": 3109.560396,
+            "volume24hUnit": "usd",
+            "totalVolume": 20369.633173,
+            "isTopMover": false
+          },
+          {
             "outcomeLabel": "Tom Holland as Spider-Man",
             "question": "Tom Holland as Spider-Man?",
             "marketId": "1818702",
-            "yesProb": 0.51,
-            "delta24hPts": -4.5,
+            "yesProb": 0.52,
+            "delta24hPts": -3.5000000000000004,
             "volume24h": 26380.90281,
             "volume24hUnit": "usd",
             "totalVolume": 81262.725892,
@@ -1941,45 +1919,34 @@
             "outcomeLabel": "Xochitl Gomez as America Chavez",
             "question": "Xochitl Gomez as America Chavez?",
             "marketId": "1818693",
-            "yesProb": 0.1,
-            "delta24hPts": -30,
+            "yesProb": 0.11,
+            "delta24hPts": -28.999999999999996,
             "volume24h": 3938.473238,
             "volume24hUnit": "usd",
             "totalVolume": 14091.144747,
             "isTopMover": false
           },
           {
-            "outcomeLabel": "Evangeline Lilly as the Wasp",
-            "question": "Evangeline Lilly as the Wasp?",
-            "marketId": "1818706",
-            "yesProb": 0.061,
-            "delta24hPts": -2.4,
-            "volume24h": 884.161271,
+            "outcomeLabel": "Halle Berry as Storm",
+            "question": "Halle Berry as Storm?",
+            "marketId": "1818707",
+            "yesProb": 0.101,
+            "delta24hPts": -45.4,
+            "volume24h": 9685.338793,
             "volume24hUnit": "usd",
-            "totalVolume": 14038.428234,
-            "isTopMover": false
+            "totalVolume": 80025.82981,
+            "isTopMover": true
           },
           {
             "outcomeLabel": "Don Cheadle as James Rhodes / War Machine",
             "question": "Don Cheadle as James Rhodes / War Machine?",
             "marketId": "1818703",
-            "yesProb": 0.06,
-            "delta24hPts": -17.5,
+            "yesProb": 0.045,
+            "delta24hPts": -19,
             "volume24h": 137.649772,
             "volume24hUnit": "usd",
             "totalVolume": 10302.840217,
             "isTopMover": false
-          },
-          {
-            "outcomeLabel": "Halle Berry as Storm",
-            "question": "Halle Berry as Storm?",
-            "marketId": "1818707",
-            "yesProb": 0.0515,
-            "delta24hPts": -50.349999999999994,
-            "volume24h": 9685.338793,
-            "volume24hUnit": "usd",
-            "totalVolume": 80025.82981,
-            "isTopMover": true
           },
           {
             "outcomeLabel": "Jon Favreau as Happy Hogan",
@@ -1987,20 +1954,42 @@
             "marketId": "1818708",
             "yesProb": 0.045,
             "delta24hPts": -21,
-            "volume24h": 2442.089745,
+            "volume24h": 2502.089745,
             "volume24hUnit": "usd",
-            "totalVolume": 14862.326505,
+            "totalVolume": 14922.326505,
+            "isTopMover": false
+          },
+          {
+            "outcomeLabel": "Evangeline Lilly as the Wasp",
+            "question": "Evangeline Lilly as the Wasp?",
+            "marketId": "1818706",
+            "yesProb": 0.041,
+            "delta24hPts": -4.3999999999999995,
+            "volume24h": 884.161271,
+            "volume24hUnit": "usd",
+            "totalVolume": 14038.428234,
             "isTopMover": false
           },
           {
             "outcomeLabel": "Andrew Garfield as Spider-Man",
             "question": "Andrew Garfield as Spider-Man?",
             "marketId": "1818705",
-            "yesProb": 0.035,
-            "delta24hPts": -7.5,
+            "yesProb": 0.04,
+            "delta24hPts": -7.000000000000001,
             "volume24h": 2742.846216,
             "volume24hUnit": "usd",
             "totalVolume": 21359.525571,
+            "isTopMover": false
+          },
+          {
+            "outcomeLabel": "Jonathan Majors as Kang",
+            "question": "Jonathan Majors as Kang?",
+            "marketId": "1818709",
+            "yesProb": 0.015,
+            "delta24hPts": -2.3,
+            "volume24h": 5816.792721,
+            "volume24hUnit": "usd",
+            "totalVolume": 29335.189149,
             "isTopMover": false
           },
           {
@@ -2009,20 +1998,9 @@
             "marketId": "1818704",
             "yesProb": 0.0145,
             "delta24hPts": -53.55,
-            "volume24h": 13123.341272,
+            "volume24h": 13143.331272,
             "volume24hUnit": "usd",
-            "totalVolume": 72386.51329,
-            "isTopMover": false
-          },
-          {
-            "outcomeLabel": "Jonathan Majors as Kang",
-            "question": "Jonathan Majors as Kang?",
-            "marketId": "1818709",
-            "yesProb": 0.0145,
-            "delta24hPts": -2.35,
-            "volume24h": 5816.792721,
-            "volume24hUnit": "usd",
-            "totalVolume": 29335.189149,
+            "totalVolume": 72406.50329,
             "isTopMover": false
           }
         ]
