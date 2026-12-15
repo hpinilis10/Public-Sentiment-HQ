@@ -1023,13 +1023,18 @@ function selectTopDailyStories(polyRanked, kalshiRanked, {
       : top3KalshiIds.has(candidate.eventId);
     const isSustainedTop = (candidate.vsAvgMultiple || 0) >= sustainedTopMultiple || isTop3OnPlatform;
 
+    const isSingleGameMatch = Boolean(candidate.sportsMarketType)
+      || /\bvs\.?\b|\bat\b/i.test(candidate.eventTitle || '')
+      || /\bwin on 20\d{2}-\d{2}-\d{2}\b/i.test(candidate.question || '')
+      || /-20\d{2}-\d{2}-\d{2}$/.test(candidate.url || '');
+
     if (isMaterialChange) {
       return {
         allowed: true,
         note: `Material Update (${oddsShiftSinceLast.toFixed(1)} pt shift since ${prev.dateET})`
       };
     }
-    if (isSustainedTop) {
+    if (!isSingleGameMatch && isSustainedTop) {
       return {
         allowed: true,
         note: `Sustained Top Market (${candidate.vsAvgMultiple.toFixed(1)}x avg since ${prev.dateET})`
