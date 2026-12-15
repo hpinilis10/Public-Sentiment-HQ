@@ -2,22 +2,23 @@
   "agentId": "graph-agent",
   "agentName": "Graph Agent",
   "dateET": "2026-12-15",
-  "generatedAtISO": "2026-12-15T11:34:11.500Z",
-  "generatedAtET": "Dec 15, 2026, 6:34 AM EST",
+  "generatedAtISO": "2026-12-15T17:02:01.169Z",
+  "generatedAtET": "Dec 15, 2026, 12:02 PM EST",
   "sourceReportDateET": "2026-12-15",
   "galleryUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/",
   "warnings": [],
   "charts": [
     {
       "storyIndex": 1,
-      "eventTitle": "Highest grossing movie in 2026?",
-      "question": "Will Avengers: Doomsday be the top grossing movie of 2026?",
-      "driverLabel": "Avengers: Doomsday",
-      "category": "Culture",
+      "eventTitle": "Elon Musk # tweets December 8 - December 15, 2026?",
+      "question": "Will Elon Musk post 280-299 tweets from December 8 to December 15, 2026?",
+      "driverLabel": "280-299",
+      "category": "Politics",
       "platforms": [
-        "Polymarket"
+        "Polymarket",
+        "Kalshi"
       ],
-      "isDualPlatform": false,
+      "isDualPlatform": true,
       "defaultTimeframe": "7d",
       "views": [
         "Top Mover: Polymarket vs. Kalshi",
@@ -25,51 +26,95 @@
         "Kalshi (All Options)"
       ],
       "polymarketSummary": {
-        "eventId": "79831",
-        "url": "https://polymarket.com/event/highest-grossing-movie-in-2026",
-        "optionCount": 19,
-        "driverOption": "Avengers: Doomsday",
-        "driverProb": 0.1765,
+        "eventId": "1509647",
+        "url": "https://polymarket.com/event/elon-musk-of-tweets-december-8-december-15-2026",
+        "optionCount": 16,
+        "driverOption": "280-299",
+        "driverProb": 0.9995,
         "topOptions": [
           {
-            "label": "Spider-Man: Brand New Day",
-            "isDriver": false,
-            "currentProb": 0.825,
-            "delta24hPts": 28
-          },
-          {
-            "label": "Avengers: Doomsday",
+            "label": "280-299",
             "isDriver": true,
-            "currentProb": 0.1765,
-            "delta24hPts": -27.6
+            "currentProb": 0.9995,
+            "delta24hPts": 81
           },
           {
-            "label": "Wicked: For Good",
+            "label": "300-319",
             "isDriver": false,
             "currentProb": 0.0005,
+            "delta24hPts": -44
+          },
+          {
+            "label": "320-339",
+            "isDriver": false,
+            "currentProb": 0.0005,
+            "delta24hPts": -26.5
+          },
+          {
+            "label": "340-359",
+            "isDriver": false,
+            "currentProb": 0.0005,
+            "delta24hPts": -8.5
+          },
+          {
+            "label": "360-379",
+            "isDriver": false,
+            "currentProb": 0.0005,
+            "delta24hPts": -1.5
+          },
+          {
+            "label": "380-399",
+            "isDriver": false,
+            "currentProb": 0.0005,
+            "delta24hPts": -0.3
+          }
+        ]
+      },
+      "kalshiSummary": {
+        "eventId": "KXNEWROLEX-27JAN",
+        "url": "https://kalshi.com/markets/kxnewrolex",
+        "optionCount": 8,
+        "driverOption": "Elon Musk",
+        "driverProb": 0.055,
+        "topOptions": [
+          {
+            "label": "Elon Musk",
+            "isDriver": true,
+            "currentProb": 0.055,
+            "delta24hPts": 1
+          },
+          {
+            "label": "Grok",
+            "isDriver": false,
+            "currentProb": 0.03,
             "delta24hPts": 0
           },
           {
-            "label": "Wuthering Heights",
+            "label": "Jimmy Donaldson",
             "isDriver": false,
-            "currentProb": 0.0005,
+            "currentProb": 0.02,
+            "delta24hPts": 1
+          },
+          {
+            "label": "Nikita Bier",
+            "isDriver": false,
+            "currentProb": 0.015,
             "delta24hPts": 0
           },
           {
-            "label": "Scream 7",
+            "label": "Jack Dorsey",
             "isDriver": false,
-            "currentProb": 0.0005,
+            "currentProb": 0.01,
             "delta24hPts": 0
           },
           {
-            "label": "Michael",
+            "label": "Mahmoud Reza Banki",
             "isDriver": false,
-            "currentProb": 0.0005,
+            "currentProb": 0.005,
             "delta24hPts": 0
           }
         ]
       },
-      "kalshiSummary": null,
       "files": {
         "embedHtml": "reports/graph-agent/charts/story-1-embed.html"
       },
@@ -99,81 +144,81 @@
         "url": "https://polymarket.com/event/avengers-doomsday-popcornmeter-score-20261221",
         "optionCount": 5,
         "driverOption": "75+",
-        "driverProb": 0.9645,
+        "driverProb": 0.8785,
         "topOptions": [
-          {
-            "label": "75+",
-            "isDriver": true,
-            "currentProb": 0.9645,
-            "delta24hPts": -0.2
-          },
           {
             "label": "80+",
             "isDriver": false,
-            "currentProb": 0.9275,
-            "delta24hPts": -3.3
+            "currentProb": 0.892,
+            "delta24hPts": -4.8
+          },
+          {
+            "label": "75+",
+            "isDriver": true,
+            "currentProb": 0.8785,
+            "delta24hPts": -9.4
           },
           {
             "label": "85+",
             "isDriver": false,
-            "currentProb": 0.865,
-            "delta24hPts": -4
+            "currentProb": 0.82,
+            "delta24hPts": -9
           },
           {
             "label": "90+",
             "isDriver": false,
-            "currentProb": 0.81,
-            "delta24hPts": 7.5
+            "currentProb": 0.78,
+            "delta24hPts": 2
           },
           {
             "label": "95+",
             "isDriver": false,
-            "currentProb": 0.405,
-            "delta24hPts": -0.5
+            "currentProb": 0.42,
+            "delta24hPts": 0.5
           }
         ]
       },
       "kalshiSummary": {
         "eventId": "KXRT-AVE",
         "url": "https://kalshi.com/markets/kxrt",
-        "optionCount": 15,
+        "optionCount": 19,
         "driverOption": "Above 82",
-        "driverProb": 0.06,
+        "driverProb": 0.04,
         "topOptions": [
           {
             "label": "Above 45",
             "isDriver": false,
-            "currentProb": 0.95,
-            "delta24hPts": -1.5
+            "currentProb": 0.9,
+            "delta24hPts": -7
           },
           {
             "label": "Above 50",
             "isDriver": false,
-            "currentProb": 0.87,
-            "delta24hPts": -7.5
+            "currentProb": 0.78,
+            "delta24hPts": -16.5
+          },
+          {
+            "label": "Above 52",
+            "isDriver": false,
+            "currentProb": 0.76,
+            "delta24hPts": -4
           },
           {
             "label": "Above 55",
             "isDriver": false,
-            "currentProb": 0.81,
-            "delta24hPts": -11.5
+            "currentProb": 0.63,
+            "delta24hPts": -29
+          },
+          {
+            "label": "Above 57",
+            "isDriver": false,
+            "currentProb": 0.61,
+            "delta24hPts": -11
           },
           {
             "label": "Above 60",
             "isDriver": false,
-            "currentProb": 0.71,
-            "delta24hPts": -18
-          },
-          {
-            "label": "Above 65",
-            "isDriver": false,
-            "currentProb": 0.57,
-            "delta24hPts": -27.5
-          },
-          {
-            "label": "Above 70",
-            "isDriver": false,
-            "currentProb": 0.42,
+            "currentProb": 0.53,
             "delta24hPts": -36
           }
         ]
@@ -187,51 +232,6 @@
     },
     {
       "storyIndex": 3,
-      "eventTitle": "Iran full airspace closure by...?",
-      "question": "Iran full airspace closure by December 15, 2026?",
-      "driverLabel": "December 15, 2026",
-      "category": "Politics",
-      "platforms": [
-        "Polymarket"
-      ],
-      "isDualPlatform": false,
-      "defaultTimeframe": "7d",
-      "views": [
-        "Top Mover: Polymarket vs. Kalshi",
-        "Polymarket (All Options)",
-        "Kalshi (All Options)"
-      ],
-      "polymarketSummary": {
-        "eventId": "634802",
-        "url": "https://polymarket.com/event/iran-full-airspace-closure-byptptpt-20260625195253028",
-        "optionCount": 2,
-        "driverOption": "December 15, 2026",
-        "driverProb": 0.0065,
-        "topOptions": [
-          {
-            "label": "December 31, 2026",
-            "isDriver": false,
-            "currentProb": 0.0405,
-            "delta24hPts": -25.4
-          },
-          {
-            "label": "December 15, 2026",
-            "isDriver": true,
-            "currentProb": 0.0065,
-            "delta24hPts": -26.5
-          }
-        ]
-      },
-      "kalshiSummary": null,
-      "files": {
-        "embedHtml": "reports/graph-agent/charts/story-3-embed.html"
-      },
-      "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-3-embed.html"
-      }
-    },
-    {
-      "storyIndex": 4,
       "eventTitle": "Jacksonville vs Houston",
       "question": "Houston wins",
       "driverLabel": "Houston",
@@ -252,22 +252,67 @@
         "url": "https://kalshi.com/markets/kxnflgame",
         "optionCount": 2,
         "driverOption": "Houston",
-        "driverProb": 0.54,
+        "driverProb": 0.62,
         "topOptions": [
           {
             "label": "Houston",
             "isDriver": true,
-            "currentProb": 0.54,
-            "delta24hPts": 12
+            "currentProb": 0.62,
+            "delta24hPts": 20
           },
           {
             "label": "Jacksonville",
             "isDriver": false,
-            "currentProb": 0.47,
-            "delta24hPts": -13
+            "currentProb": 0.38,
+            "delta24hPts": -21
           }
         ]
       },
+      "files": {
+        "embedHtml": "reports/graph-agent/charts/story-3-embed.html"
+      },
+      "urls": {
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-3-embed.html"
+      }
+    },
+    {
+      "storyIndex": 4,
+      "eventTitle": "Iran full airspace closure by...?",
+      "question": "Iran full airspace closure by December 15, 2026?",
+      "driverLabel": "December 15, 2026",
+      "category": "Politics",
+      "platforms": [
+        "Polymarket"
+      ],
+      "isDualPlatform": false,
+      "defaultTimeframe": "7d",
+      "views": [
+        "Top Mover: Polymarket vs. Kalshi",
+        "Polymarket (All Options)",
+        "Kalshi (All Options)"
+      ],
+      "polymarketSummary": {
+        "eventId": "634802",
+        "url": "https://polymarket.com/event/iran-full-airspace-closure-byptptpt-20260625195253028",
+        "optionCount": 2,
+        "driverOption": "December 15, 2026",
+        "driverProb": 0.007,
+        "topOptions": [
+          {
+            "label": "December 31, 2026",
+            "isDriver": false,
+            "currentProb": 0.043,
+            "delta24hPts": -23.2
+          },
+          {
+            "label": "December 15, 2026",
+            "isDriver": true,
+            "currentProb": 0.007,
+            "delta24hPts": -25.9
+          }
+        ]
+      },
+      "kalshiSummary": null,
       "files": {
         "embedHtml": "reports/graph-agent/charts/story-4-embed.html"
       },
@@ -277,10 +322,10 @@
     },
     {
       "storyIndex": 5,
-      "eventTitle": "Fed Decision in January?",
-      "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
-      "driverLabel": "No change",
-      "category": "Politics",
+      "eventTitle": "Avengers: Doomsday Cast",
+      "question": "Will Halle Berry perform as Storm in Avengers: Doomsday?",
+      "driverLabel": "Halle Berry as Storm?",
+      "category": "Culture",
       "platforms": [
         "Polymarket",
         "Kalshi"
@@ -293,86 +338,92 @@
         "Kalshi (All Options)"
       ],
       "polymarketSummary": {
-        "eventId": "770451",
-        "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
-        "optionCount": 5,
-        "driverOption": "No change",
-        "driverProb": 0.205,
+        "eventId": "333162",
+        "url": "https://polymarket.com/event/which-characters-will-appear-in-avengers-doomsday",
+        "optionCount": 19,
+        "driverOption": "Halle Berry as Storm",
+        "driverProb": 0.0595,
         "topOptions": [
           {
-            "label": "25 bps increase",
+            "label": "Ryan Reynolds as Deadpool",
             "isDriver": false,
-            "currentProb": 0.775,
-            "delta24hPts": 0
+            "currentProb": 0.9905,
+            "delta24hPts": 2.8
           },
           {
-            "label": "No change",
-            "isDriver": true,
-            "currentProb": 0.205,
-            "delta24hPts": -1
+            "label": "Hugh Jackman as Wolverine",
+            "isDriver": false,
+            "currentProb": 0.99,
+            "delta24hPts": 2.2
           },
           {
-            "label": "50+ bps increase",
+            "label": "Tobey Maguire as Spider-Man",
             "isDriver": false,
-            "currentProb": 0.0125,
-            "delta24hPts": 0.2
+            "currentProb": 0.985,
+            "delta24hPts": 4.1
           },
           {
-            "label": "50+ bps decrease",
+            "label": "Elizabeth Olsen as Scarlet Witch",
             "isDriver": false,
-            "currentProb": 0.0065,
-            "delta24hPts": 0
+            "currentProb": 0.9755,
+            "delta24hPts": 0.5
           },
           {
-            "label": "25 bps decrease",
+            "label": "Benedict Cumberbatch as Doctor Strange",
             "isDriver": false,
-            "currentProb": 0.0055,
-            "delta24hPts": -0.1
+            "currentProb": 0.9405,
+            "delta24hPts": 0.4
+          },
+          {
+            "label": "Robert Downey Jr. as Iron Man",
+            "isDriver": false,
+            "currentProb": 0.895,
+            "delta24hPts": 48
           }
         ]
       },
       "kalshiSummary": {
-        "eventId": "KXFEDCOMBO-27JAN",
-        "url": "https://kalshi.com/markets/kxfedcombo",
-        "optionCount": 8,
-        "driverOption": "Rate: No change, Dissents: 0",
-        "driverProb": 0.065,
+        "eventId": "KXROLEINPRODUCTIONDOOMSDAY",
+        "url": "https://kalshi.com/markets/kxroleinproductiondoomsday",
+        "optionCount": 17,
+        "driverOption": "Halle Berry as Storm?",
+        "driverProb": 0.06,
         "topOptions": [
           {
-            "label": "Rate: 25bp hike, Dissents: 0",
+            "label": "Tobey Maguire as Spider-Man?",
             "isDriver": false,
-            "currentProb": 0.525,
-            "delta24hPts": 0
+            "currentProb": 0.99,
+            "delta24hPts": 7
           },
           {
-            "label": "Rate: 25bp hike, Dissents: >0",
+            "label": "Hugh Jackman as Wolverine?",
             "isDriver": false,
-            "currentProb": 0.17,
-            "delta24hPts": -0.5
+            "currentProb": 0.99,
+            "delta24hPts": 3
           },
           {
-            "label": "Rate: No change, Dissents: >0",
+            "label": "Benedict Cumberbatch as Doctor Strange?",
             "isDriver": false,
-            "currentProb": 0.14,
-            "delta24hPts": -5
+            "currentProb": 0.98,
+            "delta24hPts": 6
           },
           {
-            "label": "Rate: No change, Dissents: 0",
-            "isDriver": true,
-            "currentProb": 0.065,
-            "delta24hPts": 0.5
+            "label": "Ryan Reynolds as Deadpool?",
+            "isDriver": false,
+            "currentProb": 0.98,
+            "delta24hPts": 1
           },
           {
-            "label": "Rate: 25bp cut, Dissents: 0",
+            "label": "Mark Ruffalo as Hulk?",
             "isDriver": false,
-            "currentProb": 0.01,
-            "delta24hPts": 0
+            "currentProb": 0.85,
+            "delta24hPts": -8
           },
           {
-            "label": "Rate: 25bp cut, Dissents: >0",
+            "label": "Benedict Wong as Wong?",
             "isDriver": false,
-            "currentProb": 0.01,
-            "delta24hPts": 0
+            "currentProb": 0.76,
+            "delta24hPts": -7
           }
         ]
       },
