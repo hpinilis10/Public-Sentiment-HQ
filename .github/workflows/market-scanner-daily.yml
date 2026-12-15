@@ -2,10 +2,10 @@ name: Market Scanner — Daily 6:00 AM ET
 
 on:
   schedule:
-    # Runs at 10:00 UTC (6:00 AM EDT) and 11:00 UTC (6:00 AM EST);
-    # the Eastern Time check below ensures it executes exactly once at 6:00 AM ET year-round.
-    - cron: '0 10 * * *'
-    - cron: '0 11 * * *'
+    # Triggers at 09:55 UTC (5:55 AM EDT) and 10:55 UTC (5:55 AM EST) to beat top-of-the-hour
+    # GitHub Actions queue congestion; the Eastern Time zone check ensures it runs once daily year-round.
+    - cron: '55 9 * * *'
+    - cron: '55 10 * * *'
   workflow_dispatch:
 
 permissions:
@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - name: Check if it is 6:00 AM Eastern Time
+      - name: Check if it is the active 6:00 AM Eastern Time schedule
         id: time_check
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
@@ -28,12 +28,15 @@ jobs:
             echo "should_run=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          ET_HOUR=$(TZ="America/New_York" date +%H)
-          echo "Current Eastern Time hour: $ET_HOUR"
-          if [ "$ET_HOUR" = "06" ]; then
+          ET_TZ=$(TZ="America/New_York" date +%Z)
+          SCHED="${{ github.event.schedule }}"
+          echo "Current Eastern Time zone: $ET_TZ (schedule: $SCHED)"
+          if [ "$ET_TZ" = "EDT" ] && [ "$SCHED" = "55 9 * * *" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          elif [ "$ET_TZ" = "EST" ] && [ "$SCHED" = "55 10 * * *" ]; then
             echo "should_run=true" >> "$GITHUB_OUTPUT"
           else
-            echo "Skipping — waiting for 6:00 AM Eastern Time."
+            echo "Skipping — off-season daylight-saving schedule."
             echo "should_run=false" >> "$GITHUB_OUTPUT"
           fi
 
