@@ -18,13 +18,13 @@ import { runAgent as publishToWordPress } from '../agents/wordpress-publisher/ha
 const ROOT = process.cwd();
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 
-// Start with gemini-3.6-flash (reliable & fast with low thinking) and automatically fail over on 503/429/404.
+// Start with gemini-3.6-flash, with instant failover to fast/high-quota gemini-3.1-flash-lite on 503/429/404.
 const MODEL_CANDIDATES = [
   ...(process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : []),
   'gemini-3.6-flash',
+  'gemini-3.1-flash-lite',
   'gemini-3.8-flash',
-  'gemini-3.5-flash-lite',
-  'gemini-3.1-flash-lite'
+  'gemini-3.5-flash-lite'
 ].filter((m, idx, arr) => m && arr.indexOf(m) === idx);
 
 let activeModel = MODEL_CANDIDATES[0];
