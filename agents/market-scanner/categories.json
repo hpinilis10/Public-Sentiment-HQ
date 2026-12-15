@@ -14,7 +14,10 @@
     "sharpSwingPtsThreshold": 7,
     "crossPlatformMatch": true,
     "crossPlatformMinScore": 0.65,
-    "skipLiveInProgressSports": true
+    "skipLiveInProgressSports": true,
+    "repeatCooldownDays": 7,
+    "repeatMaterialOddsChangePts": 10,
+    "repeatSustainedTopAvgMultiple": 15
   },
   "categories": [
     {

@@ -932,9 +932,112 @@ function isSameStory(a, b) {
 }
 
 /**
- * Pick exactly 5 unique, high-interest stories across Polymarket & Kalshi with category diversity.
+ * Load recent picks from reports/market-scanner/history/recent-picks.json (rolling N-day window).
  */
-function selectTopDailyStories(polyRanked, kalshiRanked, { count = 5, maxPerCategory = 2 } = {}) {
+async function loadRecentPicks(cooldownDays = 7, todayKey) {
+  const recentPath = path.join(HISTORY_DIR, 'recent-picks.json');
+  const cutoffMs = Date.parse(`${todayKey}T00:00:00Z`) - cooldownDays * 24 * 60 * 60 * 1000;
+  let entries = [];
+  try {
+    const raw = await fs.readFile(recentPath, 'utf8');
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) entries = parsed;
+  } catch {
+    // Seed from latest.json if recent-picks.json doesn't exist yet
+    try {
+      const latestRaw = await fs.readFile(path.join(REPORTS_DIR, 'latest.json'), 'utf8');
+      const latest = JSON.parse(latestRaw);
+      if (latest && Array.isArray(latest.topStories) && latest.dateET) {
+        entries = latest.topStories.map(s => ({
+          dateET: latest.dateET,
+          platform: s.platform,
+          eventId: s.eventId,
+          marketId: s.marketId,
+          eventTitle: s.eventTitle,
+          yesProb: s.yesProb,
+          vsAvgMultiple: s.vsAvgMultiple
+        }));
+      }
+    } catch {
+      // No prior history yet
+    }
+  }
+  return entries.filter(e => {
+    const ms = Date.parse(`${e.dateET}T00:00:00Z`);
+    return Number.isFinite(ms) && ms >= cutoffMs && e.dateET !== todayKey;
+  });
+}
+
+async function saveRecentPicks(existingEntries, todayStories, todayKey, cooldownDays = 7) {
+  const cutoffMs = Date.parse(`${todayKey}T00:00:00Z`) - cooldownDays * 24 * 60 * 60 * 1000;
+  const kept = existingEntries.filter(e => {
+    const ms = Date.parse(`${e.dateET}T00:00:00Z`);
+    return Number.isFinite(ms) && ms >= cutoffMs && e.dateET !== todayKey;
+  });
+  for (const s of todayStories) {
+    kept.push({
+      dateET: todayKey,
+      platform: s.platform,
+      eventId: s.eventId,
+      marketId: s.marketId,
+      eventTitle: s.eventTitle,
+      yesProb: s.yesProb,
+      vsAvgMultiple: s.vsAvgMultiple
+    });
+  }
+  await fs.writeFile(path.join(HISTORY_DIR, 'recent-picks.json'), JSON.stringify(kept, null, 2) + '\n', 'utf8');
+}
+
+/**
+ * Pick exactly 5 unique, high-interest stories across Polymarket & Kalshi with category diversity,
+ * skipping markets already covered in the last 7 days unless they remain a top market or materially changed.
+ */
+function selectTopDailyStories(polyRanked, kalshiRanked, {
+  count = 5,
+  maxPerCategory = 2,
+  recentPicks = [],
+  materialChangePts = 10,
+  sustainedTopMultiple = 15
+} = {}) {
+  const recentByKey = new Map();
+  for (const r of recentPicks) {
+    const key = `${r.platform}:${r.eventId}`;
+    const prev = recentByKey.get(key);
+    if (!prev || r.dateET > prev.dateET) {
+      recentByKey.set(key, r);
+    }
+  }
+
+  const top3PolyIds = new Set(polyRanked.slice(0, 3).map(m => m.eventId));
+  const top3KalshiIds = new Set(kalshiRanked.slice(0, 3).map(m => m.eventId));
+
+  function evaluateRepeatStatus(candidate) {
+    const key = `${candidate.platform}:${candidate.eventId}`;
+    const prev = recentByKey.get(key);
+    if (!prev) return { allowed: true, note: null };
+
+    const oddsShiftSinceLast = Math.abs(candidate.yesProb - prev.yesProb) * 100;
+    const isMaterialChange = oddsShiftSinceLast >= materialChangePts || (candidate.abs24hSwing || 0) >= materialChangePts;
+    const isTop3OnPlatform = candidate.platform === 'Polymarket'
+      ? top3PolyIds.has(candidate.eventId)
+      : top3KalshiIds.has(candidate.eventId);
+    const isSustainedTop = (candidate.vsAvgMultiple || 0) >= sustainedTopMultiple || isTop3OnPlatform;
+
+    if (isMaterialChange) {
+      return {
+        allowed: true,
+        note: `Material Update (${oddsShiftSinceLast.toFixed(1)} pt shift since ${prev.dateET})`
+      };
+    }
+    if (isSustainedTop) {
+      return {
+        allowed: true,
+        note: `Sustained Top Market (${candidate.vsAvgMultiple.toFixed(1)}x avg since ${prev.dateET})`
+      };
+    }
+    return { allowed: false, note: null };
+  }
+
   // Interleave Polymarket & Kalshi top candidates so both exchanges are fairly represented
   const interleaved = [];
   const maxLen = Math.max(polyRanked.length, kalshiRanked.length);
@@ -952,7 +1055,13 @@ function selectTopDailyStories(polyRanked, kalshiRanked, { count = 5, maxPerCate
     if ((catCounts.get(catId) || 0) >= maxPerCategory) continue;
     if (picked.some(existing => isSameStory(existing, candidate))) continue;
 
-    picked.push(candidate);
+    const repeatCheck = evaluateRepeatStatus(candidate);
+    if (!repeatCheck.allowed) continue;
+
+    const enriched = repeatCheck.note
+      ? { ...candidate, reasons: [...candidate.reasons, repeatCheck.note] }
+      : candidate;
+    picked.push(enriched);
     catCounts.set(catId, (catCounts.get(catId) || 0) + 1);
   }
 
@@ -961,7 +1070,12 @@ function selectTopDailyStories(polyRanked, kalshiRanked, { count = 5, maxPerCate
     for (const candidate of interleaved) {
       if (picked.length >= count) break;
       if (picked.some(existing => isSameStory(existing, candidate))) continue;
-      picked.push(candidate);
+      const repeatCheck = evaluateRepeatStatus(candidate);
+      if (!repeatCheck.allowed) continue;
+      const enriched = repeatCheck.note
+        ? { ...candidate, reasons: [...candidate.reasons, repeatCheck.note] }
+        : candidate;
+      picked.push(enriched);
     }
   }
 
@@ -1206,11 +1320,22 @@ export async function runMarketScan({ writeFiles = true } = {}) {
   const polyScored = scorePlatformMarkets(polyMarkets, 'Polymarket', limits);
   const kalshiScored = scorePlatformMarkets(kalshiMarkets, 'Kalshi', limits);
 
+  const now = new Date();
+  const { dateKey, prettyTime } = getEasternDateStrings(now);
+
+  const cooldownDays = limits.repeatCooldownDays ?? 7;
+  const materialChangePts = limits.repeatMaterialOddsChangePts ?? 10;
+  const sustainedTopMultiple = limits.repeatSustainedTopAvgMultiple ?? 15;
+  const recentPicks = await loadRecentPicks(cooldownDays, dateKey);
+
   const storyCount = limits.topDailyStories ?? 5;
   const maxPerCategory = limits.maxStoriesPerCategory ?? 2;
   const selectedStories = selectTopDailyStories(polyScored.ranked, kalshiScored.ranked, {
     count: storyCount,
-    maxPerCategory
+    maxPerCategory,
+    recentPicks,
+    materialChangePts,
+    sustainedTopMultiple
   });
 
   // Load Kalshi's full series catalog once if any of our 5 stories came from Polymarket
@@ -1257,9 +1382,6 @@ export async function runMarketScan({ writeFiles = true } = {}) {
     });
   }
 
-  const now = new Date();
-  const { dateKey, prettyTime } = getEasternDateStrings(now);
-
   const report = {
     agentId: 'market-scanner',
     agentName: 'Market Scanner',
@@ -1297,6 +1419,7 @@ export async function runMarketScan({ writeFiles = true } = {}) {
     await fs.writeFile(path.join(REPORTS_DIR, 'latest.json'), JSON.stringify(report, null, 2) + '\n', 'utf8');
     await fs.writeFile(path.join(REPORTS_DIR, 'latest.md'), markdown, 'utf8');
     await fs.writeFile(path.join(HISTORY_DIR, `${dateKey}.md`), markdown, 'utf8');
+    await saveRecentPicks(recentPicks, topStories, dateKey, cooldownDays);
     await pruneOldHistory(limits.historyRetentionDays ?? 30);
   }
 
