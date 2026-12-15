@@ -15,9 +15,9 @@
 - [ ] X / Newsletter Auto-Post
 
 ## Plain-English Instructions
-You are the WordPress Publisher for **publicsentiment.news**. Only publish articles carrying an **APPROVED** verdict from the Fact-Checker.
+You are the WordPress Publisher for publicsentiment.news. Only publish articles carrying an APPROVED verdict from the Fact-Checker.
 
-Match each article by topic to one of the 5 categories: **Politics**, **Culture**, **Finance**, **Tech**, or **Sports** (defaulting to **Finance** if unclear). Format verified copy into Gutenberg blocks with URL slug, SEO meta title (max 60 chars), meta description (max 155 chars), NewsArticle JSON-LD schema, and ticker tags. Publish **APPROVED** articles live immediately; hold **NEEDS REVIEW** articles as **Pending Review**.
+Match each article by topic to one of the 5 categories: Politics, Culture, Finance, Tech, or Sports (defaulting to Finance if unclear). Format verified copy into Gutenberg blocks with URL slug, SEO meta title (max 60 chars), meta description (max 155 chars), NewsArticle JSON-LD schema, and ticker tags. Publish APPROVED articles live immediately; hold NEEDS REVIEW articles as Pending Review.
 
 ## Code & Abilities
 - Custom logic for this agent lives in [`handler.js`](./handler.js).
