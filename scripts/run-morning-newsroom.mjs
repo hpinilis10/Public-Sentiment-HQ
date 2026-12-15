@@ -69,13 +69,17 @@ async function main() {
   const graphData = readJson('reports/graph-agent/latest.json') || { charts: [] };
 
   // Pick top stories from Market Scanner
-  const rawStories = Array.isArray(scannerData.topMovers)
-    ? scannerData.topMovers
-    : Array.isArray(scannerData.markets)
-      ? scannerData.markets
-      : Array.isArray(scannerData.stories)
-        ? scannerData.stories
-        : [];
+  const rawStories = Array.isArray(scannerData.topStories)
+    ? scannerData.topStories
+    : Array.isArray(scannerData.topOverall)
+      ? scannerData.topOverall
+      : Array.isArray(scannerData.topMovers)
+        ? scannerData.topMovers
+        : Array.isArray(scannerData.markets)
+          ? scannerData.markets
+          : Array.isArray(scannerData.stories)
+            ? scannerData.stories
+            : [];
 
   const stories = rawStories.slice(0, MAX_STORIES);
   if (stories.length === 0) {

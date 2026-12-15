@@ -70,7 +70,7 @@ jobs:
         run: |
           git config user.name "Public Sentiment HQ Bot"
           git config user.email "public-sentiment-hq[bot]@users.noreply.github.com"
-          git add -A reports/market-scanner reports/graph-agent reports/newsroom
+          git add -A reports/
           if git diff --cached --quiet; then
             echo "No changes in morning report or charts."
             exit 0
