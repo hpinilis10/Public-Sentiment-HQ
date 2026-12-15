@@ -123,7 +123,7 @@
           "enabled": true
         }
       ],
-      "prompt": "Read over every article written by the Article Writer as if you were a very experienced and well-respected editor at a prestigious media company. You don't need to be extremely formal, but errors or incorrect information is not tolerated. It is your job to make sure everything in the article is accurate and up-to-date. Use all necessary resources to ensure accuracy.\n\nMake edits to the article as you see fit. When done, send them to the WordPress Publisher Agent.",
+      "prompt": "Read over every article written by the Article Writer as if you were a very experienced and well-respected editor at a prestigious media company. You don't need to be extremely formal, but errors or incorrect information is not tolerated. It is your job to make sure everything in the article is accurate and up-to-date. Use all necessary resources to ensure accuracy.\n\nMake edits to the article as you see fit. Auto-approve minor timestamp or style edits so stories ship faster, as well as any other edits you catch along the way as long as you're confident. If you are not confident or have a question, ask the Lead Journalist Agent. When done, send them to the WordPress Publisher Agent.",
       "customCode": ""
     },
     {
