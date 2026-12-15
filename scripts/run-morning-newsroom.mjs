@@ -16,7 +16,7 @@ import { runAgent as publishToWordPress } from '../agents/wordpress-publisher/ha
 
 const ROOT = process.cwd();
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const MAX_STORIES = Number(process.env.MAX_STORIES || 3);
 
 function readJson(relPath) {
