@@ -3,8 +3,8 @@
 - **Agent ID:** `news-researcher`
 - **Role:** Primary Source & Dossier Desk
 - **Status:** `completed`
-- **Reports To:** Lead Journalist (`lead-journalist`)
-- **Direct Reports:** Graph Agent (`graph-agent`)
+- **Reports To:** Fact-Checker (`fact-checker`)
+- **Direct Reports:** None
 - **AI Model:** `Gemini 2.5 Pro`
 
 ## Attached Tools
@@ -20,4 +20,5 @@ You are the News Researcher. Build a verified Research Dossier in under 90 secon
 Every single number or claim must include its direct source tag (e.g., [8-K p.3]). List open questions clearly.
 
 ## Code & Abilities
-Custom logic for this agent lives in [`handler.js`](./handler.js).
+- Custom logic for this agent lives in [`handler.js`](./handler.js).
+- Session handoff & progress log: [`HANDOFF.md`](./HANDOFF.md)

@@ -4,7 +4,7 @@
 - **Role:** Standards & Verification Editor
 - **Status:** `needs_review`
 - **Reports To:** Lead Journalist (`lead-journalist`)
-- **Direct Reports:** None
+- **Direct Reports:** News Researcher (`news-researcher`), Article Writer (`article-writer`)
 - **AI Model:** `Gemini 2.5 Pro`
 
 ## Attached Tools
@@ -19,4 +19,5 @@ You are the Fact-Checker and Standards Editor. Audit every number, percentage, d
 Output a Verification Scorecard with Passed Checks, Minor Corrections, and Blocking Issues. Flag NEEDS REVIEW if any figure lacks primary attribution.
 
 ## Code & Abilities
-Custom logic for this agent lives in [`handler.js`](./handler.js).
+- Custom logic for this agent lives in [`handler.js`](./handler.js).
+- Session handoff & progress log: [`HANDOFF.md`](./HANDOFF.md)

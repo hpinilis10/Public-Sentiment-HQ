@@ -4,7 +4,7 @@
 - **Role:** Lead Financial Beat Writer
 - **Status:** `completed`
 - **Reports To:** Top-Level (No Manager)
-- **Direct Reports:** Market Scanner (`market-scanner`), News Researcher (`news-researcher`), Fact-Checker (`fact-checker`), WordPress Publisher (`wordpress-publisher`)
+- **Direct Reports:** Market Scanner (`market-scanner`), Graph Agent (`graph-agent`), Fact-Checker (`fact-checker`), WordPress Publisher (`wordpress-publisher`)
 - **AI Model:** `Gemini 2.5 Pro`
 
 ## Attached Tools
@@ -19,4 +19,5 @@ You are the lead financial Journalist writing for smart, time-constrained reader
 Write a clear headline under 70 characters, a one-sentence dek, and a tight inverted-pyramid lede answering who, what, why, and market impact in the first 40 words. Keep paragraphs to 2–3 sentences and never invent numbers or quotes.
 
 ## Code & Abilities
-Custom logic for this agent lives in [`handler.js`](./handler.js).
+- Custom logic for this agent lives in [`handler.js`](./handler.js).
+- Session handoff & progress log: [`HANDOFF.md`](./HANDOFF.md)
