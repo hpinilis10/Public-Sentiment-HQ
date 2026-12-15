@@ -4,10 +4,11 @@
  * Flow:
  *   1. Reads Market Scanner output (reports/market-scanner/latest.json)
  *      and Graph Agent output (reports/graph-agent/latest.json)
- *   2. News Researcher (Gemini + Google Search grounding) -> builds verified dossier + Public Chatter
- *   3. Article Writer (Gemini) -> writes WSJ/Morning Brew style article + embeds live Graph Agent chart
- *   4. Fact-Checker (Gemini) -> audits & auto-fixes minor issues, sets APPROVED or NEEDS REVIEW
- *   5. WordPress Publisher (agents/wordpress-publisher/handler.js) -> publishes to publicsentiment.news
+ *   2. Fetches live breaking headlines from Google News RSS (free, no quota limits)
+ *   3. News Researcher (Gemini) -> builds verified dossier + Public Chatter
+ *   4. Article Writer (Gemini) -> writes WSJ/Morning Brew style article + embeds live Graph Agent chart
+ *   5. Fact-Checker (Gemini) -> audits & auto-fixes minor issues, sets APPROVED or NEEDS REVIEW
+ *   6. WordPress Publisher (agents/wordpress-publisher/handler.js) -> publishes to publicsentiment.news
  */
 
 import fs from 'node:fs';
@@ -17,12 +18,12 @@ import { runAgent as publishToWordPress } from '../agents/wordpress-publisher/ha
 const ROOT = process.cwd();
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 
-// Prioritized list of active Google AI Studio models; automatically fails over on 503/429/404.
+// Start with gemini-3.5-flash-lite (works on free & paid keys) and automatically fail over on 503/429/404.
 const MODEL_CANDIDATES = [
   ...(process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : []),
+  'gemini-3.5-flash-lite',
   'gemini-3.6-flash',
   'gemini-3.8-flash',
-  'gemini-3.5-flash-lite',
   'gemini-3.1-flash-lite'
 ].filter((m, idx, arr) => m && arr.indexOf(m) === idx);
 
@@ -38,6 +39,56 @@ function readAgentPrompt(agentId) {
   const full = path.join(ROOT, 'agents', agentId, 'agent.md');
   if (!fs.existsSync(full)) return `You are the ${agentId} agent.`;
   return fs.readFileSync(full, 'utf8');
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function decodeXml(str = '') {
+  return String(str)
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Fetches recent live headlines via Google News RSS (free, reliable, no API key required).
+ */
+async function fetchLiveNewsHeadlines(query) {
+  try {
+    const cleanQuery = String(query || '')
+      .replace(/[?!?:]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 90);
+    const url = `https://news.google.com/rss/search?q=${encodeURIComponent(cleanQuery)}&hl=en-US&gl=US&ceid=US:en`;
+    const res = await fetch(url, {
+      headers: { 'User-Agent': 'PublicSentimentHQ/1.0 (+https://publicsentiment.news)' }
+    });
+    if (!res.ok) return [];
+    const xml = await res.text();
+    const items = [];
+    const itemRegex = /<item>([\s\S]*?)<\/item>/gi;
+    let match;
+    while ((match = itemRegex.exec(xml)) !== null && items.length < 8) {
+      const block = match[1];
+      const title = decodeXml((block.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '');
+      const pubDate = decodeXml((block.match(/<pubDate>([\s\S]*?)<\/pubDate>/i) || [])[1] || '');
+      const source = decodeXml((block.match(/<source[^>]*>([\s\S]*?)<\/source>/i) || [])[1] || '');
+      const link = decodeXml((block.match(/<link>([\s\S]*?)<\/link>/i) || [])[1] || '');
+      if (title) items.push({ title, source, pubDate, link });
+    }
+    return items;
+  } catch {
+    return [];
+  }
 }
 
 function extractJson(rawText) {
@@ -59,20 +110,15 @@ function extractJson(rawText) {
   }
 }
 
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-async function callGeminiSingle(model, systemPrompt, userPrompt, { useSearch = false, forceJsonMime = true } = {}) {
+async function callGeminiSingle(model, systemPrompt, userPrompt) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
   const payload = {
     system_instruction: { parts: [{ text: systemPrompt }] },
     contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
     generationConfig: {
       temperature: 0.35,
-      ...(forceJsonMime && !useSearch ? { responseMimeType: 'application/json' } : {})
-    },
-    ...(useSearch ? { tools: [{ google_search: {} }] } : {})
+      responseMimeType: 'application/json'
+    }
   };
 
   const res = await fetch(url, {
@@ -90,8 +136,10 @@ async function callGeminiSingle(model, systemPrompt, userPrompt, { useSearch = f
   }
 
   if (!res.ok) {
-    const err = new Error(`Gemini API error (${res.status}) on ${model}: ${data?.error?.message || JSON.stringify(data)}`);
+    const message = data?.error?.message || JSON.stringify(data);
+    const err = new Error(`Gemini API error (${res.status}) on ${model}: ${message}`);
     err.status = res.status;
+    err.isHardQuotaZero = /limit:\s*0|quota.*billing|exceeded your current quota/i.test(message);
     throw err;
   }
 
@@ -106,58 +154,46 @@ async function callGeminiSingle(model, systemPrompt, userPrompt, { useSearch = f
   return extractJson(text);
 }
 
-async function callGemini(systemPrompt, userPrompt, { useSearch = false } = {}) {
+async function callGemini(systemPrompt, userPrompt) {
   if (!GEMINI_API_KEY) {
     throw new Error('GEMINI_API_KEY is not set. Add it in GitHub Repo Settings -> Secrets and variables -> Actions.');
   }
 
-  // Always try the last known healthy model first, then fail over across the rest of the list
   const orderedModels = [activeModel, ...MODEL_CANDIDATES.filter((m) => m !== activeModel)];
   let lastErr;
 
   for (const model of orderedModels) {
-    for (let attempt = 1; attempt <= 2; attempt++) {
+    for (let attempt = 1; attempt <= 4; attempt++) {
       try {
-        const result = await callGeminiSingle(model, systemPrompt, userPrompt, { useSearch });
+        const result = await callGeminiSingle(model, systemPrompt, userPrompt);
         activeModel = model;
         return { data: result, model };
       } catch (err) {
         lastErr = err;
         const status = err.status || 0;
 
-        // If google_search tool isn't supported on this model/config, retry cleanly without search
-        if (useSearch && status === 400) {
-          console.log(`Search grounding rejected by ${model} (400), retrying without search tool...`);
-          try {
-            const fallbackResult = await callGeminiSingle(model, systemPrompt, userPrompt, { useSearch: false });
-            activeModel = model;
-            return { data: fallbackResult, model };
-          } catch (innerErr) {
-            lastErr = innerErr;
-          }
-        }
-
-        // Retired or unknown model -> immediately fail over to next model
-        if (status === 404) {
-          console.log(`Model ${model} unavailable (404), trying next Gemini model...`);
+        // Model retired or not enabled on this API plan -> move to next model immediately
+        if (status === 404 || (status === 429 && err.isHardQuotaZero)) {
+          console.log(`${model} unavailable on this plan (${status}), trying next Gemini model...`);
           break;
         }
 
-        // Temporary spike or rate limit -> short wait, then try next attempt or next model
+        // Temporary 503 high demand or per-minute 429 rate limit -> back off and retry
         if (status === 503 || status === 429 || status === 500 || status === 502) {
-          if (attempt < 2) {
-            console.log(`${model} busy (${status}), retrying in 3s...`);
-            await sleep(3000);
+          if (attempt < 4) {
+            const waitMs = attempt * 5000; // 5s, 10s, 15s
+            console.log(`${model} busy (${status}), retrying in ${waitMs / 1000}s (attempt ${attempt}/4)...`);
+            await sleep(waitMs);
             continue;
           }
-          console.log(`${model} still busy (${status}), failing over to next Gemini model...`);
+          console.log(`${model} still busy after retries, trying next Gemini model...`);
           break;
         }
 
-        // JSON parse glitch -> retry once
+        // JSON formatting hiccup -> quick retry once
         if (attempt < 2) {
           console.log(`Retrying ${model} after error: ${err.message}`);
-          await sleep(1500);
+          await sleep(2000);
           continue;
         }
         break;
@@ -238,15 +274,18 @@ async function main() {
     console.log(`\n--- Story ${i + 1}/${stories.length}: ${topicTitle} [${storyCategory}] ---`);
 
     try {
-      // 1. News Researcher (with live Google Search grounding when available)
-      console.log('[1/4] News Researcher building dossier...');
+      // 1. Live Google News RSS + News Researcher
+      console.log('[1/4] News Researcher fetching live news & building dossier...');
+      const liveHeadlines = await fetchLiveNewsHeadlines(topicTitle);
+      console.log(`      Found ${liveHeadlines.length} live news headlines`);
+
       const researchRes = await callGemini(
         researcherPrompt,
-        `Today's date is ${todayET}. Research why this prediction market is moving or getting heavy attention.\nReturn ONLY valid JSON with keys:\n{ "topic": string, "verifiedFacts": string[], "whyOddsMoved": string, "publicChatter": string, "sources": string[], "context": string }\n\nMarket Data:\n${JSON.stringify(cleanStory, null, 2)}`,
-        { useSearch: true }
+        `Today's date is ${todayET}. Using the market data and live news headlines below, build a verified research dossier explaining why this prediction market is moving or attracting volume. Do not invent facts or quotes not supported by the provided headlines or market data.\nReturn ONLY valid JSON with keys:\n{ "topic": string, "verifiedFacts": string[], "whyOddsMoved": string, "publicChatter": string, "sources": string[], "context": string }\n\nMarket Data:\n${JSON.stringify(cleanStory, null, 2)}\n\nLive News Headlines:\n${JSON.stringify(liveHeadlines, null, 2)}`
       );
       const dossier = researchRes.data;
       console.log(`      Research done via ${researchRes.model}`);
+      await sleep(2000);
 
       // 2. Article Writer
       console.log('[2/4] Article Writer drafting article...');
@@ -266,6 +305,7 @@ async function main() {
       );
       const draft = writerRes.data;
       console.log(`      Draft done via ${writerRes.model}`);
+      await sleep(2000);
 
       // 3. Fact-Checker
       console.log('[3/4] Fact-Checker auditing draft...');
@@ -325,9 +365,8 @@ async function main() {
       });
     }
 
-    // Small pause between stories to stay well below burst rate limits
     if (i < stories.length - 1) {
-      await sleep(1500);
+      await sleep(3000);
     }
   }
 
