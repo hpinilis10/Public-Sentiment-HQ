@@ -1,10 +1,10 @@
 {
   "agentId": "graph-agent",
   "agentName": "Graph Agent",
-  "dateET": "2026-12-14",
-  "generatedAtISO": "2026-12-14T22:16:42.465Z",
-  "generatedAtET": "Dec 14, 2026, 5:16 PM EST",
-  "sourceReportDateET": "2026-12-14",
+  "dateET": "2026-12-15",
+  "generatedAtISO": "2026-12-15T11:34:11.500Z",
+  "generatedAtET": "Dec 15, 2026, 6:34 AM EST",
+  "sourceReportDateET": "2026-12-15",
   "galleryUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/",
   "warnings": [],
   "charts": [
@@ -29,19 +29,19 @@
         "url": "https://polymarket.com/event/highest-grossing-movie-in-2026",
         "optionCount": 19,
         "driverOption": "Avengers: Doomsday",
-        "driverProb": 0.2685,
+        "driverProb": 0.1765,
         "topOptions": [
           {
             "label": "Spider-Man: Brand New Day",
             "isDriver": false,
-            "currentProb": 0.72,
-            "delta24hPts": 22.5
+            "currentProb": 0.825,
+            "delta24hPts": 28
           },
           {
             "label": "Avengers: Doomsday",
             "isDriver": true,
-            "currentProb": 0.2685,
-            "delta24hPts": -24.1
+            "currentProb": 0.1765,
+            "delta24hPts": -27.6
           },
           {
             "label": "Wicked: For Good",
@@ -79,10 +79,10 @@
     },
     {
       "storyIndex": 2,
-      "eventTitle": "Pro Football Champion",
-      "question": "Will Seattle win the 2027 Pro Football Championship?",
-      "driverLabel": "Seattle",
-      "category": "Sports",
+      "eventTitle": "Avengers: Doomsday: Rotten Tomatoes score",
+      "question": "Avengers: Doomsday Rotten Tomatoes score?",
+      "driverLabel": "Above 82",
+      "category": "Culture",
       "platforms": [
         "Polymarket",
         "Kalshi"
@@ -95,92 +95,86 @@
         "Kalshi (All Options)"
       ],
       "polymarketSummary": {
-        "eventId": "202857",
-        "url": "https://polymarket.com/event/pro-football-2027-champion-20260729185915366",
-        "optionCount": 26,
-        "driverOption": "Seattle Seahawks",
-        "driverProb": 0.0455,
+        "eventId": "1433199",
+        "url": "https://polymarket.com/event/avengers-doomsday-popcornmeter-score-20261221",
+        "optionCount": 5,
+        "driverOption": "75+",
+        "driverProb": 0.9645,
         "topOptions": [
           {
-            "label": "San Francisco 49ers",
-            "isDriver": false,
-            "currentProb": 0.276,
-            "delta24hPts": 1.2
+            "label": "75+",
+            "isDriver": true,
+            "currentProb": 0.9645,
+            "delta24hPts": -0.2
           },
           {
-            "label": "Buffalo Bills",
+            "label": "80+",
             "isDriver": false,
-            "currentProb": 0.165,
-            "delta24hPts": 2
+            "currentProb": 0.9275,
+            "delta24hPts": -3.3
           },
           {
-            "label": "Chicago Bears",
+            "label": "85+",
             "isDriver": false,
-            "currentProb": 0.1065,
-            "delta24hPts": -1.2
+            "currentProb": 0.865,
+            "delta24hPts": -4
           },
           {
-            "label": "Kansas City Chiefs",
+            "label": "90+",
             "isDriver": false,
-            "currentProb": 0.0905,
-            "delta24hPts": 0
+            "currentProb": 0.81,
+            "delta24hPts": 7.5
           },
           {
-            "label": "Jacksonville Jaguars",
+            "label": "95+",
             "isDriver": false,
-            "currentProb": 0.0725,
-            "delta24hPts": 0
-          },
-          {
-            "label": "Cincinnati Bengals",
-            "isDriver": false,
-            "currentProb": 0.059,
-            "delta24hPts": 0.1
+            "currentProb": 0.405,
+            "delta24hPts": -0.5
           }
         ]
       },
       "kalshiSummary": {
-        "eventId": "KXSB-27",
-        "url": "https://kalshi.com/markets/kxsb",
-        "optionCount": 26,
-        "driverOption": "Seattle",
+        "eventId": "KXRT-AVE",
+        "url": "https://kalshi.com/markets/kxrt",
+        "optionCount": 15,
+        "driverOption": "Above 82",
         "driverProb": 0.06,
         "topOptions": [
           {
-            "label": "San Francisco",
+            "label": "Above 45",
             "isDriver": false,
-            "currentProb": 0.3,
-            "delta24hPts": 3
+            "currentProb": 0.95,
+            "delta24hPts": -1.5
           },
           {
-            "label": "Buffalo",
+            "label": "Above 50",
             "isDriver": false,
-            "currentProb": 0.16,
-            "delta24hPts": 0
+            "currentProb": 0.87,
+            "delta24hPts": -7.5
           },
           {
-            "label": "Chicago",
+            "label": "Above 55",
             "isDriver": false,
-            "currentProb": 0.11,
-            "delta24hPts": -2
+            "currentProb": 0.81,
+            "delta24hPts": -11.5
           },
           {
-            "label": "Kansas City",
+            "label": "Above 60",
             "isDriver": false,
-            "currentProb": 0.09,
-            "delta24hPts": 0
+            "currentProb": 0.71,
+            "delta24hPts": -18
           },
           {
-            "label": "Jacksonville",
+            "label": "Above 65",
             "isDriver": false,
-            "currentProb": 0.07,
-            "delta24hPts": 1
+            "currentProb": 0.57,
+            "delta24hPts": -27.5
           },
           {
-            "label": "Cincinnati",
+            "label": "Above 70",
             "isDriver": false,
-            "currentProb": 0.06,
-            "delta24hPts": -1
+            "currentProb": 0.42,
+            "delta24hPts": -36
           }
         ]
       },
@@ -193,9 +187,99 @@
     },
     {
       "storyIndex": 3,
+      "eventTitle": "Iran full airspace closure by...?",
+      "question": "Iran full airspace closure by December 15, 2026?",
+      "driverLabel": "December 15, 2026",
+      "category": "Politics",
+      "platforms": [
+        "Polymarket"
+      ],
+      "isDualPlatform": false,
+      "defaultTimeframe": "7d",
+      "views": [
+        "Top Mover: Polymarket vs. Kalshi",
+        "Polymarket (All Options)",
+        "Kalshi (All Options)"
+      ],
+      "polymarketSummary": {
+        "eventId": "634802",
+        "url": "https://polymarket.com/event/iran-full-airspace-closure-byptptpt-20260625195253028",
+        "optionCount": 2,
+        "driverOption": "December 15, 2026",
+        "driverProb": 0.0065,
+        "topOptions": [
+          {
+            "label": "December 31, 2026",
+            "isDriver": false,
+            "currentProb": 0.0405,
+            "delta24hPts": -25.4
+          },
+          {
+            "label": "December 15, 2026",
+            "isDriver": true,
+            "currentProb": 0.0065,
+            "delta24hPts": -26.5
+          }
+        ]
+      },
+      "kalshiSummary": null,
+      "files": {
+        "embedHtml": "reports/graph-agent/charts/story-3-embed.html"
+      },
+      "urls": {
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-3-embed.html"
+      }
+    },
+    {
+      "storyIndex": 4,
+      "eventTitle": "Jacksonville vs Houston",
+      "question": "Houston wins",
+      "driverLabel": "Houston",
+      "category": "Sports",
+      "platforms": [
+        "Kalshi"
+      ],
+      "isDualPlatform": false,
+      "defaultTimeframe": "7d",
+      "views": [
+        "Top Mover: Polymarket vs. Kalshi",
+        "Polymarket (All Options)",
+        "Kalshi (All Options)"
+      ],
+      "polymarketSummary": null,
+      "kalshiSummary": {
+        "eventId": "KXNFLGAME-26DEC20JACHOU",
+        "url": "https://kalshi.com/markets/kxnflgame",
+        "optionCount": 2,
+        "driverOption": "Houston",
+        "driverProb": 0.54,
+        "topOptions": [
+          {
+            "label": "Houston",
+            "isDriver": true,
+            "currentProb": 0.54,
+            "delta24hPts": 12
+          },
+          {
+            "label": "Jacksonville",
+            "isDriver": false,
+            "currentProb": 0.47,
+            "delta24hPts": -13
+          }
+        ]
+      },
+      "files": {
+        "embedHtml": "reports/graph-agent/charts/story-4-embed.html"
+      },
+      "urls": {
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-4-embed.html"
+      }
+    },
+    {
+      "storyIndex": 5,
       "eventTitle": "Fed Decision in January?",
-      "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
-      "driverLabel": "25 bps increase",
+      "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
+      "driverLabel": "No change",
       "category": "Politics",
       "platforms": [
         "Polymarket",
@@ -212,25 +296,25 @@
         "eventId": "770451",
         "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
         "optionCount": 5,
-        "driverOption": "25 bps increase",
-        "driverProb": 0.785,
+        "driverOption": "No change",
+        "driverProb": 0.205,
         "topOptions": [
           {
             "label": "25 bps increase",
-            "isDriver": true,
-            "currentProb": 0.785,
-            "delta24hPts": 1
+            "isDriver": false,
+            "currentProb": 0.775,
+            "delta24hPts": 0
           },
           {
             "label": "No change",
-            "isDriver": false,
-            "currentProb": 0.185,
-            "delta24hPts": -2
+            "isDriver": true,
+            "currentProb": 0.205,
+            "delta24hPts": -1
           },
           {
             "label": "50+ bps increase",
             "isDriver": false,
-            "currentProb": 0.0135,
+            "currentProb": 0.0125,
             "delta24hPts": 0.2
           },
           {
@@ -248,143 +332,47 @@
         ]
       },
       "kalshiSummary": {
-        "eventId": "KXFEDDECISION-27JAN",
-        "url": "https://kalshi.com/markets/kxfeddecision",
-        "optionCount": 5,
-        "driverOption": "Hike 25bps",
-        "driverProb": 0.8,
+        "eventId": "KXFEDCOMBO-27JAN",
+        "url": "https://kalshi.com/markets/kxfedcombo",
+        "optionCount": 8,
+        "driverOption": "Rate: No change, Dissents: 0",
+        "driverProb": 0.065,
         "topOptions": [
           {
-            "label": "Hike 25bps",
-            "isDriver": true,
-            "currentProb": 0.8,
-            "delta24hPts": 5
-          },
-          {
-            "label": "Fed maintains rate",
+            "label": "Rate: 25bp hike, Dissents: 0",
             "isDriver": false,
-            "currentProb": 0.21,
-            "delta24hPts": -3
-          },
-          {
-            "label": "Hike >25bps",
-            "isDriver": false,
-            "currentProb": 0.01,
-            "delta24hPts": -2
-          },
-          {
-            "label": "Cut >25bps",
-            "isDriver": false,
-            "currentProb": 0.005,
+            "currentProb": 0.525,
             "delta24hPts": 0
           },
           {
-            "label": "Cut 25bps",
+            "label": "Rate: 25bp hike, Dissents: >0",
             "isDriver": false,
-            "currentProb": 0.005,
+            "currentProb": 0.17,
             "delta24hPts": -0.5
-          }
-        ]
-      },
-      "files": {
-        "embedHtml": "reports/graph-agent/charts/story-3-embed.html"
-      },
-      "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-3-embed.html"
-      }
-    },
-    {
-      "storyIndex": 4,
-      "eventTitle": "Pittsburgh vs Jacksonville",
-      "question": "Pittsburgh wins",
-      "driverLabel": "Pittsburgh",
-      "category": "Sports",
-      "platforms": [
-        "Kalshi"
-      ],
-      "isDualPlatform": false,
-      "defaultTimeframe": "7d",
-      "views": [
-        "Top Mover: Polymarket vs. Kalshi",
-        "Polymarket (All Options)",
-        "Kalshi (All Options)"
-      ],
-      "polymarketSummary": null,
-      "kalshiSummary": {
-        "eventId": "KXNFLGAME-26DEC14PITJAC",
-        "url": "https://kalshi.com/markets/kxnflgame",
-        "optionCount": 2,
-        "driverOption": "Pittsburgh",
-        "driverProb": 0.3,
-        "topOptions": [
-          {
-            "label": "Jacksonville",
-            "isDriver": false,
-            "currentProb": 0.71,
-            "delta24hPts": -2
           },
           {
-            "label": "Pittsburgh",
+            "label": "Rate: No change, Dissents: >0",
+            "isDriver": false,
+            "currentProb": 0.14,
+            "delta24hPts": -5
+          },
+          {
+            "label": "Rate: No change, Dissents: 0",
             "isDriver": true,
-            "currentProb": 0.3,
-            "delta24hPts": 2
-          }
-        ]
-      },
-      "files": {
-        "embedHtml": "reports/graph-agent/charts/story-4-embed.html"
-      },
-      "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-4-embed.html"
-      }
-    },
-    {
-      "storyIndex": 5,
-      "eventTitle": "Future: Highest daily view count (December 7, 2026 - December 13, 2026)",
-      "question": "Will Future have above 8M daily views at any point during December 7, 2026 - December 13, 2026?",
-      "driverLabel": "Above 8M",
-      "category": "Culture",
-      "platforms": [
-        "Kalshi"
-      ],
-      "isDualPlatform": false,
-      "defaultTimeframe": "7d",
-      "views": [
-        "Top Mover: Polymarket vs. Kalshi",
-        "Polymarket (All Options)",
-        "Kalshi (All Options)"
-      ],
-      "polymarketSummary": null,
-      "kalshiSummary": {
-        "eventId": "KXYTVIEWSW-FUT26DEC13",
-        "url": "https://kalshi.com/markets/kxytviewsw",
-        "optionCount": 4,
-        "driverOption": "Above 8M",
-        "driverProb": 0.89,
-        "topOptions": [
-          {
-            "label": "Above 8M",
-            "isDriver": true,
-            "currentProb": 0.89,
-            "delta24hPts": -10
+            "currentProb": 0.065,
+            "delta24hPts": 0.5
           },
           {
-            "label": "Above 9M",
+            "label": "Rate: 25bp cut, Dissents: 0",
             "isDriver": false,
-            "currentProb": 0.4,
-            "delta24hPts": -55
+            "currentProb": 0.01,
+            "delta24hPts": 0
           },
           {
-            "label": "Above 8.5M",
+            "label": "Rate: 25bp cut, Dissents: >0",
             "isDriver": false,
-            "currentProb": 0.05,
-            "delta24hPts": -22.5
-          },
-          {
-            "label": "Above 9.5M",
-            "isDriver": false,
-            "currentProb": 0.035,
-            "delta24hPts": -36.5
+            "currentProb": 0.01,
+            "delta24hPts": 0
           }
         ]
       },

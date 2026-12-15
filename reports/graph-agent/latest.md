@@ -1,6 +1,6 @@
-# Graph Agent — Daily Interactive Article Charts (2026-12-14)
+# Graph Agent — Daily Interactive Article Charts (2026-12-15)
 
-- **Generated:** Dec 14, 2026, 5:16 PM EST
+- **Generated:** Dec 15, 2026, 6:34 AM EST
 - **Source Brief:** `reports/market-scanner/latest.json` (5 stories)
 - **Live Interactive Gallery:** [Preview & Copy All 5 Interactive Charts](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/)
 
@@ -14,7 +14,7 @@ Each chart below is an interactive WordPress-ready graph with **3 toggleable vie
 ## 1. Highest grossing movie in 2026?
 - **Category:** Culture | **Top Mover (Main Driver):** Avengers: Doomsday
 - **Platforms Included:** Polymarket
-- **Polymarket (19 live options):** Spider-Man: Brand New Day (72.0%), ★ Avengers: Doomsday (26.9%), Wicked: For Good (0.1%), Wuthering Heights (0.1%), Scream 7 (0.1%), Michael (0.1%) — [View on Polymarket](https://polymarket.com/event/highest-grossing-movie-in-2026)
+- **Polymarket (19 live options):** Spider-Man: Brand New Day (82.5%), ★ Avengers: Doomsday (17.6%), Wicked: For Good (0.1%), Wuthering Heights (0.1%), Scream 7 (0.1%), Michael (0.1%) — [View on Polymarket](https://polymarket.com/event/highest-grossing-movie-in-2026)
 - **Kalshi:** No direct matching market listed today
 - **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-1-embed.html)
 - **WordPress Custom HTML Embed:**
@@ -24,53 +24,53 @@ Each chart below is an interactive WordPress-ready graph with **3 toggleable vie
 
 ---
 
-## 2. Pro Football Champion
-- **Category:** Sports | **Top Mover (Main Driver):** Seattle
+## 2. Avengers: Doomsday: Rotten Tomatoes score
+- **Category:** Culture | **Top Mover (Main Driver):** Above 82
 - **Platforms Included:** Polymarket & Kalshi
-- **Polymarket (26 live options):** San Francisco 49ers (27.6%), Buffalo Bills (16.5%), Chicago Bears (10.7%), Kansas City Chiefs (9.0%), Jacksonville Jaguars (7.2%), Cincinnati Bengals (5.9%) — [View on Polymarket](https://polymarket.com/event/pro-football-2027-champion-20260729185915366)
-- **Kalshi (26 live options):** San Francisco (30.0%), Buffalo (16.0%), Chicago (11.0%), Kansas City (9.0%), Jacksonville (7.0%), Cincinnati (6.0%) — [View on Kalshi](https://kalshi.com/markets/kxsb)
+- **Polymarket (5 live options):** ★ 75+ (96.5%), 80+ (92.8%), 85+ (86.5%), 90+ (81.0%), 95+ (40.5%) — [View on Polymarket](https://polymarket.com/event/avengers-doomsday-popcornmeter-score-20261221)
+- **Kalshi (15 live options):** Above 45 (95.0%), Above 50 (87.0%), Above 55 (81.0%), Above 60 (71.0%), Above 65 (57.0%), Above 70 (42.0%) — [View on Kalshi](https://kalshi.com/markets/kxrt)
 - **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-2-embed.html)
 - **WordPress Custom HTML Embed:**
 ```html
-<iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-2-embed.html" style="width:100%;height:640px;border:0;border-radius:14px;" loading="lazy" title="Pro Football Champion interactive chart"></iframe>
+<iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-2-embed.html" style="width:100%;height:640px;border:0;border-radius:14px;" loading="lazy" title="Avengers: Doomsday: Rotten Tomatoes score interactive chart"></iframe>
 ```
 
 ---
 
-## 3. Fed Decision in January?
-- **Category:** Politics | **Top Mover (Main Driver):** 25 bps increase
-- **Platforms Included:** Polymarket & Kalshi
-- **Polymarket (5 live options):** ★ 25 bps increase (78.5%), No change (18.5%), 50+ bps increase (1.4%), 50+ bps decrease (0.7%), 25 bps decrease (0.5%) — [View on Polymarket](https://polymarket.com/event/fed-decision-in-january-20260729233815502)
-- **Kalshi (5 live options):** ★ Hike 25bps (80.0%), Fed maintains rate (21.0%), Hike >25bps (1.0%), Cut >25bps (0.5%), Cut 25bps (0.5%) — [View on Kalshi](https://kalshi.com/markets/kxfeddecision)
+## 3. Iran full airspace closure by...?
+- **Category:** Politics | **Top Mover (Main Driver):** December 15, 2026
+- **Platforms Included:** Polymarket
+- **Polymarket (2 live options):** December 31, 2026 (4.0%), ★ December 15, 2026 (0.7%) — [View on Polymarket](https://polymarket.com/event/iran-full-airspace-closure-byptptpt-20260625195253028)
+- **Kalshi:** No direct matching market listed today
 - **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-3-embed.html)
 - **WordPress Custom HTML Embed:**
 ```html
-<iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-3-embed.html" style="width:100%;height:640px;border:0;border-radius:14px;" loading="lazy" title="Fed Decision in January? interactive chart"></iframe>
+<iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-3-embed.html" style="width:100%;height:640px;border:0;border-radius:14px;" loading="lazy" title="Iran full airspace closure by...? interactive chart"></iframe>
 ```
 
 ---
 
-## 4. Pittsburgh vs Jacksonville
-- **Category:** Sports | **Top Mover (Main Driver):** Pittsburgh
+## 4. Jacksonville vs Houston
+- **Category:** Sports | **Top Mover (Main Driver):** Houston
 - **Platforms Included:** Kalshi
 - **Polymarket:** No direct matching market listed today
-- **Kalshi (2 live options):** Jacksonville (71.0%), ★ Pittsburgh (30.0%) — [View on Kalshi](https://kalshi.com/markets/kxnflgame)
+- **Kalshi (2 live options):** ★ Houston (54.0%), Jacksonville (47.0%) — [View on Kalshi](https://kalshi.com/markets/kxnflgame)
 - **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-4-embed.html)
 - **WordPress Custom HTML Embed:**
 ```html
-<iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-4-embed.html" style="width:100%;height:640px;border:0;border-radius:14px;" loading="lazy" title="Pittsburgh vs Jacksonville interactive chart"></iframe>
+<iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-4-embed.html" style="width:100%;height:640px;border:0;border-radius:14px;" loading="lazy" title="Jacksonville vs Houston interactive chart"></iframe>
 ```
 
 ---
 
-## 5. Future: Highest daily view count (December 7, 2026 - December 13, 2026)
-- **Category:** Culture | **Top Mover (Main Driver):** Above 8M
-- **Platforms Included:** Kalshi
-- **Polymarket:** No direct matching market listed today
-- **Kalshi (4 live options):** ★ Above 8M (89.0%), Above 9M (40.0%), Above 8.5M (5.0%), Above 9.5M (3.5%) — [View on Kalshi](https://kalshi.com/markets/kxytviewsw)
+## 5. Fed Decision in January?
+- **Category:** Politics | **Top Mover (Main Driver):** No change
+- **Platforms Included:** Polymarket & Kalshi
+- **Polymarket (5 live options):** 25 bps increase (77.5%), ★ No change (20.5%), 50+ bps increase (1.3%), 50+ bps decrease (0.7%), 25 bps decrease (0.5%) — [View on Polymarket](https://polymarket.com/event/fed-decision-in-january-20260729233815502)
+- **Kalshi (8 live options):** Rate: 25bp hike, Dissents: 0 (52.5%), Rate: 25bp hike, Dissents: >0 (17.0%), Rate: No change, Dissents: >0 (14.0%), ★ Rate: No change, Dissents: 0 (6.5%), Rate: 25bp cut, Dissents: 0 (1.0%), Rate: 25bp cut, Dissents: >0 (1.0%) — [View on Kalshi](https://kalshi.com/markets/kxfedcombo)
 - **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-5-embed.html)
 - **WordPress Custom HTML Embed:**
 ```html
-<iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-5-embed.html" style="width:100%;height:640px;border:0;border-radius:14px;" loading="lazy" title="Future: Highest daily view count (December 7, 2026 - December 13, 2026) interactive chart"></iframe>
+<iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-5-embed.html" style="width:100%;height:640px;border:0;border-radius:14px;" loading="lazy" title="Fed Decision in January? interactive chart"></iframe>
 ```
 

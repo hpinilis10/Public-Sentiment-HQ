@@ -1,183 +1,152 @@
-# Market Scanner — Morning 5-Article Brief (2026-12-14)
+# Market Scanner — Morning 5-Article Brief (2026-12-15)
 
-- **Generated:** Monday, December 14, 2026 at 2:35 PM EST
+- **Generated:** Tuesday, December 15, 2026 at 6:34 AM EST
 - **Daily Target:** Top 5 moving markets (1 brief per morning article) + full option breakdown + cross-platform High-match check
 - **Focus Categories:** Politics, Culture, Finance, Tech, Sports
-- **Polymarket Baseline (24h):** Avg $6.7K | Median $667 (11,120 active markets scanned)
-- **Kalshi Baseline (24h):** Avg 2.4K contracts | Median 75 contracts (115,675 active markets scanned)
+- **Polymarket Baseline (24h):** Avg $8.4K | Median $1.4K (6,343 active markets scanned)
+- **Kalshi Baseline (24h):** Avg 2.2K contracts | Median 94 contracts (113,430 active markets scanned)
 
 ## At-a-Glance: Today's 5 Stories
 
 | # | Category | Story (Top-Moving Option) | Primary Platform Odds | Options Tracked | Other Platform Equivalent | Odds Spread |
 | ---: | --- | --- | --- | ---: | --- | ---: |
-| 1 | Culture | [Highest grossing movie in 2026? (Avengers: Doomsday)](https://polymarket.com/event/highest-grossing-movie-in-2026) | Polymarket: **27.9%** (-21.5 pts) | 19 | _None on Kalshi_ | — |
-| 2 | Sports | [Pro Football Champion (Seattle)](https://kalshi.com/markets/kxsb) | Kalshi: **6.0%** (+2.0 pts) | 26 | [Polymarket: **4.5%**](https://polymarket.com/event/pro-football-2027-champion-20260729185915366) | 1.4 pts |
-| 3 | Politics | [Fed Decision in January? (25 bps increase)](https://polymarket.com/event/fed-decision-in-january-20260729233815502) | Polymarket: **79.5%** (+2.0 pts) | 5 | [Kalshi: **81.0%**](https://kalshi.com/markets/kxfeddecision) | 1.5 pts |
-| 4 | Sports | [Pittsburgh vs Jacksonville (Pittsburgh)](https://kalshi.com/markets/kxnflgame) | Kalshi: **30.0%** (+2.0 pts) | 2 | _None on Polymarket_ | — |
-| 5 | Culture | [Future: Highest daily view count (December 7, 2026 - December 13, 20](https://kalshi.com/markets/kxytviewsw) | Kalshi: **98.0%** (+94.0 pts) | 4 | _None on Polymarket_ | — |
+| 1 | Culture | [Highest grossing movie in 2026? (Avengers: Doomsday)](https://polymarket.com/event/highest-grossing-movie-in-2026) | Polymarket: **17.6%** (-27.1 pts) | 19 | _None on Kalshi_ | — |
+| 2 | Culture | [Avengers: Doomsday: Rotten Tomatoes score (Above 82)](https://kalshi.com/markets/kxrt) | Kalshi: **7.0%** (-37.0 pts) | 15 | [Polymarket: **96.5%**](https://polymarket.com/event/avengers-doomsday-popcornmeter-score-20261221) | 89.5 pts |
+| 3 | Politics | [Iran full airspace closure by...? (December 15, 2026)](https://polymarket.com/event/iran-full-airspace-closure-byptptpt-20260625195253028) | Polymarket: **0.7%** (-26.5 pts) | 2 | _None on Kalshi_ | — |
+| 4 | Sports | [Jacksonville vs Houston (Houston)](https://kalshi.com/markets/kxnflgame) | Kalshi: **54.0%** (+13.0 pts) | 2 | _None on Polymarket_ | — |
+| 5 | Politics | [Fed Decision in January? (No change)](https://polymarket.com/event/fed-decision-in-january-20260729233815502) | Polymarket: **20.5%** (-1.0 pts) | 5 | [Kalshi: **6.0%**](https://kalshi.com/markets/kxfedcombo) | 14.5 pts |
 
 ## Detailed Story Briefs (Articles 1–5)
 
 ### 1. [Culture] Highest grossing movie in 2026? — _Top Mover: Avengers: Doomsday_
 - **Primary Source:** Polymarket | **Signal:** Breakout (Heavy Money + Sharp Swing)
-- **Top-Moving Option:** Avengers: Doomsday — **27.9%** (**24h Move:** -21.5 pts)
-- **24h Activity (Top Mover):** $421.3K (**63.1x** platform average)
-- **Why It Flagged:** Heavy Activity (63.1x platform avg) • Sharp Odds Swing (-21.5 pts in 24h)
+- **Top-Moving Option:** Avengers: Doomsday — **17.6%** (**24h Move:** -27.1 pts)
+- **24h Activity (Top Mover):** $452.6K (**54.0x** platform average)
+- **Why It Flagged:** Heavy Activity (54.0x platform avg) • Sharp Odds Swing (-27.1 pts in 24h)
 - **Primary Link:** https://polymarket.com/event/highest-grossing-movie-in-2026
 - **Equivalent on Kalshi:** _No direct equivalent market found on Kalshi today._
 
 #### All Options on Polymarket (19 active options)
 | Option | Current Odds | 24h Move | 24h Activity |
 | --- | ---: | ---: | ---: |
-| Spider-Man: Brand New Day | 71.5% | +21.5 pts | $287.7K |
-| **Avengers: Doomsday ⭐ Top Mover** | 27.5% | -21.9 pts | $421.6K |
+| Spider-Man: Brand New Day | 83.5% | +29.0 pts | $313.1K |
+| **Avengers: Doomsday ⭐ Top Mover** | 17.1% | -27.7 pts | $451.4K |
 | Wicked: For Good | 0.1% | — | $0 |
-| Wuthering Heights | 0.1% | — | $100 |
+| Wuthering Heights | 0.1% | — | $0 |
 | Scream 7 | 0.1% | — | $0 |
 | Michael | 0.1% | — | $0 |
 | Star Wars: The Mandalorian and Grogu | 0.1% | — | $0 |
 | Toy Story 5 | 0.1% | — | $0 |
-| The Odyssey | 0.1% | — | $0 |
+| The Odyssey | 0.1% | — | $2.0K |
 | The Hunger Games: Sunrise on the Reaping | 0.1% | — | $0 |
 | Dune: Messiah | 0.1% | — | $0 |
-| Project Hail Mary | 0.1% | — | $100 |
+| Project Hail Mary | 0.1% | — | $0 |
 | The Super Mario Galaxy Movie | 0.1% | — | $0 |
-| Jumanji 3 | 0.1% | — | $1.2K |
+| Jumanji 3 | 0.1% | — | $1.1K |
 | Minions & Monsters | 0.1% | — | $0 |
 | Obsession | 0.1% | — | $0 |
 | The Devil Wears Prada 2 | 0.1% | — | $0 |
 | Backrooms | 0.1% | — | $0 |
 | Hoppers | 0.1% | — | $0 |
 
-### 2. [Sports] Pro Football Champion — _Top Mover: Seattle_
-- **Primary Source:** Kalshi | **Signal:** Heavy Betting Activity
-- **Top-Moving Option:** Seattle — **6.0%** (**24h Move:** +2.0 pts)
-- **24h Activity (Top Mover):** 2.35M contracts (**977.3x** platform average)
-- **Why It Flagged:** Heavy Activity (977.3x platform avg)
-- **Primary Link:** https://kalshi.com/markets/kxsb
-- **Equivalent on Polymarket:** Pro Football: 2027 Champion — _Seattle Seahawks_ (High match)
-  - **Polymarket Odds:** 4.5% (**24h Move:** +0.7 pts) | **24h Activity:** $6.7K
-  - **Cross-Platform Spread:** Kalshi 6.0% vs. Polymarket 4.5% (**1.4 pt difference**)
-  - **Polymarket Link:** https://polymarket.com/event/pro-football-2027-champion-20260729185915366
+### 2. [Culture] Avengers: Doomsday: Rotten Tomatoes score — _Top Mover: Above 82_
+- **Primary Source:** Kalshi | **Signal:** Breakout (Heavy Money + Sharp Swing)
+- **Top-Moving Option:** Above 82 — **7.0%** (**24h Move:** -37.0 pts)
+- **24h Activity (Top Mover):** 352.5K contracts (**158.4x** platform average)
+- **Why It Flagged:** Heavy Activity (158.4x platform avg) • Sharp Odds Swing (-37.0 pts in 24h)
+- **Primary Link:** https://kalshi.com/markets/kxrt
+- **Equivalent on Polymarket:** "Avengers: Doomsday" Popcornmeter Score? — _75+_ (High match)
+  - **Polymarket Odds:** 96.5% (**24h Move:** -0.2 pts) | **24h Activity:** $673
+  - **Cross-Platform Spread:** Kalshi 7.0% vs. Polymarket 96.5% (**89.5 pt difference**)
+  - **Polymarket Link:** https://polymarket.com/event/avengers-doomsday-popcornmeter-score-20261221
 
-#### All Options on Kalshi (26 active options)
+#### All Options on Kalshi (15 active options)
 | Option | Current Odds | 24h Move | 24h Activity |
 | --- | ---: | ---: | ---: |
-| San Francisco | 29.0% | +2.0 pts | 780.7K contracts |
-| Buffalo | 15.0% | 0.0 pts | 273.4K contracts |
-| Chicago | 10.0% | -2.0 pts | 397.8K contracts |
-| Kansas City | 9.0% | -1.0 pts | 578.3K contracts |
-| Cincinnati | 7.0% | 0.0 pts | 225.2K contracts |
-| Jacksonville | 7.0% | +1.0 pts | 29.8K contracts |
-| Denver | 6.0% | +1.0 pts | 330.9K contracts |
-| **Seattle ⭐ Top Mover** | 6.0% | +2.0 pts | 2.35M contracts |
-| Minnesota | 5.0% | +1.0 pts | 180.0K contracts |
-| Detroit | 4.0% | 0.0 pts | 122.3K contracts |
-| Carolina | 2.0% | 0.0 pts | 74.0K contracts |
-| Los Angeles R | 2.0% | 0.0 pts | 322.0K contracts |
-| New York G | 2.0% | +1.0 pts | 382.7K contracts |
-| Pittsburgh | 2.0% | +1.0 pts | 33.7K contracts |
-| Baltimore | 1.0% | 0.0 pts | 281 contracts |
-| Cleveland | 1.0% | 0.0 pts | 326.7K contracts |
-| Dallas | 1.0% | 0.0 pts | 14.2K contracts |
-| Green Bay | 1.0% | 0.0 pts | 288.9K contracts |
-| Houston | 1.0% | 0.0 pts | 7.7K contracts |
-| Indianapolis | 1.0% | 0.0 pts | 0 contracts |
-| Las Vegas | 1.0% | 0.0 pts | 161 contracts |
-| New England | 1.0% | -1.0 pts | 141.5K contracts |
-| New York J | 1.0% | 0.0 pts | 106 contracts |
-| Philadelphia | 1.0% | 0.0 pts | 3.8K contracts |
-| Tampa Bay | 1.0% | 0.0 pts | 2.1K contracts |
-| Washington | 1.0% | 0.0 pts | 13.6K contracts |
+| Above 45 | 95.0% | -1.0 pts | 92.5K contracts |
+| Above 50 | 90.0% | -5.0 pts | 45.9K contracts |
+| Above 55 | 84.0% | -8.0 pts | 45.5K contracts |
+| Above 60 | 72.0% | -18.0 pts | 69.8K contracts |
+| Above 65 | 56.0% | -29.0 pts | 91.6K contracts |
+| Above 70 | 43.0% | -35.0 pts | 139.6K contracts |
+| Above 72 | 33.0% | -42.0 pts | 94.9K contracts |
+| Above 75 | 20.0% | -47.0 pts | 92.6K contracts |
+| Above 77 | 10.0% | -51.0 pts | 123.7K contracts |
+| Above 80 | 9.0% | -45.0 pts | 250.3K contracts |
+| **Above 82 ⭐ Top Mover** | 7.0% | -37.0 pts | 352.5K contracts |
+| Above 85 | 3.0% | -26.0 pts | 595.2K contracts |
+| Above 87 | 1.0% | -20.0 pts | 540.7K contracts |
+| Above 90 | 1.0% | -13.0 pts | 265.3K contracts |
+| Above 95 | 1.0% | -2.0 pts | 275.1K contracts |
 
-#### All Options on Polymarket Equivalent (26 active options)
+#### All Options on Polymarket Equivalent (5 active options)
 | Option | Current Odds | 24h Move | 24h Activity |
 | --- | ---: | ---: | ---: |
-| San Francisco 49ers | 27.5% | +1.8 pts | $16.3K |
-| Buffalo Bills | 16.5% | +2.0 pts | $61.9K |
-| Chicago Bears | 10.7% | -1.1 pts | $3.5K |
-| Kansas City Chiefs | 9.0% | -1.6 pts | $10.2K |
-| Jacksonville Jaguars | 7.2% | — | $2.5K |
-| Cincinnati Bengals | 5.9% | +0.7 pts | $2.9K |
-| Denver Broncos | 4.8% | -0.3 pts | $6.6K |
-| **Seattle Seahawks ⭐ Matched Option** | 4.5% | +0.7 pts | $6.7K |
-| Minnesota Vikings | 4.3% | — | $948 |
-| Detroit Lions | 3.5% | -0.3 pts | $5.0K |
-| New York Giants | 1.3% | -0.1 pts | $3.5K |
-| Carolina Panthers | 1.1% | — | $1.1K |
-| Pittsburgh Steelers | 1.1% | — | $258 |
-| Los Angeles Rams | 1.1% | -2.0 pts | $10.2K |
-| Green Bay Packers | 0.9% | -0.4 pts | $6.4K |
-| New England Patriots | 0.9% | -0.6 pts | $622 |
-| Cleveland Browns | 0.7% | -0.1 pts | $3.7K |
-| Washington Commanders | 0.4% | +0.3 pts | $14.2K |
-| Dallas Cowboys | 0.1% | — | $648 |
-| Houston Texans | 0.1% | -0.5 pts | $472 |
-| Tampa Bay Buccaneers | 0.1% | — | $388 |
-| Baltimore Ravens | 0.1% | — | $0 |
-| Indianapolis Colts | 0.1% | — | $0 |
-| Las Vegas Raiders | 0.1% | — | $0 |
-| New York Jets | 0.1% | — | $0 |
-| Philadelphia Eagles | 0.1% | — | $0 |
+| **75+ ⭐ Matched Option** | 96.5% | -0.2 pts | $673 |
+| 80+ | 92.8% | -2.9 pts | $1.4K |
+| 85+ | 86.5% | -4.0 pts | $269 |
+| 90+ | 81.0% | +7.5 pts | $196 |
+| 95+ | 40.5% | -0.5 pts | $0 |
 
-### 3. [Politics] Fed Decision in January? — _Top Mover: 25 bps increase_
-- **Primary Source:** Polymarket | **Signal:** Heavy Betting Activity
-- **Top-Moving Option:** 25 bps increase — **79.5%** (**24h Move:** +2.0 pts)
-- **24h Activity (Top Mover):** $569.4K (**85.3x** platform average)
-- **Why It Flagged:** Heavy Activity (85.3x platform avg)
-- **Primary Link:** https://polymarket.com/event/fed-decision-in-january-20260729233815502
-- **Equivalent on Kalshi:** Fed decision in Jan 2027? — _Hike 25bps_ (High match)
-  - **Kalshi Odds:** 81.0% (**24h Move:** +6.0 pts) | **24h Activity:** 142.6K contracts
-  - **Cross-Platform Spread:** Polymarket 79.5% vs. Kalshi 81.0% (**1.5 pt difference**)
-  - **Kalshi Link:** https://kalshi.com/markets/kxfeddecision
+### 3. [Politics] Iran full airspace closure by...? — _Top Mover: December 15, 2026_
+- **Primary Source:** Polymarket | **Signal:** Breakout (Heavy Money + Sharp Swing)
+- **Top-Moving Option:** December 15, 2026 — **0.7%** (**24h Move:** -26.5 pts)
+- **24h Activity (Top Mover):** $223.0K (**26.6x** platform average)
+- **Why It Flagged:** Heavy Activity (26.6x platform avg) • Sharp Odds Swing (-26.5 pts in 24h)
+- **Primary Link:** https://polymarket.com/event/iran-full-airspace-closure-byptptpt-20260625195253028
+- **Equivalent on Kalshi:** _No direct equivalent market found on Kalshi today._
 
-#### All Options on Polymarket (5 active options)
+#### All Options on Polymarket (2 active options)
 | Option | Current Odds | 24h Move | 24h Activity |
 | --- | ---: | ---: | ---: |
-| **25 bps increase ⭐ Top Mover** | 79.5% | +2.0 pts | $569.4K |
-| No change | 18.5% | -2.0 pts | $392.5K |
-| 50+ bps increase | 1.6% | +0.5 pts | $441.1K |
-| 50+ bps decrease | 0.7% | — | $398.9K |
-| 25 bps decrease | 0.5% | -0.1 pts | $351.0K |
+| December 31, 2026 | 4.0% | -24.4 pts | $92.6K |
+| **December 15, 2026 ⭐ Top Mover** | 0.7% | -26.5 pts | $223.0K |
 
-#### All Options on Kalshi Equivalent (5 active options)
-| Option | Current Odds | 24h Move | 24h Activity |
-| --- | ---: | ---: | ---: |
-| **Hike 25bps ⭐ Matched Option** | 81.0% | +6.0 pts | 142.6K contracts |
-| Fed maintains rate | 20.0% | -2.0 pts | 194.4K contracts |
-| Cut >25bps | 1.0% | 0.0 pts | 94 contracts |
-| Cut 25bps | 1.0% | 0.0 pts | 8.5K contracts |
-| Hike >25bps | 1.0% | -1.0 pts | 90.0K contracts |
-
-### 4. [Sports] Pittsburgh vs Jacksonville — _Top Mover: Pittsburgh_
-- **Primary Source:** Kalshi | **Signal:** Heavy Betting Activity
-- **Top-Moving Option:** Pittsburgh — **30.0%** (**24h Move:** +2.0 pts)
-- **24h Activity (Top Mover):** 1.89M contracts (**785.5x** platform average)
-- **Why It Flagged:** Heavy Activity (785.6x platform avg)
+### 4. [Sports] Jacksonville vs Houston — _Top Mover: Houston_
+- **Primary Source:** Kalshi | **Signal:** Breakout (Heavy Money + Sharp Swing)
+- **Top-Moving Option:** Houston — **54.0%** (**24h Move:** +13.0 pts)
+- **24h Activity (Top Mover):** 340.9K contracts (**153.2x** platform average)
+- **Why It Flagged:** Heavy Activity (153.2x platform avg) • Sharp Odds Swing (+13.0 pts in 24h)
 - **Primary Link:** https://kalshi.com/markets/kxnflgame
 - **Equivalent on Polymarket:** _No direct equivalent market found on Polymarket today._
 
 #### All Options on Kalshi (2 active options)
 | Option | Current Odds | 24h Move | 24h Activity |
 | --- | ---: | ---: | ---: |
-| Jacksonville | 71.0% | -2.0 pts | 795.9K contracts |
-| **Pittsburgh ⭐ Top Mover** | 30.0% | +2.0 pts | 1.89M contracts |
+| **Houston ⭐ Top Mover** | 54.0% | +13.0 pts | 340.9K contracts |
+| Jacksonville | 47.0% | -12.0 pts | 201.4K contracts |
 
-### 5. [Culture] Future: Highest daily view count (December 7, 2026 - December 13, 2026) — _Top Mover: Above 8M_
-- **Primary Source:** Kalshi | **Signal:** Breakout (Heavy Money + Sharp Swing)
-- **Top-Moving Option:** Above 8M — **98.0%** (**24h Move:** +94.0 pts)
-- **24h Activity (Top Mover):** 57.5K contracts (**23.9x** platform average)
-- **Why It Flagged:** Heavy Activity (23.9x platform avg) • Sharp Odds Swing (+94.0 pts in 24h)
-- **Primary Link:** https://kalshi.com/markets/kxytviewsw
-- **Equivalent on Polymarket:** _No direct equivalent market found on Polymarket today._
+### 5. [Politics] Fed Decision in January? — _Top Mover: No change_
+- **Primary Source:** Polymarket | **Signal:** Heavy Betting Activity
+- **Top-Moving Option:** No change — **20.5%** (**24h Move:** -1.0 pts)
+- **24h Activity (Top Mover):** $664.1K (**79.2x** platform average)
+- **Why It Flagged:** Heavy Activity (79.2x platform avg)
+- **Primary Link:** https://polymarket.com/event/fed-decision-in-january-20260729233815502
+- **Equivalent on Kalshi:** January 2027 Fed Combo · Rate and Dissents — _Rate: No change, Dissents: 0_ (High match)
+  - **Kalshi Odds:** 6.0% (**24h Move:** -7.0 pts) | **24h Activity:** 10 contracts
+  - **Cross-Platform Spread:** Polymarket 20.5% vs. Kalshi 6.0% (**14.5 pt difference**)
+  - **Kalshi Link:** https://kalshi.com/markets/kxfedcombo
 
-#### All Options on Kalshi (4 active options)
+#### All Options on Polymarket (5 active options)
 | Option | Current Odds | 24h Move | 24h Activity |
 | --- | ---: | ---: | ---: |
-| **Above 8M ⭐ Top Mover** | 98.0% | +94.0 pts | 57.5K contracts |
-| Above 8.5M | 95.0% | — | 410 contracts |
-| Above 9.5M | 40.0% | — | 0 contracts |
-| Above 9M | 20.0% | — | 160 contracts |
+| 25 bps increase | 77.5% | — | $610.9K |
+| **No change ⭐ Top Mover** | 20.5% | -1.0 pts | $661.9K |
+| 50+ bps increase | 1.3% | +0.2 pts | $434.5K |
+| 50+ bps decrease | 0.7% | — | $447.3K |
+| 25 bps decrease | 0.5% | -0.1 pts | $385.3K |
+
+#### All Options on Kalshi Equivalent (8 active options)
+| Option | Current Odds | 24h Move | 24h Activity |
+| --- | ---: | ---: | ---: |
+| Rate: 25bp hike, Dissents: 0 | 54.0% | 0.0 pts | 0 contracts |
+| Rate: 25bp hike, Dissents: >0 | 20.0% | 0.0 pts | 0 contracts |
+| Rate: No change, Dissents: >0 | 17.0% | -6.0 pts | 10 contracts |
+| **Rate: No change, Dissents: 0 ⭐ Matched Option** | 6.0% | -7.0 pts | 10 contracts |
+| Rate: 25bp cut, Dissents: 0 | 1.0% | 0.0 pts | 0 contracts |
+| Rate: 25bp cut, Dissents: >0 | 1.0% | 0.0 pts | 0 contracts |
+| Rate: 50bp hike, Dissents: 0 | 1.0% | 0.0 pts | 0 contracts |
+| Rate: 50bp hike, Dissents: >0 | 1.0% | 0.0 pts | 0 contracts |
 
 ---
 _Automated by **Market Scanner** (`agents/market-scanner/`) for Public Sentiment HQ. News Researcher, Graph Agent, Lead Journalist, Fact-Checker & WordPress Publisher read structured JSON (including full option arrays `allOptions`) at `reports/market-scanner/latest.json`._
