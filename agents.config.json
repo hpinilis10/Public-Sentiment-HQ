@@ -1,6 +1,6 @@
 {
   "name": "Public Sentiment HQ",
-  "updatedAt": "2026-12-15T16:45:28.425Z",
+  "updatedAt": "2026-12-15T18:13:16.908Z",
   "agents": [
     {
       "id": "lead-journalist",
@@ -103,7 +103,7 @@
       "parentId": "lead-journalist",
       "name": "Fact-Checker",
       "role": "Standards & Verification Editor",
-      "status": "needs_review",
+      "status": "completed",
       "model": "Gemini 2.5 Pro",
       "tools": [
         {
@@ -131,7 +131,7 @@
       "parentId": "lead-journalist",
       "name": "WordPress Publisher",
       "role": "CMS Packaging & Distribution",
-      "status": "idle",
+      "status": "completed",
       "model": "Gemini 2.5 Flash",
       "tools": [
         {
