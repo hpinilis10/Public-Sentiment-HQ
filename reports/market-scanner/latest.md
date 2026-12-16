@@ -1,165 +1,231 @@
-# Market Scanner — Morning 5-Article Brief (2026-12-15)
+# Market Scanner — Morning 5-Article Brief (2026-12-16)
 
-- **Generated:** Tuesday, December 15, 2026 at 12:46 PM EST
+- **Generated:** Wednesday, December 16, 2026 at 6:31 AM EST
 - **Daily Target:** Top 5 moving markets (1 brief per morning article) + full option breakdown + cross-platform High-match check
 - **Focus Categories:** Politics, Culture, Finance, Tech, Sports
-- **Polymarket Baseline (24h):** Avg $7.4K | Median $1.2K (6,642 active markets scanned)
-- **Kalshi Baseline (24h):** Avg 2.6K contracts | Median 98 contracts (110,498 active markets scanned)
+- **Polymarket Baseline (24h):** Avg $7.6K | Median $1.0K (8,726 active markets scanned)
+- **Kalshi Baseline (24h):** Avg 3.5K contracts | Median 100 contracts (112,154 active markets scanned)
 
 ## At-a-Glance: Today's 5 Stories
 
 | # | Category | Story (Top-Moving Option) | Primary Platform Odds | Options Tracked | Other Platform Equivalent | Odds Spread |
 | ---: | --- | --- | --- | ---: | --- | ---: |
-| 1 | Tech | [Anthropic announces a Millennium Prize solution by...? (December 31,](https://polymarket.com/event/anthropic-announces-a-millennium-prize-solution-byptptpt) | Polymarket: **60.3%** (+35.3 pts) | 2 | [Kalshi: **90.0%**](https://kalshi.com/markets/kxanthropicmillennium) | 29.8 pts |
-| 2 | Culture | [Avengers: Doomsday: Rotten Tomatoes score (Above 82)](https://kalshi.com/markets/kxrt) | Kalshi: **4.0%** (-38.0 pts) | 19 | [Polymarket: **87.9%**](https://polymarket.com/event/avengers-doomsday-popcornmeter-score-20261221) | 83.9 pts |
-| 3 | Finance | [Will Variational launch a token by ___ ? (December 31, 2026)](https://polymarket.com/event/will-variational-launch-a-token-in-2025) | Polymarket: **32.5%** (-37.0 pts) | 1 | _None on Kalshi_ | — |
-| 4 | Sports | [Jacksonville vs Houston (Houston)](https://kalshi.com/markets/kxnflgame) | Kalshi: **63.0%** (+21.0 pts) | 2 | _None on Polymarket_ | — |
-| 5 | Culture | [Avengers: Doomsday Cast (Halle Berry as Storm?)](https://kalshi.com/markets/kxroleinproductiondoomsday) | Kalshi: **3.0%** (-50.0 pts) | 17 | [Polymarket: **5.8%**](https://polymarket.com/event/which-characters-will-appear-in-avengers-doomsday) | 2.8 pts |
+| 1 | Culture | [How many Jensen Huang affairs will be reported by December 31? (4)](https://polymarket.com/event/how-many-jensen-huang-affairs-will-be-reported-by-december-31) | Polymarket: **29.0%** (-65.0 pts) | 4 | _None on Kalshi_ | — |
+| 2 | Culture | [Avengers: Doomsday: Rotten Tomatoes score (Above 70)](https://kalshi.com/markets/kxrt) | Kalshi: **1.0%** (-39.0 pts) | 23 | [Polymarket: **1.6%**](https://polymarket.com/event/avengers-doomsday-rotten-tomatoes-score-20261221) | 0.5 pts |
+| 3 | Tech | [Which company has best AI model end of 2026? (OpenAI)](https://polymarket.com/event/which-company-has-best-ai-model-end-of-2026) | Polymarket: **67.7%** (+64.3 pts) | 15 | [Kalshi: **57.0%**](https://kalshi.com/markets/kxcodingmodel) | 10.7 pts |
+| 4 | Tech | [Best AI at the end of 2026? (Arena AI) (ChatGPT)](https://kalshi.com/markets/kxllm1) | Kalshi: **65.8%** (+61.3 pts) | 8 | _None on Polymarket_ | — |
+| 5 | Finance | [What price will Bitcoin hit in 2026? (↓ 40,000)](https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027) | Polymarket: **53.4%** (+12.0 pts) | 29 | [Kalshi: **28.9%**](https://kalshi.com/markets/kxbtcy) | 24.6 pts |
 
 ## Detailed Story Briefs (Articles 1–5)
 
-### 1. [Tech] Anthropic announces a Millennium Prize solution by...? — _Top Mover: December 31, 2026_
+### 1. [Culture] How many Jensen Huang affairs will be reported by December 31? — _Top Mover: 4_
 - **Primary Source:** Polymarket | **Signal:** Breakout (Heavy Money + Sharp Swing)
-- **Top-Moving Option:** December 31, 2026 — **60.3%** (**24h Move:** +35.3 pts)
-- **24h Activity (Top Mover):** $167.7K (**22.7x** platform average)
-- **Why It Flagged:** Heavy Activity (22.7x platform avg) • Sharp Odds Swing (+35.3 pts in 24h)
-- **Primary Link:** https://polymarket.com/event/anthropic-announces-a-millennium-prize-solution-byptptpt
-- **Equivalent on Kalshi:** Will Anthropic announce a Millennium Prize solution? — _Before Jan 1, 2028_ (High match)
-  - **Kalshi Odds:** 90.0% (**24h Move:** +10.0 pts) | **24h Activity:** 2.3K contracts
-  - **Cross-Platform Spread:** Polymarket 60.3% vs. Kalshi 90.0% (**29.8 pt difference**)
-  - **Kalshi Link:** https://kalshi.com/markets/kxanthropicmillennium
-
-#### All Options on Polymarket (2 active options)
-| Option | Current Odds | 24h Move | 24h Activity |
-| --- | ---: | ---: | ---: |
-| December 31, 2027 | 87.6% | +18.1 pts | $4.6K |
-| **December 31, 2026 ⭐ Top Mover** | 62.8% | +37.9 pts | $167.6K |
-
-#### All Options on Kalshi Equivalent (2 active options)
-| Option | Current Odds | 24h Move | 24h Activity |
-| --- | ---: | ---: | ---: |
-| **Before Jan 1, 2028 ⭐ Matched Option** | 90.0% | +10.0 pts | 2.3K contracts |
-| Before Jan 1, 2027 | 36.0% | +16.0 pts | 51.9K contracts |
-
-### 2. [Culture] Avengers: Doomsday: Rotten Tomatoes score — _Top Mover: Above 82_
-- **Primary Source:** Kalshi | **Signal:** Breakout (Heavy Money + Sharp Swing)
-- **Top-Moving Option:** Above 82 — **4.0%** (**24h Move:** -38.0 pts)
-- **24h Activity (Top Mover):** 459.5K contracts (**177.2x** platform average)
-- **Why It Flagged:** Heavy Activity (177.2x platform avg) • Sharp Odds Swing (-38.0 pts in 24h)
-- **Primary Link:** https://kalshi.com/markets/kxrt
-- **Equivalent on Polymarket:** "Avengers: Doomsday" Popcornmeter Score? — _75+_ (High match)
-  - **Polymarket Odds:** 87.9% (**24h Move:** -9.2 pts) | **24h Activity:** $756
-  - **Cross-Platform Spread:** Kalshi 4.0% vs. Polymarket 87.9% (**83.9 pt difference**)
-  - **Polymarket Link:** https://polymarket.com/event/avengers-doomsday-popcornmeter-score-20261221
-
-#### All Options on Kalshi (19 active options)
-| Option | Current Odds | 24h Move | 24h Activity |
-| --- | ---: | ---: | ---: |
-| Above 45 | 94.0% | -3.0 pts | 132.7K contracts |
-| Above 50 | 75.0% | -19.0 pts | 77.3K contracts |
-| Above 52 | 74.0% | — | 1.4K contracts |
-| Above 55 | 66.0% | -26.0 pts | 92.0K contracts |
-| Above 57 | 61.0% | — | 10.3K contracts |
-| Above 60 | 54.0% | -33.0 pts | 106.5K contracts |
-| Above 62 | 45.0% | — | 32.9K contracts |
-| Above 65 | 29.0% | -53.0 pts | 148.6K contracts |
-| Above 67 | 24.0% | — | 11.6K contracts |
-| Above 70 | 23.0% | -54.0 pts | 201.4K contracts |
-| Above 72 | 14.0% | -59.0 pts | 162.3K contracts |
-| Above 75 | 8.0% | -55.0 pts | 160.4K contracts |
-| Above 77 | 7.0% | -53.0 pts | 222.6K contracts |
-| Above 80 | 6.0% | -46.0 pts | 401.2K contracts |
-| **Above 82 ⭐ Top Mover** | 4.0% | -38.0 pts | 459.5K contracts |
-| Above 85 | 3.0% | -25.0 pts | 823.0K contracts |
-| Above 87 | 1.0% | -19.0 pts | 708.6K contracts |
-| Above 90 | 1.0% | -12.0 pts | 633.2K contracts |
-| Above 95 | 1.0% | -2.0 pts | 283.2K contracts |
-
-#### All Options on Polymarket Equivalent (5 active options)
-| Option | Current Odds | 24h Move | 24h Activity |
-| --- | ---: | ---: | ---: |
-| 80+ | 88.1% | -5.9 pts | $1.4K |
-| **75+ ⭐ Matched Option** | 87.9% | -9.2 pts | $756 |
-| 85+ | 81.5% | -9.5 pts | $351 |
-| 90+ | 76.5% | +1.5 pts | $174 |
-| 95+ | 42.0% | +1.5 pts | $0 |
-
-### 3. [Finance] Will Variational launch a token by ___ ? — _Top Mover: December 31, 2026_
-- **Primary Source:** Polymarket | **Signal:** Breakout (Heavy Money + Sharp Swing)
-- **Top-Moving Option:** December 31, 2026 — **32.5%** (**24h Move:** -37.0 pts)
-- **24h Activity (Top Mover):** $94.3K (**12.8x** platform average)
-- **Why It Flagged:** Heavy Activity (12.7x platform avg) • Sharp Odds Swing (-37.0 pts in 24h)
-- **Primary Link:** https://polymarket.com/event/will-variational-launch-a-token-in-2025
+- **Top-Moving Option:** 4 — **29.0%** (**24h Move:** -65.0 pts)
+- **24h Activity (Top Mover):** $246.1K (**32.2x** platform average)
+- **Why It Flagged:** Heavy Activity (32.2x platform avg) • Sharp Odds Swing (-65.0 pts in 24h)
+- **Primary Link:** https://polymarket.com/event/how-many-jensen-huang-affairs-will-be-reported-by-december-31
 - **Equivalent on Kalshi:** _No direct equivalent market found on Kalshi today._
 
-### 4. [Sports] Jacksonville vs Houston — _Top Mover: Houston_
+#### All Options on Polymarket (4 active options)
+| Option | Current Odds | 24h Move | 24h Activity |
+| --- | ---: | ---: | ---: |
+| 5 | 49.9% | +46.0 pts | $36.0K |
+| **4 ⭐ Top Mover** | 29.0% | -65.0 pts | $246.1K |
+| 7+ | 11.6% | +10.6 pts | $107.8K |
+| 6 | 11.1% | +9.2 pts | $30.6K |
+
+### 2. [Culture] Avengers: Doomsday: Rotten Tomatoes score — _Top Mover: Above 70_
 - **Primary Source:** Kalshi | **Signal:** Breakout (Heavy Money + Sharp Swing)
-- **Top-Moving Option:** Houston — **63.0%** (**24h Move:** +21.0 pts)
-- **24h Activity (Top Mover):** 448.2K contracts (**172.9x** platform average)
-- **Why It Flagged:** Heavy Activity (172.9x platform avg) • Sharp Odds Swing (+21.0 pts in 24h)
-- **Primary Link:** https://kalshi.com/markets/kxnflgame
+- **Top-Moving Option:** Above 70 — **1.0%** (**24h Move:** -39.0 pts)
+- **24h Activity (Top Mover):** 1.85M contracts (**530.2x** platform average)
+- **Why It Flagged:** Heavy Activity (530.2x platform avg) • Sharp Odds Swing (-39.0 pts in 24h) • Material Update (3.0 pt shift since 2026-12-15)
+- **Primary Link:** https://kalshi.com/markets/kxrt
+- **Equivalent on Polymarket:** "Avengers: Doomsday" Rotten Tomatoes Score? — _70+_ (High match)
+  - **Polymarket Odds:** 1.6% (**24h Move:** -42.9 pts) | **24h Activity:** $27.2K
+  - **Cross-Platform Spread:** Kalshi 1.0% vs. Polymarket 1.6% (**0.5 pt difference**)
+  - **Polymarket Link:** https://polymarket.com/event/avengers-doomsday-rotten-tomatoes-score-20261221
+
+#### All Options on Kalshi (23 active options)
+| Option | Current Odds | 24h Move | 24h Activity |
+| --- | ---: | ---: | ---: |
+| Above 35 | 99.0% | — | 62.9K contracts |
+| Above 40 | 96.0% | — | 63.5K contracts |
+| Above 42 | 91.0% | — | 24.7K contracts |
+| Above 45 | 74.0% | -21.0 pts | 271.2K contracts |
+| Above 47 | 55.0% | — | 89.8K contracts |
+| Above 50 | 25.0% | -65.0 pts | 396.0K contracts |
+| Above 52 | 12.0% | — | 168.4K contracts |
+| Above 55 | 5.0% | -76.0 pts | 431.3K contracts |
+| Above 57 | 2.0% | — | 307.5K contracts |
+| Above 60 | 2.0% | -70.0 pts | 757.9K contracts |
+| Above 62 | 2.0% | — | 464.4K contracts |
+| Above 65 | 2.0% | -53.0 pts | 719.9K contracts |
+| Above 67 | 2.0% | — | 723.7K contracts |
+| **Above 70 ⭐ Top Mover** | 1.0% | -39.0 pts | 1.85M contracts |
+| Above 72 | 1.0% | -28.0 pts | 727.8K contracts |
+| Above 75 | 1.0% | -18.0 pts | 727.3K contracts |
+| Above 77 | 1.0% | -12.0 pts | 447.9K contracts |
+| Above 80 | 1.0% | -9.0 pts | 775.1K contracts |
+| Above 82 | 1.0% | -6.0 pts | 444.7K contracts |
+| Above 85 | 1.0% | -2.0 pts | 723.3K contracts |
+| Above 87 | 1.0% | 0.0 pts | 704.6K contracts |
+| Above 90 | 1.0% | 0.0 pts | 745.5K contracts |
+| Above 95 | 1.0% | 0.0 pts | 114.7K contracts |
+
+#### All Options on Polymarket Equivalent (12 active options)
+| Option | Current Odds | 24h Move | 24h Activity |
+| --- | ---: | ---: | ---: |
+| 46+ | 74.0% | — | $1.2K |
+| 48+ | 54.0% | — | $400 |
+| 51+ | 30.0% | — | $1.2K |
+| 53+ | 15.0% | — | $1.3K |
+| 56+ | 6.0% | — | $1.9K |
+| 65+ | 1.9% | -60.6 pts | $36.4K |
+| **70+ ⭐ Matched Option** | 1.6% | -42.9 pts | $27.2K |
+| 75+ | 0.9% | -25.1 pts | $11.2K |
+| 80+ | 0.4% | -9.6 pts | $14.9K |
+| 85+ | 0.4% | -5.9 pts | $3.7K |
+| 90+ | 0.3% | -1.9 pts | $2.9K |
+| 95+ | 0.3% | -1.7 pts | $3.1K |
+
+### 3. [Tech] Which company has best AI model end of 2026? — _Top Mover: OpenAI_
+- **Primary Source:** Polymarket | **Signal:** Breakout (Heavy Money + Sharp Swing)
+- **Top-Moving Option:** OpenAI — **67.7%** (**24h Move:** +64.3 pts)
+- **24h Activity (Top Mover):** $237.3K (**31.0x** platform average)
+- **Why It Flagged:** Heavy Activity (31.0x platform avg) • Sharp Odds Swing (+64.3 pts in 24h)
+- **Primary Link:** https://polymarket.com/event/which-company-has-best-ai-model-end-of-2026
+- **Equivalent on Kalshi:** Which AI company will have the best coding model at the end of 2026? — _OpenAI_ (High match)
+  - **Kalshi Odds:** 57.0% (**24h Move:** -3.0 pts) | **24h Activity:** 5.2K contracts
+  - **Cross-Platform Spread:** Polymarket 67.7% vs. Kalshi 57.0% (**10.7 pt difference**)
+  - **Kalshi Link:** https://kalshi.com/markets/kxcodingmodel
+
+#### All Options on Polymarket (15 active options)
+| Option | Current Odds | 24h Move | 24h Activity |
+| --- | ---: | ---: | ---: |
+| **OpenAI ⭐ Top Mover** | 67.6% | +64.3 pts | $237.3K |
+| Google | 12.5% | -77.0 pts | $183.6K |
+| Anthropic | 11.0% | +4.0 pts | $58.8K |
+| Meta | 2.4% | +1.9 pts | $37.8K |
+| Alibaba | 0.3% | +0.1 pts | $17.2K |
+| xAI | 0.3% | -0.1 pts | $67.0K |
+| Z.ai | 0.1% | — | $25.1K |
+| DeepSeek | 0.1% | — | $9.8K |
+| Moonshot | 0.1% | — | $7.6K |
+| Mistral | 0.1% | — | $7.6K |
+| Meituan | 0.1% | — | $1.2K |
+| Microsoft | 0.1% | — | $7.6K |
+| Amazon | 0.1% | — | $1.2K |
+| Baidu | 0.1% | — | $1.2K |
+| ByteDance | 0.1% | — | $24.6K |
+
+#### All Options on Kalshi Equivalent (9 active options)
+| Option | Current Odds | 24h Move | 24h Activity |
+| --- | ---: | ---: | ---: |
+| **OpenAI ⭐ Matched Option** | 57.0% | -3.0 pts | 5.2K contracts |
+| Anthropic | 33.0% | 0.0 pts | 4.9K contracts |
+| Google | 13.0% | +3.0 pts | 4.6K contracts |
+| Alibaba | 1.0% | 0.0 pts | 0 contracts |
+| xAI | 1.0% | 0.0 pts | 0 contracts |
+| DeepSeek | 1.0% | 0.0 pts | 0 contracts |
+| Baidu | 1.0% | 0.0 pts | 0 contracts |
+| Z.ai | 1.0% | 0.0 pts | 0 contracts |
+| Moonshot AI | 1.0% | 0.0 pts | 0 contracts |
+
+### 4. [Tech] Best AI at the end of 2026? (Arena AI) — _Top Mover: ChatGPT_
+- **Primary Source:** Kalshi | **Signal:** Breakout (Heavy Money + Sharp Swing)
+- **Top-Moving Option:** ChatGPT — **65.8%** (**24h Move:** +61.3 pts)
+- **24h Activity (Top Mover):** 667.7K contracts (**191.8x** platform average)
+- **Why It Flagged:** Heavy Activity (191.8x platform avg) • Sharp Odds Swing (+61.3 pts in 24h)
+- **Primary Link:** https://kalshi.com/markets/kxllm1
 - **Equivalent on Polymarket:** _No direct equivalent market found on Polymarket today._
 
-#### All Options on Kalshi (2 active options)
+#### All Options on Kalshi (8 active options)
 | Option | Current Odds | 24h Move | 24h Activity |
 | --- | ---: | ---: | ---: |
-| **Houston ⭐ Top Mover** | 63.0% | +21.0 pts | 448.2K contracts |
-| Jacksonville | 38.0% | -21.0 pts | 245.0K contracts |
+| **ChatGPT ⭐ Top Mover** | 65.8% | +61.3 pts | 667.7K contracts |
+| Gemini | 11.9% | -75.9 pts | 467.3K contracts |
+| Claude | 11.8% | +4.4 pts | 133.5K contracts |
+| Muse | 2.6% | +2.1 pts | 49.3K contracts |
+| Grok | 2.0% | +1.4 pts | 65.5K contracts |
+| Kimi | 1.0% | 0.0 pts | 7.1K contracts |
+| Qwen | 0.4% | +0.2 pts | 121.0K contracts |
+| Ernie | 0.2% | +0.1 pts | 144.0K contracts |
 
-### 5. [Culture] Avengers: Doomsday Cast — _Top Mover: Halle Berry as Storm?_
-- **Primary Source:** Kalshi | **Signal:** Breakout (Heavy Money + Sharp Swing)
-- **Top-Moving Option:** Halle Berry as Storm? — **3.0%** (**24h Move:** -50.0 pts)
-- **24h Activity (Top Mover):** 78.0K contracts (**30.1x** platform average)
-- **Why It Flagged:** Heavy Activity (30.1x platform avg) • Sharp Odds Swing (-50.0 pts in 24h)
-- **Primary Link:** https://kalshi.com/markets/kxroleinproductiondoomsday
-- **Equivalent on Polymarket:** Which characters will appear in Avengers: Doomsday? — _Halle Berry as Storm_ (High match)
-  - **Polymarket Odds:** 5.8% (**24h Move:** -43.7 pts) | **24h Activity:** $9.7K
-  - **Cross-Platform Spread:** Kalshi 3.0% vs. Polymarket 5.8% (**2.8 pt difference**)
-  - **Polymarket Link:** https://polymarket.com/event/which-characters-will-appear-in-avengers-doomsday
+### 5. [Finance] What price will Bitcoin hit in 2026? — _Top Mover: ↓ 40,000_
+- **Primary Source:** Polymarket | **Signal:** Breakout (Heavy Money + Sharp Swing)
+- **Top-Moving Option:** ↓ 40,000 — **53.4%** (**24h Move:** +12.0 pts)
+- **24h Activity (Top Mover):** $280.5K (**36.7x** platform average)
+- **Why It Flagged:** Heavy Activity (36.7x platform avg) • Sharp Odds Swing (+12.0 pts in 24h)
+- **Primary Link:** https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027
+- **Equivalent on Kalshi:** Bitcoin price at the end of 2026 — _40,000 to 44,999.99_ (High match)
+  - **Kalshi Odds:** 28.9% (**24h Move:** +4.1 pts) | **24h Activity:** 75.0K contracts
+  - **Cross-Platform Spread:** Polymarket 53.4% vs. Kalshi 28.9% (**24.6 pt difference**)
+  - **Kalshi Link:** https://kalshi.com/markets/kxbtcy
 
-#### All Options on Kalshi (17 active options)
+#### All Options on Polymarket (29 active options)
 | Option | Current Odds | 24h Move | 24h Activity |
 | --- | ---: | ---: | ---: |
-| Ryan Reynolds as Deadpool? | 99.0% | +2.0 pts | 18.3K contracts |
-| Tobey Maguire as Spider-Man? | 98.0% | +6.0 pts | 75.7K contracts |
-| Hugh Jackman as Wolverine? | 98.0% | +2.0 pts | 15.6K contracts |
-| Benedict Cumberbatch as Doctor Strange? | 97.0% | +5.0 pts | 20.3K contracts |
-| Benedict Wong as Wong? | 94.0% | +11.0 pts | 4.4K contracts |
-| Mark Ruffalo as Hulk? | 72.0% | -21.0 pts | 33.3K contracts |
-| Brie Larson as Captain Marvel? | 63.0% | -4.0 pts | 54.3K contracts |
-| Teyonah Parris as Monica Rambeau? | 55.0% | -10.0 pts | 35.8K contracts |
-| Tom Holland as Spider-Man? | 51.0% | -4.0 pts | 112.8K contracts |
-| Andrew Garfield as Spider-Man? | 20.0% | +5.0 pts | 23.4K contracts |
-| Xochitl Gomez as America Chavez? | 17.0% | -24.0 pts | 35.1K contracts |
-| **Halle Berry as Storm? ⭐ Top Mover** | 6.0% | -47.0 pts | 78.0K contracts |
-| Gwyneth Paltrow as Pepper Potts? | 4.0% | -52.0 pts | 45.9K contracts |
-| Jon Favreau as Happy Hogan? | 4.0% | -22.0 pts | 11.2K contracts |
-| Jonathan Majors as Kang? | 2.0% | -2.0 pts | 33.7K contracts |
-| Don Cheadle as James Rhodes / War Machine? | 2.0% | -22.0 pts | 3.3K contracts |
-| Evangeline Lilly as the Wasp? | 1.0% | -9.0 pts | 8.2K contracts |
+| **↓ 40,000 ⭐ Top Mover** | 53.6% | +12.2 pts | $280.8K |
+| ↓ 35,000 | 21.6% | +6.3 pts | $106.8K |
+| ↑ 55,000 | 11.5% | -3.0 pts | $37.6K |
+| ↓ 30,000 | 7.8% | +2.6 pts | $64.3K |
+| ↑ 60,000 | 4.1% | -0.5 pts | $43.2K |
+| ↓ 25,000 | 3.8% | +0.9 pts | $41.0K |
+| ↓ 20,000 | 2.1% | +0.6 pts | $45.6K |
+| ↑ 65,000 | 2.1% | -0.4 pts | $7.5K |
+| ↑ 70,000 | 1.3% | -0.1 pts | $16.1K |
+| ↓ 15,000 | 1.1% | +0.3 pts | $9.8K |
+| ↑ 75,000 | 0.8% | -0.1 pts | $32.7K |
+| ↓ 10,000 | 0.5% | +0.1 pts | $17.3K |
+| ↓ 5,000 | 0.4% | — | $1.2K |
+| ↑ 90,000 | 0.4% | -0.1 pts | $13.7K |
+| ↑ 100,000 | 0.4% | — | $32.8K |
+| ↑ 95,000 | 0.3% | -0.1 pts | $17.6K |
+| ↑ 130,000 | 0.3% | +0.1 pts | $9.4K |
+| ↑ 110,000 | 0.3% | +0.1 pts | $875 |
+| ↑ 160,000 | 0.2% | +0.1 pts | $7.0K |
+| ↑ 200,000 | 0.1% | — | $4.5K |
+| ↑ 170,000 | 0.1% | +0.1 pts | $3.5K |
+| ↑ 150,000 | 0.1% | — | $0 |
+| ↑ 140,000 | 0.1% | — | $2.2K |
+| ↑ 120,000 | 0.1% | +0.1 pts | $8.5K |
+| ↑ 190,000 | 0.1% | -0.1 pts | $3.1K |
+| ↑ 180,000 | 0.1% | +0.1 pts | $5.0K |
+| ↑ 250,000 | 0.1% | — | $0 |
+| ↑ 500,000 | 0.1% | — | $1 |
+| ↑ 1,000,000 | 0.1% | — | $0 |
 
-#### All Options on Polymarket Equivalent (19 active options)
+#### All Options on Kalshi Equivalent (28 active options)
 | Option | Current Odds | 24h Move | 24h Activity |
 | --- | ---: | ---: | ---: |
-| Tobey Maguire as Spider-Man | 99.4% | +5.0 pts | $11.0K |
-| Hugh Jackman as Wolverine | 99.1% | +2.9 pts | $2.4K |
-| Ryan Reynolds as Deadpool | 98.6% | +2.1 pts | $2.2K |
-| Elizabeth Olsen as Scarlet Witch | 97.4% | +0.4 pts | $772 |
-| Benedict Cumberbatch as Doctor Strange | 95.3% | +1.7 pts | $8.1K |
-| Robert Downey Jr. as Iron Man | 90.5% | +58.5 pts | $9.4K |
-| Benedict Wong as Wong | 89.0% | +5.0 pts | $2.6K |
-| Brie Larson as Captain Marvel | 68.5% | +2.0 pts | $6.7K |
-| Mark Ruffalo as Hulk | 67.8% | -24.4 pts | $6.5K |
-| Teyonah Parris as Monica Rambeau | 61.0% | -5.5 pts | $3.3K |
-| Tom Holland as Spider-Man | 53.0% | -2.5 pts | $26.6K |
-| Xochitl Gomez as America Chavez | 14.0% | -24.0 pts | $4.0K |
-| **Halle Berry as Storm ⭐ Matched Option** | 5.9% | -43.6 pts | $9.7K |
-| Don Cheadle as James Rhodes / War Machine | 5.0% | -15.0 pts | $138 |
-| Jon Favreau as Happy Hogan | 4.5% | -21.5 pts | $2.7K |
-| Evangeline Lilly as the Wasp | 4.1% | -3.4 pts | $884 |
-| Andrew Garfield as Spider-Man | 4.0% | -7.5 pts | $2.8K |
-| Gwyneth Paltrow as Pepper Potts | 1.5% | -53.0 pts | $13.1K |
-| Jonathan Majors as Kang | 1.5% | -2.4 pts | $5.8K |
+| **40,000 to 44,999.99 ⭐ Matched Option** | 28.9% | +4.1 pts | 75.0K contracts |
+| 45,000 to 49,999.99 | 24.0% | -1.2 pts | 107.4K contracts |
+| 35,000 to 39,999.99 | 20.0% | +4.9 pts | 99.7K contracts |
+| 50,000 to 54,999.99 | 10.4% | -4.8 pts | 94.6K contracts |
+| 30,000 to 34,999.99 | 7.5% | +0.9 pts | 161.6K contracts |
+| 25,000 to 29,999.99 | 2.7% | -1.9 pts | 39.5K contracts |
+| 55,000 to 59,999.99 | 2.5% | -1.8 pts | 38.0K contracts |
+| 19,999.99 or below | 0.9% | -0.1 pts | 23.0K contracts |
+| 20,000 to 24,999.99 | 0.8% | -0.1 pts | 21.0K contracts |
+| 60,000 to 64,999.99 | 0.8% | -0.7 pts | 49.9K contracts |
+| 65,000 to 69,999.99 | 0.4% | -0.5 pts | 17.7K contracts |
+| 70,000 to 74,999.99 | 0.2% | -0.1 pts | 67.4K contracts |
+| 75,000 to 79,999.99 | 0.2% | -0.1 pts | 16.6K contracts |
+| 80,000 to 84,999.99 | 0.2% | 0.0 pts | 16.6K contracts |
+| 85,000 to 89,999.99 | 0.1% | -0.1 pts | 8.4K contracts |
+| 90,000 to 94,999.99 | 0.1% | -0.1 pts | 7.3K contracts |
+| 95,000 to 99,999.99 | 0.1% | -0.5 pts | 8.9K contracts |
+| 100,000 to 104,999.99 | 0.1% | 0.0 pts | 3.8K contracts |
+| 105,000 to 109,999.99 | 0.1% | 0.0 pts | 3.3K contracts |
+| 110,000 to 114,999.99 | 0.1% | 0.0 pts | 3.3K contracts |
+| 115,000 to 119,999.99 | 0.1% | 0.0 pts | 3.9K contracts |
+| 120,000 to 124,999.99 | 0.1% | 0.0 pts | 3.3K contracts |
+| 125,000 to 129,999.99 | 0.1% | 0.0 pts | 3.3K contracts |
+| 130,000 to 134,999.99 | 0.1% | 0.0 pts | 3.3K contracts |
+| 135,000 to 139,999.99 | 0.1% | 0.0 pts | 3.3K contracts |
+| 140,000 to 144,999.99 | 0.1% | 0.0 pts | 3.3K contracts |
+| 145,000 to 149,999.99 | 0.1% | 0.0 pts | 3.3K contracts |
+| 150,000 or above | 0.1% | 0.0 pts | 4.9K contracts |
 
 ---
 _Automated by **Market Scanner** (`agents/market-scanner/`) for Public Sentiment HQ. News Researcher, Graph Agent, Lead Journalist, Fact-Checker & WordPress Publisher read structured JSON (including full option arrays `allOptions`) at `reports/market-scanner/latest.json`._
