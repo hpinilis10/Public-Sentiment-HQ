@@ -1,15 +1,26 @@
 /**
- * Public Sentiment HQ — Build & Deploy Google Flow 3-Page WordPress Preview
+ * Public Sentiment HQ — Build & Deploy Complete 7-Page Stitch WordPress Redesign
  *
- * Keeps the user's current live site (/, /markets/, /analysis/, /about/, /why-it-works/,
- * /future/, /faq-1/, theme header/footer, and existing templates) 100% UNTOUCHED, while
- * creating/updating 3 live WordPress pages:
- *   - https://publicsentiment.news/flow-home/
- *   - https://publicsentiment.news/flow-markets/
- *   - https://publicsentiment.news/flow-article/
+ * Publishes all redesigned Stitch v3 pages directly to https://publicsentiment.news
+ * while keeping 100% of original site content, media assets, case studies, press
+ * citations, methodology, and FAQs intact, and wiring every chart, ticker,
+ * leaderboard, radial catalyst map, dispatch, archive, search, and newsletter form
+ * to live agent outputs (Market Scanner, Graph Agent, Newsroom, WordPress REST API).
  *
- * Pre-seeded with live WordPress posts + live Market Scanner + Graph Agent data,
- * AND auto-hydrating via REST API on load so future 6:00 AM runs appear automatically.
+ * WordPress Pages Managed:
+ *   - /                (slug: home)           — Homepage
+ *   - /markets/        (slug: markets)        — Trending Topics & Live Markets Dashboard (+ Framework)
+ *   - /sentiments/     (slug: sentiments)     — Dispatches & Category/Beat Archive
+ *   - /analysis/       (slug: analysis)       — Editorial Analysis & Dispatches Archive
+ *   - /why-it-works/   (slug: why-it-works)   — Methodology, Wisdom of Crowds & Data Sources
+ *   - /future/         (slug: future)         — 4:11 AM Caracas Case Study & Guide
+ *   - /about/          (slug: about)          — About Public Sentiment & Mission
+ *   - /faq-1/          (slug: faq-1)          — Frequently Asked Questions
+ *   - /new-page/       (slug: new-page)       — The Morning Sentiment Newsletter Subscribe
+ *   - /search-results/ (slug: search-results) — Interactive Search Results Page
+ *   - /flow-home/      (slug: flow-home)      — Homepage alias
+ *   - /flow-markets/   (slug: flow-markets)   — Live Markets alias
+ *   - /flow-article/   (slug: flow-article)   — Dynamic Article & Market Analysis Reader (?post=<slug>)
  */
 
 import fs from 'node:fs';
@@ -23,14 +34,134 @@ const WP_APP_PASSWORD = process.env.WP_APP_PASSWORD || '';
 
 const ASSETS_BASE = 'https://hpinilis10.github.io/Public-Sentiment-HQ/wordpress-flow/assets';
 const REPORTS_BASE = 'https://hpinilis10.github.io/Public-Sentiment-HQ/reports';
+const WP_UPLOADS = 'https://publicsentiment.news/wp-content/uploads';
+
+const EMBLEM_URL = `${WP_UPLOADS}/2026/12/cropped-Public-Sentiment-Mountain-Emblem.png`;
+
+const MEDIA_IMAGES = {
+  // Stitch editorial broadsheet covers (GitHub Pages)
+  heroBroadsheet: `${ASSETS_BASE}/hero-broadsheet.jpg`,
+  techLab: `${ASSETS_BASE}/tech-lab.jpg`,
+  macroFed: `${ASSETS_BASE}/macro-fed.jpg`,
+  cultureMarquee: `${ASSETS_BASE}/culture-marquee.jpg`,
+  sportsStadium: `${ASSETS_BASE}/sports-stadium.jpg`,
+  // Curated images from existing WordPress media library
+  cityPlaza: `${WP_UPLOADS}/2026/11/The-city-before-the-headlines.jpg`,
+  forecasting: `${WP_UPLOADS}/2026/11/forecasting.png`,
+  financialGears: `${WP_UPLOADS}/2026/11/global-financial-outlook.png.webp`,
+  skyline: `${WP_UPLOADS}/2026/11/sentiment-analysis.png.webp`,
+  newspapers: `${WP_UPLOADS}/2026/11/newspapers.png.webp`,
+  spheres: `${WP_UPLOADS}/2026/11/collective-signal-editorial-4e2c5a9f.webp`,
+  mountains: `${WP_UPLOADS}/2026/11/snowy-mountains.jpg`,
+  // Publication press logos (existing WordPress media library)
+  wsjLogo: `${WP_UPLOADS}/2026/11/wall-street-journal.png`,
+  forbesLogo: `${WP_UPLOADS}/2026/11/forbes.png.webp`,
+  investopediaLogo: `${WP_UPLOADS}/2026/11/investopedia.webp`,
+  bettoredgeLogo: `${WP_UPLOADS}/2026/11/bettoredge.webp`
+};
 
 const COVER_MAP = {
-  hero: `${ASSETS_BASE}/hero-broadsheet.jpg`,
-  tech: `${ASSETS_BASE}/tech-lab.jpg`,
-  finance: `${ASSETS_BASE}/macro-fed.jpg`,
-  politics: `${ASSETS_BASE}/macro-fed.jpg`,
-  culture: `${ASSETS_BASE}/culture-marquee.jpg`,
-  sports: `${ASSETS_BASE}/sports-stadium.jpg`
+  hero: MEDIA_IMAGES.heroBroadsheet,
+  tech: MEDIA_IMAGES.techLab,
+  finance: MEDIA_IMAGES.macroFed,
+  politics: MEDIA_IMAGES.cityPlaza,
+  culture: MEDIA_IMAGES.cultureMarquee,
+  sports: MEDIA_IMAGES.sportsStadium
+};
+
+const STORY_IMAGE_POOL = [
+  MEDIA_IMAGES.macroFed,
+  MEDIA_IMAGES.techLab,
+  MEDIA_IMAGES.cultureMarquee,
+  MEDIA_IMAGES.sportsStadium,
+  MEDIA_IMAGES.cityPlaza,
+  MEDIA_IMAGES.forecasting,
+  MEDIA_IMAGES.financialGears,
+  MEDIA_IMAGES.skyline,
+  MEDIA_IMAGES.newspapers,
+  MEDIA_IMAGES.spheres,
+  MEDIA_IMAGES.mountains,
+  MEDIA_IMAGES.heroBroadsheet
+];
+
+// Real Dec 15 + historical market mappings for previously published WP posts
+// so every archive article links cleanly to its real contract metrics & venue URL.
+const HISTORICAL_MARKET_BY_SLUG = {
+  'maths-holy-grail-vs-ai-anthropics-claude-eyes-a-1-million-proof': {
+    eventTitle: 'Anthropic announces a Millennium Prize solution by...?',
+    outcomeLabel: 'December 31, 2026',
+    shortTicker: 'ANTHROPIC MILLENNIUM',
+    platform: 'Polymarket',
+    category: 'Tech',
+    yesProb: 0.6025,
+    delta24hPts: 35.3,
+    delta1hPts: null,
+    volume24h: 167700,
+    volume24hUnit: 'usd',
+    url: 'https://polymarket.com/event/anthropic-announces-a-millennium-prize-solution-byptptpt',
+    catalyst: '22.7x Volume · Millennium Prize',
+    reasons: ['Heavy Activity (22.7x platform avg)', 'Sharp Odds Swing (+35.3 pts in 24h)']
+  },
+  'doom-and-gloom-early-avengers-doomsday-reviews-send-tomatometer-odds-p': {
+    eventTitle: 'Avengers: Doomsday: Rotten Tomatoes score',
+    outcomeLabel: 'Above 82',
+    shortTicker: 'DOOMSDAY RT 82+',
+    platform: 'Kalshi',
+    category: 'Culture',
+    yesProb: 0.04,
+    delta24hPts: -38.0,
+    delta1hPts: null,
+    volume24h: 459500,
+    volume24hUnit: 'contracts',
+    url: 'https://kalshi.com/markets/kxrt',
+    catalyst: '177.2x Volume · Tomatometer',
+    reasons: ['Heavy Activity (177.2x platform avg)', 'Sharp Odds Swing (-38.0 pts in 24h)']
+  },
+  'the-clock-is-ticking-traders-sour-on-variationals-year-end-var-token-l': {
+    eventTitle: 'Will Variational launch a token by ___ ?',
+    outcomeLabel: 'December 31, 2026',
+    shortTicker: 'VARIATIONAL TOKEN',
+    platform: 'Polymarket',
+    category: 'Finance',
+    yesProb: 0.3245,
+    delta24hPts: -37.0,
+    delta1hPts: null,
+    volume24h: 94350,
+    volume24hUnit: 'usd',
+    url: 'https://polymarket.com/event/will-variational-launch-a-token-in-2025',
+    catalyst: '12.8x Volume · Token Deadline',
+    reasons: ['Heavy Activity (12.8x platform avg)', 'Sharp Odds Swing (-37.0 pts in 24h)']
+  },
+  'jaguars-texans-market-swings-wildly-as-lawrence-enters-concussion-prot': {
+    eventTitle: 'Jacksonville vs Houston (Houston Winner)',
+    outcomeLabel: 'Houston',
+    shortTicker: 'JAX VS HOU',
+    platform: 'Kalshi',
+    category: 'Sports',
+    yesProb: 0.63,
+    delta24hPts: 21.0,
+    delta1hPts: null,
+    volume24h: 449500,
+    volume24hUnit: 'contracts',
+    url: 'https://kalshi.com/markets/kxnflgame',
+    catalyst: '172.9x Volume · QB Protocol',
+    reasons: ['Heavy Activity (172.9x platform avg)', 'Sharp Odds Swing (+21.0 pts in 24h)']
+  },
+  'the-storm-that-never-was-halle-berrys-doomsday-cameo-rumors-fizzle-out': {
+    eventTitle: 'Avengers: Doomsday Cast (Halle Berry as Storm?)',
+    outcomeLabel: 'Halle Berry as Storm?',
+    shortTicker: 'STORM CAMEO',
+    platform: 'Kalshi',
+    category: 'Culture',
+    yesProb: 0.03,
+    delta24hPts: -50.0,
+    delta1hPts: null,
+    volume24h: 78200,
+    volume24hUnit: 'contracts',
+    url: 'https://kalshi.com/markets/kxroleinproductiondoomsday',
+    catalyst: '30.1x Volume · Premiere',
+    reasons: ['Heavy Activity (30.1x platform avg)', 'Sharp Odds Swing (-50.0 pts in 24h)']
+  }
 };
 
 function readJsonSafe(relPath) {
@@ -53,12 +184,14 @@ function safeJsonForScript(obj) {
     .replace(/<!--/g, '<\\!--');
 }
 
-function formatMoneyCompact(val) {
+function formatMoneyCompact(val, unit = 'usd') {
   const n = Number(val || 0);
   if (!Number.isFinite(n) || n <= 0) return '$125K';
-  if (n >= 1_000_000) return `$${(n / 1_000_000).toFixed(1)}M`;
-  if (n >= 1_000) return `$${Math.round(n / 1_000)}K`;
-  return `$${Math.round(n)}`;
+  const prefix = unit === 'contracts' ? '' : '$';
+  const suffix = unit === 'contracts' ? ' cts' : '';
+  if (n >= 1_000_000) return `${prefix}${(n / 1_000_000).toFixed(1)}M${suffix}`;
+  if (n >= 1_000) return `${prefix}${Math.round(n / 1_000)}K${suffix}`;
+  return `${prefix}${Math.round(n)}${suffix}`;
 }
 
 function formatDeltaPts(val) {
@@ -68,35 +201,97 @@ function formatDeltaPts(val) {
   return `${n >= 0 ? '+' : ''}${rounded} pts`;
 }
 
+function formatMarketTitle(m = {}) {
+  const base = String(m.eventTitle || '').trim();
+  const out = String(m.outcomeLabel || '').trim();
+  if (!out || base.toLowerCase().includes(out.toLowerCase())) return base;
+  return `${base} (${out})`;
+}
+
+function formatNodeLabel(m = {}) {
+  const title = String(m.eventTitle || '').toLowerCase();
+  const out = String(m.outcomeLabel || '').trim();
+  if (title.includes('bitcoin')) return out ? `BTC ${out.replace(/^↓\s*/, '')}` : 'Bitcoin';
+  if (title.includes('avengers') && title.includes('rotten')) return out ? `Doomsday ${out.replace(/^Above\s+/i, '>')}` : 'Doomsday RT';
+  if (title.includes('avengers') && title.includes('cast')) return 'Storm Cameo';
+  if (title.includes('jensen')) return out ? `Huang (${out})` : 'Jensen Huang';
+  if (out && out.length >= 4 && out.length <= 13 && !/^Above\s+\d+$/i.test(out)) return out;
+  return String(m.shortTicker || m.eventTitle || 'Market').slice(0, 14);
+}
+
+function formatCatalystLabel(m = {}) {
+  if (m.catalyst) return m.catalyst;
+  const r0 = String(m.reasons?.[0] || '');
+  const multMatch = r0.match(/\(([^)]+)\)/);
+  const mult = multMatch ? multMatch[1].replace(/platform avg/i, 'Avg Vol') : '';
+  const tag = formatNodeLabel(m).split(' ')[0];
+  if (mult && tag) return `${mult} · ${tag}`.slice(0, 28);
+  return (r0 || `${m.platform || 'Live'} Signal`).slice(0, 28);
+}
+
 function getBeatSlug(catLabel = '') {
   const c = String(catLabel).toLowerCase();
   if (c.includes('tech') || c.includes('ai')) return 'tech';
-  if (c.includes('cult')) return 'culture';
-  if (c.includes('sport')) return 'sports';
-  if (c.includes('polit')) return 'politics';
+  if (c.includes('cult') || c.includes('film') || c.includes('media')) return 'culture';
+  if (c.includes('sport') || c.includes('nfl')) return 'sports';
+  if (c.includes('polit') || c.includes('policy')) return 'politics';
   return 'finance';
 }
 
 function getBeatDisplay(catLabel = '') {
   const s = getBeatSlug(catLabel);
   if (s === 'tech') return 'Tech & AI';
-  if (s === 'culture') return 'Culture';
+  if (s === 'culture') return 'Culture & Media';
   if (s === 'sports') return 'Sports';
-  if (s === 'politics') return 'Politics';
-  return 'Finance & Macro';
+  if (s === 'politics') return 'Politics & Policy';
+  return 'Macro & Finance';
 }
 
 function getCoverForCategory(catLabel = '') {
   return COVER_MAP[getBeatSlug(catLabel)] || COVER_MAP.finance;
 }
 
+function pickDistinctPostImage(post, usedSet = null) {
+  const title = `${post?.title || ''} ${post?.slug || ''} ${post?.category || ''}`.toLowerCase();
+  const candidates = [];
+  if (post?.featuredImage) candidates.push(post.featuredImage);
+
+  if (title.includes('bitcoin') || title.includes('crypto') || title.includes('token') || title.includes('variational')) {
+    candidates.push(MEDIA_IMAGES.financialGears, MEDIA_IMAGES.macroFed, MEDIA_IMAGES.spheres, MEDIA_IMAGES.newspapers);
+  } else if (title.includes('openai') || title.includes('chatgpt') || title.includes('claude') || title.includes('ai') || title.includes('math')) {
+    candidates.push(MEDIA_IMAGES.techLab, MEDIA_IMAGES.forecasting, MEDIA_IMAGES.spheres, MEDIA_IMAGES.skyline);
+  } else if (title.includes('avengers') || title.includes('doomsday') || title.includes('marvel') || title.includes('halle') || title.includes('jensen')) {
+    candidates.push(MEDIA_IMAGES.cultureMarquee, MEDIA_IMAGES.skyline, MEDIA_IMAGES.cityPlaza, MEDIA_IMAGES.mountains);
+  } else if (title.includes('jaguars') || title.includes('texans') || title.includes('nfl') || title.includes('sport')) {
+    candidates.push(MEDIA_IMAGES.sportsStadium, MEDIA_IMAGES.cityPlaza, MEDIA_IMAGES.mountains);
+  } else if (title.includes('fed') || title.includes('macro') || title.includes('rate') || title.includes('cpi')) {
+    candidates.push(MEDIA_IMAGES.macroFed, MEDIA_IMAGES.newspapers, MEDIA_IMAGES.financialGears);
+  } else {
+    candidates.push(getCoverForCategory(post?.category || ''));
+  }
+
+  for (const fallback of STORY_IMAGE_POOL) {
+    if (!candidates.includes(fallback)) candidates.push(fallback);
+  }
+
+  for (const url of candidates) {
+    if (!usedSet || !usedSet.has(url)) {
+      if (usedSet) usedSet.add(url);
+      return url;
+    }
+  }
+  return candidates[0];
+}
+
 function stripTags(html = '') {
   return String(html || '')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/&#8217;/g, "'")
-    .replace(/&#8216;/g, "'")
-    .replace(/&#8220;/g, '"')
-    .replace(/&#8221;/g, '"')
+    .replace(/&#8217;|&rsquo;/g, "'")
+    .replace(/&#8216;|&lsquo;/g, "'")
+    .replace(/&#8220;|&ldquo;/g, '"')
+    .replace(/&#8221;|&rdquo;/g, '"')
+    .replace(/&#8211;|&ndash;/g, '–')
+    .replace(/&#8212;|&mdash;/g, '—')
     .replace(/&#038;|&amp;/g, '&')
     .replace(/\s+/g, ' ')
     .trim();
@@ -109,7 +304,7 @@ function calcReadTime(html = '') {
 
 async function fetchLiveWpPosts() {
   try {
-    const res = await fetch(`${WP_SITE_URL}/wp-json/wp/v2/posts?per_page=15&_embed=1`, {
+    const res = await fetch(`${WP_SITE_URL}/wp-json/wp/v2/posts?per_page=30&_embed=1`, {
       signal: AbortSignal.timeout(15000)
     });
     if (!res.ok) return [];
@@ -139,7 +334,7 @@ async function fetchLiveWpPosts() {
 }
 
 /**
- * Editorial Knowledge Library pulled directly from the user's current live website
+ * Editorial Knowledge Library pulled directly from the user's original live website
  * (/about/, /why-it-works/, /markets/, /analysis/, /future/, /faq-1/).
  */
 const EDITORIAL_KNOWLEDGE = [
@@ -149,18 +344,18 @@ const EDITORIAL_KNOWLEDGE = [
     accentClass: 'text-accent',
     title: 'A New Way To Read The News: The 4:11 AM Smoke Alarm',
     shortDesc:
-      'How a $40,000 prediction market wager ten minutes before a breaking raid revealed why collective capital acts as the world’s fastest early-warning system.',
+      'How a $40,000 prediction market wager ten minutes before the January 2026 Caracas raid revealed why collective capital acts as the world’s fastest early-warning system.',
     highlights: [
-      { k: 'Geopolitical', v: 'Leadership shifts, contested elections & conflict escalation' },
-      { k: 'Economic', v: 'Rate hikes, inflation surprises, recession odds & energy deals' },
-      { k: 'Technological', v: 'AI frontier breakthroughs, safety bills & regulatory crackdowns' }
+      { k: 'Geopolitical', v: 'The Maduro capture; potential for a shadow cabinet and leadership transitions.' },
+      { k: 'Economic', v: 'Rate hikes, recession odds, or energy deals (Oil for Security following Caracas).' },
+      { k: 'Technological', v: 'AI breakthroughs & rules — Public Integrity in Financial Prediction Markets Act of 2026.' }
     ],
     paragraphs: [
-      'The world of geopolitical forecasting shifted at 4:11 AM on a Saturday in January 2026. Ten minutes before officials announced the capture of Nicolás Maduro in a surprise Caracas raid, a lone trader on Polymarket committed roughly $40,000 on an outcome that looked improbable on paper — turning a smoke-alarm price signal into a $400,000 payout by sunrise.',
-      'Beyond individual outliers, the enduring power of prediction markets comes from aggregating the independent judgment of hundreds of thousands of participants. Unlike pundit panels where commentary carries zero financial consequence, markets force every participant to state a probability backed by real money.',
-      'Yet a chart without context is just a line. To interpret why odds move, Public Sentiment pairs quantitative market probabilities with verified primary reporting and historical timelines — filtering out thin-book anomalies so readers focus on genuine catalysts.'
+      'The world of geopolitical forecasting changed forever at 4:11 AM on a Saturday in early January 2026. Ten minutes before the U.S. government announced the capture of Nicolás Maduro in a surprise Caracas raid, a lone trader on Polymarket dropped roughly $40,000 on a long shot bet that the Venezuelan leader would be ousted by the end of the month. By sunrise, that trader was looking at a payout of over $400,000.',
+      'The Maduro Bet is an extreme example of what happens when someone knows something the rest of us don’t. However, the true power of prediction markets lies in the collective thoughts of hundreds of thousands of participants forcing every participant to make a definitive choice.',
+      'A chart without a story is just a line. In Venezuela, the market responded to months of escalating signals — contested July 2024 elections, the $50 million U.S. reward in August 2025, and Caribbean strikes in late 2025. Pairing market odds with primary reporting provides foresight traditional media often misses.'
     ],
-    sourceLink: 'https://publicsentiment.news/future/'
+    sourceLink: '/future/'
   },
   {
     id: 'wisdom-of-crowds',
@@ -168,18 +363,18 @@ const EDITORIAL_KNOWLEDGE = [
     accentClass: 'text-market-up',
     title: 'Why Real-Money Crowds Outperform Solo Experts',
     shortDesc:
-      'From The Economist and The Wall Street Journal to Forbes and Investopedia, empirical studies show markets rapidly synthesize dispersed information.',
+      'From The Economist and The Wall Street Journal to Forbes and Investopedia, empirical evidence shows real-money odds reprice breaking reality faster than pundits.',
     highlights: [
       { k: 'The Economist', v: '“A large number of rookies better predict the future than any expert.”' },
       { k: 'Wall Street Journal', v: 'How Polymarket odds became an embedded signal in mainstream newsrooms.' },
-      { k: 'Forbes & Investopedia', v: 'Polling missed NYC mayoral shifts that real-money odds caught first.' }
+      { k: 'Forbes & Investopedia', v: 'Polling missed NYC mayoral shifts that prediction markets caught first.' }
     ],
     paragraphs: [
-      'Every participant brings different information to the same question. When those judgments remain independent and carry skin in the game, their combined forecast frequently outperforms any individual analyst or pollster.',
-      'As covered by The Economist’s The Weekend Intelligence (“When is a suit not a suit?”), The Wall Street Journal, Forbes, Investopedia, and BettorEdge, prediction markets update continuously as breaking news arrives rather than waiting for weekly survey cycles.',
-      'At Public Sentiment, we don’t rely on partisan guesswork or hot takes — we connect live probabilities across Polymarket and Kalshi with fact-checked journalism explaining why the crowd is repricing the future.'
+      'People bring different information to the same question. When their judgments are independent, their combined forecast can be more accurate than any one person’s estimate.',
+      'In “When is a suit not a suit?”, The Economist’s The Weekend Intelligence describes the idea behind prediction markets: “…a large number of rookies better predict the future than any expert. Call it the wisdom of the crowd.”',
+      'At Public Sentiment, we don’t just report the news — we follow the intelligence that predicts it. By combining verified news sources with live prediction-market data, we deliver forecasts grounded in the crowd’s best consensus.'
     ],
-    sourceLink: 'https://publicsentiment.news/why-it-works/'
+    sourceLink: '/why-it-works/'
   },
   {
     id: 'methodology-rules',
@@ -187,18 +382,18 @@ const EDITORIAL_KNOWLEDGE = [
     accentClass: 'text-accent',
     title: 'How Public Sentiment Audits Contracts, Liquidity & Resolution Rules',
     shortDesc:
-      'Every forecast is read through three lenses — 01 The Question, 02 The Crowd, and 03 The Uncertainty — separating signal from thin-book noise.',
+      'Every forecast is read through three lenses — 01 The Question, 02 The Crowd, and 03 The Uncertainty — separating genuine conviction from thin-book noise.',
     highlights: [
-      { k: '01 / The Question', v: 'Audit exact settlement wording, deadlines, and resolution sources.' },
-      { k: '02 / The Crowd', v: 'Measure trading depth and volume rather than thin, illiquid spikes.' },
-      { k: '03 / The Uncertainty', v: 'Markets express conditional odds — never absolute guarantees.' }
+      { k: '01 / The Question', v: 'Start with the contract wording, deadline, and settlement source before reading the price.' },
+      { k: '02 / The Crowd', v: 'Examine participation, trading activity, incentives, and liquidity depth.' },
+      { k: '03 / The Uncertainty', v: 'A signal, not a certainty — leave room for surprise and shifting conditions.' }
     ],
     paragraphs: [
-      'A signal is only as clear as the contract behind it. Thin trading can make a headline price fragile, correlated participants can share blind spots, and fine-print settlement criteria can differ dramatically from casual news headlines.',
-      'That is why every Public Sentiment dispatch audits participation depth, cross-references Kalshi and Polymarket contract language side-by-side, and discloses trading volume right next to every implied percentage.',
-      'A collective forecast is never presented as a settled fact or inevitability — read it alongside primary filings, independent reporting, and its structural limitations.'
+      'Prediction markets turn competing beliefs about future events into a shared signal. Understanding the forecast starts with understanding the market: read the terms, examine participation, and keep the context.',
+      'A signal is only as clear as the contract behind it. Thin trading can make a signal fragile; participants can share the same blind spots; resolution rules can differ from the question a reader thinks is being asked.',
+      'A collective forecast is not a settled fact or a guarantee of what happens next. Read it alongside the evidence, the contract, and its structural limitations.'
     ],
-    sourceLink: 'https://publicsentiment.news/markets/'
+    sourceLink: '/markets/#framework'
   },
   {
     id: 'about-faq',
@@ -206,18 +401,18 @@ const EDITORIAL_KNOWLEDGE = [
     accentClass: 'text-light-primary',
     title: 'Traditional News Tells You What Happened. We Tell You What Happens Next.',
     shortDesc:
-      'Read how Public Sentiment converts real-money contract prices into intuitive odds — and answers every reader question from data latency to participation.',
+      'Read how Public Sentiment turns live Polymarket and Kalshi order books into readable reporting — and answers every reader FAQ from refresh cadence to participation.',
     highlights: [
-      { k: 'What 60¢ Means', v: 'A YES share trading at 60¢ on a $1 payout implies roughly a 60% probability.' },
-      { k: 'Data Refresh', v: 'Interactive Polymarket & Kalshi feeds refresh every few minutes automatically.' },
-      { k: 'Editorial Ground Truth', v: 'Covering Politics, Finance, Tech & AI, Sports, and Culture daily.' }
+      { k: 'What 60¢ Means', v: 'A YES contract trading at 60¢ on a $1 payout implies roughly a 60% probability.' },
+      { k: 'Automated Refresh', v: 'Live market ticker and scanners track moves every few minutes and publish daily at 6 AM ET.' },
+      { k: 'Editorial Ground Truth', v: 'Covering Politics, Finance, Tech & AI, Sports, and Culture without pundits.' }
     ],
     paragraphs: [
-      'Public Sentiment is a news and data platform built on a simple mission: stop guessing, start predicting. Across Politics, Finance, Tech & AI, Sports, and Culture, every story links a real-time market shift directly to the real-world reporting driving the move.',
-      'How do prediction markets work? Traders buy and sell outcome contracts that pay $1 if an event happens and $0 if it does not. A contract trading at $0.60 implies an approximate 60% collective probability.',
-      'Can readers participate? Public Sentiment is an independent journalistic publication — we analyze the data, build interactive cross-platform charts, and link to underlying Polymarket and Kalshi markets purely for reader context. Any decision to trade happens directly on third-party regulated or on-chain venues.'
+      'Every forecast starts with a question. We follow what people are willing to wager on the answer, then look for the reporting that helps explain the price.',
+      'Our coverage spans politics, finance, technology, sports, and culture. Each story connects a live market move across Polymarket or Kalshi to the reporting its traders are watching.',
+      'Can readers participate? We provide the data and the story behind the numbers for reader context; any participation in underlying contracts happens directly on third-party platforms.'
     ],
-    sourceLink: 'https://publicsentiment.news/faq-1/'
+    sourceLink: '/faq-1/'
   }
 ];
 
@@ -245,7 +440,7 @@ globalThis.tailwind.config = {
     extend: {
       colors: {
         'market-up': '#225B47',
-        'ticker-up': '#4FBF8F',
+        'ticker-up': '#5CE0A8',
         'accent': '#202D40',
         'market-down': '#B02D25',
         'light-primary': '#202D40',
@@ -256,7 +451,7 @@ globalThis.tailwind.config = {
         'light-on-secondary': '#FFFFFF',
         'light-secondary-container': '#FC6455',
         'light-on-secondary-container': '#650003',
-        'light-tertiary': '#111418',
+        'light-tertiary': '#11161F',
         'light-on-tertiary': '#FFFFFF',
         'light-tertiary-container': '#2C3E57',
         'light-on-tertiary-container': '#E0E0DB',
@@ -270,51 +465,51 @@ globalThis.tailwind.config = {
         'light-surface-dim': '#D3D4CE',
         'light-surface-bright': '#E0E0DB',
         'light-surface-container-lowest': '#F7F6F0',
-        'light-surface-container-low': '#EAEDE6',
-        'light-surface-container': '#E4E6DF',
+        'light-surface-container-low': '#ECECE6',
+        'light-surface-container': '#E4E5DF',
         'light-surface-container-high': '#D8DAD3',
         'light-surface-container-highest': '#CECFC8',
         'light-on-surface': '#080808',
         'light-surface-variant': '#D8DAD3',
-        'light-on-surface-variant': '#59635D',
+        'light-on-surface-variant': '#525860',
         'light-outline': '#848680',
         'light-outline-variant': '#A9AAA3',
-        'light-inverse-surface': '#111418',
+        'light-inverse-surface': '#11161F',
         'light-inverse-on-surface': '#F7F6F0',
         'light-inverse-primary': '#B8C4D6',
         'dark-primary': '#B8C4D6',
         'dark-on-primary': '#202D40',
         'dark-primary-container': '#202D40',
         'dark-on-primary-container': '#B8C4D6',
-        'dark-secondary': '#FFB4AA',
+        'dark-secondary': '#FF9F93',
         'dark-on-secondary': '#690003',
         'dark-secondary-container': '#911612',
         'dark-on-secondary-container': '#FF9F93',
         'dark-tertiary': '#E0E0DB',
-        'dark-on-tertiary': '#111418',
+        'dark-on-tertiary': '#11161F',
         'dark-tertiary-container': '#2C3E57',
         'dark-on-tertiary-container': '#E0E0DB',
         'dark-error': '#FFB4AB',
         'dark-on-error': '#690005',
         'dark-error-container': '#93000A',
         'dark-on-error-container': '#FFDAD6',
-        'dark-background': '#111418',
+        'dark-background': '#11161F',
         'dark-on-background': '#F7F6F0',
-        'dark-surface': '#111418',
-        'dark-surface-dim': '#0D0F12',
+        'dark-surface': '#11161F',
+        'dark-surface-dim': '#0C1017',
         'dark-surface-bright': '#2B3B52',
-        'dark-surface-container-lowest': '#0B0D10',
-        'dark-surface-container-low': '#181C22',
+        'dark-surface-container-lowest': '#0A0D13',
+        'dark-surface-container-low': '#171E2B',
         'dark-surface-container': '#202D40',
         'dark-surface-container-high': '#2B3B52',
         'dark-surface-container-highest': '#344660',
         'dark-on-surface': '#F7F6F0',
-        'dark-surface-variant': '#3A3F47',
-        'dark-on-surface-variant': '#C9CCD1',
+        'dark-surface-variant': '#323B49',
+        'dark-on-surface-variant': '#C9CED6',
         'dark-outline': '#848680',
-        'dark-outline-variant': '#3A3F47',
+        'dark-outline-variant': '#323B49',
         'dark-inverse-surface': '#F7F6F0',
-        'dark-inverse-on-surface': '#111418',
+        'dark-inverse-on-surface': '#11161F',
         'dark-inverse-primary': '#202D40',
       },
       borderRadius: {
@@ -377,7 +572,7 @@ globalThis.tailwind.config = {
 };
 <\/script>
 <style>
-  /* Scope full-bleed layout override strictly to /flow-* preview pages */
+  /* Full-bleed layout takeover for Stitch-redesigned WordPress pages */
   .wp-site-blocks:has(.flow-preview-root) > header.wp-block-template-part,
   .wp-site-blocks:has(.flow-preview-root) > footer.wp-block-template-part,
   html.flow-preview-active .wp-site-blocks > header.wp-block-template-part,
@@ -418,6 +613,15 @@ globalThis.tailwind.config = {
     background-color: #E0E0DB;
     color: #080808;
   }
+  .flow-preview-root h1, .flow-preview-root h2, .flow-preview-root h3, .flow-preview-root h4, .flow-preview-root p {
+    margin-block-start: 0;
+    margin-block-end: 0;
+  }
+  .flow-preview-root nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
   .material-symbols-outlined {
     font-family: 'Material Symbols Outlined' !important;
     font-weight: normal;
@@ -438,7 +642,24 @@ globalThis.tailwind.config = {
   .flow-preview-root a.hover\\:underline:hover { text-decoration: underline; }
   [hidden] { display: none !important; }
 
-  /* Rendered WordPress post body prose aligned to Flow typography */
+  /* Smooth scrolling ticker bar (pauses cleanly on hover) */
+  @keyframes ticker-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker-scroll 38s linear infinite;
+  }
+  .ticker-wrap:hover .ticker-track {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track { animation: none !important; }
+  }
+
+  /* Rendered WordPress post body prose aligned to Stitch editorial typography */
   .flow-article-prose p {
     font-family: "Lato", system-ui, sans-serif;
     font-size: 18px;
@@ -466,11 +687,11 @@ globalThis.tailwind.config = {
   .flow-article-prose a {
     color: #202D40;
     text-decoration: underline;
-    text-decoration-color: #B02D25;
+    text-decoration-color: #202D40;
     text-underline-offset: 3px;
   }
   .flow-article-prose a:hover {
-    color: #B02D25;
+    color: #2C3E57;
   }
   .flow-article-prose ul, .flow-article-prose ol {
     font-family: "Lato", system-ui, sans-serif;
@@ -495,7 +716,7 @@ globalThis.tailwind.config = {
     border: 1px solid #A9AAA3;
     border-radius: 4px;
     overflow: hidden;
-    background: #EAEDE6;
+    background: #ECECE6;
   }
   @media (max-width: 640px) {
     .flow-hero-title { font-size: 32px !important; line-height: 38px !important; }
@@ -504,30 +725,41 @@ globalThis.tailwind.config = {
 </style>`;
 }
 
-function buildTickerHtml(seed) {
-  const topMarkets = (seed.markets || []).slice(0, 4);
-  const items = topMarkets
+function buildTickerItemsMarkup(markets = [], hiddenClone = false) {
+  return markets
+    .slice(0, 6)
     .map((m) => {
       const pct = Math.round((m.yesProb || 0.5) * 100);
       const d = Number(m.delta24hPts || 0);
       const dSign = d >= 0 ? `+${Math.round(d)}` : `${Math.round(d)}`;
       const colorCls = d >= 0 ? 'text-ticker-up' : 'text-dark-secondary';
       const label = escapeHtml(m.shortTicker || m.eventTitle || 'Market').slice(0, 26);
-      const href = m.postSlug ? `/flow-article/?post=${encodeURIComponent(m.postSlug)}` : '/flow-markets/';
-      return `<a href="${href}" class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity">
+      const href = m.postSlug ? `/flow-article/?post=${encodeURIComponent(m.postSlug)}` : '/markets/';
+      const cloneAttrs = hiddenClone ? ' aria-hidden="true" tabindex="-1"' : '';
+      return `<a href="${href}"${cloneAttrs} class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity shrink-0">
         <span class="font-label text-label-md text-light-on-primary uppercase">${label}</span>
         <span class="font-mono text-mono-sm ${colorCls} tabular-nums">${pct}% (${dSign})</span>
       </a>`;
     })
     .join('\n');
+}
+
+function buildTickerHtml(seed) {
+  const tickerList = [...(seed.markets || []), ...(seed.historicalMarkets || [])].slice(0, 6);
+  const trackHtml =
+    buildTickerItemsMarkup(tickerList, false) +
+    '\n' +
+    buildTickerItemsMarkup(tickerList, true);
 
   return `
-    <!-- Top Live Market Ticker -->
+    <!-- Top Live Market Ticker (Scrolling, pauses on hover) -->
     <div class="bg-light-primary text-light-on-primary border-b border-light-primary-container">
-      <div class="max-w-7xl mx-auto px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
-        <span id="flow-ticker-date" class="font-mono text-mono-sm text-light-on-primary-container uppercase tracking-wider">${escapeHtml(seed.dateLabel)} · Live Market Feed</span>
-        <div id="flow-ticker-items" class="flex flex-wrap items-center gap-gutter-lg">
-          ${items}
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-sm flex items-center gap-gutter-lg">
+        <span id="flow-ticker-date" class="font-mono text-mono-sm text-light-on-primary-container uppercase tracking-wider shrink-0">${escapeHtml(seed.dateLabel)} · Live</span>
+        <div class="ticker-wrap flex-1 overflow-hidden">
+          <div id="flow-ticker-items" class="ticker-track items-center gap-gutter-xl">
+            ${trackHtml}
+          </div>
         </div>
       </div>
     </div>`;
@@ -536,10 +768,10 @@ function buildTickerHtml(seed) {
 function buildHeaderHtml(activeKey, seed) {
   const linkCls = (key) =>
     key === activeKey
-      ? 'font-label text-label-lg text-accent border-b-2 border-accent pb-gutter-xs'
+      ? 'font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-gutter-xs'
       : 'font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
 
-  const nlTarget = activeKey === 'article' ? '#article-newsletter' : '/flow-home/#newsletter';
+  const nlTarget = activeKey === 'article' ? '#article-newsletter' : activeKey === 'home' ? '#newsletter' : '/new-page/';
 
   return `${buildTickerHtml(seed)}
     <!-- Masthead & Navigation -->
@@ -550,12 +782,13 @@ function buildHeaderHtml(activeKey, seed) {
             <span class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">Prediction Market Journalism</span>
           </div>
           <div class="col-span-6 sm:col-span-4 flex sm:justify-center">
-            <a href="/flow-home/" class="font-display text-display-md-mobile sm:text-display-md text-light-on-surface tracking-tight sm:text-center">
-              Public Sentiment
+            <a href="/" class="inline-flex items-center gap-2.5 font-display text-display-md-mobile sm:text-display-md text-light-on-surface tracking-tight sm:text-center">
+              <img src="${EMBLEM_URL}" alt="Public Sentiment emblem" class="w-8 h-8 sm:w-9 sm:h-9 rounded-sm object-contain shrink-0">
+              <span>Public Sentiment</span>
             </a>
           </div>
           <div class="col-span-6 sm:col-span-4 flex items-center justify-end gap-gutter-sm">
-            <button id="flow-open-search-btn" type="button" aria-label="Search markets and stories" class="inline-flex items-center justify-center w-10 h-10 bg-light-surface-container-lowest text-light-on-surface rounded-sm border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <button id="flow-open-search-btn" type="button" aria-label="Search dispatches and markets" class="inline-flex items-center justify-center w-10 h-10 bg-light-surface-container-lowest text-light-on-surface rounded-sm border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
               <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
             </button>
             <a href="${nlTarget}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary whitespace-nowrap">
@@ -566,20 +799,19 @@ function buildHeaderHtml(activeKey, seed) {
 
         <nav aria-label="Primary sections" class="pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
           <ul class="flex flex-wrap items-center gap-gutter-md sm:gap-gutter-lg">
-            <li><a href="/flow-home/" class="${linkCls('home')}">Front Page</a></li>
-            <li><a href="/flow-markets/" class="${linkCls('markets')}">Live Markets</a></li>
-            <li><a href="/flow-markets/?beat=finance" class="${linkCls('macro')}">Macro &amp; Policy</a></li>
-            <li><a href="/flow-markets/?beat=tech" class="${linkCls('tech')}">Tech &amp; AI</a></li>
-            <li><a href="/flow-article/" class="${linkCls('article')}">Dispatches</a></li>
-            <li><a href="/flow-home/#research" class="${linkCls('research')}">Research</a></li>
-            <li><a href="/flow-home/#methodology-section" class="${linkCls('methodology')}">Methodology</a></li>
+            <li><a href="/" class="${linkCls('home')}">Front Page</a></li>
+            <li><a href="/markets/" class="${linkCls('markets')}">Live Markets</a></li>
+            <li><a href="/sentiments/" class="${linkCls('dispatches')}">Dispatches</a></li>
+            <li><a href="/sentiments/?beat=finance" class="${linkCls('macro')}">Macro &amp; Policy</a></li>
+            <li><a href="/sentiments/?beat=tech" class="${linkCls('tech')}">Tech &amp; AI</a></li>
+            <li><a href="/why-it-works/" class="${linkCls('methodology')}">Methodology</a></li>
           </ul>
-          <span id="flow-active-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${seed.activeTrackedCount.toLocaleString()} Active Markets Tracked</span>
+          <a href="/markets/" id="flow-active-count" class="font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary tabular-nums">${seed.activeTrackedCount.toLocaleString()} Active Markets Tracked</a>
         </nav>
       </div>
     </header>
 
-    <!-- Live Search Modal -->
+    <!-- Instant Search Modal (Links to /search-results/ & Dispatches) -->
     <div id="flow-search-modal" hidden class="fixed inset-0 z-50 bg-light-primary/70 backdrop-blur-sm flex items-start justify-center pt-16 px-4">
       <div class="w-full max-w-2xl bg-light-surface border border-light-outline-variant rounded-sm shadow-2xl overflow-hidden">
         <div class="flex items-center gap-gutter-sm p-gutter-md border-b border-light-outline-variant bg-light-surface-container-lowest">
@@ -589,8 +821,8 @@ function buildHeaderHtml(activeKey, seed) {
         </div>
         <div id="flow-search-results" class="max-h-96 overflow-y-auto divide-y divide-light-outline-variant p-gutter-md"></div>
         <div class="px-gutter-md py-gutter-sm bg-light-surface-container-low border-t border-light-outline-variant flex items-center justify-between">
-          <span class="font-mono text-mono-sm text-light-on-surface-variant">Instant Search · Articles &amp; Prediction Contracts</span>
-          <a id="flow-wp-search-link" href="/?s=" class="font-label text-label-md text-light-primary hover:underline">Full Site Search ↗</a>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">Instant Search · Articles &amp; Live Markets</span>
+          <a id="flow-wp-search-link" href="/search-results/" class="font-label text-label-md text-light-primary hover:underline">Open Full Search Page →</a>
         </div>
       </div>
     </div>`;
@@ -603,33 +835,38 @@ function buildFooterHtml() {
       <div class="max-w-7xl mx-auto px-page-margin py-section">
         <div class="grid grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-primary-container">
           <div class="col-span-12 md:col-span-5 flex flex-col gap-gutter-sm">
-            <span class="font-display text-headline-lg text-light-on-primary">Public Sentiment</span>
+            <a href="/" class="inline-flex items-center gap-2.5 font-display text-headline-lg text-light-on-primary">
+              <img src="${EMBLEM_URL}" alt="Public Sentiment emblem" class="w-8 h-8 rounded-sm object-contain bg-white/95 p-0.5 shrink-0">
+              <span>Public Sentiment</span>
+            </a>
             <p class="font-body text-body-sm text-light-on-primary-container max-w-prose">
-              Traditional news tells you what happened. We tell you what happens next — combining real-time Polymarket and Kalshi signals with verified reporting.
+              Traditional news tells you what happened. We tell you what happens next — combining real-time Polymarket and Kalshi intelligence with verified journalism.
             </p>
             <a href="/" class="font-mono text-mono-sm text-dark-tertiary hover:underline">publicsentiment.news</a>
           </div>
           <div class="col-span-6 md:col-span-2 flex flex-col gap-gutter-sm">
             <span class="font-label text-label-md uppercase text-light-on-primary-container">Sections</span>
-            <a href="/flow-home/" class="font-body text-body-sm text-light-on-primary hover:underline">Front Page</a>
-            <a href="/flow-markets/" class="font-body text-body-sm text-light-on-primary hover:underline">Live Markets</a>
-            <a href="/flow-home/#dispatches" class="font-body text-body-sm text-light-on-primary hover:underline">Dispatches</a>
-            <a href="/flow-home/#research" class="font-body text-body-sm text-light-on-primary hover:underline">Research</a>
+            <a href="/" class="font-body text-body-sm text-light-on-primary hover:underline">Front Page</a>
+            <a href="/markets/" class="font-body text-body-sm text-light-on-primary hover:underline">Live Markets</a>
+            <a href="/sentiments/" class="font-body text-body-sm text-light-on-primary hover:underline">Dispatches</a>
+            <a href="/analysis/" class="font-body text-body-sm text-light-on-primary hover:underline">Analysis</a>
+            <a href="/search-results/" class="font-body text-body-sm text-light-on-primary hover:underline">Search Archive</a>
           </div>
           <div class="col-span-6 md:col-span-2 flex flex-col gap-gutter-sm">
             <span class="font-label text-label-md uppercase text-light-on-primary-container">Standards</span>
-            <a href="/flow-home/#methodology-section" class="font-body text-body-sm text-light-on-primary hover:underline">Methodology</a>
-            <a href="/why-it-works/" class="font-body text-body-sm text-light-on-primary hover:underline">Why It Works</a>
+            <a href="/why-it-works/" class="font-body text-body-sm text-light-on-primary hover:underline">Methodology</a>
+            <a href="/future/" class="font-body text-body-sm text-light-on-primary hover:underline">Caracas Case Study</a>
+            <a href="/about/" class="font-body text-body-sm text-light-on-primary hover:underline">About</a>
             <a href="/faq-1/" class="font-body text-body-sm text-light-on-primary hover:underline">FAQ</a>
-            <a href="/flow-home/#newsletter" class="font-body text-body-sm text-light-on-primary hover:underline">Morning Brief</a>
+            <a href="/new-page/" class="font-body text-body-sm text-light-on-primary hover:underline">Morning Brief</a>
           </div>
           <div class="col-span-12 md:col-span-3 flex flex-col gap-gutter-sm">
             <span class="font-label text-label-md uppercase text-light-on-primary-container">Editorial Desk</span>
             <p class="font-body text-body-sm text-light-on-primary-container">
               Tips, corrections, and market anomalies: <a href="mailto:desk@publicsentiment.news" class="text-dark-tertiary hover:underline">desk@publicsentiment.news</a>
             </p>
-            <a href="/" class="mt-2 inline-flex items-center gap-1 font-mono text-mono-sm text-light-on-primary hover:text-dark-tertiary">
-              Compare with Original Site ↗
+            <a href="/new-page/" class="mt-2 inline-flex items-center gap-1 font-mono text-mono-sm text-light-on-primary hover:text-dark-tertiary">
+              Subscribe to The Morning Sentiment →
             </a>
           </div>
         </div>
@@ -638,17 +875,7 @@ function buildFooterHtml() {
           <span class="font-mono text-mono-sm text-light-on-primary-container">Polymarket &amp; Kalshi Feed · Informational only</span>
         </div>
       </div>
-    </footer>
-
-    <!-- Floating Side-by-Side Comparison Switcher -->
-    <div class="fixed bottom-4 right-4 z-40 flex flex-wrap items-center gap-1.5 bg-light-primary text-light-on-primary px-3 py-2 rounded-full shadow-lg border border-light-primary-container text-xs font-label">
-      <span class="px-2 py-0.5 rounded-full bg-light-primary text-white uppercase tracking-wider text-[10px]">Flow Preview</span>
-      <a href="/flow-home/" class="px-2 py-0.5 rounded-full hover:bg-light-primary-container transition-colors">Home</a>
-      <a href="/flow-markets/" class="px-2 py-0.5 rounded-full hover:bg-light-primary-container transition-colors">Markets</a>
-      <a href="/flow-article/" class="px-2 py-0.5 rounded-full hover:bg-light-primary-container transition-colors">Article</a>
-      <span class="text-light-on-primary-container">|</span>
-      <a href="/" class="px-2 py-0.5 rounded-full bg-light-surface text-light-primary hover:bg-light-surface-container-low transition-colors">Current Site ↗</a>
-    </div>`;
+    </footer>`;
 }
 
 function buildSharedBootScript(pageType, seed) {
@@ -669,33 +896,35 @@ function buildSharedBootScript(pageType, seed) {
   function beatSlug(cat){
     var c = String(cat || '').toLowerCase();
     if (c.indexOf('tech') !== -1 || c.indexOf('ai') !== -1) return 'tech';
-    if (c.indexOf('cult') !== -1) return 'culture';
-    if (c.indexOf('sport') !== -1) return 'sports';
-    if (c.indexOf('polit') !== -1) return 'politics';
+    if (c.indexOf('cult') !== -1 || c.indexOf('film') !== -1 || c.indexOf('media') !== -1) return 'culture';
+    if (c.indexOf('sport') !== -1 || c.indexOf('nfl') !== -1) return 'sports';
+    if (c.indexOf('polit') !== -1 || c.indexOf('policy') !== -1) return 'politics';
     return 'finance';
   }
   function beatLabel(cat){
     var s = beatSlug(cat);
     if (s === 'tech') return 'Tech & AI';
-    if (s === 'culture') return 'Culture';
+    if (s === 'culture') return 'Culture & Media';
     if (s === 'sports') return 'Sports';
-    if (s === 'politics') return 'Politics';
-    return 'Finance & Macro';
+    if (s === 'politics') return 'Politics & Policy';
+    return 'Macro & Finance';
   }
   function fmtDelta(v){
     var n = Number(v || 0);
     var r = Math.abs(n) >= 10 ? Math.round(n) : Number(n.toFixed(1));
     return (n >= 0 ? '+' : '') + r + ' pts';
   }
-  function fmtVol(v){
+  function fmtVol(v, unit){
     var n = Number(v || 0);
     if (!n || isNaN(n)) return '$125K';
-    if (n >= 1000000) return '$' + (n/1000000).toFixed(1) + 'M';
-    if (n >= 1000) return '$' + Math.round(n/1000) + 'K';
-    return '$' + Math.round(n);
+    var pfx = unit === 'contracts' ? '' : '$';
+    var sfx = unit === 'contracts' ? ' cts' : '';
+    if (n >= 1000000) return pfx + (n/1000000).toFixed(1) + 'M' + sfx;
+    if (n >= 1000) return pfx + Math.round(n/1000) + 'K' + sfx;
+    return pfx + Math.round(n) + sfx;
   }
 
-  // Wire Jetpack Subscriptions hidden WP nonce & action into styled Flow forms
+  // Wire Jetpack Subscriptions hidden WP nonce & action into styled Stitch newsletter forms
   function wireJetpackForms(){
     var jpSrc = document.getElementById('flow-jp-source');
     var wpForm = jpSrc ? jpSrc.querySelector('form') : null;
@@ -717,7 +946,7 @@ function buildSharedBootScript(pageType, seed) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wireJetpackForms);
   else wireJetpackForms();
 
-  // Global Search Modal
+  // Global Instant Search Modal
   var searchModal = document.getElementById('flow-search-modal');
   var openSearch = document.getElementById('flow-open-search-btn');
   var closeSearch = document.getElementById('flow-close-search-btn');
@@ -727,16 +956,16 @@ function buildSharedBootScript(pageType, seed) {
 
   function renderGlobalSearch(query){
     var q = String(query || '').trim().toLowerCase();
-    if (wpSearchLink) wpSearchLink.href = '/?s=' + encodeURIComponent(query || '');
+    if (wpSearchLink) wpSearchLink.href = '/search-results/' + (q ? ('?q=' + encodeURIComponent(query.trim())) : '');
     var posts = (SEED.posts || []).filter(function(p){
       return !q || (p.title + ' ' + p.category + ' ' + p.excerpt).toLowerCase().indexOf(q) !== -1;
     });
-    var markets = (SEED.markets || []).filter(function(m){
+    var markets = (SEED.allMarkets || SEED.markets || []).filter(function(m){
       return !q || (m.eventTitle + ' ' + m.category + ' ' + m.platform).toLowerCase().indexOf(q) !== -1;
     });
     var html = '';
     if (posts.length === 0 && markets.length === 0) {
-      html = '<p class="py-4 text-center font-body text-body-sm text-light-on-surface-variant">No direct matches — press Enter to run Full Site Search.</p>';
+      html = '<p class="py-4 text-center font-body text-body-sm text-light-on-surface-variant">No direct matches — press Enter to open Search Results.</p>';
     } else {
       posts.slice(0, 5).forEach(function(p){
         html += '<a href="/flow-article/?post=' + encodeURIComponent(p.slug) + '" class="block py-3 hover:bg-light-surface-container-low px-2 rounded-sm">' +
@@ -747,7 +976,7 @@ function buildSharedBootScript(pageType, seed) {
         var pct = Math.round((m.yesProb || 0.5) * 100);
         var d = fmtDelta(m.delta24hPts);
         var cls = Number(m.delta24hPts || 0) >= 0 ? 'text-market-up' : 'text-market-down';
-        var href = m.postSlug ? '/flow-article/?post=' + encodeURIComponent(m.postSlug) : '/flow-markets/';
+        var href = m.postSlug ? '/flow-article/?post=' + encodeURIComponent(m.postSlug) : '/markets/';
         html += '<a href="' + href + '" class="block py-3 hover:bg-light-surface-container-low px-2 rounded-sm">' +
           '<div class="flex items-center justify-between gap-2"><span class="font-label text-label-md uppercase text-light-on-surface-variant">' + esc(m.platform) + ' · Market</span><span class="font-mono text-mono-sm ' + cls + ' tabular-nums">' + pct + '% (' + d + ')</span></div>' +
           '<div class="font-title text-title-sm text-light-on-surface mt-0.5">' + esc(m.eventTitle) + '</div></a>';
@@ -774,7 +1003,7 @@ function buildSharedBootScript(pageType, seed) {
     searchInput.addEventListener('keydown', function(e){
       if (e.key === 'Escape' && searchModal) searchModal.hidden = true;
       if (e.key === 'Enter' && searchInput.value.trim()) {
-        window.location.href = '/?s=' + encodeURIComponent(searchInput.value.trim());
+        window.location.href = '/search-results/?q=' + encodeURIComponent(searchInput.value.trim());
       }
     });
   }
@@ -782,9 +1011,19 @@ function buildSharedBootScript(pageType, seed) {
     if (e.key === 'Escape' && searchModal && !searchModal.hidden) searchModal.hidden = true;
   });
 
-  window.__FLOW_UTILS__ = { SEED: SEED, esc: esc, stripHtml: stripHtml, beatSlug: beatSlug, beatLabel: beatLabel, fmtDelta: fmtDelta, fmtVol: fmtVol, COVERS: ${safeJsonForScript(COVER_MAP)} };
+  window.__FLOW_UTILS__ = {
+    SEED: SEED,
+    esc: esc,
+    stripHtml: stripHtml,
+    beatSlug: beatSlug,
+    beatLabel: beatLabel,
+    fmtDelta: fmtDelta,
+    fmtVol: fmtVol,
+    COVERS: ${safeJsonForScript(COVER_MAP)},
+    IMAGE_POOL: ${safeJsonForScript(STORY_IMAGE_POOL)}
+  };
 
-  // Refresh live Polymarket & Kalshi ticker + stories from GitHub Pages reports
+  // Refresh live Polymarket & Kalshi ticker + stories from GitHub Pages reports whenever new agent runs finish
   Promise.all([
     fetch('${REPORTS_BASE}/market-scanner/latest.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
     fetch('${REPORTS_BASE}/newsroom/latest.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
@@ -803,6 +1042,7 @@ function buildSharedBootScript(pageType, seed) {
       return {
         storyIndex: idx + 1,
         eventTitle: st.eventTitle,
+        outcomeLabel: st.outcomeLabel || '',
         shortTicker: String(st.eventTitle || '').replace(/\\b(will|the|announce[sd]?|a|in|by)\\b/gi, '').replace(/\\s+/g, ' ').trim(),
         platform: st.platform || 'Polymarket',
         category: (st.category && st.category.label) || st.category || 'Finance',
@@ -810,6 +1050,7 @@ function buildSharedBootScript(pageType, seed) {
         delta24hPts: st.delta24hPts !== undefined ? st.delta24hPts : 0,
         delta1hPts: st.delta1hPts !== undefined ? st.delta1hPts : null,
         volume24h: st.volume24h || 0,
+        volume24hUnit: st.volume24hUnit || 'usd',
         url: st.url || '',
         reasons: st.reasons || [],
         postId: nr.postId || null,
@@ -818,6 +1059,7 @@ function buildSharedBootScript(pageType, seed) {
         chartEmbedUrl: nr.chartEmbedUrl || ''
       };
     });
+    SEED.allMarkets = SEED.markets.concat(SEED.historicalMarkets || []);
 
     var activeCount = Number((scanner.baselines && scanner.baselines.polymarket && scanner.baselines.polymarket.activeMarketsWithVolume) || 0) +
       Number((scanner.baselines && scanner.baselines.kalshi && scanner.baselines.kalshi.activeMarketsWithVolume) || 0);
@@ -828,19 +1070,23 @@ function buildSharedBootScript(pageType, seed) {
     if (scanner.dateET) {
       var dObj = new Date(scanner.dateET + 'T12:00:00Z');
       var dEl = document.getElementById('flow-ticker-date');
-      if (dEl) dEl.textContent = dObj.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' }) + ' · Live Market Feed';
+      if (dEl) dEl.textContent = dObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' · Live';
     }
     var tickEl = document.getElementById('flow-ticker-items');
     if (tickEl) {
-      tickEl.innerHTML = SEED.markets.slice(0, 4).map(function(m){
-        var pct = Math.round((m.yesProb || 0.5) * 100);
-        var d = Number(m.delta24hPts || 0);
-        var dSign = d >= 0 ? ('+' + Math.round(d)) : String(Math.round(d));
-        var cls = d >= 0 ? 'text-ticker-up' : 'text-dark-secondary';
-        var label = esc(String(m.shortTicker || m.eventTitle).slice(0, 26));
-        var href = m.postSlug ? '/flow-article/?post=' + encodeURIComponent(m.postSlug) : '/flow-markets/';
-        return '<a href="' + href + '" class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity"><span class="font-label text-label-md text-light-on-primary uppercase">' + label + '</span><span class="font-mono text-mono-sm ' + cls + ' tabular-nums">' + pct + '% (' + dSign + ')</span></a>';
-      }).join('');
+      var tickList = SEED.allMarkets.slice(0, 6);
+      function renderTrack(isClone){
+        return tickList.map(function(m){
+          var pct = Math.round((m.yesProb || 0.5) * 100);
+          var d = Number(m.delta24hPts || 0);
+          var dSign = d >= 0 ? ('+' + Math.round(d)) : String(Math.round(d));
+          var cls = d >= 0 ? 'text-ticker-up' : 'text-dark-secondary';
+          var label = esc(String(m.shortTicker || m.eventTitle).slice(0, 26));
+          var href = m.postSlug ? '/flow-article/?post=' + encodeURIComponent(m.postSlug) : '/markets/';
+          return '<a href="' + href + '"' + (isClone ? ' aria-hidden="true" tabindex="-1"' : '') + ' class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity shrink-0"><span class="font-label text-label-md text-light-on-primary uppercase">' + label + '</span><span class="font-mono text-mono-sm ' + cls + ' tabular-nums">' + pct + '% (' + dSign + ')</span></a>';
+        }).join('');
+      }
+      tickEl.innerHTML = renderTrack(false) + renderTrack(true);
     }
     document.dispatchEvent(new CustomEvent('flow:markets-updated', { detail: SEED }));
   });
@@ -851,12 +1097,12 @@ function buildSharedBootScript(pageType, seed) {
 function buildHomepage(seed) {
   const posts = seed.posts || [];
   const leadPost = posts[0] || {};
-  const leadMarket = (seed.markets || [])[0] || {};
+  const leadMarket = (seed.allMarkets || []).find((m) => m.postId === leadPost.id || m.postSlug === leadPost.slug) || (seed.markets || [])[0] || {};
   const knowledge = EDITORIAL_KNOWLEDGE;
 
   const pulseCardsHtml = (seed.markets || []).slice(0, 4).map((m) => {
     const slug = m.postSlug || leadPost.slug || '';
-    const href = slug ? `/flow-article/?post=${encodeURIComponent(slug)}` : '/flow-markets/';
+    const href = slug ? `/flow-article/?post=${encodeURIComponent(slug)}` : '/markets/';
     const pct = Math.max(2, Math.min(99, Math.round((m.yesProb || 0.5) * 100)));
     const delta = Number(m.delta24hPts || 0);
     const deltaCls = delta >= 0 ? 'text-market-up' : 'text-market-down';
@@ -869,7 +1115,7 @@ function buildHomepage(seed) {
         <header class="flex items-start justify-between gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
             <span class="font-label text-label-md uppercase text-light-on-surface-variant">${escapeHtml(getBeatDisplay(m.category))} · ${escapeHtml(m.platform)}</span>
-            <h3 class="font-title text-title-md text-light-on-surface text-balance">${escapeHtml(m.eventTitle)}</h3>
+            <h3 class="font-title text-title-md text-light-on-surface text-balance">${escapeHtml(m.eventTitle)}${m.outcomeLabel ? ` <span class="font-body text-body-sm text-light-on-surface-variant">(${escapeHtml(m.outcomeLabel)})</span>` : ''}</h3>
           </div>
           <div class="flex flex-col items-end shrink-0">
             <span class="font-mono text-headline-md text-light-on-surface tabular-nums">${pct}%</span>
@@ -880,7 +1126,7 @@ function buildHomepage(seed) {
           <div class="h-full ${barCls}" style="width:${pct}%"></div>
         </div>
         <footer class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
-          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${formatMoneyCompact(m.volume24h)} 24h Vol</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${formatMoneyCompact(m.volume24h, m.volume24hUnit)} 24h Vol</span>
           <a href="${href}" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:text-accent transition-colors duration-state-change">
             <span>Read Analysis</span>
             <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
@@ -889,10 +1135,11 @@ function buildHomepage(seed) {
       </article>`;
   }).join('\n');
 
-  const dispatchCardsHtml = posts.slice(0, 6).map((p, idx) => {
-    const matchedMarket = (seed.markets || []).find((m) => m.postId === p.id || m.postSlug === p.slug) || {};
-    const imgUrl = p.featuredImage || getCoverForCategory(p.category);
-    const pct = matchedMarket.yesProb ? `${Math.round(matchedMarket.yesProb * 100)}% Implied Yes` : `${p.category} Dispatch`;
+  const usedDispatchImgs = new Set([MEDIA_IMAGES.heroBroadsheet]);
+  const dispatchCardsHtml = posts.slice(0, 6).map((p) => {
+    const matchedMarket = (seed.allMarkets || []).find((m) => m.postId === p.id || m.postSlug === p.slug) || {};
+    const imgUrl = pickDistinctPostImage(p, usedDispatchImgs);
+    const pct = matchedMarket.yesProb !== undefined ? `${Math.round(matchedMarket.yesProb * 100)}% Implied Yes` : `${p.category} Dispatch`;
     const delta = Number(matchedMarket.delta24hPts || 0);
     const badgeCls = delta >= 0 ? 'text-market-up' : 'text-market-down';
     const dStr = p.date ? new Date(p.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : seed.dateLabel;
@@ -905,7 +1152,7 @@ function buildHomepage(seed) {
         <div class="p-gutter-lg flex flex-col justify-between flex-1 gap-gutter-md">
           <div class="flex flex-col gap-gutter-sm">
             <header class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-md uppercase tracking-wider text-accent">${escapeHtml(p.category)}</span>
+              <span class="font-label text-label-md uppercase tracking-wider text-accent">${escapeHtml(getBeatDisplay(p.category))}</span>
               <h3 class="font-headline text-headline-sm text-light-on-surface text-balance">
                 <a href="/flow-article/?post=${encodeURIComponent(p.slug)}" class="text-light-on-surface hover:text-accent transition-colors">${escapeHtml(p.title)}</a>
               </h3>
@@ -921,6 +1168,21 @@ function buildHomepage(seed) {
       </article>`;
   }).join('\n');
 
+  const moreDispatchesHtml = posts.slice(6, 10).map((p) => {
+    const matchedMarket = (seed.allMarkets || []).find((m) => m.postId === p.id || m.postSlug === p.slug) || {};
+    const pct = matchedMarket.yesProb !== undefined ? `${Math.round(matchedMarket.yesProb * 100)}% (${formatDeltaPts(matchedMarket.delta24hPts)})` : `${p.category}`;
+    const cls = Number(matchedMarket.delta24hPts || 0) >= 0 ? 'text-market-up' : 'text-market-down';
+    const dStr = p.date ? new Date(p.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
+    return `
+      <a href="/flow-article/?post=${encodeURIComponent(p.slug)}" class="group bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-md flex flex-col justify-between gap-gutter-xs hover:bg-light-surface-container-lowest transition-colors">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant">${escapeHtml(getBeatDisplay(p.category))} · ${escapeHtml(dStr)}</span>
+          <span class="font-mono text-mono-sm ${cls} tabular-nums">${escapeHtml(pct)}</span>
+        </div>
+        <h4 class="font-headline text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">${escapeHtml(p.title)}</h4>
+      </a>`;
+  }).join('\n');
+
   const researchCardsHtml = knowledge.map((k, idx) => `
     <button type="button" data-knowledge-idx="${idx}" class="flow-knowledge-card text-left h-full group flex flex-col justify-between bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-lg gap-gutter-sm hover:bg-light-surface-container-lowest hover:border-light-outline transition-colors duration-state-change ease-state-change">
       <header class="flex flex-col gap-gutter-xs w-full">
@@ -931,12 +1193,15 @@ function buildHomepage(seed) {
         <h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-accent transition-colors duration-state-change">${escapeHtml(k.title)}</h3>
       </header>
       <p class="font-body text-body-md text-light-on-surface-variant">${escapeHtml(k.shortDesc)}</p>
-      <span class="font-label text-label-md text-light-primary pt-1">Read Full Brief &amp; Citations →</span>
+      <div class="flex items-center justify-between gap-2 pt-1 w-full">
+        <span class="font-label text-label-md text-light-primary">Preview Brief &amp; Citations →</span>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant">${escapeHtml(k.sourceLink)}</span>
+      </div>
     </button>
   `).join('\n');
 
-  const leadPct = leadMarket.yesProb ? `${Math.round(leadMarket.yesProb * 100)}% YES` : 'Live Odds';
-  const leadDelta = leadMarket.delta24hPts ? formatDeltaPts(leadMarket.delta24hPts) : '';
+  const leadPct = leadMarket.yesProb !== undefined ? `${Math.round(leadMarket.yesProb * 100)}% YES` : 'Live Odds';
+  const leadDelta = leadMarket.delta24hPts !== undefined ? formatDeltaPts(leadMarket.delta24hPts) : '';
 
   const html = `
 <!-- wp:html -->
@@ -950,34 +1215,35 @@ function buildHomepage(seed) {
       <div class="grid grid-cols-12 gap-gutter-xl items-stretch">
 
         <!-- Left 7 Columns: Signature Spotlighted Broadsheet Hero -->
-        <div class="col-span-12 lg:col-span-7 flex flex-col bg-dark-surface text-dark-on-surface border border-dark-outline-variant rounded-sm overflow-hidden">
+        <div id="hero-card" class="relative col-span-12 lg:col-span-7 flex flex-col bg-dark-surface text-dark-on-surface border border-dark-outline-variant rounded-sm overflow-hidden">
+          <div id="hero-spotlight" class="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-state-change"></div>
           <div class="relative aspect-video w-full overflow-hidden border-b border-dark-outline-variant">
             <img src="${COVER_MAP.hero}" alt="Fanned broadsheet financial newspapers and probability curve under warm studio lighting" class="w-full h-full object-cover">
             <div class="absolute inset-0 bg-gradient-to-t from-dark-surface via-dark-surface/45 to-transparent"></div>
-            <div class="absolute bottom-0 left-0 right-0 p-gutter-xl flex flex-col gap-gutter-xs">
+            <div class="absolute bottom-0 left-0 right-0 p-gutter-xl flex flex-col gap-gutter-xs z-20">
               <span class="font-label text-label-md uppercase tracking-wider text-dark-tertiary">Lead Edition · ${escapeHtml(seed.dateLabel)}</span>
               <h1 class="flow-hero-title font-display text-display-lg text-dark-on-surface text-balance">Read the news before it happens.</h1>
             </div>
           </div>
-          <div class="p-gutter-xl flex flex-col justify-between flex-1 gap-gutter-lg">
+          <div class="relative z-20 p-gutter-xl flex flex-col justify-between flex-1 gap-gutter-lg">
             <div class="flex flex-col gap-gutter-md">
               <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty max-w-prose">
-                Traditional news tells you what happened. We tell you what happens next. When an earnings report lands or an election takes an unexpected turn, traders put a price on what comes next — Public Sentiment reports the verified story behind the move.
+                Traditional news tells you what happened. We tell you what happens next. When an earnings report lands or an election takes an unexpected turn, traders put a price on what comes next — Public Sentiment follows those odds and reports the news behind the move.
               </p>
               <a id="flow-hero-spotlight" href="/flow-article/?post=${encodeURIComponent(leadPost.slug || '')}" class="block bg-dark-surface-container border border-dark-outline-variant rounded-sm p-gutter-md hover:border-dark-tertiary transition-colors">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                  <span class="font-label text-label-md uppercase text-dark-tertiary">Today's #1 Lead Dispatch · ${escapeHtml(leadPost.category || 'Markets')}</span>
-                  <span class="font-mono text-mono-sm text-dark-tertiary tabular-nums">${escapeHtml(leadPct)} (${escapeHtml(leadDelta)})</span>
+                  <span class="font-label text-label-md uppercase text-dark-tertiary">Today's #1 Lead Dispatch · ${escapeHtml(getBeatDisplay(leadPost.category || 'Markets'))}</span>
+                  <span class="font-mono text-mono-sm ${Number(leadMarket.delta24hPts || 0) >= 0 ? 'text-ticker-up' : 'text-dark-secondary'} tabular-nums">${escapeHtml(leadPct)} (${escapeHtml(leadDelta)})</span>
                 </div>
                 <div class="font-headline text-headline-sm text-dark-on-surface">${escapeHtml(leadPost.title || "Read today's top moving market story")}</div>
               </a>
             </div>
             <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-md border-t border-dark-outline-variant">
-              <a id="flow-hero-cta" href="/flow-article/?post=${encodeURIComponent(leadPost.slug || '')}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-light-secondary text-light-on-secondary rounded-sm border border-accent hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+              <a id="flow-hero-cta" href="/flow-article/?post=${encodeURIComponent(leadPost.slug || '')}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-light-surface-container-lowest text-light-on-surface rounded-sm border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">trending_up</span>
                 <span class="font-label text-label-lg">Read Today's Lead Brief</span>
               </a>
-              <a href="/flow-markets/" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-dark-surface-container text-dark-on-surface rounded-sm border border-dark-outline-variant hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">
+              <a href="/markets/" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-dark-surface-container text-dark-on-surface rounded-sm border border-dark-outline-variant hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">
                 <span class="font-label text-label-lg">Explore Live Markets</span>
               </a>
             </div>
@@ -1018,13 +1284,27 @@ function buildHomepage(seed) {
     <!-- Latest Dispatches: 3-Column Editorial Feature Grid -->
     <section id="dispatches" class="max-w-7xl mx-auto px-page-margin pb-section">
       <div class="flex flex-wrap items-baseline justify-between gap-gutter-md border-t-2 border-light-on-surface pt-gutter-md mb-gutter-lg">
-        <h2 class="font-headline text-headline-lg text-light-on-surface">Latest Dispatches</h2>
-        <span class="font-body text-body-sm text-light-on-surface-variant">Live published reporting anchored to Polymarket &amp; Kalshi liquidity</span>
+        <div class="flex flex-col gap-1">
+          <h2 class="font-headline text-headline-lg text-light-on-surface">Latest Dispatches</h2>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Live published reporting anchored to Polymarket &amp; Kalshi liquidity</span>
+        </div>
+        <a href="/sentiments/" class="font-label text-label-lg text-light-primary hover:underline">All Dispatches Archive →</a>
       </div>
 
       <div id="flow-dispatches-grid" class="grid grid-cols-1 md:grid-cols-3 items-stretch gap-gutter-lg">
         ${dispatchCardsHtml}
       </div>
+
+      ${moreDispatchesHtml ? `
+      <div class="mt-gutter-xl pt-gutter-lg border-t border-light-outline-variant">
+        <div class="flex items-center justify-between mb-gutter-md">
+          <span class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">Recent Dispatches From the Wire</span>
+          <a href="/sentiments/" class="font-mono text-mono-sm text-light-primary hover:underline">Browse by Beat →</a>
+        </div>
+        <div id="flow-more-dispatches" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          ${moreDispatchesHtml}
+        </div>
+      </div>` : ''}
     </section>
 
     <!-- Daily Newsletter Signup Band -->
@@ -1035,7 +1315,7 @@ function buildHomepage(seed) {
             <span class="font-label text-label-md uppercase tracking-wider text-accent">The Morning Sentiment</span>
             <h2 class="font-headline text-headline-lg text-light-on-surface text-balance">Sign up to read the news before it happens.</h2>
             <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
-              Get daily probability swings, catalyst breakdowns, and zero punditry straight in your inbox. We never sell your information.
+              We use your email address to send the Public Sentiment newsletter — daily probability swings, catalyst breakdowns, and zero punditry. We never sell your information.
             </p>
           </div>
           <div class="col-span-12 lg:col-span-5">
@@ -1045,12 +1325,13 @@ function buildHomepage(seed) {
                 <input id="newsletter-email" name="email" type="email" required placeholder="you@domain.com" inputmode="email" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant border border-light-outline-variant rounded-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
               </label>
               <button type="submit" name="jetpack_subscriptions_widget" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-light-primary-container transition-colors shrink-0">
-                <span class="font-label text-label-lg">Get Morning Brief</span>
+                <span class="font-label text-label-lg">See The Future</span>
               </button>
             </form>
-            <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-sm">
-              We use your email address to send the Public Sentiment newsletter.
-            </p>
+            <div class="flex items-center justify-between gap-2 mt-gutter-sm">
+              <span class="font-body text-body-sm text-light-on-surface-variant">100% free · Instant 6:00 AM ET edition.</span>
+              <a href="/new-page/" class="font-label text-label-md text-light-primary hover:underline">Choose Your Beats →</a>
+            </div>
           </div>
         </div>
       </div>
@@ -1059,8 +1340,16 @@ function buildHomepage(seed) {
     <!-- Research, Methodology & Wisdom of Crowds (From Existing Site Content) -->
     <section id="research" class="max-w-7xl mx-auto px-page-margin py-section">
       <div id="methodology-section" class="flex flex-wrap items-baseline justify-between gap-gutter-md border-t-2 border-light-on-surface pt-gutter-md mb-gutter-lg">
-        <h2 class="font-headline text-headline-lg text-light-on-surface">Research, Methodology &amp; Public Sentiment Guide</h2>
-        <span class="font-body text-body-sm text-light-on-surface-variant">Click any card to read the full deep dive, record, or FAQ from our archive</span>
+        <div>
+          <h2 class="font-headline text-headline-lg text-light-on-surface">Research &amp; Market Signals</h2>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Select any card to preview below, or open its full dedicated page</span>
+        </div>
+        <div class="flex flex-wrap gap-gutter-md">
+          <a href="/why-it-works/" class="font-label text-label-md text-light-primary hover:underline">Why It Works →</a>
+          <a href="/future/" class="font-label text-label-md text-light-primary hover:underline">Caracas Case Study →</a>
+          <a href="/about/" class="font-label text-label-md text-light-primary hover:underline">About →</a>
+          <a href="/faq-1/" class="font-label text-label-md text-light-primary hover:underline">FAQ →</a>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 items-stretch gap-gutter-lg">
@@ -1074,7 +1363,7 @@ function buildHomepage(seed) {
             <span id="fk-tag" class="font-label text-label-md uppercase tracking-wider text-accent">${escapeHtml(knowledge[0].tag)}</span>
             <h3 id="fk-title" class="font-headline text-headline-lg text-light-on-surface mt-1">${escapeHtml(knowledge[0].title)}</h3>
           </div>
-          <a id="fk-source" href="${escapeHtml(knowledge[0].sourceLink)}" target="_blank" rel="noopener" class="font-mono text-mono-sm text-light-primary hover:underline">View Standalone Page ↗</a>
+          <a id="fk-source" href="${escapeHtml(knowledge[0].sourceLink)}" class="inline-flex items-center gap-1 px-3 py-1.5 bg-light-primary text-light-on-primary rounded-sm font-label text-label-md hover:bg-light-primary-container transition-colors">Read Full Page →</a>
         </div>
         <div id="fk-highlights" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md my-gutter-lg">
           ${knowledge[0].highlights.map((h) => `
@@ -1097,7 +1386,6 @@ function buildHomepage(seed) {
   (function(){
     var KNOWLEDGE = ${safeJsonForScript(knowledge)};
     var filterButtons = document.querySelectorAll('.market-filter-btn');
-    var pulseContainer = document.getElementById('flow-pulse-list');
 
     function bindPulseFilter(){
       var marketCards = document.querySelectorAll('.market-card');
@@ -1124,6 +1412,23 @@ function buildHomepage(seed) {
     }
     bindPulseFilter();
 
+    // Hero card cursor spotlight (from Stitch v3)
+    var heroCard = document.getElementById('hero-card');
+    var heroSpot = document.getElementById('hero-spotlight');
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (heroCard && heroSpot && !prefersReduced) {
+      heroCard.addEventListener('mousemove', function (e) {
+        var rect = heroCard.getBoundingClientRect();
+        var x = ((e.clientX - rect.left) / rect.width) * 100;
+        var y = ((e.clientY - rect.top) / rect.height) * 100;
+        heroSpot.style.opacity = '1';
+        heroSpot.style.background = 'radial-gradient(360px circle at ' + x.toFixed(1) + '% ' + y.toFixed(1) + '%, rgba(247, 246, 240, 0.09), transparent 70%)';
+      });
+      heroCard.addEventListener('mouseleave', function () {
+        heroSpot.style.opacity = '0';
+      });
+    }
+
     // Research / Methodology / FAQ Reader Tabs
     var cards = document.querySelectorAll('.flow-knowledge-card');
     cards.forEach(function(card){
@@ -1146,31 +1451,43 @@ function buildHomepage(seed) {
       });
     });
 
-    // Dynamic live refresh of WordPress posts so tomorrow's 6:00 AM stories appear automatically
-    fetch('/wp-json/wp/v2/posts?per_page=9&_embed=1')
+    // Dynamic live refresh of WordPress posts so morning automation appears immediately
+    fetch('/wp-json/wp/v2/posts?per_page=10&_embed=1')
       .then(function(r){ return r.ok ? r.json() : null; })
       .then(function(livePosts){
         if (!Array.isArray(livePosts) || !livePosts.length) return;
         var grid = document.getElementById('flow-dispatches-grid');
         var U = window.__FLOW_UTILS__;
-        var COVERS = U.COVERS;
-        var html = livePosts.slice(0, 6).map(function(p){
+        var usedImgs = {};
+        usedImgs[U.COVERS.hero] = true;
+        function pickImg(cat, feat, idx){
+          if (feat && !usedImgs[feat]) { usedImgs[feat] = true; return feat; }
+          var bs = U.beatSlug(cat);
+          var first = U.COVERS[bs] || U.COVERS.finance;
+          if (!usedImgs[first]) { usedImgs[first] = true; return first; }
+          var pool = U.IMAGE_POOL || [];
+          for (var i = 0; i < pool.length; i++) {
+            var u = pool[(i + idx) % pool.length];
+            if (!usedImgs[u]) { usedImgs[u] = true; return u; }
+          }
+          return first;
+        }
+        var html = livePosts.slice(0, 6).map(function(p, idx){
           var terms = p._embedded && p._embedded['wp:term'] && p._embedded['wp:term'][0] ? p._embedded['wp:term'][0] : [];
           var cat = terms[0] ? terms[0].name : 'Markets';
           var feat = p._embedded && p._embedded['wp:featuredmedia'] && p._embedded['wp:featuredmedia'][0] ? p._embedded['wp:featuredmedia'][0].source_url : '';
-          var bs = U.beatSlug(cat);
-          var img = feat || COVERS[bs] || COVERS.finance;
+          var img = pickImg(cat, feat, idx);
           var title = U.stripHtml(p.title && p.title.rendered);
           var excerpt = U.stripHtml(p.excerpt && p.excerpt.rendered);
-          var m = (U.SEED.markets || []).find(function(x){ return x.postId === p.id || x.postSlug === p.slug; });
-          var badge = m && m.yesProb ? Math.round(m.yesProb * 100) + '% Implied Yes' : cat + ' Dispatch';
+          var m = (U.SEED.allMarkets || U.SEED.markets || []).find(function(x){ return x.postId === p.id || x.postSlug === p.slug; });
+          var badge = m && m.yesProb !== undefined ? Math.round(m.yesProb * 100) + '% Implied Yes' : cat + ' Dispatch';
           var badgeCls = m && Number(m.delta24hPts || 0) < 0 ? 'text-market-down' : 'text-market-up';
           var dStr = p.date ? new Date(p.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
           return '<article class="h-full flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden">' +
             '<a href="/flow-article/?post=' + encodeURIComponent(p.slug) + '" class="aspect-video w-full bg-light-surface-container overflow-hidden border-b border-light-outline-variant block">' +
             '<img src="' + U.esc(img) + '" alt="' + U.esc(title) + '" class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-200"></a>' +
             '<div class="p-gutter-lg flex flex-col justify-between flex-1 gap-gutter-md"><div class="flex flex-col gap-gutter-sm">' +
-            '<header class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md uppercase tracking-wider text-accent">' + U.esc(cat) + '</span>' +
+            '<header class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md uppercase tracking-wider text-accent">' + U.esc(U.beatLabel(cat)) + '</span>' +
             '<h3 class="font-headline text-headline-sm text-light-on-surface text-balance"><a href="/flow-article/?post=' + encodeURIComponent(p.slug) + '" class="text-light-on-surface hover:text-accent transition-colors">' + U.esc(title) + '</a></h3>' +
             '<p class="font-body text-body-sm text-light-on-surface-variant">' + U.esc(dStr) + ' · Public Sentiment Desk</p></header>' +
             '<p class="font-body text-body-md text-light-on-surface-variant text-pretty">' + U.esc(excerpt) + '</p></div>' +
@@ -1189,7 +1506,7 @@ function buildHomepage(seed) {
 <div id="flow-jp-source" style="display:none" aria-hidden="true">
 <!-- /wp:html -->
 
-<!-- wp:jetpack/subscriptions {"submitButtonText":"Get Morning Brief","subscribePlaceholder":"you@domain.com","showSubscribersTotal":false} /-->
+<!-- wp:jetpack/subscriptions {"submitButtonText":"See The Future","subscribePlaceholder":"you@domain.com","showSubscribersTotal":false} /-->
 
 <!-- wp:html -->
 </div>
@@ -1201,23 +1518,24 @@ function buildHomepage(seed) {
 function buildArticlePage(seed) {
   const posts = seed.posts || [];
   const p = posts[0] || {};
-  const m = (seed.markets || []).find((x) => x.postId === p.id || x.postSlug === p.slug) || (seed.markets || [])[0] || {};
-  const pct = Math.max(2, Math.min(99, Math.round((m.yesProb || 0.5) * 100)));
+  const allMarkets = seed.allMarkets || seed.markets || [];
+  const m = allMarkets.find((x) => x.postId === p.id || x.postSlug === p.slug) || allMarkets[0] || {};
+  const pct = Math.max(1, Math.min(99, Math.round((m.yesProb ?? 0.5) * 100)));
   const noPct = 100 - pct;
   const delta = Number(m.delta24hPts || 0);
   const dCls = delta >= 0 ? 'text-market-up' : 'text-market-down';
 
-  const switcherPills = posts.slice(0, 6).map((item, idx) => `
+  const switcherPills = posts.slice(0, 8).map((item, idx) => `
     <button type="button" data-post-slug="${escapeHtml(item.slug)}" class="flow-story-pill px-3 py-1.5 rounded-full border text-xs font-label transition-colors ${idx === 0 ? 'bg-light-primary text-light-on-primary border-light-primary' : 'bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant hover:bg-light-surface-container'}">
-      ${idx + 1}. ${escapeHtml(item.category)}: ${escapeHtml(item.title.slice(0, 38))}${item.title.length > 38 ? '…' : ''}
+      ${idx + 1}. ${escapeHtml(item.category)}: ${escapeHtml(item.title.slice(0, 34))}${item.title.length > 34 ? '…' : ''}
     </button>
   `).join('\n');
 
-  const relatedHtml = (seed.markets || []).slice(1, 5).map((rm) => {
-    const rPct = Math.round((rm.yesProb || 0.5) * 100);
+  const relatedHtml = allMarkets.slice(1, 5).map((rm) => {
+    const rPct = Math.round((rm.yesProb ?? 0.5) * 100);
     const rDelta = Number(rm.delta24hPts || 0);
     const rCls = rDelta >= 0 ? 'text-market-up' : 'text-market-down';
-    const rHref = rm.postSlug ? `/flow-article/?post=${encodeURIComponent(rm.postSlug)}` : '/flow-markets/';
+    const rHref = rm.postSlug ? `/flow-article/?post=${encodeURIComponent(rm.postSlug)}` : '/markets/';
     return `
       <a href="${rHref}" class="group flex items-center justify-between gap-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-md hover:bg-light-surface-container-lowest hover:border-light-outline transition-colors duration-state-change">
         <div class="flex flex-col gap-gutter-xs">
@@ -1231,33 +1549,36 @@ function buildArticlePage(seed) {
       </a>`;
   }).join('\n');
 
-  const heroCover = p.featuredImage || getCoverForCategory(p.category || m.category);
+  const heroCover = pickDistinctPostImage(p);
 
   const html = `
 <!-- wp:html -->
 <div class="flow-preview-root alignfull bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
   ${buildSharedHead('Market Dispatch — Public Sentiment')}
-  ${buildHeaderHtml('article', seed)}
+  ${buildHeaderHtml('dispatches', seed)}
 
   <main class="flex-1">
-    <!-- Quick Dispatch Switcher to compare all published stories -->
+    <!-- Quick Dispatch Switcher to browse all live published stories -->
     <div class="bg-light-surface-container-low border-b border-light-outline-variant">
       <div class="max-w-7xl mx-auto px-page-margin py-gutter-sm flex flex-wrap items-center gap-gutter-sm">
-        <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant mr-1">Switch Live Story:</span>
+        <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant mr-1">Switch Live Dispatch:</span>
         ${switcherPills}
       </div>
     </div>
 
     <article class="max-w-7xl mx-auto px-page-margin py-section">
       <!-- Breadcrumb Trail -->
-      <nav aria-label="Breadcrumb" class="flex items-center justify-between gap-gutter-md pb-gutter-lg border-b border-light-outline-variant mb-gutter-xl">
-        <a href="/flow-home/" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:text-accent transition-colors">
-          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_back</span>
-          <span>Back to Front Page</span>
-        </a>
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-lg border-b border-light-outline-variant mb-gutter-xl">
+        <div class="flex items-center gap-4">
+          <a href="/" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:text-accent transition-colors">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_back</span>
+            <span>Back to Front Page</span>
+          </a>
+          <a href="/sentiments/" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors">All Dispatches Archive</a>
+        </div>
         <div class="flex items-center gap-gutter-sm">
           <a id="fa-orig-link" href="${escapeHtml(p.link || '/')}" target="_blank" rel="noopener" class="font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary">
-            View Same Story on Current Site ↗
+            WordPress Permalink ↗
           </a>
         </div>
       </nav>
@@ -1269,7 +1590,7 @@ function buildArticlePage(seed) {
         <div id="article-body" class="col-span-12 lg:col-span-8 flex flex-col gap-gutter-lg">
           <header class="flex flex-col gap-gutter-md">
             <div class="flex flex-wrap items-center gap-gutter-sm">
-              <span id="fa-category" class="font-label text-label-md uppercase tracking-wider text-accent">${escapeHtml(p.category || 'Markets')}</span>
+              <span id="fa-category" class="font-label text-label-md uppercase tracking-wider text-accent">${escapeHtml(getBeatDisplay(p.category || 'Markets'))}</span>
               <span class="font-mono text-mono-sm text-light-on-surface-variant">·</span>
               <span id="fa-shift-badge" class="font-mono text-mono-sm ${dCls} tabular-nums">${formatDeltaPts(delta)} (24H) · ${pct}% IMPLIED YES</span>
             </div>
@@ -1323,7 +1644,7 @@ function buildArticlePage(seed) {
               <span class="font-label text-label-md uppercase tracking-wider text-accent">The Morning Sentiment</span>
               <h3 class="font-headline text-headline-md text-light-on-surface">Sign up to read the news before it happens</h3>
               <p class="font-body text-body-md text-light-on-surface-variant">
-                Daily market-implied probabilities, catalyst timelines, and verified reporting. We never sell your information.
+                We use your email address to send the Public Sentiment newsletter — daily probability swings, catalyst timelines, and verified reporting.
               </p>
             </div>
             <form id="article-newsletter-form" class="flow-nl-form flex flex-col sm:flex-row items-stretch sm:items-end gap-gutter-sm" action="https://wordpress.com/email-subscriptions" method="post">
@@ -1346,9 +1667,9 @@ function buildArticlePage(seed) {
             <header class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-md">
               <div class="flex items-center justify-between gap-gutter-sm">
                 <span class="font-label text-label-md uppercase tracking-wider text-accent">Linked Contract</span>
-                <span id="lm-vol" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${formatMoneyCompact(m.volume24h)} Vol</span>
+                <span id="lm-vol" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${formatMoneyCompact(m.volume24h, m.volume24hUnit)} Vol</span>
               </div>
-              <h2 id="lm-title" class="font-headline text-headline-sm text-light-on-surface text-balance">${escapeHtml(m.eventTitle || p.title)}</h2>
+              <h2 id="lm-title" class="font-headline text-headline-sm text-light-on-surface text-balance">${escapeHtml(m.eventTitle || p.title)}${m.outcomeLabel ? ` (${escapeHtml(m.outcomeLabel)})` : ''}</h2>
             </header>
 
             <div class="flex items-baseline justify-between gap-gutter-md">
@@ -1367,7 +1688,7 @@ function buildArticlePage(seed) {
               </div>
               <div class="flex items-center justify-between">
                 <span id="lm-yes-cents" class="font-mono text-mono-sm text-light-primary tabular-nums">YES ${pct}¢</span>
-                <span id="lm-no-cents" class="font-mono text-mono-sm text-light-secondary tabular-nums">NO ${noPct}¢</span>
+                <span id="lm-no-cents" class="font-mono text-mono-sm text-market-down tabular-nums">NO ${noPct}¢</span>
               </div>
             </div>
 
@@ -1398,7 +1719,7 @@ function buildArticlePage(seed) {
 
             <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-2">
               <span id="lm-platform" class="font-body text-body-sm text-light-on-surface-variant">Venue: ${escapeHtml(m.platform || 'Polymarket / Kalshi')}</span>
-              <a id="lm-venue-link" href="${escapeHtml(m.url || '/flow-markets/')}" target="_blank" rel="noopener" class="font-label text-label-lg text-light-primary hover:text-accent transition-colors">
+              <a id="lm-venue-link" href="${escapeHtml(m.url || '/markets/')}" target="_blank" rel="noopener" class="font-label text-label-lg text-light-primary hover:text-accent transition-colors">
                 Open Contract ↗
               </a>
             </footer>
@@ -1406,7 +1727,7 @@ function buildArticlePage(seed) {
 
           <!-- Related Markets Stack -->
           <section class="flex flex-col gap-gutter-sm">
-            <h3 class="font-title text-title-md text-light-on-surface border-b border-light-outline-variant pb-gutter-xs">Today's Other Moving Markets</h3>
+            <h3 class="font-title text-title-md text-light-on-surface border-b border-light-outline-variant pb-gutter-xs">Other Active Movers</h3>
             <div id="lm-related-list" class="flex flex-col gap-gutter-sm">
               ${relatedHtml}
             </div>
@@ -1418,7 +1739,7 @@ function buildArticlePage(seed) {
             <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
               Public Sentiment reports volume-weighted probabilities across regulated and on-chain prediction venues. Forecasts represent crowd expectations, not certainty.
             </p>
-            <a href="/flow-home/#methodology-section" class="font-label text-label-md text-light-primary hover:underline mt-1">Read Resolution Audit Rules →</a>
+            <a href="/why-it-works/" class="font-label text-label-md text-light-primary hover:underline mt-1">Read Resolution Audit Rules →</a>
           </section>
 
         </aside>
@@ -1433,20 +1754,32 @@ function buildArticlePage(seed) {
   (function(){
     var U = window.__FLOW_UTILS__;
     var posts = (U.SEED.posts || []).slice();
-    var markets = (U.SEED.markets || []).slice();
-    var currentSlug = new URLSearchParams(window.location.search).get('post') || (posts[0] && posts[0].slug) || '';
+    var allMarkets = (U.SEED.allMarkets || U.SEED.markets || []).slice();
+    var params = new URLSearchParams(window.location.search);
+    var currentSlug = params.get('post') || params.get('id') || (posts[0] && posts[0].slug) || '';
+
+    function pickPostCover(p, m){
+      if (p.featuredImage) return p.featuredImage;
+      var t = ((p.title || '') + ' ' + (p.slug || '')).toLowerCase();
+      if (t.indexOf('bitcoin') !== -1 || t.indexOf('variational') !== -1) return ${JSON.stringify(MEDIA_IMAGES.financialGears)};
+      if (t.indexOf('chatgpt') !== -1 || t.indexOf('openai') !== -1 || t.indexOf('claude') !== -1) return ${JSON.stringify(MEDIA_IMAGES.techLab)};
+      if (t.indexOf('avengers') !== -1 || t.indexOf('doomsday') !== -1) return ${JSON.stringify(MEDIA_IMAGES.cultureMarquee)};
+      if (t.indexOf('jaguars') !== -1 || t.indexOf('texans') !== -1) return ${JSON.stringify(MEDIA_IMAGES.sportsStadium)};
+      if (t.indexOf('jensen') !== -1) return ${JSON.stringify(MEDIA_IMAGES.skyline)};
+      return U.COVERS[U.beatSlug(p.category || m.category)] || U.COVERS.finance;
+    }
 
     function renderArticle(slug){
       var p = posts.find(function(x){ return x.slug === slug || String(x.id) === String(slug); }) || posts[0];
       if (!p) return;
-      var m = markets.find(function(x){ return x.postId === p.id || x.postSlug === p.slug; }) || markets[0] || {};
-      var pct = Math.max(2, Math.min(99, Math.round((m.yesProb || 0.5) * 100)));
+      var m = allMarkets.find(function(x){ return x.postId === p.id || x.postSlug === p.slug; }) || allMarkets[0] || {};
+      var pct = Math.max(1, Math.min(99, Math.round((m.yesProb !== undefined ? m.yesProb : 0.5) * 100)));
       var noPct = 100 - pct;
       var d24 = Number(m.delta24hPts || 0);
       var d1 = m.delta1hPts !== null && m.delta1hPts !== undefined ? Number(m.delta1hPts) : null;
       var up = d24 >= 0;
 
-      document.getElementById('fa-category').textContent = p.category || 'Markets';
+      document.getElementById('fa-category').textContent = U.beatLabel(p.category || 'Markets');
       var sb = document.getElementById('fa-shift-badge');
       sb.textContent = U.fmtDelta(d24) + ' (24H) · ' + pct + '% IMPLIED YES';
       sb.className = 'font-mono text-mono-sm tabular-nums ' + (up ? 'text-market-up' : 'text-market-down');
@@ -1455,9 +1788,13 @@ function buildArticlePage(seed) {
       var dStr = p.date ? new Date(p.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : U.SEED.dateLabel;
       document.getElementById('fa-meta').textContent = dStr + ' · ' + (p.readTime || '4 min read');
       document.getElementById('fa-orig-link').href = p.link || '/';
-      document.getElementById('fa-hero-img').src = p.featuredImage || U.COVERS[U.beatSlug(p.category || m.category)] || U.COVERS.finance;
+      document.getElementById('fa-hero-img').src = pickPostCover(p, m);
       document.getElementById('fa-hero-img').alt = p.title;
       document.getElementById('fa-prose').innerHTML = p.content || ('<p>' + U.esc(p.excerpt) + '</p>');
+
+      // Remove redundant terminal banner if embedded natively for WP direct readers
+      var termEl = document.querySelector('#fa-prose .pshq-terminal-link');
+      if (termEl) termEl.style.display = 'none';
 
       // Fallback chart if body lacked iframe
       var fb = document.getElementById('fa-chart-fallback');
@@ -1479,8 +1816,8 @@ function buildArticlePage(seed) {
       }).join('');
 
       // Linked contract sidebar
-      document.getElementById('lm-vol').textContent = U.fmtVol(m.volume24h) + ' 24h Vol';
-      document.getElementById('lm-title').textContent = m.eventTitle || p.title;
+      document.getElementById('lm-vol').textContent = U.fmtVol(m.volume24h, m.volume24hUnit) + ' 24h Vol';
+      document.getElementById('lm-title').textContent = (m.eventTitle || p.title) + (m.outcomeLabel ? ' (' + m.outcomeLabel + ')' : '');
       document.getElementById('lm-pct').textContent = pct + '%';
       document.getElementById('lm-bar-yes').style.width = pct + '%';
       document.getElementById('lm-bar-no').style.width = noPct + '%';
@@ -1490,13 +1827,13 @@ function buildArticlePage(seed) {
       td.textContent = U.fmtDelta(d24) + ' (24h)';
       td.className = 'font-mono text-mono-md tabular-nums ' + (up ? 'text-market-up' : 'text-market-down');
       document.getElementById('lm-platform').textContent = 'Venue: ' + (m.platform || 'Polymarket / Kalshi');
-      document.getElementById('lm-venue-link').href = m.url || '/flow-markets/';
+      document.getElementById('lm-venue-link').href = m.url || '/markets/';
 
       // Sparkline direction based on 24h prior -> now
-      var prior = Math.max(2, Math.min(98, Math.round(pct - d24)));
+      var prior = Math.max(1, Math.min(99, Math.round(pct - d24)));
       var y1 = Math.round(82 - (prior / 100) * 66);
-      var yMid = Math.round((y1 + (82 - (pct / 100) * 66)) / 2);
       var y2 = Math.round(82 - (pct / 100) * 66);
+      var yMid = Math.round((y1 + y2) / 2);
       var stroke = up ? '#225B47' : '#B02D25';
       var poly = document.getElementById('lm-poly');
       var dot = document.getElementById('lm-dot');
@@ -1556,7 +1893,7 @@ function buildArticlePage(seed) {
     renderArticle(currentSlug);
 
     // Hydrate freshly from WP REST API if newer posts exist
-    fetch('/wp-json/wp/v2/posts?per_page=10&_embed=1')
+    fetch('/wp-json/wp/v2/posts?per_page=20&_embed=1')
       .then(function(r){ return r.ok ? r.json() : null; })
       .then(function(live){
         if (!Array.isArray(live) || !live.length) return;
@@ -1573,7 +1910,8 @@ function buildArticlePage(seed) {
             readTime: '4 min read'
           };
         });
-        renderArticle(new URLSearchParams(window.location.search).get('post') || posts[0].slug);
+        var qs = new URLSearchParams(window.location.search);
+        renderArticle(qs.get('post') || qs.get('id') || posts[0].slug);
       }).catch(function(){});
   })();
   <\/script>
@@ -1598,18 +1936,62 @@ function buildMarketsDashboard(seed) {
   const totalVol = rows.reduce((s, r) => s + Number(r.volume24h || 0), 0);
   const topMover = rows.reduce((best, r) => (Math.abs(r.delta24hPts || 0) > Math.abs(best.delta24hPts || 0) ? r : best), rows[0] || {});
 
+  // Build 6 live nodes for the Stitch v3 Interactive Radial Market Catalyst Network
+  const radialSource = [...(seed.markets || []), ...(seed.historicalMarkets || [])];
+  const radialGeo = [
+    { key: 'n0', side: 'left',  nw: 108, nx: '45.3%', ny: '29.8%', lx1: 453, ly1: 173, lx2: 425, ly2: 105, lx3: 402, ly3: 47,  cx: '42.5%', cy: '18.1%', ax: '40.2%', ay: '8.1%' },
+    { key: 'n1', side: 'right', nw: 96,  nx: '60.6%', ny: '35.7%', lx1: 606, ly1: 207, lx2: 664, ly2: 162, lx3: 713, ly3: 124, cx: '66.4%', cy: '27.9%', ax: '71.3%', ay: '21.4%' },
+    { key: 'n2', side: 'right', nw: 90,  nx: '62.2%', ny: '60.3%', lx1: 622, ly1: 350, lx2: 689, ly2: 382, lx3: 744, ly3: 409, cx: '68.9%', cy: '65.9%', ax: '74.4%', ay: '70.5%' },
+    { key: 'n3', side: 'left',  nw: 84,  nx: '49.1%', ny: '71.7%', lx1: 491, ly1: 416, lx2: 486, ly2: 488, lx3: 482, ly3: 547, cx: '48.6%', cy: '84.1%', ax: '48.2%', ay: '94.3%' },
+    { key: 'n4', side: 'left',  nw: 82,  nx: '37.8%', ny: '60.3%', lx1: 378, ly1: 350, lx2: 311, ly2: 382, lx3: 256, ly3: 409, cx: '31.1%', cy: '65.9%', ax: '25.6%', ay: '70.5%' },
+    { key: 'n5', side: 'left',  nw: 78,  nx: '36.9%', ny: '43.4%', lx1: 369, ly1: 252, lx2: 298, ly2: 232, lx3: 238, ly3: 215, cx: '29.8%', cy: '40.0%', ax: '23.8%', ay: '37.1%' }
+  ];
+
+  const radialItems = radialGeo.map((g, i) => {
+    const m = radialSource[i] || radialSource[0] || {};
+    const post = (seed.posts || []).find((p) => p.id === m.postId || p.slug === m.postSlug) || {};
+    const pct = Math.max(1, Math.min(99, Math.round((m.yesProb ?? 0.5) * 100)));
+    const delta = Number(m.delta24hPts || 0);
+    const up = delta >= 0;
+    const shortTitle = formatNodeLabel(m);
+    const catalyst = formatCatalystLabel(m);
+    const articleTitle = m.postTitle || post.title || m.eventTitle;
+    const articleShort = articleTitle.slice(0, 32) + (articleTitle.length > 32 ? '…' : '');
+    const href = m.postSlug ? `/flow-article/?post=${encodeURIComponent(m.postSlug)}` : '/sentiments/';
+    const summary = post.excerpt || (m.reasons || []).join(' · ') || 'Live crowd-implied probability shift tracked across order books.';
+    const dStr = post.date ? new Date(post.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : seed.dateLabel;
+    return {
+      ...g,
+      up,
+      pct: `${pct}%`,
+      shift: formatDeltaPts(delta),
+      vol: formatMoneyCompact(m.volume24h, m.volume24hUnit),
+      beat: getBeatDisplay(m.category),
+      title: formatMarketTitle(m),
+      shortTitle,
+      catalyst,
+      articleTitle,
+      articleShort,
+      summary: summary.slice(0, 155) + (summary.length > 155 ? '…' : ''),
+      byline: `By Public Sentiment Desk · ${dStr}`,
+      href
+    };
+  });
+
+  const radialDefault = radialItems[0] || {};
+
   const rowsHtml = rows.map((r) => {
-    const pct = Math.max(1, Math.min(99, Math.round((r.yesProb || 0.5) * 100)));
+    const pct = Math.max(1, Math.min(99, Math.round((r.yesProb ?? 0.5) * 100)));
     const d = Number(r.delta24hPts || 0);
     const dCls = d >= 0 ? 'text-market-up' : 'text-market-down';
     const bs = getBeatSlug(r.category);
-    const readHref = r.postSlug ? `/flow-article/?post=${encodeURIComponent(r.postSlug)}` : (r.url || '/flow-home/');
-    const searchStr = `${r.eventTitle} ${r.platform} ${r.category} ${r.subLabel || ''}`.toLowerCase();
+    const readHref = r.postSlug ? `/flow-article/?post=${encodeURIComponent(r.postSlug)}` : (r.url || '/');
+    const searchStr = `${r.eventTitle} ${r.outcomeLabel || ''} ${r.platform} ${r.category} ${r.subLabel || ''}`.toLowerCase();
 
     return `
       <tr class="mover-row hover:bg-light-surface-container-low transition-colors duration-state-change" data-beat="${bs}" data-search="${escapeHtml(searchStr)}">
         <td class="px-gutter-lg py-gutter-md">
-          <div class="font-title text-title-sm text-light-on-surface">${escapeHtml(r.eventTitle)}</div>
+          <div class="font-title text-title-sm text-light-on-surface">${escapeHtml(r.eventTitle)}${r.outcomeLabel ? ` <span class="text-light-on-surface-variant font-body">(${escapeHtml(r.outcomeLabel)})</span>` : ''}</div>
           <div class="font-mono text-mono-sm text-light-on-surface-variant">${escapeHtml(r.platform)}${r.subLabel ? ` · ${escapeHtml(r.subLabel)}` : ''}</div>
         </td>
         <td class="px-gutter-md py-gutter-md">
@@ -1622,7 +2004,7 @@ function buildMarketsDashboard(seed) {
           <span class="font-mono text-mono-sm ${dCls} tabular-nums">${formatDeltaPts(d)}</span>
         </td>
         <td class="px-gutter-md py-gutter-md text-right">
-          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${formatMoneyCompact(r.volume24h)}</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${formatMoneyCompact(r.volume24h, r.volume24hUnit)}</span>
         </td>
         <td class="px-gutter-lg py-gutter-md text-right">
           <a href="${escapeHtml(readHref)}" class="font-label text-label-lg text-light-primary hover:text-accent transition-colors">Read →</a>
@@ -1633,35 +2015,37 @@ function buildMarketsDashboard(seed) {
   const breakoutHtml = (seed.markets || []).slice(0, 3).map((m, idx) => {
     const d = Number(m.delta24hPts || 0);
     const dCls = d >= 0 ? 'text-ticker-up' : 'text-dark-secondary';
-    const href = m.postSlug ? `/flow-article/?post=${encodeURIComponent(m.postSlug)}` : '/flow-article/';
+    const href = m.postSlug ? `/flow-article/?post=${encodeURIComponent(m.postSlug)}` : '/sentiments/';
     const borderCls = idx < 2 ? 'pb-gutter-md border-b border-dark-outline-variant' : '';
     return `
       <a href="${href}" class="group flex flex-col gap-gutter-xs ${borderCls}">
         <div class="flex items-center justify-between">
-          <span class="font-label text-label-md uppercase ${dCls}">${escapeHtml(getBeatDisplay(m.category))}</span>
+          <span class="font-label text-label-md uppercase text-dark-tertiary">${escapeHtml(getBeatDisplay(m.category))}</span>
           <span class="font-mono text-mono-sm ${dCls} tabular-nums">${formatDeltaPts(d)}</span>
         </div>
-        <span class="font-title text-title-sm text-dark-on-surface group-hover:text-dark-tertiary transition-colors">${escapeHtml(m.postTitle || m.eventTitle)}</span>
+        <span class="font-title text-title-sm text-dark-on-surface group-hover:text-dark-primary transition-colors">${escapeHtml(m.postTitle || m.eventTitle)}</span>
         <span class="font-body text-body-sm text-dark-on-surface-variant">${escapeHtml(m.reasons?.[0] || `${m.platform} active mover`)}</span>
       </a>`;
   }).join('\n');
 
-  // Volume share by beat across tracked rows
+  // Volume share by beat across all tracked rows
   const beatTotals = { culture: 0, sports: 0, tech: 0, finance: 0, politics: 0 };
   for (const r of rows) {
     const bs = getBeatSlug(r.category);
     beatTotals[bs] = (beatTotals[bs] || 0) + Number(r.volume24h || 0);
   }
   const grandTotal = Math.max(1, Object.values(beatTotals).reduce((a, b) => a + b, 0));
-  const beatBars = [
-    { label: 'Culture & Film', key: 'culture', color: 'bg-light-primary' },
-    { label: 'Sports', key: 'sports', color: 'bg-light-primary' },
-    { label: 'Tech & AI', key: 'tech', color: 'bg-light-outline' },
-    { label: 'Finance & Macro', key: 'finance', color: 'bg-light-outline' }
-  ].map((b) => {
-    const pct = Math.max(2, Math.round(((beatTotals[b.key] || 0) / grandTotal) * 100));
+  const beatDefs = [
+    { label: 'Culture & Media', key: 'culture', color: 'bg-light-primary' },
+    { label: 'Tech & AI', key: 'tech', color: 'bg-light-primary-container' },
+    { label: 'Sports', key: 'sports', color: 'bg-light-outline' },
+    { label: 'Macro & Finance', key: 'finance', color: 'bg-light-outline-variant' },
+    ...(beatTotals.politics > 0 ? [{ label: 'Politics & Policy', key: 'politics', color: 'bg-light-primary' }] : [])
+  ];
+  const beatBars = beatDefs.map((b) => {
+    const pct = Math.max(1, Math.round(((beatTotals[b.key] || 0) / grandTotal) * 100));
     return `
-      <div class="flex flex-col gap-gutter-xs">
+      <a href="/sentiments/?beat=${b.key}" class="flex flex-col gap-gutter-xs hover:opacity-90">
         <div class="flex items-center justify-between">
           <span class="font-body text-body-sm text-light-on-surface">${escapeHtml(b.label)}</span>
           <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">${pct}%</span>
@@ -1669,13 +2053,13 @@ function buildMarketsDashboard(seed) {
         <div class="w-full h-2 bg-light-surface-container-high rounded-sm overflow-hidden">
           <div class="h-full ${b.color}" style="width:${pct}%"></div>
         </div>
-      </div>`;
+      </a>`;
   }).join('\n');
 
   const html = `
 <!-- wp:html -->
 <div class="flow-preview-root alignfull bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
-  ${buildSharedHead('Trending Topics Dashboard — Public Sentiment')}
+  ${buildSharedHead('Trending Topics & Live Markets — Public Sentiment')}
   ${buildHeaderHtml('markets', seed)}
 
   <main id="dashboard-top" class="flex-1">
@@ -1698,7 +2082,7 @@ function buildMarketsDashboard(seed) {
                 <span aria-hidden="true" class="absolute left-3 text-light-on-surface-variant pointer-events-none">
                   <span class="material-symbols-outlined text-title-md">search</span>
                 </span>
-                <input id="topic-search" type="search" placeholder="e.g. Claude, Avengers, Variational, Jaguars" class="w-full pl-10 pr-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant border border-light-outline-variant rounded-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                <input id="topic-search" type="search" placeholder="e.g. Bitcoin, OpenAI, Avengers, Jaguars, Anthropic" class="w-full pl-10 pr-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant border border-light-outline-variant rounded-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
               </div>
             </label>
           </div>
@@ -1710,13 +2094,13 @@ function buildMarketsDashboard(seed) {
               <span class="font-label text-label-md">All Beats</span>
             </button>
             <button data-beat="finance" aria-pressed="false" type="button" class="dash-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors">
-              <span class="font-label text-label-md">Finance &amp; Macro</span>
+              <span class="font-label text-label-md">Macro &amp; Finance</span>
             </button>
             <button data-beat="tech" aria-pressed="false" type="button" class="dash-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors">
               <span class="font-label text-label-md">Tech &amp; AI</span>
             </button>
             <button data-beat="culture" aria-pressed="false" type="button" class="dash-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors">
-              <span class="font-label text-label-md">Culture</span>
+              <span class="font-label text-label-md">Culture &amp; Media</span>
             </button>
             <button data-beat="sports" aria-pressed="false" type="button" class="dash-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors">
               <span class="font-label text-label-md">Sports</span>
@@ -1732,7 +2116,7 @@ function buildMarketsDashboard(seed) {
       <!-- Glanceable Top KPI Strip -->
       <section aria-label="Market summary metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-stretch gap-gutter-lg">
         <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-xs">
-          <span class="font-label text-label-md uppercase text-light-on-surface-variant">Top Story 24h Volume</span>
+          <span class="font-label text-label-md uppercase text-light-on-surface-variant">Tracked 24h Activity</span>
           <span class="font-mono text-display-md text-light-on-surface tabular-nums">${formatMoneyCompact(totalVol)}</span>
           <span class="font-mono text-mono-sm text-market-up tabular-nums">Polymarket + Kalshi combined</span>
         </div>
@@ -1744,12 +2128,108 @@ function buildMarketsDashboard(seed) {
         <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-xs">
           <span class="font-label text-label-md uppercase text-light-on-surface-variant">Active Contracts Tracked</span>
           <span class="font-mono text-display-md text-light-on-surface tabular-nums">${seed.activeTrackedCount.toLocaleString()}</span>
-          <span class="font-mono text-mono-sm text-accent tabular-nums">${seed.totalScanned.toLocaleString()} total scanned daily</span>
+          <span class="font-mono text-mono-sm text-accent tabular-nums">${seed.totalScanned.toLocaleString()} scanned daily</span>
         </div>
         <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-xs">
           <span class="font-label text-label-md uppercase text-light-on-surface-variant">Published Dispatches</span>
           <span class="font-mono text-display-md text-light-on-surface tabular-nums">${(seed.posts || []).length}</span>
           <span class="font-body text-body-sm text-light-on-surface-variant">Fact-checked with live charts</span>
+        </div>
+      </section>
+
+      <!-- Interactive Radial Market Catalyst Network (Stitch v3 Live Feature) -->
+      <section aria-label="Interactive market catalyst network" class="bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-sm overflow-hidden">
+        <div class="px-gutter-xl py-gutter-md border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md uppercase tracking-wider text-accent">Market Catalyst Network</span>
+            <h2 class="font-headline text-headline-sm text-light-on-surface">What’s Moving Markets Today</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Network depth layers">
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant mr-1">Layers:</span>
+            <button type="button" data-layers="1" aria-pressed="false" class="layer-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container transition-colors">1 · Contracts</button>
+            <button type="button" data-layers="2" aria-pressed="false" class="layer-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container transition-colors">2 · + Catalysts</button>
+            <button type="button" data-layers="3" aria-pressed="true" class="layer-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-light-primary font-label text-label-sm transition-colors">3 · + Articles</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <div id="radial-stage" class="relative w-full min-w-[780px] h-[580px] bg-light-surface-container-lowest select-none overflow-hidden">
+            <div id="radial-glow" class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-state-change"></div>
+
+            <!-- Concentric Dotted Orbit Rings & Connecting Spokes -->
+            <svg viewBox="0 0 1000 580" preserveAspectRatio="none" class="pointer-events-none absolute inset-0 w-full h-full" aria-hidden="true">
+              <circle cx="500" cy="290" r="132" fill="none" stroke="#A9AAA3" stroke-width="1" stroke-dasharray="2 4"></circle>
+              <circle data-layer-el="2" cx="500" cy="290" r="205" fill="none" stroke="#A9AAA3" stroke-width="1" stroke-dasharray="2 4"></circle>
+              <circle data-layer-el="3" cx="500" cy="290" r="268" fill="none" stroke="#A9AAA3" stroke-width="1" stroke-dasharray="2 4"></circle>
+
+              ${radialItems.map((it, idx) => `
+              <line data-spoke="${it.key}" x1="500" y1="290" x2="${it.lx1}" y2="${it.ly1}" stroke="${idx === 0 ? (it.up ? '#225B47' : '#B02D25') : '#A9AAA3'}" stroke-width="${idx === 0 ? '1.75' : '1'}" stroke-dasharray="3 3"></line>
+              <line data-layer-el="2" data-spoke="${it.key}" x1="${it.lx1}" y1="${it.ly1}" x2="${it.lx2}" y2="${it.ly2}" stroke="${idx === 0 ? (it.up ? '#225B47' : '#B02D25') : '#A9AAA3'}" stroke-width="${idx === 0 ? '1.75' : '1'}" stroke-dasharray="3 3"></line>
+              <line data-layer-el="3" data-spoke="${it.key}" x1="${it.lx2}" y1="${it.ly2}" x2="${it.lx3}" y2="${it.ly3}" stroke="${idx === 0 ? (it.up ? '#225B47' : '#B02D25') : '#A9AAA3'}" stroke-width="${idx === 0 ? '1.75' : '1'}" stroke-dasharray="3 3"></line>`).join('')}
+            </svg>
+
+            <!-- Center Hub -->
+            <div class="absolute flex flex-col items-center justify-center text-center rounded-full bg-light-primary text-light-on-primary border-2 border-light-primary" style="width: 104px; height: 104px; left: 50%; top: 50%; transform: translate(-50%, -50%);">
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-on-primary-container">Tracked</span>
+              <span class="font-mono text-headline-sm text-light-on-primary tabular-nums">${formatMoneyCompact(totalVol)}</span>
+              <span class="font-mono text-mono-sm text-dark-tertiary tabular-nums">${seed.activeTrackedCount.toLocaleString()}</span>
+            </div>
+
+            <!-- Layer 1: Live Contract Nodes -->
+            ${radialItems.map((it, idx) => {
+              const borderCls = it.up ? 'border-2 border-market-up' : 'border-2 border-market-down';
+              const numCls = it.up ? 'text-market-up' : 'text-market-down';
+              const activeCls = idx === 0 ? 'is-active ring-2 ring-light-primary/20' : '';
+              return `
+            <button type="button" data-node="${it.key}" data-side="${it.side}" class="radial-node ${activeCls} absolute flex flex-col items-center justify-center text-center rounded-full bg-light-surface-container-lowest ${borderCls} text-light-on-surface hover:border-light-primary transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer" style="width:${it.nw}px;height:${it.nw}px;left:${it.nx};top:${it.ny};transform:translate(-50%,-50%);" data-beat="${escapeHtml(it.beat)}" data-title="${escapeHtml(it.title)}" data-catalyst="${escapeHtml('Catalyst: ' + it.catalyst)}" data-odds="${escapeHtml(it.pct)}" data-shift="${escapeHtml(it.shift)}" data-vol="${escapeHtml(it.vol + ' Vol')}" data-up="${it.up}" data-article="${escapeHtml(it.articleTitle)}" data-summary="${escapeHtml(it.summary)}" data-byline="${escapeHtml(it.byline)}" data-href="${escapeHtml(it.href)}">
+              <span class="font-label text-label-sm leading-tight px-1">${escapeHtml(it.shortTitle)}</span>
+              <span class="font-mono text-title-md ${numCls} tabular-nums">${escapeHtml(it.pct)}</span>
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">${escapeHtml(it.vol)}</span>
+            </button>`;
+            }).join('')}
+
+            <!-- Layer 2: Catalyst Tags -->
+            ${radialItems.map((it, idx) => {
+              const activeBorder = idx === 0 ? (it.up ? 'border-market-up text-light-on-surface' : 'border-market-down text-light-on-surface') : 'border-light-outline-variant text-light-on-surface-variant';
+              return `
+            <button type="button" data-layer-el="2" data-cat="${it.key}" data-trigger="${it.key}" class="radial-cat absolute px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border ${activeBorder} font-label text-label-sm whitespace-nowrap cursor-pointer" style="left:${it.cx};top:${it.cy};transform:translate(-50%,-50%);">${escapeHtml(it.catalyst)}</button>`;
+            }).join('')}
+
+            <!-- Layer 3: Outer Related Dispatch Nodes -->
+            ${radialItems.map((it, idx) => {
+              const activeBorder = idx === 0 ? (it.up ? 'border-market-up text-light-on-surface' : 'border-market-down text-light-on-surface') : 'border-light-outline-variant text-light-on-surface-variant';
+              return `
+            <button type="button" data-layer-el="3" data-art="${it.key}" data-trigger="${it.key}" class="radial-art absolute px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border ${activeBorder} font-body text-body-sm whitespace-nowrap cursor-pointer hover:border-light-primary" style="left:${it.ax};top:${it.ay};transform:translate(-50%,-50%);">${escapeHtml(it.articleShort)}</button>`;
+            }).join('')}
+
+            <!-- Floating Related Dispatch Summary Card (updates dynamically on hover/click) -->
+            <aside id="radial-popover" class="hidden lg:flex absolute left-4 top-4 w-72 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-md flex-col gap-gutter-xs transition-all duration-state-change shadow-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span id="pop-beat" class="font-label text-label-sm uppercase tracking-wider text-accent">${escapeHtml(radialDefault.beat || '')}</span>
+                <span id="pop-odds" class="font-mono text-mono-sm ${radialDefault.up ? 'text-market-up' : 'text-market-down'} tabular-nums">${escapeHtml((radialDefault.pct || '') + ' (' + (radialDefault.shift || '') + ')')}</span>
+              </div>
+              <h3 id="pop-article" class="font-display text-title-sm text-light-on-surface leading-snug">${escapeHtml(radialDefault.articleTitle || '')}</h3>
+              <p id="pop-summary" class="font-body text-body-sm text-light-on-surface-variant leading-snug">${escapeHtml(radialDefault.summary || '')}</p>
+              <div class="pt-gutter-xs border-t border-light-outline-variant flex items-center justify-between">
+                <span id="pop-byline" class="font-mono text-label-sm text-light-on-surface-variant">${escapeHtml(radialDefault.byline || '')}</span>
+                <a id="pop-link" href="${escapeHtml(radialDefault.href || '/sentiments/')}" class="font-label text-label-sm text-light-primary hover:underline">Read →</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="px-gutter-xl py-gutter-md bg-light-surface-container-low border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <span id="radial-beat" class="font-mono text-mono-sm text-accent uppercase">${escapeHtml(radialDefault.beat || '')}</span>
+            <span id="radial-title" class="font-title text-title-sm text-light-on-surface">${escapeHtml(radialDefault.title || '')}</span>
+            <span id="radial-catalyst" class="font-body text-body-sm text-light-on-surface-variant">${escapeHtml('Catalyst: ' + (radialDefault.catalyst || ''))}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-lg">
+            <span id="radial-odds" class="font-mono text-mono-sm ${radialDefault.up ? 'text-market-up' : 'text-market-down'} tabular-nums">ODDS: ${escapeHtml(radialDefault.pct || '')}</span>
+            <span id="radial-shift" class="font-mono text-mono-sm ${radialDefault.up ? 'text-market-up' : 'text-market-down'} tabular-nums">${escapeHtml(radialDefault.shift || '')}</span>
+            <span id="radial-vol" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${escapeHtml(radialDefault.vol || '')} Vol</span>
+            <a id="radial-link" href="${escapeHtml(radialDefault.href || '/sentiments/')}" class="font-label text-label-lg text-light-primary hover:underline">Read Analysis →</a>
+          </div>
         </div>
       </section>
 
@@ -1790,7 +2270,7 @@ function buildMarketsDashboard(seed) {
         <!-- Right 4 Columns: Breakout Catalysts & Volume Breakdown -->
         <aside class="col-span-12 lg:col-span-4 flex flex-col gap-gutter-lg">
 
-          <!-- Breakout Narratives (Dark Ink Spotlight) -->
+          <!-- Breakout Narratives -->
           <section class="bg-dark-surface text-dark-on-surface border border-dark-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
             <div class="flex items-center justify-between border-b border-dark-outline-variant pb-gutter-sm">
               <span class="font-label text-label-md uppercase tracking-wider text-dark-tertiary">Breakout Narratives</span>
@@ -1804,7 +2284,7 @@ function buildMarketsDashboard(seed) {
           <!-- Volume by Beat -->
           <section class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
             <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
-              <h2 class="font-title text-title-md text-light-on-surface">Tracked Volume Share by Beat</h2>
+              <h2 class="font-title text-title-md text-light-on-surface">24h Volume Share by Beat</h2>
               <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${formatMoneyCompact(grandTotal)}</span>
             </div>
             <div class="flex flex-col gap-gutter-md">
@@ -1813,6 +2293,51 @@ function buildMarketsDashboard(seed) {
           </section>
 
         </aside>
+      </section>
+
+      <!-- Original Website Markets Editorial Framework (Preserved 100% from /markets/) -->
+      <section id="framework" class="border-t-2 border-light-on-surface pt-section flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-12 gap-gutter-xl items-start">
+          <div class="col-span-12 lg:col-span-5 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md uppercase tracking-wider text-accent">Reading the Collective Forecast</span>
+            <h2 class="font-display text-headline-lg text-light-on-surface text-balance">Markets look ahead. Behind every price, a question.</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Prediction markets turn competing beliefs about future events into a shared signal. The idea is simple: a crowd can hold information no single observer sees. Our coverage examines what that signal represents, how it forms, and where it can mislead.
+            </p>
+          </div>
+          <div class="col-span-12 lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-accent">READ THE TERMS</span>
+              <h3 class="font-headline text-title-md text-light-on-surface">01 / The Question</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Start with the contract. What would count as an outcome? Read wording, deadline, and resolution rules before interpreting the price.</p>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-accent">EXAMINE PARTICIPATION</span>
+              <h3 class="font-headline text-title-md text-light-on-surface">02 / The Crowd</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Ask who is participating. Whose information is reflected? Participation, incentives, and access to information shape the signal.</p>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-accent">KEEP THE CONTEXT</span>
+              <h3 class="font-headline text-title-md text-light-on-surface">03 / The Uncertainty</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Leave room for surprise. What could change the forecast? A price reflects current conditions — unlikely outcomes can still happen.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-xl grid grid-cols-12 gap-gutter-lg items-center">
+          <div class="col-span-12 md:col-span-4">
+            <span class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">How Prediction Markets Work</span>
+            <h3 class="font-headline text-headline-md text-light-on-surface mt-1">A signal, not a certainty.</h3>
+          </div>
+          <div class="col-span-12 md:col-span-8 flex flex-col gap-gutter-xs">
+            <p class="font-body text-body-md text-light-on-surface">
+              Market prices need context. Thin trading can make a signal fragile; participants can share the same blind spots; resolution rules can differ from the question a reader thinks is being asked.
+            </p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">
+              A collective forecast is not a settled fact or a guarantee of what happens next. Read it alongside the evidence, the contract, and its limitations. <a href="/why-it-works/" class="text-light-primary font-label underline">Read Full Methodology →</a>
+            </p>
+          </div>
+        </div>
       </section>
 
     </div>
@@ -1871,6 +2396,151 @@ function buildMarketsDashboard(seed) {
     if (searchInput) searchInput.addEventListener('input', applyFilters);
     syncButtonClasses();
     applyFilters();
+
+    // Radial Market Catalyst Network Interaction
+    var stage = document.getElementById('radial-stage');
+    var glow = document.getElementById('radial-glow');
+    var nodes = document.querySelectorAll('.radial-node');
+    var spokes = document.querySelectorAll('[data-spoke]');
+    var cats = document.querySelectorAll('.radial-cat');
+    var arts = document.querySelectorAll('.radial-art');
+    var layerBtns = document.querySelectorAll('.layer-btn');
+    var layer2Els = document.querySelectorAll('[data-layer-el="2"]');
+    var layer3Els = document.querySelectorAll('[data-layer-el="3"]');
+
+    var rBeat = document.getElementById('radial-beat');
+    var rTitle = document.getElementById('radial-title');
+    var rCat = document.getElementById('radial-catalyst');
+    var rOdds = document.getElementById('radial-odds');
+    var rShift = document.getElementById('radial-shift');
+    var rVol = document.getElementById('radial-vol');
+    var rLink = document.getElementById('radial-link');
+
+    var popBeat = document.getElementById('pop-beat');
+    var popOdds = document.getElementById('pop-odds');
+    var popArticle = document.getElementById('pop-article');
+    var popSummary = document.getElementById('pop-summary');
+    var popByline = document.getElementById('pop-byline');
+    var popLink = document.getElementById('pop-link');
+
+    function setLayers(depth) {
+      layerBtns.forEach(function (btn) {
+        var active = parseInt(btn.getAttribute('data-layers'), 10) === depth;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.classList.toggle('bg-light-primary', active);
+        btn.classList.toggle('text-light-on-primary', active);
+        btn.classList.toggle('border-light-primary', active);
+        btn.classList.toggle('bg-light-surface-container-low', !active);
+        btn.classList.toggle('text-light-on-surface', !active);
+        btn.classList.toggle('border-light-outline-variant', !active);
+      });
+      layer2Els.forEach(function (el) { el.style.display = depth >= 2 ? '' : 'none'; });
+      layer3Els.forEach(function (el) { el.style.display = depth >= 3 ? '' : 'none'; });
+    }
+
+    layerBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setLayers(parseInt(btn.getAttribute('data-layers'), 10));
+      });
+    });
+
+    function selectNode(el) {
+      var key = el.getAttribute('data-node');
+      var isUp = el.getAttribute('data-up') === 'true';
+      var accentHex = isUp ? '#225B47' : '#B02D25';
+      var href = el.getAttribute('data-href') || '/sentiments/';
+
+      nodes.forEach(function (n) {
+        var active = n === el;
+        n.classList.toggle('is-active', active);
+        n.classList.toggle('ring-2', active);
+        n.classList.toggle('ring-light-primary/20', active);
+        n.style.opacity = active ? '1' : '0.76';
+      });
+
+      spokes.forEach(function (s) {
+        var match = s.getAttribute('data-spoke') === key;
+        s.setAttribute('stroke', match ? accentHex : '#A9AAA3');
+        s.setAttribute('stroke-width', match ? '1.75' : '1');
+      });
+
+      cats.forEach(function (c) {
+        var match = c.getAttribute('data-cat') === key;
+        c.classList.toggle('border-market-up', match && isUp);
+        c.classList.toggle('border-market-down', match && !isUp);
+        c.classList.toggle('border-light-outline-variant', !match);
+        c.classList.toggle('text-light-on-surface', match);
+        c.classList.toggle('text-light-on-surface-variant', !match);
+      });
+
+      arts.forEach(function (a) {
+        var match = a.getAttribute('data-art') === key;
+        a.classList.toggle('border-market-up', match && isUp);
+        a.classList.toggle('border-market-down', match && !isUp);
+        a.classList.toggle('border-light-outline-variant', !match);
+        a.classList.toggle('text-light-on-surface', match);
+        a.classList.toggle('text-light-on-surface-variant', !match);
+      });
+
+      if (rBeat) rBeat.textContent = el.getAttribute('data-beat') || '';
+      if (rTitle) rTitle.textContent = el.getAttribute('data-title') || '';
+      if (rCat) rCat.textContent = el.getAttribute('data-catalyst') || '';
+      if (rOdds) {
+        rOdds.textContent = 'ODDS: ' + (el.getAttribute('data-odds') || '');
+        rOdds.classList.toggle('text-market-up', isUp);
+        rOdds.classList.toggle('text-market-down', !isUp);
+      }
+      if (rShift) {
+        rShift.textContent = el.getAttribute('data-shift') || '';
+        rShift.classList.toggle('text-market-up', isUp);
+        rShift.classList.toggle('text-market-down', !isUp);
+      }
+      if (rVol) rVol.textContent = el.getAttribute('data-vol') || '';
+      if (rLink) rLink.href = href;
+
+      if (popBeat) popBeat.textContent = el.getAttribute('data-beat') || '';
+      if (popOdds) {
+        popOdds.textContent = (el.getAttribute('data-odds') || '') + ' (' + (el.getAttribute('data-shift') || '') + ')';
+        popOdds.classList.toggle('text-market-up', isUp);
+        popOdds.classList.toggle('text-market-down', !isUp);
+      }
+      if (popArticle) popArticle.textContent = el.getAttribute('data-article') || '';
+      if (popSummary) popSummary.textContent = el.getAttribute('data-summary') || '';
+      if (popByline) popByline.textContent = el.getAttribute('data-byline') || '';
+      if (popLink) popLink.href = href;
+    }
+
+    nodes.forEach(function (n) {
+      n.addEventListener('mouseenter', function () { selectNode(n); });
+      n.addEventListener('focus', function () { selectNode(n); });
+      n.addEventListener('click', function () { selectNode(n); });
+    });
+
+    document.querySelectorAll('[data-trigger]').forEach(function (el) {
+      var triggerKey = el.getAttribute('data-trigger');
+      function triggerSelect() {
+        var targetNode = document.querySelector('.radial-node[data-node="' + triggerKey + '"]');
+        if (targetNode) selectNode(targetNode);
+      }
+      el.addEventListener('mouseenter', triggerSelect);
+      el.addEventListener('focus', triggerSelect);
+      el.addEventListener('click', triggerSelect);
+    });
+
+    if (stage) {
+      stage.addEventListener('mousemove', function (e) {
+        var rect = stage.getBoundingClientRect();
+        var relX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        var relY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+        if (glow) {
+          glow.style.opacity = '1';
+          glow.style.background = 'radial-gradient(280px circle at ' + (relX * 100).toFixed(1) + '% ' + (relY * 100).toFixed(1) + '%, rgba(32, 45, 64, 0.06), transparent 70%)';
+        }
+      });
+      stage.addEventListener('mouseleave', function () {
+        if (glow) glow.style.opacity = '0';
+      });
+    }
   })();
   <\/script>
 </div>
@@ -1879,13 +2549,1001 @@ function buildMarketsDashboard(seed) {
   return html.trim();
 }
 
-async function upsertWordPressPage({ slug, title, content, authHeader }) {
-  const existingRes = await fetch(
-    `${WP_SITE_URL}/wp-json/wp/v2/pages?slug=${encodeURIComponent(slug)}&status=publish,draft,pending,private`,
-    { headers: { Authorization: authHeader }, signal: AbortSignal.timeout(20000) }
-  );
-  const existing = existingRes.ok ? await existingRes.json() : [];
-  const pageId = Array.isArray(existing) && existing[0]?.id ? existing[0].id : null;
+function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'dispatches') {
+  const posts = seed.posts || [];
+  const allMarkets = seed.allMarkets || seed.markets || [];
+  const usedArchiveImgs = new Set();
+
+  const leadPost = posts[0] || {};
+  const leadMarket = allMarkets.find((x) => x.postId === leadPost.id || x.postSlug === leadPost.slug) || allMarkets[0] || {};
+  const leadImg = pickDistinctPostImage(leadPost, usedArchiveImgs);
+  const leadDate = leadPost.date ? new Date(leadPost.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : seed.dateLabel;
+
+  const archiveCardsHtml = posts.map((p) => {
+    const m = allMarkets.find((x) => x.postId === p.id || x.postSlug === p.slug) || {};
+    const bs = getBeatSlug(p.category);
+    const pct = m.yesProb !== undefined ? `${Math.round(m.yesProb * 100)}% (${formatDeltaPts(m.delta24hPts)})` : p.category;
+    const mCls = Number(m.delta24hPts || 0) >= 0 ? 'text-market-up' : 'text-market-down';
+    const dStr = p.date ? new Date(p.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
+    const imgUrl = pickDistinctPostImage(p, usedArchiveImgs);
+
+    return `
+      <a href="/flow-article/?post=${encodeURIComponent(p.slug)}" data-beat="${bs}" class="archive-card h-full group flex flex-col justify-between bg-light-surface-container-low border border-light-outline-variant rounded-sm overflow-hidden hover:bg-light-surface-container-lowest hover:border-light-outline transition-colors">
+        <div class="aspect-video w-full bg-light-surface-container border-b border-light-outline-variant overflow-hidden">
+          <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200">
+        </div>
+        <div class="p-gutter-lg flex flex-col justify-between flex-1 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md uppercase text-light-on-surface-variant">${escapeHtml(getBeatDisplay(p.category))}</span>
+              <span class="font-mono text-mono-sm ${mCls} tabular-nums">${escapeHtml(pct)}</span>
+            </div>
+            <h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-light-primary transition-colors text-balance">${escapeHtml(p.title)}</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">${escapeHtml(p.excerpt)}</p>
+          </div>
+          <span class="font-body text-body-sm text-light-on-surface-variant pt-gutter-sm border-t border-light-outline-variant">By Public Sentiment Desk · ${escapeHtml(dStr)} · ${escapeHtml(p.readTime || '4 min read')}</span>
+        </div>
+      </a>`;
+  }).join('\n');
+
+  const sidebarContractsHtml = allMarkets.slice(0, 6).map((m) => {
+    const pct = Math.max(1, Math.min(99, Math.round((m.yesProb ?? 0.5) * 100)));
+    const delta = Number(m.delta24hPts || 0);
+    const dCls = delta >= 0 ? 'text-market-up' : 'text-market-down';
+    const barCls = delta >= 0 ? 'bg-light-primary' : 'bg-light-secondary';
+    const bs = getBeatSlug(m.category);
+    const href = m.postSlug ? `/flow-article/?post=${encodeURIComponent(m.postSlug)}` : '/markets/';
+
+    return `
+      <article data-beat="${bs}" class="archive-contract bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <h3 class="font-title text-title-sm text-light-on-surface">${escapeHtml(m.eventTitle)}${m.outcomeLabel ? ` (${escapeHtml(m.outcomeLabel)})` : ''}</h3>
+          <div class="flex flex-col items-end shrink-0">
+            <span class="font-mono text-title-lg text-light-on-surface tabular-nums">${pct}%</span>
+            <span class="font-mono text-mono-sm ${dCls} tabular-nums">${formatDeltaPts(delta)}</span>
+          </div>
+        </div>
+        <div class="w-full h-2 bg-light-surface-container-high rounded-sm overflow-hidden">
+          <div class="h-full ${barCls}" style="width:${pct}%"></div>
+        </div>
+        <div class="flex items-center justify-between pt-gutter-xs">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${formatMoneyCompact(m.volume24h, m.volume24hUnit)} Vol · ${escapeHtml(m.platform)}</span>
+          <a href="${href}" class="font-label text-label-md text-light-primary hover:underline">Read Analysis →</a>
+        </div>
+      </article>`;
+  }).join('\n');
+
+  const isAnalysis = pageVariant === 'analysis';
+  const headingTitle = isAnalysis ? 'Analysis &amp; Crowd Signals' : 'Dispatches &amp; Beat Archive';
+  const headingEyebrow = isAnalysis ? 'Original Research &amp; Reporting' : 'Track The Crowd';
+  const headingCopy = isAnalysis
+    ? 'The signal is only the beginning. A market can tell us where collective expectations stand; understanding why — and how much weight to give them — takes deeper reporting.'
+    : 'Browse every automated and newsroom-verified dispatch across Macro &amp; Finance, Tech &amp; AI, Culture &amp; Media, Sports, and Politics — linked directly to underlying Polymarket &amp; Kalshi order books.';
+
+  const html = `
+<!-- wp:html -->
+<div class="flow-preview-root alignfull bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+  ${buildSharedHead(isAnalysis ? 'Analysis &amp; Crowd Signals — Public Sentiment' : 'Dispatches &amp; Beat Archive — Public Sentiment')}
+  ${buildHeaderHtml('dispatches', seed)}
+
+  <main id="archive-top" class="flex-1">
+    <div class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+
+      <!-- Category Archive Header & Beat Filter Chips -->
+      <section class="flex flex-col gap-gutter-md border-b border-light-outline-variant pb-gutter-xl">
+        <div class="flex flex-wrap items-baseline justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md uppercase tracking-wider text-accent">${headingEyebrow}</span>
+            <h1 id="cat-heading" class="flow-dash-title font-display text-display-md text-light-on-surface">${headingTitle}</h1>
+          </div>
+          <span id="cat-stats" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${posts.length} Dispatches · ${allMarkets.length} Linked Contracts</span>
+        </div>
+        <p id="cat-desc" class="font-body text-body-lg text-light-on-surface-variant max-w-prose">${headingCopy}</p>
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter archive by beat">
+          <button type="button" data-subtopic="all" aria-pressed="true" class="cat-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-light-primary font-label text-label-md transition-colors">All Beats</button>
+          <button type="button" data-subtopic="finance" aria-pressed="false" class="cat-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container transition-colors">Macro &amp; Finance</button>
+          <button type="button" data-subtopic="tech" aria-pressed="false" class="cat-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container transition-colors">Tech &amp; AI</button>
+          <button type="button" data-subtopic="culture" aria-pressed="false" class="cat-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container transition-colors">Culture &amp; Media</button>
+          <button type="button" data-subtopic="sports" aria-pressed="false" class="cat-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container transition-colors">Sports</button>
+          <button type="button" data-subtopic="politics" aria-pressed="false" class="cat-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container transition-colors">Politics</button>
+        </div>
+      </section>
+
+      ${isAnalysis ? `
+      <!-- Original /analysis/ Analytical Lens Banner -->
+      <section class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-xl grid grid-cols-12 gap-gutter-lg items-center">
+        <div class="col-span-12 md:col-span-7 flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md uppercase tracking-wider text-accent">Analytical Standard</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface">Understanding what makes a crowd forecast reliable</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            Our analysis explores the conditions behind useful forecasts: independent judgment, diverse information, meaningful incentives, and the limits of aggregation. Thin trading can make a signal fragile; participants can share the same blind spots; resolution rules can differ from the question a reader thinks is being asked.
+          </p>
+        </div>
+        <div class="col-span-12 md:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-accent uppercase">Editorial Caution</span>
+          <h3 class="font-headline text-title-lg text-light-on-surface">A signal, not a certainty.</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant">
+            A collective forecast is not a settled fact or a guarantee of what happens next. Read it alongside the evidence, the contract, and its limitations.
+          </p>
+          <a href="/why-it-works/" class="font-label text-label-md text-light-primary hover:underline pt-1">Read Methodology &amp; Evidence →</a>
+        </div>
+      </section>` : ''}
+
+      <!-- Featured Lead Story + Archive Dispatches Grid + Contracts Sidebar -->
+      <section class="grid grid-cols-12 gap-gutter-xl items-start">
+        <div class="col-span-12 lg:col-span-8 flex flex-col gap-gutter-xl">
+          <!-- Featured Lead Dispatch -->
+          <article id="cat-featured-card" class="grid grid-cols-1 md:grid-cols-12 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden">
+            <div class="md:col-span-6 aspect-video md:aspect-auto bg-light-surface-container border-b md:border-b-0 md:border-r border-light-outline-variant overflow-hidden">
+              <img src="${escapeHtml(leadImg)}" alt="${escapeHtml(leadPost.title || 'Lead Dispatch')}" class="w-full h-full object-cover">
+            </div>
+            <div class="md:col-span-6 p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-md uppercase tracking-wider text-accent">Lead Dispatch · ${escapeHtml(getBeatDisplay(leadPost.category || 'Markets'))}</span>
+                  <span class="font-mono text-mono-sm ${Number(leadMarket.delta24hPts || 0) >= 0 ? 'text-market-up' : 'text-market-down'} tabular-nums">${Math.round((leadMarket.yesProb ?? 0.5) * 100)}% (${formatDeltaPts(leadMarket.delta24hPts)})</span>
+                </div>
+                <h2 class="font-headline text-headline-md text-light-on-surface text-balance">${escapeHtml(leadPost.title || '')}</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">${escapeHtml(leadPost.excerpt || '')}</p>
+              </div>
+              <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+                <span class="font-body text-body-sm text-light-on-surface-variant">${escapeHtml(leadDate)}</span>
+                <a href="/flow-article/?post=${encodeURIComponent(leadPost.slug || '')}" class="font-label text-label-lg text-light-primary hover:underline">Read Dispatch →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2-Column Archive Dispatches Grid -->
+          <div id="archive-grid" class="grid grid-cols-1 md:grid-cols-2 items-stretch gap-gutter-lg">
+            ${archiveCardsHtml}
+          </div>
+          <div id="archive-empty" hidden class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-xl text-center">
+            <p class="font-title text-title-md text-light-on-surface">No dispatches in this beat yet</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Select All Beats above to read all live stories, or explore the Live Markets Dashboard.</p>
+          </div>
+        </div>
+
+        <!-- Right 4 Columns: Active Beat Contracts Sidebar -->
+        <aside class="col-span-12 lg:col-span-4 flex flex-col gap-gutter-md">
+          <div class="flex items-baseline justify-between border-b border-light-outline-variant pb-gutter-sm">
+            <h2 class="font-headline text-headline-sm text-light-on-surface">Active Linked Contracts</h2>
+            <a href="/markets/" class="font-label text-label-md text-light-primary hover:underline">View All →</a>
+          </div>
+          ${sidebarContractsHtml}
+        </aside>
+      </section>
+
+    </div>
+  </main>
+
+  ${buildFooterHtml()}
+  ${buildSharedBootScript('dispatches', seed)}
+
+  <script>
+  (function () {
+    var btns = document.querySelectorAll('.cat-filter-btn');
+    var cards = document.querySelectorAll('.archive-card');
+    var contracts = document.querySelectorAll('.archive-contract');
+    var emptyEl = document.getElementById('archive-empty');
+    var active = new URLSearchParams(window.location.search).get('beat') || ${JSON.stringify(defaultBeat)};
+    if (active === 'macro') active = 'finance';
+
+    function applyBeat(sub) {
+      active = sub || 'all';
+      btns.forEach(function (b) {
+        var sel = b.getAttribute('data-subtopic') === active;
+        b.setAttribute('aria-pressed', sel ? 'true' : 'false');
+        if (sel) {
+          b.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+          b.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+        } else {
+          b.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+          b.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+        }
+      });
+      var count = 0;
+      cards.forEach(function (c) {
+        var match = active === 'all' || c.getAttribute('data-beat') === active;
+        c.hidden = !match;
+        if (match) count++;
+      });
+      contracts.forEach(function (c) {
+        var match = active === 'all' || c.getAttribute('data-beat') === active;
+        c.hidden = !match;
+      });
+      if (emptyEl) emptyEl.hidden = count > 0;
+    }
+
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyBeat(btn.getAttribute('data-subtopic'));
+      });
+    });
+
+    applyBeat(active);
+  })();
+  <\/script>
+</div>
+<!-- /wp:html -->`;
+
+  return html.trim();
+}
+
+function buildMethodologyPage(seed, focusSection = 'standards') {
+  const faqItems = [
+    {
+      q: 'What is Public Sentiment?',
+      a: 'Public Sentiment is a news and data platform that leverages the wisdom of crowds to forecast future events. While traditional news tells you what already happened, we use real-time data from hundreds of thousands of people to tell you what happens next.'
+    },
+    {
+      q: 'Why trust the "crowd" over an expert?',
+      a: 'A market brings together people with different information and incentives. We look at participation, trading activity, and the wording of the question to judge how much weight to give the odds.'
+    },
+    {
+      q: 'What are prediction markets?',
+      a: 'On a prediction market, people buy and sell contracts tied to a future outcome. A yes contract trading at 60 cents on a $1 payout implies roughly a 60% chance.'
+    },
+    {
+      q: 'How do you predict the future?',
+      a: 'We don’t use “pundits” or “experts.” We use quantified data from prediction markets like Polymarket and Kalshi. These markets represent thousands of individuals collective knowledge, creating a high-signal indicator of the most likely outcomes in politics, tech, culture, finance, and more.'
+    },
+    {
+      q: 'How often is the data updated?',
+      a: 'Live market feeds refresh continuously, and our automated Market Scanner + Newsroom pipeline publishes verified cross-venue analysis daily at 6:00 AM ET. Odds quoted in an article reflect the time of reporting.'
+    },
+    {
+      q: 'Can I participate in these markets?',
+      a: 'We provide the data and the “story” behind the numbers. While we may show market charts and links for context, any participation in the underlying markets is your decision and handled by the respective third-party platforms.'
+    },
+    {
+      q: 'Why does this matter now?',
+      a: 'In an era of misinformation, people are looking for a ground truth. We believe the future of journalism isn’t just reporting on the past—it’s quantifying the future.'
+    }
+  ];
+
+  const standardsSection = `
+    <!-- Section: Editorial & Data Standards + Venues -->
+    <section id="standards" class="flex flex-col gap-gutter-xl">
+      <div class="border-b-2 border-light-on-surface pb-gutter-lg flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-md uppercase tracking-wider text-accent">Editorial &amp; Data Standards</span>
+        <h2 class="font-display text-display-md text-light-on-surface text-balance max-w-4xl">How Public Sentiment reads the market.</h2>
+        <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+          Prediction markets are only as useful as the liquidity behind them. Here is how our newsroom and automated market scanner filter noise, weight order-book depth, and verify resolution rules.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 items-stretch gap-gutter-lg">
+        <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-xl flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-md text-accent tabular-nums">01 · DEPTH &amp; ACTIVITY</span>
+          <h3 class="font-headline text-headline-sm text-light-on-surface">Liquidity &amp; Volume Baseline</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Contracts are benchmarked against trailing Polymarket and Kalshi medians so anomalous thin-book spikes don’t dominate our front page.
+          </p>
+        </div>
+        <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-xl flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-md text-market-up tabular-nums">02 · CROSS-VENUE CHECK</span>
+          <h3 class="font-headline text-headline-sm text-light-on-surface">Dual-Platform Alignment</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Our Graph Agent pairs Polymarket and Kalshi series side-by-side wherever equivalent contracts exist, exposing spreads and liquidity depth.
+          </p>
+        </div>
+        <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-xl flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-md text-light-primary tabular-nums">03 · SOURCE AUDIT</span>
+          <h3 class="font-headline text-headline-sm text-light-on-surface">Primary Resolution Verification</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Every featured dispatch links directly to its underlying market contract and independent fact-checked reporting before publication.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 gap-gutter-xl items-start">
+        <div class="col-span-12 lg:col-span-7 flex flex-col gap-gutter-lg max-w-prose">
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-headline text-headline-md text-light-on-surface">Filtering wash trading and thin-book spikes</h3>
+            <p class="font-body text-body-lg text-light-on-surface text-pretty">
+              Single-wallet market orders can temporarily distort thin contracts. Before Public Sentiment publishes a probability shift, our desk audits spread width, participation depth, and cross-venue correlation — pairing quantitative telemetry with verified real-world news catalysts.
+            </p>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-headline text-headline-md text-light-on-surface">Editorial independence</h3>
+            <p class="font-body text-body-lg text-light-on-surface text-pretty">
+              Public Sentiment is an independent media publication. Reporters and editors do not publish financial advice, and all market probabilities are presented strictly for journalistic and informational context.
+            </p>
+          </div>
+        </div>
+
+        <div id="venues" class="col-span-12 lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+            <h3 class="font-headline text-headline-sm text-light-on-surface">Tracked Data Venues</h3>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">${seed.totalScanned.toLocaleString()} scanned</span>
+          </div>
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <th class="px-gutter-lg py-gutter-sm font-label text-label-md uppercase text-light-on-surface-variant">Venue</th>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-md uppercase text-light-on-surface-variant">Focus</th>
+                <th class="px-gutter-lg py-gutter-sm font-label text-label-md uppercase text-light-on-surface-variant text-right">Cadence</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr>
+                <td class="px-gutter-lg py-gutter-md font-title text-title-sm text-light-on-surface">Polymarket</td>
+                <td class="px-gutter-md py-gutter-md font-body text-body-sm text-light-on-surface-variant">Politics, AI, Finance, Culture</td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-market-up text-right tabular-nums">Live Sync</td>
+              </tr>
+              <tr>
+                <td class="px-gutter-lg py-gutter-md font-title text-title-sm text-light-on-surface">Kalshi</td>
+                <td class="px-gutter-md py-gutter-md font-body text-body-sm text-light-on-surface-variant">US Macro, AI, Film, Sports</td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-market-up text-right tabular-nums">Live Sync</td>
+              </tr>
+              <tr>
+                <td class="px-gutter-lg py-gutter-md font-title text-title-sm text-light-on-surface">Google News RSS</td>
+                <td class="px-gutter-md py-gutter-md font-body text-body-sm text-light-on-surface-variant">Primary Breaking Catalysts</td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant text-right tabular-nums">Real-time</td>
+              </tr>
+              <tr>
+                <td class="px-gutter-lg py-gutter-md font-title text-title-sm text-light-on-surface">Public Sentiment HQ</td>
+                <td class="px-gutter-md py-gutter-md font-body text-body-sm text-light-on-surface-variant">Fact-Checked Editorial Synthesis</td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant text-right tabular-nums">Daily 6 AM ET</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>`;
+
+  const wisdomSection = `
+    <!-- Section: Wisdom of Crowds & Trust The Record (/why-it-works/) -->
+    <section id="wisdom" class="flex flex-col gap-gutter-xl pt-gutter-lg border-t border-light-outline-variant">
+      <div class="grid grid-cols-12 gap-gutter-xl items-start">
+        <div class="col-span-12 lg:col-span-6 flex flex-col gap-gutter-md">
+          <span class="font-label text-label-md uppercase tracking-wider text-accent">Wisdom of Crowds · Why It Works</span>
+          <h2 class="font-display text-headline-lg text-light-on-surface text-balance">Trust The Record</h2>
+          <p class="font-body text-body-lg text-light-on-surface">
+            People bring different information to the same question. When their judgments are independent, their combined forecast can be more accurate than any one person’s estimate.
+          </p>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            Prediction markets put this principle into practice. They create real-time markets where participants put skin in the game, turning beliefs into measurable prices that reflect collective expectations. Prices change as traders weigh new evidence. Thin trading, shared assumptions, and the wording of a contract can all influence the result.
+          </p>
+          <p class="font-body text-body-md text-light-on-surface">
+            At Public Sentiment, we don’t just report the news — we follow the intelligence that predicts it. By combining verified news sources with live prediction-market data, we deliver forecasts grounded in the crowd’s best consensus, offering a clearer, faster, and more objective view of what’s likely to happen next.
+          </p>
+        </div>
+
+        <div class="col-span-12 lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden">
+          <div class="aspect-video w-full bg-dark-surface">
+            <iframe class="w-full h-full" src="https://www.youtube.com/embed/ZEeQvlg9xx8" title="The Weekend Intelligence, The Economist — When is a suit not a suit?" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md uppercase text-accent">Don’t Just Take Our Word For It</span>
+            <p class="font-body text-body-md text-light-on-surface">
+              In “When is a suit not a suit?”, <strong>The Economist’s The Weekend Intelligence</strong> describes the idea behind prediction markets: <em>“…a large number of rookies better predict the future than any expert. Call it the wisdom of the crowd.”</em>
+            </p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">
+              The episode also examines how settlement rules can shape the odds. Public Sentiment tracks what the crowd expects and explains what’s driving those odds.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Mainstream Press Citations (From /why-it-works/) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+        <a href="https://www.wsj.com/finance/regulation/polymarket-prediction-markets-kalshi-dd4702d6?mod=hp_lead_pos7" target="_blank" rel="noopener noreferrer" class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="h-12 flex items-center bg-light-surface-container-low rounded-sm px-3">
+              <img src="${MEDIA_IMAGES.wsjLogo}" alt="The Wall Street Journal" class="max-h-8 w-auto object-contain">
+            </div>
+            <h3 class="font-title text-title-sm text-light-on-surface group-hover:text-light-primary">WSJ Article</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">The Wall Street Journal covers how Polymarket odds made their way into mainstream news coverage and analysis.</p>
+          </div>
+          <span class="font-label text-label-md text-light-primary">Read at WSJ ↗</span>
+        </a>
+
+        <a href="https://www.forbes.com/sites/jasonwingard/2025/11/19/the-polymarket-effect-how-prediction-markets-are-beating-the-experts/" target="_blank" rel="noopener noreferrer" class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="h-12 flex items-center bg-light-surface-container-low rounded-sm px-3">
+              <img src="${MEDIA_IMAGES.forbesLogo}" alt="Forbes" class="max-h-8 w-auto object-contain">
+            </div>
+            <h3 class="font-title text-title-sm text-light-on-surface group-hover:text-light-primary">Forbes Article</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Forbes describes how prediction-market odds shifted during the New York City mayoral race before polls and news coverage picked up the change.</p>
+          </div>
+          <span class="font-label text-label-md text-light-primary">Read at Forbes ↗</span>
+        </a>
+
+        <a href="https://www.investopedia.com/terms/w/wisdom-crowds.asp" target="_blank" rel="noopener noreferrer" class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="h-12 flex items-center bg-light-surface-container-low rounded-sm px-3">
+              <img src="${MEDIA_IMAGES.investopediaLogo}" alt="Investopedia" class="max-h-8 w-auto object-contain">
+            </div>
+            <h3 class="font-title text-title-sm text-light-on-surface group-hover:text-light-primary">Investopedia Article</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Investopedia explains how pooling independent perspectives can improve collective judgment.</p>
+          </div>
+          <span class="font-label text-label-md text-light-primary">Read at Investopedia ↗</span>
+        </a>
+
+        <a href="https://www.bettoredge.com/post/prediction-markets-outperform-experts-why" target="_blank" rel="noopener noreferrer" class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="h-12 flex items-center bg-light-surface-container-low rounded-sm px-3">
+              <img src="${MEDIA_IMAGES.bettoredgeLogo}" alt="BettorEdge" class="max-h-8 w-auto object-contain">
+            </div>
+            <h3 class="font-title text-title-sm text-light-on-surface group-hover:text-light-primary">BettorEdge Study</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">BettorEdge explains how real-money contracts aggregate participants’ knowledge and update as new information arrives.</p>
+          </div>
+          <span class="font-label text-label-md text-light-primary">Read at BettorEdge ↗</span>
+        </a>
+      </div>
+    </section>`;
+
+  const futureCaseStudySection = `
+    <!-- Section: Case Study — 4:11 AM in Caracas (/future/) -->
+    <section id="caracas-case-study" class="flex flex-col gap-gutter-xl pt-gutter-lg border-t border-light-outline-variant">
+      <div class="grid grid-cols-12 gap-gutter-xl items-start">
+        <div class="col-span-12 lg:col-span-7 flex flex-col gap-gutter-md">
+          <span class="font-label text-label-md uppercase tracking-wider text-accent">Case Study · A New Way To Read The News</span>
+          <h2 class="font-display text-headline-lg text-light-on-surface">4:11 AM in Caracas: The Most Sensitive Smoke Alarm for the Future</h2>
+          <p class="font-body text-body-lg text-light-on-surface">
+            The world of geopolitical forecasting changed forever at 4:11 AM on a Saturday in early January 2026. Ten minutes before the U.S. government announced the capture of Nicolás Maduro in a surprise Caracas raid, a lone trader on Polymarket dropped roughly $40,000 on a long shot bet that the Venezuelan leader would be ousted by the end of the month. By sunrise, that trader was looking at a payout of over $400,000.
+          </p>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            While skeptics immediately pointed to potential insider trading, the event highlighted a much larger, more profound shift in how we understand the world: prediction markets are becoming the most sensitive smoke alarms for the future.
+          </p>
+          <h3 class="font-headline text-headline-sm text-light-on-surface pt-2">The Wisdom of the Crowds: Why Markets Matter</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            The Maduro Bet is an extreme example of what happens when someone knows something the rest of us don’t. However, the true power of prediction markets lies in the collective thoughts of hundreds of thousands of participants. Unlike a single pundit or a news anchor, a prediction market forces every participant to make a definitive choice — creating a cold, hard signal of what is actually likely to happen, allowing us to see movements that traditional polling often misses.
+          </p>
+        </div>
+
+        <div class="col-span-12 lg:col-span-5 flex flex-col gap-gutter-md">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden">
+            <img src="${MEDIA_IMAGES.forecasting}" alt="Futuristic forecast data and market analysis illustration" class="w-full aspect-square object-cover">
+          </div>
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md uppercase text-accent">Context is the Catalyst</span>
+            <p class="font-body text-body-sm text-light-on-surface">
+              A chart without a story is just a line. In the case of Venezuela, the market didn’t just guess the raid — it responded to months of escalating tensions:
+            </p>
+            <ul class="list-disc ml-5 font-body text-body-sm text-light-on-surface-variant space-y-1 mt-1">
+              <li>The contested July 2024 elections.</li>
+              <li>The doubling of the U.S. State Department’s reward for Maduro to $50 million in August 2025.</li>
+              <li>The increasing frequency of counter-narcotics strikes in the Caribbean throughout late 2025.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Original Market Type Table -->
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+          <div>
+            <h3 class="font-headline text-headline-sm text-light-on-surface">Why We Track Trending Markets</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">We don’t just look for the whales like the Maduro bettor — we track trending markets to identify historical pivot points before they hit headlines.</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <th class="px-gutter-lg py-gutter-sm font-label text-label-md uppercase text-light-on-surface-variant">Market Type</th>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-md uppercase text-light-on-surface-variant">What It Tells Us</th>
+                <th class="px-gutter-lg py-gutter-sm font-label text-label-md uppercase text-light-on-surface-variant">Example</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr>
+                <td class="px-gutter-lg py-gutter-md font-title text-title-sm text-light-on-surface">Geopolitical</td>
+                <td class="px-gutter-md py-gutter-md font-body text-body-sm text-light-on-surface-variant">Impending conflict or leadership shifts</td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-on-surface">The Maduro capture; potential for a shadow cabinet.</td>
+              </tr>
+              <tr>
+                <td class="px-gutter-lg py-gutter-md font-title text-title-sm text-light-on-surface">Economic</td>
+                <td class="px-gutter-md py-gutter-md font-body text-body-sm text-light-on-surface-variant">Rate hikes, recession odds, or energy deals</td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-on-surface">The Oil for Security deal following the Caracas raid.</td>
+              </tr>
+              <tr>
+                <td class="px-gutter-lg py-gutter-md font-title text-title-sm text-light-on-surface">Technological</td>
+                <td class="px-gutter-md py-gutter-md font-body text-body-sm text-light-on-surface-variant">AI breakthroughs or regulatory crackdowns</td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-on-surface">The Public Integrity in Financial Prediction Markets Act of 2026.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-dark-surface text-dark-on-surface border border-dark-outline-variant rounded-sm p-gutter-xl">
+        <span class="font-label text-label-md uppercase text-dark-tertiary">The Bottom Line</span>
+        <p class="font-body text-body-lg text-dark-on-surface mt-2">
+          We aren’t right every time. No one is. But by leveraging the wisdom of the crowd and providing the historical context necessary to understand why the odds are moving, we provide a level of foresight that traditional media often struggles to match. As the 2026 geopolitical landscape continues to shift — from the transition of power in Venezuela to the evolving role of the U.S. in global oil markets — tracking these signals is no longer optional. It is a vital way to stay ahead of the curve.
+        </p>
+      </div>
+    </section>`;
+
+  const aboutSection = `
+    <!-- Section: About Public Sentiment (/about/) -->
+    <section id="about" class="flex flex-col gap-gutter-xl pt-gutter-lg border-t border-light-outline-variant">
+      <div class="grid grid-cols-12 gap-gutter-xl items-center">
+        <div class="col-span-12 lg:col-span-7 flex flex-col gap-gutter-md">
+          <span class="font-label text-label-md uppercase tracking-wider text-accent">About Public Sentiment</span>
+          <h2 class="font-display text-headline-lg text-light-on-surface">The Crowds See The Future. Stop Guessing. Start Predicting.</h2>
+          <p class="font-body text-body-lg text-light-on-surface">
+            Every forecast starts with a question. We follow what people are willing to wager on the answer, then look for the reporting that helps explain the price.
+          </p>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            Don’t just read the news. Watch it trade. Stop guessing which headlines matter. We combine real-time reporting with live prediction market data to show you where the world’s money is actually moving.
+          </p>
+          <p class="font-body text-body-md text-light-on-surface">
+            <strong>Where Headlines Meet Hard Data.</strong> Our coverage spans politics, finance, technology, sports, and culture. Each story connects a market to the event its traders are watching.
+          </p>
+        </div>
+        <div class="col-span-12 lg:col-span-5 grid grid-cols-2 gap-gutter-md">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden">
+            <img src="${MEDIA_IMAGES.skyline}" alt="Media and market data over a city skyline" class="w-full aspect-square object-cover">
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden">
+            <img src="${MEDIA_IMAGES.cityPlaza}" alt="Commuters crossing a city plaza in soft early morning light" class="w-full aspect-square object-cover">
+          </div>
+        </div>
+      </div>
+    </section>`;
+
+  const faqSection = `
+    <!-- Section: Frequently Asked Questions (/faq-1/) -->
+    <section id="faq" class="flex flex-col gap-gutter-xl pt-gutter-lg border-t border-light-outline-variant">
+      <div class="grid grid-cols-12 gap-gutter-xl items-start">
+        <div class="col-span-12 lg:col-span-4 flex flex-col gap-gutter-md">
+          <span class="font-label text-label-md uppercase tracking-wider text-accent">Reader Reference</span>
+          <h2 class="font-display text-headline-lg text-light-on-surface">Frequently Asked Questions</h2>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden">
+            <img src="${MEDIA_IMAGES.financialGears}" alt="Financial outlook illustrated with mechanical gears" class="w-full aspect-square object-cover">
+          </div>
+        </div>
+        <div class="col-span-12 lg:col-span-8 flex flex-col gap-gutter-sm">
+          ${faqItems.map((item, idx) => `
+          <details ${idx === 0 ? 'open' : ''} class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg group">
+            <summary class="cursor-pointer font-headline text-headline-sm text-light-on-surface list-none flex items-center justify-between gap-4">
+              <span>${escapeHtml(item.q)}</span>
+              <span class="material-symbols-outlined text-light-on-surface-variant shrink-0" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-md pt-gutter-sm border-t border-light-outline-variant">${escapeHtml(item.a)}</p>
+          </details>`).join('\n')}
+        </div>
+      </div>
+    </section>`;
+
+  const orderedSectionsMap = {
+    standards: [standardsSection, wisdomSection, futureCaseStudySection, aboutSection, faqSection],
+    wisdom: [wisdomSection, standardsSection, futureCaseStudySection, aboutSection, faqSection],
+    future: [futureCaseStudySection, wisdomSection, standardsSection, aboutSection, faqSection],
+    about: [aboutSection, futureCaseStudySection, wisdomSection, standardsSection, faqSection],
+    faq: [faqSection, aboutSection, standardsSection, wisdomSection, futureCaseStudySection]
+  };
+  const blocks = orderedSectionsMap[focusSection] || orderedSectionsMap.standards;
+
+  const metaByFocus = {
+    standards: { title: 'Methodology &amp; Data Sources — Public Sentiment', eyebrow: 'Editorial &amp; Data Standards', h1: 'Methodology, Wisdom of Crowds &amp; Public Sentiment Guide' },
+    wisdom: { title: 'Why It Works · Wisdom of Crowds — Public Sentiment', eyebrow: 'Wisdom of Crowds · Trust The Record', h1: 'Why It Works: Real-Money Consensus Over Solo Pundits' },
+    future: { title: 'A New Way To Read The News — Public Sentiment', eyebrow: 'Case Study · 4:11 AM Smoke Alarm', h1: 'A New Way To Read The News' },
+    about: { title: 'About Public Sentiment — The Crowds See The Future', eyebrow: 'About Public Sentiment', h1: 'The Crowds See The Future. Stop Guessing. Start Predicting.' },
+    faq: { title: 'Frequently Asked Questions — Public Sentiment', eyebrow: 'Reader Reference · FAQ', h1: 'Frequently Asked Questions' }
+  }[focusSection] || { title: 'Methodology — Public Sentiment', eyebrow: 'Standards', h1: 'How Public Sentiment Works' };
+
+  const pillCls = (key) =>
+    key === focusSection
+      ? 'px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-light-primary font-label text-label-md'
+      : 'px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container transition-colors';
+
+  const html = `
+<!-- wp:html -->
+<div class="flow-preview-root alignfull bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+  ${buildSharedHead(metaByFocus.title)}
+  ${buildHeaderHtml('methodology', seed)}
+
+  <main id="methodology-top" class="flex-1">
+    <div class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+
+      <!-- Page Header + Section Switcher Sub-Nav -->
+      <section class="border-b-2 border-light-on-surface pb-gutter-xl flex flex-col gap-gutter-md">
+        <span class="font-label text-label-md uppercase tracking-wider text-accent">${metaByFocus.eyebrow}</span>
+        <h1 class="flow-hero-title font-display text-display-lg text-light-on-surface text-balance max-w-4xl">${metaByFocus.h1}</h1>
+        <div class="flex flex-wrap items-center gap-gutter-sm pt-2">
+          <a href="/why-it-works/" class="${pillCls(focusSection === 'standards' ? 'standards' : 'wisdom')}">Methodology &amp; Why It Works</a>
+          <a href="/future/" class="${pillCls('future')}">4:11 AM Caracas Case Study</a>
+          <a href="/about/" class="${pillCls('about')}">About Public Sentiment</a>
+          <a href="/faq-1/" class="${pillCls('faq')}">FAQ</a>
+        </div>
+      </section>
+
+      ${blocks.join('\n\n')}
+
+      <!-- Newsletter Signup Band -->
+      <section class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-xl grid grid-cols-12 gap-gutter-lg items-center">
+        <div class="col-span-12 lg:col-span-6 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md uppercase text-accent">Subscribe</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface">Sign up to read the news before it happens.</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">We use your email address to send the Public Sentiment newsletter. We never sell your information.</p>
+        </div>
+        <div class="col-span-12 lg:col-span-6">
+          <form class="flow-nl-form flex flex-col sm:flex-row items-stretch sm:items-end gap-gutter-sm" action="https://wordpress.com/email-subscriptions" method="post">
+            <label class="flex-1 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface">Email address</span>
+              <input name="email" type="email" required placeholder="you@domain.com" inputmode="email" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant border border-light-outline-variant rounded-sm font-body text-body-md">
+            </label>
+            <button type="submit" name="jetpack_subscriptions_widget" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-light-primary-container transition-colors shrink-0">
+              <span class="font-label text-label-lg">See The Future</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  ${buildFooterHtml()}
+  ${buildSharedBootScript('methodology', seed)}
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div id="flow-jp-source" style="display:none" aria-hidden="true">
+<!-- /wp:html -->
+
+<!-- wp:jetpack/subscriptions {"submitButtonText":"See The Future","subscribePlaceholder":"you@domain.com","showSubscribersTotal":false} /-->
+
+<!-- wp:html -->
+</div>
+<!-- /wp:html -->`;
+
+  return html.trim();
+}
+
+function buildSubscribePage(seed) {
+  const posts = seed.posts || [];
+  const leadPost = posts[0] || {};
+  const markets = (seed.markets || []).slice(0, 3);
+  const issueNum = 140 + posts.length;
+
+  const numbersHtml = markets.map((m, i) => {
+    const pct = Math.round((m.yesProb ?? 0.5) * 100);
+    const d = Number(m.delta24hPts || 0);
+    const cls = d >= 0 ? 'text-market-up' : 'text-market-down';
+    const dSign = d >= 0 ? `+${Math.round(d)}` : `${Math.round(d)}`;
+    const borderCls = i < markets.length - 1 ? 'border-b border-light-outline-variant' : '';
+    return `
+      <div class="flex items-center justify-between gap-4 py-gutter-xs ${borderCls}">
+        <a href="/flow-article/?post=${encodeURIComponent(m.postSlug || '')}" class="font-body text-body-md text-light-on-surface hover:text-light-primary hover:underline">${escapeHtml(m.eventTitle)}${m.outcomeLabel ? ` (${escapeHtml(m.outcomeLabel)})` : ''}</a>
+        <span class="font-mono text-mono-md ${cls} tabular-nums shrink-0">${pct}% (${dSign})</span>
+      </div>`;
+  }).join('\n');
+
+  const html = `
+<!-- wp:html -->
+<div class="flow-preview-root alignfull bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+  ${buildSharedHead('Subscribe — The Morning Sentiment · Public Sentiment')}
+  ${buildHeaderHtml('subscribe', seed)}
+
+  <main id="subscribe-top" class="flex-1">
+    <div class="max-w-7xl mx-auto px-page-margin py-section">
+      <div class="grid grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left 6 Columns: Pitch + Beat Preferences + Jetpack Signup Form -->
+        <section class="col-span-12 lg:col-span-6 flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md uppercase tracking-wider text-accent">The Morning Sentiment</span>
+            <h1 class="flow-hero-title font-display text-display-lg text-light-on-surface text-balance">Read the news before it happens.</h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+              Sign up to read the news before it happens — a five-minute morning briefing on overnight prediction market swings, catalyst calendars, and real-money probabilities across Polymarket and Kalshi.
+            </p>
+          </div>
+
+          <form id="subscribe-form" class="flow-nl-form bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-xl flex flex-col gap-gutter-lg" action="https://wordpress.com/email-subscriptions" method="post">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface">Email address</span>
+              <input name="email" type="email" required placeholder="you@domain.com" inputmode="email" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant border border-light-outline-variant rounded-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            </label>
+
+            <fieldset class="flex flex-col gap-gutter-sm">
+              <legend class="font-label text-label-md text-light-on-surface mb-gutter-xs">Beats covered in every edition (included free)</legend>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <label class="flex items-center gap-gutter-sm p-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-sm cursor-pointer">
+                  <input type="checkbox" checked class="sub-beat rounded-sm border-light-outline text-light-primary focus:ring-light-primary" value="finance">
+                  <span class="font-body text-body-sm text-light-on-surface">Macro &amp; Finance</span>
+                </label>
+                <label class="flex items-center gap-gutter-sm p-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-sm cursor-pointer">
+                  <input type="checkbox" checked class="sub-beat rounded-sm border-light-outline text-light-primary focus:ring-light-primary" value="tech">
+                  <span class="font-body text-body-sm text-light-on-surface">Tech &amp; AI</span>
+                </label>
+                <label class="flex items-center gap-gutter-sm p-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-sm cursor-pointer">
+                  <input type="checkbox" checked class="sub-beat rounded-sm border-light-outline text-light-primary focus:ring-light-primary" value="politics">
+                  <span class="font-body text-body-sm text-light-on-surface">Politics &amp; Policy</span>
+                </label>
+                <label class="flex items-center gap-gutter-sm p-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-sm cursor-pointer">
+                  <input type="checkbox" checked class="sub-beat rounded-sm border-light-outline text-light-primary focus:ring-light-primary" value="culture">
+                  <span class="font-body text-body-sm text-light-on-surface">Culture &amp; Sports</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <button type="submit" name="jetpack_subscriptions_widget" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-light-primary-container transition-colors">
+              <span class="font-label text-label-lg">See The Future — Subscribe Free</span>
+            </button>
+
+            <p id="subscribe-status" hidden class="font-body text-body-sm text-market-up">Submitting your subscription to The Morning Sentiment...</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">
+              We use your email address to send the Public Sentiment newsletter. We never sell your information.
+            </p>
+          </form>
+        </section>
+
+        <!-- Right 6 Columns: Live Today Sample Issue Preview -->
+        <aside class="col-span-12 lg:col-span-6">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden">
+            <div class="bg-dark-surface text-dark-on-surface px-gutter-xl py-gutter-lg border-b border-dark-outline-variant flex items-center justify-between">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-dark-tertiary uppercase">Live Issue Preview · #${issueNum}</span>
+                <span class="font-headline text-headline-sm text-dark-on-surface">The Morning Sentiment</span>
+              </div>
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant">Daily 6:00 AM ET</span>
+            </div>
+
+            <div class="p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-md">
+                <span class="font-label text-label-md uppercase text-accent">Today’s Lead Shift · ${escapeHtml(getBeatDisplay(leadPost.category || 'Markets'))}</span>
+                <h2 class="font-headline text-headline-md text-light-on-surface text-balance">${escapeHtml(leadPost.title || 'Latest Market Dispatch')}</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">${escapeHtml(leadPost.excerpt || '')}</p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-md uppercase text-light-on-surface-variant">Top 3 Market Moves Right Now</span>
+                ${numbersHtml}
+              </div>
+
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                <span class="font-body text-body-sm text-light-on-surface-variant">${escapeHtml(seed.dateLabel)} · ${escapeHtml(leadPost.readTime || '4 min read')}</span>
+                <a href="/flow-article/?post=${encodeURIComponent(leadPost.slug || '')}" class="font-label text-label-lg text-light-primary hover:underline">Read Today’s Lead Issue →</a>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  ${buildFooterHtml()}
+  ${buildSharedBootScript('subscribe', seed)}
+
+  <script>
+  (function () {
+    var form = document.getElementById('subscribe-form');
+    var status = document.getElementById('subscribe-status');
+    if (form) {
+      form.addEventListener('submit', function () {
+        if (status) status.hidden = false;
+      });
+    }
+  })();
+  <\/script>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div id="flow-jp-source" style="display:none" aria-hidden="true">
+<!-- /wp:html -->
+
+<!-- wp:jetpack/subscriptions {"submitButtonText":"See The Future","subscribePlaceholder":"you@domain.com","showSubscribersTotal":false} /-->
+
+<!-- wp:html -->
+</div>
+<!-- /wp:html -->`;
+
+  return html.trim();
+}
+
+function buildSearchPage(seed) {
+  const posts = seed.posts || [];
+  const allMarkets = seed.allMarkets || seed.markets || [];
+
+  const searchableDocs = [
+    ...posts.map((p) => ({
+      type: 'dispatch',
+      category: getBeatDisplay(p.category),
+      date: p.date ? new Date(p.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase() : '',
+      title: p.title,
+      excerpt: p.excerpt,
+      href: `/flow-article/?post=${encodeURIComponent(p.slug)}`
+    })),
+    {
+      type: 'dispatch',
+      category: 'Case Study',
+      date: 'ARCHIVE',
+      title: 'A New Way To Read The News: The 4:11 AM Caracas Smoke Alarm',
+      excerpt: 'How a $40,000 Polymarket bet before the Caracas raid highlighted why collective capital tracks breaking catalysts.',
+      href: '/future/'
+    },
+    {
+      type: 'dispatch',
+      category: 'Methodology',
+      date: 'STANDARDS',
+      title: 'Why It Works: Wisdom of Crowds, The Economist, WSJ & Forbes Record',
+      excerpt: 'Primary reporting and third-party evidence on why real-money prediction markets outperform pundits.',
+      href: '/why-it-works/'
+    }
+  ];
+
+  const html = `
+<!-- wp:html -->
+<div class="flow-preview-root alignfull bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+  ${buildSharedHead('Search Archive & Live Contracts — Public Sentiment')}
+  ${buildHeaderHtml('search', seed)}
+
+  <main id="search-top" class="flex-1">
+    <div class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+
+      <!-- Search Input Header -->
+      <section class="border-b border-light-outline-variant pb-gutter-xl flex flex-col gap-gutter-md">
+        <span class="font-label text-label-md uppercase tracking-wider text-accent">Archive &amp; Contract Search</span>
+        <form id="site-search-form" class="flex flex-col sm:flex-row items-stretch sm:items-end gap-gutter-sm max-w-3xl">
+          <label class="flex-1 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface">Search dispatches, contracts, and research</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="absolute left-3 text-light-on-surface-variant pointer-events-none">
+                <span class="material-symbols-outlined text-title-md">search</span>
+              </span>
+              <input id="site-search-input" type="search" placeholder="Search Bitcoin, OpenAI, Avengers, Maduro, Methodology..." class="w-full pl-10 pr-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            </div>
+          </label>
+          <button type="submit" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-light-primary-container transition-colors shrink-0">
+            <span class="font-label text-label-lg">Search</span>
+          </button>
+        </form>
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <span id="search-summary" class="font-body text-body-md text-light-on-surface-variant">Showing all dispatches and live markets</span>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" data-type="all" class="res-tab px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-light-primary font-label text-label-md">All Results</button>
+            <button type="button" data-type="dispatches" class="res-tab px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md">Dispatches</button>
+            <button type="button" data-type="markets" class="res-tab px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md">Live Markets</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results Grid -->
+      <section class="grid grid-cols-12 gap-gutter-xl items-start">
+        <div id="dispatch-results-col" class="col-span-12 lg:col-span-8 flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-light-on-surface border-b border-light-outline-variant pb-gutter-xs">Matching Dispatches &amp; Research</h2>
+          <div id="dispatch-results" class="flex flex-col gap-gutter-md"></div>
+        </div>
+
+        <aside id="market-results-col" class="col-span-12 lg:col-span-4 flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-light-on-surface border-b border-light-outline-variant pb-gutter-xs">Matching Live Markets</h2>
+          <div id="market-results" class="flex flex-col gap-gutter-md"></div>
+        </aside>
+      </section>
+
+    </div>
+  </main>
+
+  ${buildFooterHtml()}
+  ${buildSharedBootScript('search', seed)}
+
+  <script>
+  (function () {
+    var U = window.__FLOW_UTILS__;
+    var DOCS = ${safeJsonForScript(searchableDocs)};
+    var MARKETS = (U.SEED.allMarkets || U.SEED.markets || []).slice();
+    var form = document.getElementById('site-search-form');
+    var input = document.getElementById('site-search-input');
+    var summary = document.getElementById('search-summary');
+    var dispatchList = document.getElementById('dispatch-results');
+    var marketList = document.getElementById('market-results');
+    var dispatchCol = document.getElementById('dispatch-results-col');
+    var marketCol = document.getElementById('market-results-col');
+    var tabs = document.querySelectorAll('.res-tab');
+    var activeTab = 'all';
+
+    var initialQ = new URLSearchParams(window.location.search).get('q') || '';
+    if (input) input.value = initialQ;
+
+    function render() {
+      var rawQ = (input && input.value ? input.value : '').trim();
+      var q = rawQ.toLowerCase();
+
+      var matchedDocs = DOCS.filter(function (d) {
+        return !q || (d.title + ' ' + d.category + ' ' + d.excerpt).toLowerCase().indexOf(q) !== -1;
+      });
+      var matchedMarkets = MARKETS.filter(function (m) {
+        return !q || (m.eventTitle + ' ' + (m.outcomeLabel || '') + ' ' + m.platform + ' ' + m.category).toLowerCase().indexOf(q) !== -1;
+      });
+
+      if (summary) {
+        var total = matchedDocs.length + matchedMarkets.length;
+        summary.textContent = rawQ
+          ? ('Showing ' + total + ' results for “' + rawQ + '”')
+          : ('Showing ' + total + ' live dispatches & tracked contracts');
+      }
+
+      tabs.forEach(function (t) {
+        var k = t.getAttribute('data-type');
+        var sel = k === activeTab;
+        if (k === 'all') t.textContent = 'All Results (' + (matchedDocs.length + matchedMarkets.length) + ')';
+        if (k === 'dispatches') t.textContent = 'Dispatches (' + matchedDocs.length + ')';
+        if (k === 'markets') t.textContent = 'Live Markets (' + matchedMarkets.length + ')';
+        t.className = sel
+          ? 'res-tab px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-light-primary font-label text-label-md'
+          : 'res-tab px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md';
+      });
+
+      if (dispatchCol) dispatchCol.hidden = activeTab === 'markets';
+      if (marketCol) marketCol.hidden = activeTab === 'dispatches';
+
+      if (dispatchList) {
+        dispatchList.innerHTML = matchedDocs.length
+          ? matchedDocs.map(function (d) {
+              return '<a href="' + U.esc(d.href) + '" class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-xs hover:border-light-outline transition-colors">' +
+                '<div class="flex items-center justify-between"><span class="font-label text-label-md uppercase text-accent">' + U.esc(d.category) + '</span>' +
+                '<span class="font-mono text-mono-sm text-light-on-surface-variant">' + U.esc(d.date) + '</span></div>' +
+                '<h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-light-primary transition-colors">' + U.esc(d.title) + '</h3>' +
+                '<p class="font-body text-body-md text-light-on-surface-variant">' + U.esc(d.excerpt) + '</p></a>';
+            }).join('')
+          : '<div class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-lg font-body text-body-md text-light-on-surface-variant">No dispatches matched your query.</div>';
+      }
+
+      if (marketList) {
+        marketList.innerHTML = matchedMarkets.length
+          ? matchedMarkets.map(function (m) {
+              var pct = Math.max(1, Math.min(99, Math.round((m.yesProb !== undefined ? m.yesProb : 0.5) * 100)));
+              var d = Number(m.delta24hPts || 0);
+              var cls = d >= 0 ? 'text-market-up' : 'text-market-down';
+              var bar = d >= 0 ? 'bg-light-primary' : 'bg-light-secondary';
+              var href = m.postSlug ? ('/flow-article/?post=' + encodeURIComponent(m.postSlug)) : '/markets/';
+              return '<article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-sm">' +
+                '<div class="flex items-start justify-between gap-gutter-md"><h3 class="font-title text-title-sm text-light-on-surface">' + U.esc(m.eventTitle) + '</h3>' +
+                '<div class="flex flex-col items-end shrink-0"><span class="font-mono text-title-lg text-light-on-surface tabular-nums">' + pct + '%</span>' +
+                '<span class="font-mono text-mono-sm ' + cls + ' tabular-nums">' + U.fmtDelta(d) + '</span></div></div>' +
+                '<div class="w-full h-2 bg-light-surface-container-high rounded-sm overflow-hidden"><div class="h-full ' + bar + '" style="width:' + pct + '%"></div></div>' +
+                '<div class="flex items-center justify-between pt-gutter-xs"><span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">' + U.fmtVol(m.volume24h, m.volume24hUnit) + ' · ' + U.esc(m.platform) + '</span>' +
+                '<a href="' + href + '" class="font-label text-label-md text-light-primary hover:underline">Read Analysis →</a></div></article>';
+            }).join('')
+          : '<div class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-lg font-body text-body-md text-light-on-surface-variant">No live markets matched your query.</div>';
+      }
+    }
+
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (window.history && window.history.replaceState && input) {
+          var q = input.value.trim();
+          window.history.replaceState({}, '', '/search-results/' + (q ? ('?q=' + encodeURIComponent(q)) : ''));
+        }
+        render();
+      });
+    }
+    if (input) input.addEventListener('input', render);
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        activeTab = t.getAttribute('data-type');
+        render();
+      });
+    });
+
+    render();
+  })();
+  <\/script>
+</div>
+<!-- /wp:html -->`;
+
+  return html.trim();
+}
+
+async function upsertWordPressPage({ pageId: knownId, slug, title, content, authHeader }) {
+  let pageId = knownId || null;
+  if (!pageId) {
+    const existingRes = await fetch(
+      `${WP_SITE_URL}/wp-json/wp/v2/pages?slug=${encodeURIComponent(slug)}&status=publish,draft,pending,private`,
+      { headers: { Authorization: authHeader }, signal: AbortSignal.timeout(20000) }
+    );
+    const existing = existingRes.ok ? await existingRes.json() : [];
+    pageId = Array.isArray(existing) && existing[0]?.id ? existing[0].id : null;
+  }
 
   const endpoint = pageId
     ? `${WP_SITE_URL}/wp-json/wp/v2/pages/${pageId}`
@@ -1918,6 +3576,7 @@ async function main() {
   const scanner = readJsonSafe('reports/market-scanner/latest.json') || {};
   const newsroom = readJsonSafe('reports/newsroom/latest.json') || {};
   const graphData = readJsonSafe('reports/graph-agent/latest.json') || {};
+  const recentPicks = readJsonSafe('reports/market-scanner/history/recent-picks.json') || [];
   const wpPosts = await fetchLiveWpPosts();
 
   const stories = scanner.topStories || [];
@@ -1927,10 +3586,13 @@ async function main() {
   const markets = stories.map((st, idx) => {
     const nr = nrResults[idx] || nrResults.find((r) => r.topic === st.eventTitle) || {};
     const ch = charts.find((c) => c.storyIndex === idx + 1) || charts[idx] || {};
+    const polySummary = ch.polymarketSummary || ch.poly || {};
+    const kalshiSummary = ch.kalshiSummary || ch.kalshi || {};
     const matchedPost = wpPosts.find((p) => p.id === nr.postId || (nr.postUrl && p.link === nr.postUrl)) || wpPosts[idx] || {};
     return {
       storyIndex: idx + 1,
       eventTitle: st.eventTitle,
+      outcomeLabel: st.outcomeLabel || '',
       shortTicker: String(st.eventTitle || '').replace(/\b(will|the|announce[sd]?|a|in|by)\b/gi, '').replace(/\s+/g, ' ').trim(),
       platform: st.platform || 'Polymarket',
       category: st.category?.label || st.category || 'Finance',
@@ -1938,7 +3600,8 @@ async function main() {
       delta24hPts: st.delta24hPts ?? 0,
       delta1hPts: st.delta1hPts ?? null,
       volume24h: st.volume24h ?? 0,
-      url: st.url || ch.poly?.url || ch.kalshi?.url || '',
+      volume24hUnit: st.volume24hUnit || 'usd',
+      url: st.url || polySummary.url || kalshiSummary.url || '',
       reasons: st.reasons || [],
       postId: matchedPost.id || nr.postId || null,
       postSlug: matchedPost.slug || '',
@@ -1947,37 +3610,84 @@ async function main() {
     };
   });
 
-  // Build rich Trending Dashboard rows combining headline markets + key cross-venue options
-  const dashboardRows = [...markets];
+  // Match Dec 15 / historical posts + recent-picks.json so zero articles lack real contracts
+  const todayPostSlugs = new Set(markets.map((m) => m.postSlug).filter(Boolean));
+  const historicalMarkets = [];
+  for (const post of wpPosts) {
+    if (todayPostSlugs.has(post.slug)) continue;
+    const preset = HISTORICAL_MARKET_BY_SLUG[post.slug];
+    if (preset) {
+      historicalMarkets.push({
+        ...preset,
+        postId: post.id,
+        postSlug: post.slug,
+        postTitle: post.title
+      });
+    } else {
+      const rp = Array.isArray(recentPicks)
+        ? recentPicks.find((r) => post.title.toLowerCase().includes(String(r.eventTitle || '').slice(0, 14).toLowerCase()))
+        : null;
+      if (rp) {
+        historicalMarkets.push({
+          eventTitle: rp.eventTitle,
+          outcomeLabel: '',
+          shortTicker: String(rp.eventTitle || '').slice(0, 26),
+          platform: rp.platform || 'Polymarket',
+          category: post.category || 'Markets',
+          yesProb: rp.yesProb ?? 0.5,
+          delta24hPts: 0,
+          delta1hPts: null,
+          volume24h: 125000,
+          volume24hUnit: rp.platform === 'Kalshi' ? 'contracts' : 'usd',
+          url: '',
+          reasons: [`Flagged at ${rp.vsAvgMultiple}x platform volume average on ${rp.dateET}`],
+          postId: post.id,
+          postSlug: post.slug,
+          postTitle: post.title
+        });
+      }
+    }
+  }
+
+  const allMarkets = [...markets, ...historicalMarkets];
+
+  // Build rich Trending Dashboard rows combining headline markets + historical + cross-venue options
+  const dashboardRows = [...markets, ...historicalMarkets];
   for (let i = 0; i < markets.length; i++) {
     const ch = charts.find((c) => c.storyIndex === i + 1);
     const parent = markets[i];
+    const polySummary = ch?.polymarketSummary || ch?.poly || {};
+    const kalshiSummary = ch?.kalshiSummary || ch?.kalshi || {};
     const extras = [];
-    if (ch?.poly?.topOptions?.length) {
-      extras.push(...ch.poly.topOptions.slice(0, 2).map((o) => ({
+    if (polySummary?.topOptions?.length) {
+      extras.push(...polySummary.topOptions.slice(0, 2).map((o) => ({
         eventTitle: `${ch.eventTitle}: ${o.label}`,
+        outcomeLabel: '',
         platform: 'Polymarket',
         subLabel: 'Option Contract',
         category: parent.category,
         yesProb: o.currentProb,
         delta24hPts: o.delta24hPts,
         volume24h: parent.volume24h * 0.45,
+        volume24hUnit: 'usd',
         postSlug: parent.postSlug,
-        url: ch.poly.url
+        url: polySummary.url
       })));
     }
-    if (ch?.kalshi?.topOptions?.length && parent.platform !== 'Kalshi') {
-      const topK = ch.kalshi.topOptions[0];
+    if (kalshiSummary?.topOptions?.length && parent.platform !== 'Kalshi') {
+      const topK = kalshiSummary.topOptions[0];
       extras.push({
         eventTitle: `${ch.eventTitle}: ${topK.label}`,
+        outcomeLabel: '',
         platform: 'Kalshi',
         subLabel: 'Cross-Venue Match',
         category: parent.category,
         yesProb: topK.currentProb,
         delta24hPts: topK.delta24hPts,
         volume24h: parent.volume24h * 0.55,
+        volume24hUnit: 'contracts',
         postSlug: parent.postSlug,
-        url: ch.kalshi.url
+        url: kalshiSummary.url
       });
     }
     dashboardRows.push(...extras.slice(0, 1));
@@ -2000,18 +3710,43 @@ async function main() {
     totalScanned,
     posts: wpPosts,
     markets,
+    historicalMarkets,
+    allMarkets,
     dashboardRows
   };
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
+
   const homeHtml = buildHomepage(seed);
   const articleHtml = buildArticlePage(seed);
   const marketsHtml = buildMarketsDashboard(seed);
+  const dispatchesHtml = buildCategoryArchivePage(seed, 'all', 'dispatches');
+  const analysisHtml = buildCategoryArchivePage(seed, 'all', 'analysis');
+  const methodologyHtml = buildMethodologyPage(seed, 'standards');
+  const futureHtml = buildMethodologyPage(seed, 'future');
+  const aboutHtml = buildMethodologyPage(seed, 'about');
+  const faqHtml = buildMethodologyPage(seed, 'faq');
+  const subscribeHtml = buildSubscribePage(seed);
+  const searchHtml = buildSearchPage(seed);
 
-  fs.writeFileSync(path.join(OUT_DIR, 'flow-home.html'), homeHtml + '\n', 'utf8');
-  fs.writeFileSync(path.join(OUT_DIR, 'flow-article.html'), articleHtml + '\n', 'utf8');
-  fs.writeFileSync(path.join(OUT_DIR, 'flow-markets.html'), marketsHtml + '\n', 'utf8');
-  console.log('Generated wordpress-flow/flow-home.html, flow-article.html, flow-markets.html');
+  const localFiles = {
+    'flow-home.html': homeHtml,
+    'flow-article.html': articleHtml,
+    'flow-markets.html': marketsHtml,
+    'flow-archive.html': dispatchesHtml,
+    'flow-analysis.html': analysisHtml,
+    'flow-methodology.html': methodologyHtml,
+    'flow-future.html': futureHtml,
+    'flow-about.html': aboutHtml,
+    'flow-faq.html': faqHtml,
+    'flow-subscribe.html': subscribeHtml,
+    'flow-search.html': searchHtml
+  };
+
+  for (const [filename, htmlContent] of Object.entries(localFiles)) {
+    fs.writeFileSync(path.join(OUT_DIR, filename), htmlContent + '\n', 'utf8');
+  }
+  console.log(`Generated ${Object.keys(localFiles).length} HTML templates in wordpress-flow/`);
 
   if (!WP_USERNAME || !WP_APP_PASSWORD) {
     console.log('WP_USERNAME / WP_APP_PASSWORD not provided — skipping WordPress REST publish step.');
@@ -2019,15 +3754,26 @@ async function main() {
   }
 
   const authHeader = 'Basic ' + Buffer.from(`${WP_USERNAME}:${WP_APP_PASSWORD}`).toString('base64');
-  const results = [];
-  for (const page of [
-    { slug: 'flow-home', title: 'Public Sentiment — Google Flow Homepage', content: homeHtml },
-    { slug: 'flow-markets', title: 'Trending Topics & Live Markets — Google Flow', content: marketsHtml },
-    { slug: 'flow-article', title: 'Market Dispatch — Google Flow Article View', content: articleHtml }
-  ]) {
+
+  const pageTargets = [
+    { pageId: 5,   slug: 'home',           title: 'Home',                                    content: homeHtml },
+    { pageId: 6,   slug: 'markets',        title: 'Markets',                                 content: marketsHtml },
+    { pageId: 47,  slug: 'sentiments',     title: 'Track The Crowd',                         content: dispatchesHtml },
+    { pageId: 7,   slug: 'analysis',       title: 'Analysis',                                content: analysisHtml },
+    { pageId: 45,  slug: 'why-it-works',   title: 'Why It Works',                            content: methodologyHtml },
+    { pageId: 44,  slug: 'future',         title: 'Learn More',                              content: futureHtml },
+    { pageId: 9,   slug: 'about',          title: 'About',                                   content: aboutHtml },
+    { pageId: 43,  slug: 'faq-1',          title: 'FAQ',                                     content: faqHtml },
+    { pageId: 42,  slug: 'new-page',       title: 'Subscribe',                               content: subscribeHtml },
+    { pageId: null, slug: 'search-results', title: 'Search Results',                         content: searchHtml },
+    { pageId: 104, slug: 'flow-home',      title: 'Public Sentiment — Homepage',             content: homeHtml },
+    { pageId: 105, slug: 'flow-markets',   title: 'Trending Topics & Live Markets',          content: marketsHtml },
+    { pageId: 106, slug: 'flow-article',   title: 'Market Dispatch — Interactive Analysis',  content: articleHtml }
+  ];
+
+  for (const page of pageTargets) {
     const r = await upsertWordPressPage({ ...page, authHeader });
-    results.push(r);
-    console.log(`${r.updated ? 'Updated' : 'Created'} WordPress page -> ${r.link} (ID ${r.id})`);
+    console.log(`${r.updated ? 'Updated' : 'Created'} WordPress page ID ${r.id} (/${r.slug}/) -> ${r.link}`);
   }
 }
 

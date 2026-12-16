@@ -1,0 +1,33 @@
+name: Restore Original WordPress Site (From Backup)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_restore:
+        description: 'Type RESTORE to revert WordPress pages to the 2026-12-16 original snapshot'
+        required: true
+        default: 'RESTORE'
+
+permissions:
+  contents: read
+
+jobs:
+  restore-original-pages:
+    if: ${{ github.event.inputs.confirm_restore == 'RESTORE' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Restore original WordPress pages from backup
+        env:
+          WP_SITE_URL: ${{ secrets.WP_SITE_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: node scripts/restore-original-site.mjs

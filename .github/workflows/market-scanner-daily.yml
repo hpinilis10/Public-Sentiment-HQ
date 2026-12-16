@@ -81,14 +81,22 @@ jobs:
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
         run: node scripts/run-morning-newsroom.mjs
 
-      - name: Save morning newsroom publish report to GitHub
+      - name: Update Public Sentiment WordPress pages with latest dispatches & market data
+        if: (success() || failure()) && steps.time_check.outputs.should_run == 'true'
+        env:
+          WP_SITE_URL: ${{ secrets.WP_SITE_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: node scripts/deploy-flow-preview.mjs
+
+      - name: Save morning newsroom publish report & updated WordPress templates to GitHub
         if: (success() || failure()) && steps.time_check.outputs.should_run == 'true'
         run: |
           git config user.name "Public Sentiment HQ Bot"
           git config user.email "public-sentiment-hq[bot]@users.noreply.github.com"
-          git add -A reports/
+          git add -A reports/ wordpress-flow/
           if git diff --cached --quiet; then
-            echo "No changes in morning newsroom report."
+            echo "No changes in morning newsroom report or WordPress templates."
             exit 0
           fi
           TODAY_ET=$(TZ="America/New_York" date +%Y-%m-%d)

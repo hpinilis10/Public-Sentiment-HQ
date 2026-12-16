@@ -161,31 +161,81 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       vertical-align: middle;
     }
     [hidden] { display: none !important; }
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker-scroll 34s linear infinite;
+    }
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track { animation: none !important; }
+    }
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-    <!-- Top Live Market Ticker -->
+    <!-- Top Live Market Ticker (Scrolling, pauses on hover) -->
     <div class="bg-light-primary text-light-on-primary border-b border-light-primary-container">
-      <div class="max-w-7xl mx-auto px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
-        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary-container uppercase tracking-wider">Tuesday, Dec 15, 2026 · Live Market Feed</span>
-        <div class="flex flex-wrap items-center gap-gutter-lg">
-          <div class="flex items-center gap-gutter-sm">
-            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary">FED HOLD MAR</span>
-            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-tertiary tabular-nums">84% (+6)</span>
-          </div>
-          <div class="flex items-center gap-gutter-sm">
-            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary">US CPI &lt; 2.6%</span>
-            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary tabular-nums">38% (-5)</span>
-          </div>
-          <div class="flex items-center gap-gutter-sm">
-            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary">AI BENCHMARK Q2</span>
-            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-tertiary tabular-nums">64% (+9)</span>
-          </div>
-          <div class="flex items-center gap-gutter-sm">
-            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary">EU LNG TARGET</span>
-            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-tertiary tabular-nums">91% (+2)</span>
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-sm flex items-center gap-gutter-lg">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary-container uppercase tracking-wider shrink-0">Dec 15, 2026 · Live</span>
+        <div class="ticker-wrap flex-1 overflow-hidden">
+          <div class="ticker-track items-center gap-gutter-xl">
+            <a href="../article-detail/ArticleDetail.html" class="flex items-center gap-gutter-sm hover:opacity-80 transition-opacity shrink-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary">FED HOLD MAR</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-tertiary tabular-nums">84% (+6)</span>
+            </a>
+            <a href="../article-detail/ArticleDetail.html" class="flex items-center gap-gutter-sm hover:opacity-80 transition-opacity shrink-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary">US CPI &lt; 2.6%</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary tabular-nums">38% (-5)</span>
+            </a>
+            <a href="../article-detail/ArticleDetail.html" class="flex items-center gap-gutter-sm hover:opacity-80 transition-opacity shrink-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary">AI BENCHMARK Q2</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-tertiary tabular-nums">64% (+9)</span>
+            </a>
+            <a href="../article-detail/ArticleDetail.html" class="flex items-center gap-gutter-sm hover:opacity-80 transition-opacity shrink-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary">EU LNG TARGET</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-tertiary tabular-nums">91% (+2)</span>
+            </a>
+            <a href="../article-detail/ArticleDetail.html" class="flex items-center gap-gutter-sm hover:opacity-80 transition-opacity shrink-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary">100K-GPU CLUSTER Q1</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-tertiary tabular-nums">72% (+11)</span>
+            </a>
+            <a href="../article-detail/ArticleDetail.html" class="flex items-center gap-gutter-sm hover:opacity-80 transition-opacity shrink-0 pr-gutter-xl">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary">CONGRESS CR JAN 30</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary tabular-nums">79% (-4)</span>
+            </a>
+            <!-- Duplicate track for seamless loop -->
+            <a href="../article-detail/ArticleDetail.html" aria-hidden="true" tabindex="-1" class="flex items-center gap-gutter-sm hover:opacity-80 transition-opacity shrink-0">
+              <span class="font-label text-label-md text-light-on-primary">FED HOLD MAR</span>
+              <span class="font-mono text-mono-sm text-dark-tertiary tabular-nums">84% (+6)</span>
+            </a>
+            <a href="../article-detail/ArticleDetail.html" aria-hidden="true" tabindex="-1" class="flex items-center gap-gutter-sm hover:opacity-80 transition-opacity shrink-0">
+              <span class="font-label text-label-md text-light-on-primary">US CPI &lt; 2.6%</span>
+              <span class="font-mono text-mono-sm text-dark-secondary tabular-nums">38% (-5)</span>
+            </a>
+            <a href="../article-detail/ArticleDetail.html" aria-hidden="true" tabindex="-1" class="flex items-center gap-gutter-sm hover:opacity-80 transition-opacity shrink-0">
+              <span class="font-label text-label-md text-light-on-primary">AI BENCHMARK Q2</span>
+              <span class="font-mono text-mono-sm text-dark-tertiary tabular-nums">64% (+9)</span>
+            </a>
+            <a href="../article-detail/ArticleDetail.html" aria-hidden="true" tabindex="-1" class="flex items-center gap-gutter-sm hover:opacity-80 transition-opacity shrink-0">
+              <span class="font-label text-label-md text-light-on-primary">EU LNG TARGET</span>
+              <span class="font-mono text-mono-sm text-dark-tertiary tabular-nums">91% (+2)</span>
+            </a>
+            <a href="../article-detail/ArticleDetail.html" aria-hidden="true" tabindex="-1" class="flex items-center gap-gutter-sm hover:opacity-80 transition-opacity shrink-0">
+              <span class="font-label text-label-md text-light-on-primary">100K-GPU CLUSTER Q1</span>
+              <span class="font-mono text-mono-sm text-dark-tertiary tabular-nums">72% (+11)</span>
+            </a>
+            <a href="../article-detail/ArticleDetail.html" aria-hidden="true" tabindex="-1" class="flex items-center gap-gutter-sm hover:opacity-80 transition-opacity shrink-0 pr-gutter-xl">
+              <span class="font-label text-label-md text-light-on-primary">CONGRESS CR JAN 30</span>
+              <span class="font-mono text-mono-sm text-dark-secondary tabular-nums">79% (-4)</span>
+            </a>
           </div>
         </div>
       </div>
@@ -325,6 +375,146 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Calibration Accuracy</span>
             <span data-design-text-token="display-md" class="font-mono text-display-md text-light-on-surface tabular-nums">91.4%</span>
             <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Last 90 resolved events</span>
+          </div>
+        </section>
+
+        <!-- Interactive Radial Market Catalyst Network -->
+        <section aria-label="Interactive market catalyst network" class="bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-sm overflow-hidden">
+          <div class="px-gutter-xl py-gutter-md border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-light-secondary">Market Catalyst Network</span>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">What’s Moving Markets Today</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Network depth layers">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant mr-1">Layers:</span>
+              <button type="button" data-layers="1" aria-pressed="false" class="layer-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container transition-colors">1 · Contracts</button>
+              <button type="button" data-layers="2" aria-pressed="false" class="layer-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container transition-colors">2 · + Catalysts</button>
+              <button type="button" data-layers="3" aria-pressed="true" class="layer-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-light-primary font-label text-label-sm transition-colors">3 · + Articles</button>
+            </div>
+          </div>
+
+          <div id="radial-stage" class="relative w-full h-[580px] bg-light-surface-container-lowest select-none overflow-hidden">
+            <!-- Subtle cursor spotlight -->
+            <div id="radial-glow" class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-state-change"></div>
+
+            <!-- Concentric Dotted Orbit Rings & Connecting Spokes -->
+            <svg viewBox="0 0 1000 580" preserveAspectRatio="none" class="pointer-events-none absolute inset-0 w-full h-full" aria-hidden="true">
+              <!-- Layer 1, 2, 3 Concentric Orbit Rings -->
+              <circle cx="500" cy="290" r="132" fill="none" stroke="#C5C6CE" stroke-width="1" stroke-dasharray="2 4"></circle>
+              <circle data-layer-el="2" cx="500" cy="290" r="205" fill="none" stroke="#C5C6CE" stroke-width="1" stroke-dasharray="2 4"></circle>
+              <circle data-layer-el="3" cx="500" cy="290" r="268" fill="none" stroke="#C5C6CE" stroke-width="1" stroke-dasharray="2 4"></circle>
+
+              <!-- Layer 1 Spokes (Center -> Contracts) -->
+              <line data-spoke="fed" x1="500" y1="290" x2="453" y2="173" stroke="#006A63" stroke-width="1.75" stroke-dasharray="3 3"></line>
+              <line data-spoke="congress" x1="500" y1="290" x2="606" y2="207" stroke="#C5C6CE" stroke-width="1" stroke-dasharray="3 3"></line>
+              <line data-spoke="cpi" x1="500" y1="290" x2="622" y2="350" stroke="#C5C6CE" stroke-width="1" stroke-dasharray="3 3"></line>
+              <line data-spoke="lng" x1="500" y1="290" x2="491" y2="416" stroke="#C5C6CE" stroke-width="1" stroke-dasharray="3 3"></line>
+              <line data-spoke="gpu" x1="500" y1="290" x2="378" y2="350" stroke="#C5C6CE" stroke-width="1" stroke-dasharray="3 3"></line>
+              <line data-spoke="ai" x1="500" y1="290" x2="369" y2="252" stroke="#C5C6CE" stroke-width="1" stroke-dasharray="3 3"></line>
+
+              <!-- Layer 2 Spokes (Contracts -> Catalysts) -->
+              <line data-layer-el="2" data-spoke="fed" x1="453" y1="173" x2="425" y2="105" stroke="#006A63" stroke-width="1.75" stroke-dasharray="3 3"></line>
+              <line data-layer-el="2" data-spoke="congress" x1="606" y1="207" x2="664" y2="162" stroke="#C5C6CE" stroke-width="1" stroke-dasharray="3 3"></line>
+              <line data-layer-el="2" data-spoke="cpi" x1="622" y1="350" x2="689" y2="382" stroke="#C5C6CE" stroke-width="1" stroke-dasharray="3 3"></line>
+              <line data-layer-el="2" data-spoke="lng" x1="491" y1="416" x2="486" y2="488" stroke="#C5C6CE" stroke-width="1" stroke-dasharray="3 3"></line>
+              <line data-layer-el="2" data-spoke="gpu" x1="378" y1="350" x2="311" y2="382" stroke="#C5C6CE" stroke-width="1" stroke-dasharray="3 3"></line>
+              <line data-layer-el="2" data-spoke="ai" x1="369" y1="252" x2="298" y2="232" stroke="#C5C6CE" stroke-width="1" stroke-dasharray="3 3"></line>
+
+              <!-- Layer 3 Spokes (Catalysts -> Related Articles) -->
+              <line data-layer-el="3" data-spoke="fed" x1="425" y1="105" x2="402" y2="47" stroke="#006A63" stroke-width="1.75" stroke-dasharray="3 3"></line>
+              <line data-layer-el="3" data-spoke="congress" x1="664" y1="162" x2="713" y2="124" stroke="#C5C6CE" stroke-width="1" stroke-dasharray="3 3"></line>
+              <line data-layer-el="3" data-spoke="cpi" x1="689" y1="382" x2="744" y2="409" stroke="#C5C6CE" stroke-width="1" stroke-dasharray="3 3"></line>
+              <line data-layer-el="3" data-spoke="lng" x1="486" y1="488" x2="482" y2="547" stroke="#C5C6CE" stroke-width="1" stroke-dasharray="3 3"></line>
+              <line data-layer-el="3" data-spoke="gpu" x1="311" y1="382" x2="256" y2="409" stroke="#C5C6CE" stroke-width="1" stroke-dasharray="3 3"></line>
+              <line data-layer-el="3" data-spoke="ai" x1="298" y1="232" x2="238" y2="215" stroke="#C5C6CE" stroke-width="1" stroke-dasharray="3 3"></line>
+            </svg>
+
+            <!-- Center Hub -->
+            <div class="absolute flex flex-col items-center justify-center text-center rounded-full bg-light-primary text-light-on-primary border-2 border-light-primary" style="width: 100px; height: 100px; left: 50%; top: 50%; transform: translate(-50%, -50%);">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-primary-container">24h Vol</span>
+              <span data-design-text-token="headline-sm" class="font-mono text-headline-sm text-light-on-primary tabular-nums">$64.8M</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-tertiary tabular-nums">42 Live</span>
+            </div>
+
+            <!-- Layer 1: Contract Nodes -->
+            <button type="button" data-node="fed" data-side="left" class="radial-node is-active absolute flex flex-col items-center justify-center text-center rounded-full bg-light-surface-container-lowest border-2 border-market-up ring-2 ring-light-primary/20 text-light-on-surface transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer" style="width: 108px; height: 108px; left: 45.3%; top: 29.8%; transform: translate(-50%, -50%);" data-beat="Macro &amp; Policy" data-title="Fed holds target rate steady at March FOMC?" data-catalyst="Catalyst: Q4 Services Print" data-odds="84%" data-shift="+6 pts" data-vol="$18.4M Vol" data-up="true" data-article="Rate cut expectations compress after Q4 services print" data-summary="Implied probability for a March hold climbed 18 points in two hours as institutional liquidity moved into short-dated contracts." data-byline="By Maya Lin · 4 min read" aria-label="Fed Hold March, 84 percent, 18.4 million volume">
+              <span data-design-text-token="label-md" class="font-label text-label-md leading-tight px-1">Fed Hold</span>
+              <span data-design-text-token="title-lg" class="font-mono text-title-lg text-market-up tabular-nums">84%</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">$18.4M</span>
+            </button>
+
+            <button type="button" data-node="congress" data-side="right" class="radial-node absolute flex flex-col items-center justify-center text-center rounded-full bg-light-surface-container-lowest border-2 border-light-secondary text-light-on-surface hover:border-light-primary transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer" style="width: 96px; height: 96px; left: 60.6%; top: 35.7%; transform: translate(-50%, -50%);" data-beat="Politics" data-title="Congress passes continuing resolution before Jan 30?" data-catalyst="Catalyst: Committee Markup Delays" data-odds="79%" data-shift="-4 pts" data-vol="$12.2M Vol" data-up="false" data-article="Committee markup delays trim shutdown-avoidance odds" data-summary="Procedural disputes over supplemental riders pushed January continuing resolution contracts down 4 points in morning trading." data-byline="By Elena Rostova · 5 min read" aria-label="Congress CR, 79 percent, 12.2 million volume">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm leading-tight px-1">Congress CR</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-market-down tabular-nums">79%</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">$12.2M</span>
+            </button>
+
+            <button type="button" data-node="cpi" data-side="right" class="radial-node absolute flex flex-col items-center justify-center text-center rounded-full bg-light-surface-container-lowest border-2 border-light-secondary text-light-on-surface hover:border-light-primary transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer" style="width: 90px; height: 90px; left: 62.2%; top: 60.3%; transform: translate(-50%, -50%);" data-beat="Macro &amp; Policy" data-title="U.S. core CPI prints below 2.6% in January?" data-catalyst="Catalyst: Sticky Shelter &amp; Services" data-odds="38%" data-shift="-5 pts" data-vol="$9.1M Vol" data-up="false" data-article="Shelter persistence weighs on sub-2.6% CPI expectations" data-summary="Regional rent indices and airline fare trackers prompted macro desks to mark down odds of a cool January core inflation print." data-byline="By Maya Lin · 4 min read" aria-label="US Core CPI, 38 percent, 9.1 million volume">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm leading-tight px-1">Core CPI</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-market-down tabular-nums">38%</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">$9.1M</span>
+            </button>
+
+            <button type="button" data-node="lng" data-side="left" class="radial-node absolute flex flex-col items-center justify-center text-center rounded-full bg-light-surface-container-lowest border-2 border-market-up text-light-on-surface hover:border-light-primary transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer" style="width: 82px; height: 82px; left: 49.1%; top: 71.7%; transform: translate(-50%, -50%);" data-beat="Energy &amp; Climate" data-title="European LNG storage targets hit record certainty?" data-catalyst="Catalyst: Atlantic LNG Arrivals" data-odds="91%" data-shift="+2 pts" data-vol="$5.6M Vol" data-up="true" data-article="European LNG storage targets hit record certainty ahead of winter" data-summary="Forward power traders and prediction contracts converged three weeks before official European Commission bulletins." data-byline="By Clara Vance · 5 min read" aria-label="EU LNG Target, 91 percent, 5.6 million volume">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm leading-tight px-1">EU LNG</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-market-up tabular-nums">91%</span>
+            </button>
+
+            <button type="button" data-node="gpu" data-side="left" class="radial-node absolute flex flex-col items-center justify-center text-center rounded-full bg-light-surface-container-lowest border-2 border-market-up text-light-on-surface hover:border-light-primary transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer" style="width: 80px; height: 80px; left: 37.8%; top: 60.3%; transform: translate(-50%, -50%);" data-beat="Tech &amp; AI" data-title="Frontier AI lab announces 100k-GPU cluster online in Q1?" data-catalyst="Catalyst: Fab Disclosures" data-odds="72%" data-shift="+11 pts" data-vol="$4.3M Vol" data-up="true" data-article="Supply-chain packaging disclosures lift Q1 compute cluster odds" data-summary="Taiwanese packaging shipments and substation permits pushed Q1 frontier cluster contracts up 11 points overnight." data-byline="By Devon Brooks · 6 min read" aria-label="100k GPU Cluster, 72 percent, 4.3 million volume">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm leading-tight px-1">100k-GPU</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-market-up tabular-nums">72%</span>
+            </button>
+
+            <button type="button" data-node="ai" data-side="left" class="radial-node absolute flex flex-col items-center justify-center text-center rounded-full bg-light-surface-container-lowest border border-light-outline text-light-on-surface hover:border-light-primary transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer" style="width: 74px; height: 74px; left: 36.9%; top: 43.4%; transform: translate(-50%, -50%);" data-beat="Tech &amp; AI" data-title="Open-weights model tops coding benchmark before June?" data-catalyst="Catalyst: Overnight Eval Leaks" data-odds="64%" data-shift="+9 pts" data-vol="$2.4M Vol" data-up="true" data-article="Compute bottlenecks reshape summer frontier model odds" data-summary="Supply-chain disclosures from packaging fabs sent open-weights benchmark contracts surging 9 points overnight." data-byline="By Devon Brooks · 6 min read" aria-label="AI Benchmark, 64 percent, 2.4 million volume">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm leading-tight px-1">AI Bench</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-market-up tabular-nums">64%</span>
+            </button>
+
+            <!-- Layer 2: Catalyst Tags -->
+            <button type="button" data-layer-el="2" data-cat="fed" data-trigger="fed" class="radial-cat absolute px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-market-up font-label text-label-sm text-light-on-surface whitespace-nowrap cursor-pointer" style="left: 42.5%; top: 18.1%; transform: translate(-50%, -50%);">Q4 Services Print</button>
+            <button type="button" data-layer-el="2" data-cat="congress" data-trigger="congress" class="radial-cat absolute px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant whitespace-nowrap cursor-pointer" style="left: 66.4%; top: 27.9%; transform: translate(-50%, -50%);">Committee Markup</button>
+            <button type="button" data-layer-el="2" data-cat="cpi" data-trigger="cpi" class="radial-cat absolute px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant whitespace-nowrap cursor-pointer" style="left: 68.9%; top: 65.9%; transform: translate(-50%, -50%);">Shelter &amp; CPI Data</button>
+            <button type="button" data-layer-el="2" data-cat="lng" data-trigger="lng" class="radial-cat absolute px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant whitespace-nowrap cursor-pointer" style="left: 48.6%; top: 84.1%; transform: translate(-50%, -50%);">Atlantic LNG Flows</button>
+            <button type="button" data-layer-el="2" data-cat="gpu" data-trigger="gpu" class="radial-cat absolute px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant whitespace-nowrap cursor-pointer" style="left: 31.1%; top: 65.9%; transform: translate(-50%, -50%);">Fab Disclosures</button>
+            <button type="button" data-layer-el="2" data-cat="ai" data-trigger="ai" class="radial-cat absolute px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant whitespace-nowrap cursor-pointer" style="left: 29.8%; top: 40.0%; transform: translate(-50%, -50%);">Overnight Eval Leaks</button>
+
+            <!-- Layer 3: Outer Related Article Nodes -->
+            <button type="button" data-layer-el="3" data-art="fed" data-trigger="fed" class="radial-art absolute px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-market-up font-body text-body-sm text-light-on-surface whitespace-nowrap cursor-pointer hover:border-light-primary" style="left: 40.2%; top: 8.1%; transform: translate(-50%, -50%);">Dispatch: Rate cut expectations compress</button>
+            <button type="button" data-layer-el="3" data-art="congress" data-trigger="congress" class="radial-art absolute px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-sm text-light-on-surface-variant whitespace-nowrap cursor-pointer hover:border-light-primary" style="left: 71.3%; top: 21.4%; transform: translate(-50%, -50%);">Dispatch: Markup delays trim CR odds</button>
+            <button type="button" data-layer-el="3" data-art="cpi" data-trigger="cpi" class="radial-art absolute px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-sm text-light-on-surface-variant whitespace-nowrap cursor-pointer hover:border-light-primary" style="left: 74.4%; top: 70.5%; transform: translate(-50%, -50%);">Dispatch: Shelter weighs on core CPI</button>
+            <button type="button" data-layer-el="3" data-art="lng" data-trigger="lng" class="radial-art absolute px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-sm text-light-on-surface-variant whitespace-nowrap cursor-pointer hover:border-light-primary" style="left: 48.2%; top: 94.3%; transform: translate(-50%, -50%);">Dispatch: EU LNG hits record certainty</button>
+            <button type="button" data-layer-el="3" data-art="gpu" data-trigger="gpu" class="radial-art absolute px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-sm text-light-on-surface-variant whitespace-nowrap cursor-pointer hover:border-light-primary" style="left: 25.6%; top: 70.5%; transform: translate(-50%, -50%);">Dispatch: Fab filings lift Q1 GPU odds</button>
+            <button type="button" data-layer-el="3" data-art="ai" data-trigger="ai" class="radial-art absolute px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-sm text-light-on-surface-variant whitespace-nowrap cursor-pointer hover:border-light-primary" style="left: 23.8%; top: 37.1%; transform: translate(-50%, -50%);">Dispatch: Compute bottlenecks &amp; models</button>
+
+            <!-- Floating Related Article Summary Card (updates on hover/click) -->
+            <aside id="radial-popover" class="absolute left-4 top-4 w-72 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-xs transition-all duration-state-change">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span id="pop-beat" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-secondary">Macro &amp; Policy</span>
+                <span id="pop-odds" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-market-up tabular-nums">84% (+6 pts)</span>
+              </div>
+              <h3 id="pop-article" data-design-text-token="title-sm" class="font-display text-title-sm text-light-on-surface leading-snug">Rate cut expectations compress after Q4 services print</h3>
+              <p id="pop-summary" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant leading-snug">Implied probability for a March hold climbed 18 points in two hours as institutional liquidity moved into short-dated contracts.</p>
+              <div class="pt-gutter-xs border-t border-light-outline-variant flex items-center justify-between">
+                <span id="pop-byline" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">By Maya Lin · 4 min read</span>
+                <a href="../article-detail/ArticleDetail.html" class="font-label text-label-sm text-light-primary hover:underline">Read →</a>
+              </div>
+            </aside>
+          </div>
+
+          <div class="px-gutter-xl py-gutter-md bg-light-surface-container-low border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <span id="radial-beat" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary uppercase">Macro &amp; Policy</span>
+              <span id="radial-title" data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Fed holds target rate steady at March FOMC?</span>
+              <span id="radial-catalyst" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Catalyst: Q4 Services Print</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-lg">
+              <span id="radial-odds" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-market-up tabular-nums">ODDS: 84%</span>
+              <span id="radial-shift" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-market-up tabular-nums">+6 pts</span>
+              <span id="radial-vol" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">$18.4M Vol</span>
+              <a href="../article-detail/ArticleDetail.html" class="font-label text-label-lg text-light-primary hover:underline">
+                <span data-design-text-token="label-lg">Read Analysis →</span>
+              </a>
+            </div>
           </div>
         </section>
 
@@ -683,6 +873,152 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       if (searchInput) {
         searchInput.addEventListener('input', applyFilters);
+      }
+
+      var stage = document.getElementById('radial-stage');
+      var glow = document.getElementById('radial-glow');
+      var nodes = document.querySelectorAll('.radial-node');
+      var spokes = document.querySelectorAll('[data-spoke]');
+      var cats = document.querySelectorAll('.radial-cat');
+      var arts = document.querySelectorAll('.radial-art');
+      var layerBtns = document.querySelectorAll('.layer-btn');
+      var layer2Els = document.querySelectorAll('[data-layer-el="2"]');
+      var layer3Els = document.querySelectorAll('[data-layer-el="3"]');
+
+      var rBeat = document.getElementById('radial-beat');
+      var rTitle = document.getElementById('radial-title');
+      var rCat = document.getElementById('radial-catalyst');
+      var rOdds = document.getElementById('radial-odds');
+      var rShift = document.getElementById('radial-shift');
+      var rVol = document.getElementById('radial-vol');
+
+      var popover = document.getElementById('radial-popover');
+      var popBeat = document.getElementById('pop-beat');
+      var popOdds = document.getElementById('pop-odds');
+      var popArticle = document.getElementById('pop-article');
+      var popSummary = document.getElementById('pop-summary');
+      var popByline = document.getElementById('pop-byline');
+
+      function setLayers(depth) {
+        layerBtns.forEach(function (btn) {
+          var active = parseInt(btn.getAttribute('data-layers'), 10) === depth;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.classList.toggle('bg-light-primary', active);
+          btn.classList.toggle('text-light-on-primary', active);
+          btn.classList.toggle('border-light-primary', active);
+          btn.classList.toggle('bg-light-surface-container-low', !active);
+          btn.classList.toggle('text-light-on-surface', !active);
+          btn.classList.toggle('border-light-outline-variant', !active);
+        });
+        layer2Els.forEach(function (el) {
+          el.style.display = depth >= 2 ? '' : 'none';
+        });
+        layer3Els.forEach(function (el) {
+          el.style.display = depth >= 3 ? '' : 'none';
+        });
+      }
+
+      layerBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLayers(parseInt(btn.getAttribute('data-layers'), 10));
+        });
+      });
+
+      function selectNode(el) {
+        var key = el.getAttribute('data-node');
+        var isUp = el.getAttribute('data-up') === 'true';
+        var accentHex = isUp ? '#006A63' : '#B02D25';
+        var side = el.getAttribute('data-side') || 'left';
+
+        nodes.forEach(function (n) {
+          var active = n === el;
+          n.classList.toggle('is-active', active);
+          n.classList.toggle('ring-2', active);
+          n.classList.toggle('ring-light-primary/20', active);
+          n.style.opacity = active ? '1' : '0.72';
+        });
+
+        spokes.forEach(function (s) {
+          var match = s.getAttribute('data-spoke') === key;
+          s.setAttribute('stroke', match ? accentHex : '#C5C6CE');
+          s.setAttribute('stroke-width', match ? '1.75' : '1');
+        });
+
+        cats.forEach(function (c) {
+          var match = c.getAttribute('data-cat') === key;
+          c.classList.toggle('border-market-up', match && isUp);
+          c.classList.toggle('border-light-secondary', match && !isUp);
+          c.classList.toggle('border-light-outline-variant', !match);
+          c.classList.toggle('text-light-on-surface', match);
+          c.classList.toggle('text-light-on-surface-variant', !match);
+        });
+
+        arts.forEach(function (a) {
+          var match = a.getAttribute('data-art') === key;
+          a.classList.toggle('border-market-up', match && isUp);
+          a.classList.toggle('border-light-secondary', match && !isUp);
+          a.classList.toggle('border-light-outline-variant', !match);
+          a.classList.toggle('text-light-on-surface', match);
+          a.classList.toggle('text-light-on-surface-variant', !match);
+        });
+
+        if (rBeat) rBeat.textContent = el.getAttribute('data-beat') || '';
+        if (rTitle) rTitle.textContent = el.getAttribute('data-title') || '';
+        if (rCat) rCat.textContent = el.getAttribute('data-catalyst') || '';
+        if (rOdds) {
+          rOdds.textContent = 'ODDS: ' + (el.getAttribute('data-odds') || '');
+          rOdds.classList.toggle('text-market-up', isUp);
+          rOdds.classList.toggle('text-market-down', !isUp);
+        }
+        if (rShift) {
+          rShift.textContent = el.getAttribute('data-shift') || '';
+          rShift.classList.toggle('text-market-up', isUp);
+          rShift.classList.toggle('text-market-down', !isUp);
+        }
+        if (rVol) rVol.textContent = el.getAttribute('data-vol') || '';
+
+        if (popBeat) popBeat.textContent = el.getAttribute('data-beat') || '';
+        if (popOdds) {
+          popOdds.textContent = (el.getAttribute('data-odds') || '') + ' (' + (el.getAttribute('data-shift') || '') + ')';
+          popOdds.classList.toggle('text-market-up', isUp);
+          popOdds.classList.toggle('text-market-down', !isUp);
+        }
+        if (popArticle) popArticle.textContent = el.getAttribute('data-article') || '';
+        if (popSummary) popSummary.textContent = el.getAttribute('data-summary') || '';
+        if (popByline) popByline.textContent = el.getAttribute('data-byline') || '';
+      }
+
+      nodes.forEach(function (n) {
+        n.addEventListener('mouseenter', function () { selectNode(n); });
+        n.addEventListener('focus', function () { selectNode(n); });
+        n.addEventListener('click', function () { selectNode(n); });
+      });
+
+      document.querySelectorAll('[data-trigger]').forEach(function (el) {
+        var triggerKey = el.getAttribute('data-trigger');
+        function triggerSelect() {
+          var targetNode = document.querySelector('.radial-node[data-node="' + triggerKey + '"]');
+          if (targetNode) selectNode(targetNode);
+        }
+        el.addEventListener('mouseenter', triggerSelect);
+        el.addEventListener('focus', triggerSelect);
+        el.addEventListener('click', triggerSelect);
+      });
+
+      if (stage) {
+        stage.addEventListener('mousemove', function (e) {
+          var rect = stage.getBoundingClientRect();
+          var relX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          var relY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+          if (glow) {
+            glow.style.opacity = '1';
+            glow.style.background = 'radial-gradient(280px circle at ' + (relX * 100).toFixed(1) + '% ' + (relY * 100).toFixed(1) + '%, rgba(0, 106, 99, 0.08), transparent 70%)';
+          }
+        });
+
+        stage.addEventListener('mouseleave', function () {
+          if (glow) glow.style.opacity = '0';
+        });
       }
     })();
   </script>

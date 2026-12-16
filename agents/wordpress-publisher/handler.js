@@ -12,6 +12,14 @@
 const CATEGORIES = ['Politics', 'Culture', 'Finance', 'Tech', 'Sports'];
 const DEFAULT_CATEGORY = 'Finance';
 
+const CATEGORY_FEATURED_MEDIA = {
+  Finance: 40,
+  Tech: 38,
+  Culture: 35,
+  Sports: 46,
+  Politics: 62
+};
+
 const TOPIC_KEYWORDS = {
   Politics: ['election', 'senate', 'congress', 'white house', 'policy', 'tariff', 'regulation', 'lawmaker', 'bill', 'vote', 'government', 'fed chair', 'president', 'trump', 'biden', 'musk'],
   Culture: ['culture', 'media', 'film', 'music', 'art', 'entertainment', 'streaming', 'festival', 'book', 'social trend', 'movie', 'box office', 'rotten tomatoes', 'avengers', 'album'],
@@ -73,7 +81,22 @@ function formatInlineMarkdown(text = '') {
     .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
 }
 
+function buildTerminalBannerBlock(postSlug = '') {
+  const href = postSlug
+    ? `https://publicsentiment.news/flow-article/?post=${encodeURIComponent(postSlug)}`
+    : 'https://publicsentiment.news/flow-article/';
+  return [
+    '<!-- wp:html -->',
+    `<div class="pshq-terminal-link" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;margin:0 0 22px 0;background:#F7F6F0;border:1px solid #A9AAA3;border-radius:4px;font-family:sans-serif;">`,
+    `  <span style="font-size:13px;font-weight:700;color:#202D40;letter-spacing:0.03em;text-transform:uppercase;">Live Prediction Market Telemetry &amp; Catalyst Sidebar</span>`,
+    `  <a href="${escapeHtml(href)}" style="display:inline-block;padding:8px 14px;background:#202D40;color:#FFFFFF;font-size:13px;font-weight:700;text-decoration:none;border-radius:2px;">Open in Interactive Market Terminal →</a>`,
+    '</div>',
+    '<!-- /wp:html -->'
+  ].join('\n');
+}
+
 export function toGutenbergBlocks(article = {}) {
+  const postSlug = article.slug || buildSlug(article.headline || '');
   const chunks = String(article.body || '')
     .split(/\n{2,}/)
     .map((p) => p.trim())
@@ -81,7 +104,7 @@ export function toGutenbergBlocks(article = {}) {
 
   const chartBlock = buildChartBlock(article);
   let chartInserted = false;
-  const blocks = [];
+  const blocks = [buildTerminalBannerBlock(postSlug)];
 
   for (let i = 0; i < chunks.length; i++) {
     const chunk = chunks[i];
@@ -166,7 +189,8 @@ export async function runAgent(input = {}, tools = {}, agent = {}) {
   const slug = input.slug || buildSlug(title);
   const metaTitle = (input.metaTitle || title).slice(0, 60);
   const metaDescription = (input.metaDescription || input.dek || '').slice(0, 155);
-  const content = toGutenbergBlocks(input);
+  const content = toGutenbergBlocks({ ...input, slug });
+  const featuredMediaId = input.featuredMediaId || CATEGORY_FEATURED_MEDIA[category] || CATEGORY_FEATURED_MEDIA.Finance;
 
   const payload = {
     title,
@@ -174,6 +198,7 @@ export async function runAgent(input = {}, tools = {}, agent = {}) {
     excerpt: metaDescription,
     content,
     status: wpStatus,
+    featured_media: featuredMediaId,
     categoryName: category,
     meta: {
       seoTitle: metaTitle,
@@ -281,6 +306,7 @@ export async function runAgent(input = {}, tools = {}, agent = {}) {
     excerpt: payload.excerpt,
     content: payload.content,
     status: payload.status,
+    ...(payload.featured_media ? { featured_media: payload.featured_media } : {}),
     ...(categoryId ? { categories: [categoryId] } : {})
   });
 

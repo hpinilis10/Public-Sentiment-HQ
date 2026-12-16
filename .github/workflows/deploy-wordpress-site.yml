@@ -1,0 +1,58 @@
+name: Deploy WordPress Site Redesign
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/deploy-flow-preview.mjs'
+      - 'scripts/backup-original-site.mjs'
+      - 'wordpress-flow/**'
+      - '.github/workflows/deploy-wordpress-site.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-wordpress-site
+  cancel-in-progress: false
+
+jobs:
+  backup-and-deploy-wordpress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Capture authenticated raw backup of original WordPress pages before deployment
+        env:
+          WP_SITE_URL: ${{ secrets.WP_SITE_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: node scripts/backup-original-site.mjs
+
+      - name: Save raw backup snapshot to GitHub if created
+        run: |
+          git config user.name "Public Sentiment HQ Bot"
+          git config user.email "public-sentiment-hq[bot]@users.noreply.github.com"
+          git add -A backups/wordpress-original-2026-12-16/
+          if ! git diff --cached --quiet; then
+            git commit -m "Save raw Gutenberg block backup of original WordPress pages [skip ci]"
+            git pull --rebase origin main && git push origin main || (git pull --rebase origin main && git push origin main)
+          fi
+
+      - name: Build and publish all redesigned Stitch pages to WordPress
+        env:
+          WP_SITE_URL: ${{ secrets.WP_SITE_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: node scripts/deploy-flow-preview.mjs
