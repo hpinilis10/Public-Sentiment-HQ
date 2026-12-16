@@ -299,7 +299,6 @@ async function main() {
   const checkerPrompt = readAgentPrompt('fact-checker');
 
   const results = [];
-  let succeededCount = 0;
 
   for (let i = 0; i < stories.length; i++) {
     const story = stories[i];
@@ -351,8 +350,10 @@ async function main() {
         checkerPrompt,
         `Today's date is ${todayET}. Audit this draft against the market data and dossier. Fix minor factual, math, timestamp, or style issues directly in the returned headline/dek/body. Auto-approve if confident; use "NEEDS REVIEW" only if there is a major unresolved error.\nKeep the standalone "[CHART]" line in the body so the live chart stays embedded.\nReturn ONLY valid JSON with keys:\n{ "verdict": "APPROVED"|"NEEDS REVIEW", "notes": string[], "headline": string, "dek": string, "body": string, "category": "Politics"|"Culture"|"Finance"|"Tech"|"Sports", "tags": string[] }\n\nMarket Data:\n${JSON.stringify(cleanStory, null, 2)}\n\nResearch Dossier:\n${JSON.stringify(dossier, null, 2)}\n\nDraft Article:\n${JSON.stringify(draft, null, 2)}`
       );
-      const checked = checkRes.data;
-      const verdict = String(checked.verdict || 'APPROVED').toUpperCase();
+      const checked = checkRes.data ?? {};
+      const verdict = typeof checked.verdict === 'string' && checked.verdict.trim().toUpperCase() === 'APPROVED'
+        ? 'APPROVED'
+        : 'NEEDS REVIEW';
       console.log(`      Fact-Check verdict: ${verdict} (via ${checkRes.model})`);
 
       // 4. WordPress Publisher
@@ -375,19 +376,19 @@ async function main() {
         throw new Error(`WordPress upload failed (${wpResult.status || 'error'}): ${errDetail}`);
       }
 
-      const postUrl = wpResult.link || wpResult.postUrl || null;
-      console.log(`      Published (${wpResult.status}${wpResult.updatedExisting ? ', updated existing' : ''}): ${postUrl}`);
-      succeededCount++;
+      const isPublished = wpResult.status === 'publish';
+      const postUrl = isPublished ? wpResult.link || wpResult.postUrl || null : null;
+      console.log(`      Saved (${wpResult.status}${wpResult.updatedExisting ? ', updated existing' : ''})${postUrl ? `: ${postUrl}` : ''}`);
 
       results.push({
         storyIndex: i + 1,
         topic: topicTitle,
-        headline: checked.headline || draft.headline || topicTitle,
+        headline: isPublished ? checked.headline || draft.headline || topicTitle : topicTitle,
         category: wpResult.category || storyCategory,
         verdict,
         modelUsed: activeModel,
         wpStatus: wpResult.status,
-        postId: wpResult.postId || null,
+        postId: isPublished ? wpResult.postId || null : null,
         postUrl,
         chartEmbedUrl: chartEmbedUrl || null,
         ok: true
@@ -416,7 +417,8 @@ async function main() {
     ranAt: new Date().toISOString(),
     activeModel,
     storiesAttempted: stories.length,
-    storiesPublished: succeededCount,
+    storiesPublished: results.filter((r) => r.wpStatus === 'publish').length,
+    storiesPending: results.filter((r) => r.wpStatus === 'pending').length,
     results
   };
   fs.writeFileSync(path.join(outDir, 'latest.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
@@ -426,7 +428,8 @@ async function main() {
     '',
     `- **Completed:** ${summary.ranAt}`,
     `- **Model Used:** \`${activeModel}\``,
-    `- **Published:** ${succeededCount}/${stories.length} stories`,
+    `- **Published:** ${summary.storiesPublished}/${stories.length} stories`,
+    `- **Pending Review:** ${summary.storiesPending} stories`,
     '',
     '## Stories',
     ...results.map((r) =>
@@ -438,8 +441,8 @@ async function main() {
   ];
   fs.writeFileSync(path.join(outDir, 'latest.md'), mdLines.join('\n'), 'utf8');
 
-  console.log(`\n=== Morning Newsroom Pipeline Complete (${succeededCount}/${stories.length} published) ===`);
-  if (succeededCount === 0) {
+  console.log(`\n=== Morning Newsroom Pipeline Complete (${summary.storiesPublished}/${stories.length} published, ${summary.storiesPending} pending review) ===`);
+  if (!results.some((r) => r.ok)) {
     process.exit(1);
   }
 }

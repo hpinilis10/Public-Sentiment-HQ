@@ -1034,8 +1034,9 @@ function buildSharedBootScript(pageType, seed) {
     var nrResults = (newsroom && Array.isArray(newsroom.results)) ? newsroom.results : [];
     SEED.markets = scanner.topStories.map(function(st, idx){
       var nr = nrResults[idx] || nrResults.find(function(x){ return x.topic === st.eventTitle; }) || {};
+      var publicPost = !nr.wpStatus || nr.wpStatus === 'publish';
       var slug = '';
-      if (nr.postUrl) {
+      if (publicPost && nr.postUrl) {
         var mSlug = nr.postUrl.replace(/\\/+$/, '').split('/').pop();
         if (mSlug) slug = mSlug;
       }
@@ -1053,9 +1054,9 @@ function buildSharedBootScript(pageType, seed) {
         volume24hUnit: st.volume24hUnit || 'usd',
         url: st.url || '',
         reasons: st.reasons || [],
-        postId: nr.postId || null,
+        postId: publicPost ? nr.postId || null : null,
         postSlug: slug,
-        postTitle: nr.headline || st.eventTitle,
+        postTitle: (publicPost && nr.headline) || st.eventTitle,
         chartEmbedUrl: nr.chartEmbedUrl || ''
       };
     });
@@ -3588,7 +3589,10 @@ async function main() {
     const ch = charts.find((c) => c.storyIndex === idx + 1) || charts[idx] || {};
     const polySummary = ch.polymarketSummary || ch.poly || {};
     const kalshiSummary = ch.kalshiSummary || ch.kalshi || {};
-    const matchedPost = wpPosts.find((p) => p.id === nr.postId || (nr.postUrl && p.link === nr.postUrl)) || wpPosts[idx] || {};
+    const publicPost = !nr.wpStatus || nr.wpStatus === 'publish';
+    const matchedPost = publicPost
+      ? wpPosts.find((p) => p.id === nr.postId || (nr.postUrl && p.link === nr.postUrl)) || wpPosts[idx] || {}
+      : {};
     return {
       storyIndex: idx + 1,
       eventTitle: st.eventTitle,
@@ -3603,9 +3607,9 @@ async function main() {
       volume24hUnit: st.volume24hUnit || 'usd',
       url: st.url || polySummary.url || kalshiSummary.url || '',
       reasons: st.reasons || [],
-      postId: matchedPost.id || nr.postId || null,
+      postId: matchedPost.id || (publicPost && nr.postId) || null,
       postSlug: matchedPost.slug || '',
-      postTitle: matchedPost.title || nr.headline || st.eventTitle,
+      postTitle: matchedPost.title || (publicPost && nr.headline) || st.eventTitle,
       chartEmbedUrl: nr.chartEmbedUrl || ch.urls?.embedUrl || ''
     };
   });
