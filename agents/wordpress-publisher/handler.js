@@ -182,7 +182,8 @@ function sleep(ms) {
 export async function runAgent(input = {}, tools = {}, agent = {}) {
   const verdict = typeof input.verdict === 'string' ? input.verdict.trim().toUpperCase() : '';
   const isApproved = verdict === 'APPROVED';
-  const wpStatus = isApproved ? 'publish' : 'pending';
+  const reviewStatus = input.saveAsDraft === true ? 'draft' : 'pending';
+  const wpStatus = isApproved ? 'publish' : reviewStatus;
 
   const category = matchCategory(input);
   const title = input.headline || 'Untitled Story';

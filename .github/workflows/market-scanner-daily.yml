@@ -18,7 +18,7 @@ concurrency:
 jobs:
   scan-prediction-markets:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
       - name: Check if it is the active 6:00 AM Eastern Time schedule
         id: time_check

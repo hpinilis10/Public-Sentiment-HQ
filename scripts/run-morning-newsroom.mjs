@@ -8,7 +8,8 @@
  *   3. News Researcher (Gemini) -> builds verified dossier + Public Chatter
  *   4. Article Writer (Gemini) -> writes WSJ/Morning Brew style article + embeds live Graph Agent chart
  *   5. Fact-Checker (Gemini) -> audits & auto-fixes minor issues, sets APPROVED or NEEDS REVIEW
- *   6. WordPress Publisher (agents/wordpress-publisher/handler.js) -> publishes to publicsentiment.news
+ *   6. Researcher and writer revise flagged articles for up to three more fact-checks
+ *   7. WordPress Publisher -> publishes approved articles and saves the rest as drafts
  */
 
 import fs from 'node:fs';
@@ -17,6 +18,7 @@ import { runAgent as publishToWordPress } from '../agents/wordpress-publisher/ha
 
 const ROOT = process.cwd();
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
+const MAX_REVISION_ROUNDS = 3;
 
 // Start with gemini-3.6-flash, with instant failover to fast/high-quota gemini-3.1-flash-lite on 503/429/404.
 const MODEL_CANDIDATES = [
@@ -110,7 +112,7 @@ function extractJson(rawText) {
     if (firstBrace !== -1 && lastBrace > firstBrace) {
       return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
     }
-    throw new Error(`Model did not return valid JSON. Preview: ${cleaned.slice(0, 180)}`);
+    throw new SyntaxError(`Model did not return valid JSON. Preview: ${cleaned.slice(0, 180)}`);
   }
 }
 
@@ -312,20 +314,10 @@ async function main() {
 
     try {
       // 1. Live Google News RSS + News Researcher
-      console.log('[1/4] News Researcher fetching live news & building dossier...');
+      console.log('      Fetching live news headlines...');
       const liveHeadlines = await fetchLiveNewsHeadlines(topicTitle);
       console.log(`      Found ${liveHeadlines.length} live news headlines`);
 
-      const researchRes = await callGemini(
-        researcherPrompt,
-        `Today's date is ${todayET}. Using the market data and live news headlines below, build a verified research dossier explaining why this prediction market is moving or attracting volume. Do not invent facts or quotes not supported by the provided headlines or market data.\nReturn ONLY valid JSON with keys:\n{ "topic": string, "verifiedFacts": string[], "whyOddsMoved": string, "publicChatter": string, "sources": string[], "context": string }\n\nMarket Data:\n${JSON.stringify(cleanStory, null, 2)}\n\nLive News Headlines:\n${JSON.stringify(liveHeadlines, null, 2)}`
-      );
-      const dossier = researchRes.data;
-      console.log(`      Research done via ${researchRes.model}`);
-      await sleep(2000);
-
-      // 2. Article Writer
-      console.log('[2/4] Article Writer drafting article...');
       const chartContext = chart
         ? {
             title: chart.eventTitle,
@@ -336,35 +328,94 @@ async function main() {
           }
         : null;
 
-      const writerRes = await callGemini(
-        writerPrompt,
-        `Today's date is ${todayET}. Write a medium-length, engaging WSJ/Morning Brew style article based on this market data and research dossier.\nInclude a "## Public Chatter" section if applicable, and end with a short paragraph referencing the prediction market responsibly.\nPut a standalone line "[CHART]" right after the opening paragraph where the interactive market chart should appear.\nReturn ONLY valid JSON with keys:\n{ "headline": string, "dek": string, "body": string, "category": "Politics"|"Culture"|"Finance"|"Tech"|"Sports", "tags": string[] }\n\nCategory Hint: ${storyCategory}\n\nMarket Data:\n${JSON.stringify(cleanStory, null, 2)}\n\nResearch Dossier:\n${JSON.stringify(dossier, null, 2)}\n\nLive Chart Info:\n${JSON.stringify(chartContext, null, 2)}`
-      );
-      const draft = writerRes.data;
-      console.log(`      Draft done via ${writerRes.model}`);
-      await sleep(2000);
+      let dossier;
+      let article;
+      let feedback = '';
+      let verdict = 'NEEDS REVIEW';
+      let revisionRounds = 0;
 
-      // 3. Fact-Checker
-      console.log('[3/4] Fact-Checker auditing draft...');
-      const checkRes = await callGemini(
-        checkerPrompt,
-        `Today's date is ${todayET}. Audit this draft against the market data and dossier. Fix minor factual, math, timestamp, or style issues directly in the returned headline/dek/body. Auto-approve if confident; use "NEEDS REVIEW" only if there is a major unresolved error.\nKeep the standalone "[CHART]" line in the body so the live chart stays embedded.\nReturn ONLY valid JSON with keys:\n{ "verdict": "APPROVED"|"NEEDS REVIEW", "notes": string[], "headline": string, "dek": string, "body": string, "category": "Politics"|"Culture"|"Finance"|"Tech"|"Sports", "tags": string[] }\n\nMarket Data:\n${JSON.stringify(cleanStory, null, 2)}\n\nResearch Dossier:\n${JSON.stringify(dossier, null, 2)}\n\nDraft Article:\n${JSON.stringify(draft, null, 2)}`
-      );
-      const checked = checkRes.data ?? {};
-      const verdict = typeof checked.verdict === 'string' && checked.verdict.trim().toUpperCase() === 'APPROVED'
-        ? 'APPROVED'
-        : 'NEEDS REVIEW';
-      console.log(`      Fact-Check verdict: ${verdict} (via ${checkRes.model})`);
+      for (let round = 0; round <= MAX_REVISION_ROUNDS; round++) {
+        revisionRounds = round;
+        if (round > 0) {
+          console.log(`      Revision round ${round}/${MAX_REVISION_ROUNDS}`);
+        }
+
+        const revisionResearch = feedback
+          ? `\nRecheck the previous dossier and draft against the source material below. Address each fact-check issue. Flag claims that remain unsupported so the writer can remove them.\n\nFact-Checker feedback:\n${feedback}\n\nPrevious Dossier:\n${JSON.stringify(dossier, null, 2)}\n\nPrevious Draft:\n${JSON.stringify(article, null, 2)}`
+          : '';
+        const revisionWriting = feedback
+          ? `\nRevise the previous draft using the updated dossier and the Fact-Checker feedback. Fix supported claims and remove any that still lack evidence.\n\nFact-Checker feedback:\n${feedback}\n\nPrevious Draft:\n${JSON.stringify(article, null, 2)}`
+          : '';
+        const revisionChecking = feedback
+          ? `\nVerify that the revised draft addresses this feedback and audit it for any new issues.\n\nPrevious Fact-Checker feedback:\n${feedback}`
+          : '';
+
+        try {
+          console.log('[1/4] News Researcher building dossier...');
+          const researchRes = await callGemini(
+            researcherPrompt,
+            `Today's date is ${todayET}. Using the market data and live news headlines below, build a verified research dossier explaining why this prediction market is moving or attracting volume. Do not invent facts or quotes not supported by the provided headlines or market data.${revisionResearch}\nReturn ONLY valid JSON with keys:\n{ "topic": string, "verifiedFacts": string[], "whyOddsMoved": string, "publicChatter": string, "sources": string[], "context": string }\n\nMarket Data:\n${JSON.stringify(cleanStory, null, 2)}\n\nLive News Headlines:\n${JSON.stringify(liveHeadlines, null, 2)}`
+          );
+          dossier = researchRes.data;
+          console.log(`      Research done via ${researchRes.model}`);
+          await sleep(2000);
+
+          console.log('[2/4] Article Writer drafting article...');
+          const writerRes = await callGemini(
+            writerPrompt,
+            `Today's date is ${todayET}. Write a medium-length, engaging WSJ/Morning Brew style article based on this market data and research dossier.${revisionWriting}\nInclude a "## Public Chatter" section if applicable, and end with a short paragraph referencing the prediction market responsibly.\nPut a standalone line "[CHART]" right after the opening paragraph where the interactive market chart should appear.\nReturn ONLY valid JSON with keys:\n{ "headline": string, "dek": string, "body": string, "category": "Politics"|"Culture"|"Finance"|"Tech"|"Sports", "tags": string[] }\n\nCategory Hint: ${storyCategory}\n\nMarket Data:\n${JSON.stringify(cleanStory, null, 2)}\n\nResearch Dossier:\n${JSON.stringify(dossier, null, 2)}\n\nLive Chart Info:\n${JSON.stringify(chartContext, null, 2)}`
+          );
+          const draft = writerRes.data ?? {};
+          article = draft;
+          console.log(`      Draft done via ${writerRes.model}`);
+          await sleep(2000);
+
+          console.log('[3/4] Fact-Checker auditing draft...');
+          const checkRes = await callGemini(
+            checkerPrompt,
+            `Today's date is ${todayET}. Audit this draft against the market data and dossier. Fix minor factual, math, timestamp, or style issues directly in the returned headline/dek/body. Auto-approve if confident; use "NEEDS REVIEW" if there is a major unresolved error and give specific blocking issues in notes.${revisionChecking}\nKeep the standalone "[CHART]" line in the body so the live chart stays embedded.\nReturn ONLY valid JSON with keys:\n{ "verdict": "APPROVED"|"NEEDS REVIEW", "notes": string[], "headline": string, "dek": string, "body": string, "category": "Politics"|"Culture"|"Finance"|"Tech"|"Sports", "tags": string[] }\n\nMarket Data:\n${JSON.stringify(cleanStory, null, 2)}\n\nResearch Dossier:\n${JSON.stringify(dossier, null, 2)}\n\nDraft Article:\n${JSON.stringify(draft, null, 2)}`
+          ).catch((error) => {
+            if (!(error instanceof SyntaxError)) throw error;
+            return { data: null, model: activeModel };
+          });
+          const checked = checkRes.data ?? {};
+          const returnedVerdict = typeof checked.verdict === 'string' ? checked.verdict.trim().toUpperCase() : '';
+          const notes = Array.isArray(checked.notes) ? checked.notes.filter((note) => typeof note === 'string' && note.trim()) : [];
+          article = {
+            headline: checked.headline || draft.headline,
+            dek: checked.dek || draft.dek,
+            body: checked.body || draft.body,
+            category: checked.category || draft.category,
+            tags: checked.tags || draft.tags
+          };
+
+          if (returnedVerdict === 'APPROVED') {
+            verdict = 'APPROVED';
+            console.log(`      Fact-Check verdict: APPROVED (via ${checkRes.model})`);
+            break;
+          }
+
+          const reviewReason = returnedVerdict === 'NEEDS REVIEW'
+            ? 'The Fact-Checker requested changes. Re-audit the draft where the feedback is incomplete.'
+            : 'The Fact-Checker returned a missing or unrecognized verdict. Re-audit the entire draft.';
+          feedback = [reviewReason, ...notes].join('\n');
+          console.log(`      Fact-Check verdict: NEEDS REVIEW (via ${checkRes.model})`);
+        } catch (error) {
+          if (round === 0) throw error;
+          console.warn(`      Revision round ${round} failed: ${error.message}`);
+        }
+      }
 
       // 4. WordPress Publisher
-      console.log(`[4/4] WordPress Publisher (${verdict})...`);
+      console.log(`[4/4] WordPress Publisher (${verdict === 'APPROVED' ? 'APPROVED' : 'save draft'})...`);
       const wpResult = await publishToWordPress({
         verdict,
-        headline: checked.headline || draft.headline || topicTitle,
-        dek: checked.dek || draft.dek || '',
-        body: checked.body || draft.body || '',
-        category: checked.category || draft.category || storyCategory,
-        tags: checked.tags || draft.tags || [],
+        saveAsDraft: true,
+        headline: article.headline || topicTitle,
+        dek: article.dek || '',
+        body: article.body || '',
+        category: article.category || storyCategory,
+        tags: article.tags || [],
         chartEmbedUrl,
         chartTitle: chart?.eventTitle || topicTitle
       });
@@ -383,9 +434,10 @@ async function main() {
       results.push({
         storyIndex: i + 1,
         topic: topicTitle,
-        headline: isPublished ? checked.headline || draft.headline || topicTitle : topicTitle,
+        headline: isPublished ? article.headline || topicTitle : topicTitle,
         category: wpResult.category || storyCategory,
         verdict,
+        revisionRounds,
         modelUsed: activeModel,
         wpStatus: wpResult.status,
         postId: isPublished ? wpResult.postId || null : null,
@@ -419,6 +471,7 @@ async function main() {
     storiesAttempted: stories.length,
     storiesPublished: results.filter((r) => r.wpStatus === 'publish').length,
     storiesPending: results.filter((r) => r.wpStatus === 'pending').length,
+    storiesDrafted: results.filter((r) => r.wpStatus === 'draft').length,
     results
   };
   fs.writeFileSync(path.join(outDir, 'latest.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
@@ -429,19 +482,19 @@ async function main() {
     `- **Completed:** ${summary.ranAt}`,
     `- **Model Used:** \`${activeModel}\``,
     `- **Published:** ${summary.storiesPublished}/${stories.length} stories`,
-    `- **Pending Review:** ${summary.storiesPending} stories`,
+    `- **Saved as Drafts:** ${summary.storiesDrafted} stories`,
     '',
     '## Stories',
     ...results.map((r) =>
       r.ok
-        ? `${r.storyIndex}. **${r.headline}** (${r.category}) — Verdict: \`${r.verdict}\` · WordPress: \`${r.wpStatus}\`${r.postUrl ? ` · [Open Post](${r.postUrl})` : ''}`
+        ? `${r.storyIndex}. **${r.headline}** (${r.category}) — Verdict: \`${r.verdict}\` · Revision rounds: ${r.revisionRounds} · WordPress: \`${r.wpStatus}\`${r.postUrl ? ` · [Open Post](${r.postUrl})` : ''}`
         : `${r.storyIndex}. **${r.topic}** (${r.category}) — **Failed:** ${r.error}`
     ),
     ''
   ];
   fs.writeFileSync(path.join(outDir, 'latest.md'), mdLines.join('\n'), 'utf8');
 
-  console.log(`\n=== Morning Newsroom Pipeline Complete (${summary.storiesPublished}/${stories.length} published, ${summary.storiesPending} pending review) ===`);
+  console.log(`\n=== Morning Newsroom Pipeline Complete (${summary.storiesPublished}/${stories.length} published, ${summary.storiesDrafted} saved as drafts) ===`);
   if (!results.some((r) => r.ok)) {
     process.exit(1);
   }
