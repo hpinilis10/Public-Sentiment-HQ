@@ -146,7 +146,7 @@ const EDITORIAL_KNOWLEDGE = [
   {
     id: 'caracas-case-study',
     tag: 'Case Study · Why Markets Matter',
-    accentClass: 'text-light-secondary',
+    accentClass: 'text-accent',
     title: 'A New Way To Read The News: The 4:11 AM Smoke Alarm',
     shortDesc:
       'How a $40,000 prediction market wager ten minutes before a breaking raid revealed why collective capital acts as the world’s fastest early-warning system.',
@@ -184,7 +184,7 @@ const EDITORIAL_KNOWLEDGE = [
   {
     id: 'methodology-rules',
     tag: 'Methodology · Markets & Analysis',
-    accentClass: 'text-light-secondary',
+    accentClass: 'text-accent',
     title: 'How Public Sentiment Audits Contracts, Liquidity & Resolution Rules',
     shortDesc:
       'Every forecast is read through three lenses — 01 The Question, 02 The Crowd, and 03 The Uncertainty — separating signal from thin-book noise.',
@@ -245,6 +245,8 @@ globalThis.tailwind.config = {
     extend: {
       colors: {
         'market-up': '#225B47',
+        'ticker-up': '#4FBF8F',
+        'accent': '#202D40',
         'market-down': '#B02D25',
         'light-primary': '#202D40',
         'light-on-primary': '#FFFFFF',
@@ -254,10 +256,10 @@ globalThis.tailwind.config = {
         'light-on-secondary': '#FFFFFF',
         'light-secondary-container': '#FC6455',
         'light-on-secondary-container': '#650003',
-        'light-tertiary': '#18221F',
+        'light-tertiary': '#111418',
         'light-on-tertiary': '#FFFFFF',
-        'light-tertiary-container': '#225B47',
-        'light-on-tertiary-container': '#7BDCB5',
+        'light-tertiary-container': '#2C3E57',
+        'light-on-tertiary-container': '#E0E0DB',
         'light-error': '#BA1A1A',
         'light-on-error': '#FFFFFF',
         'light-error-container': '#FFDAD6',
@@ -277,7 +279,7 @@ globalThis.tailwind.config = {
         'light-on-surface-variant': '#59635D',
         'light-outline': '#848680',
         'light-outline-variant': '#A9AAA3',
-        'light-inverse-surface': '#18221F',
+        'light-inverse-surface': '#111418',
         'light-inverse-on-surface': '#F7F6F0',
         'light-inverse-primary': '#B8C4D6',
         'dark-primary': '#B8C4D6',
@@ -288,31 +290,31 @@ globalThis.tailwind.config = {
         'dark-on-secondary': '#690003',
         'dark-secondary-container': '#911612',
         'dark-on-secondary-container': '#FF9F93',
-        'dark-tertiary': '#7BDCB5',
-        'dark-on-tertiary': '#18221F',
-        'dark-tertiary-container': '#225B47',
-        'dark-on-tertiary-container': '#7BDCB5',
+        'dark-tertiary': '#E0E0DB',
+        'dark-on-tertiary': '#111418',
+        'dark-tertiary-container': '#2C3E57',
+        'dark-on-tertiary-container': '#E0E0DB',
         'dark-error': '#FFB4AB',
         'dark-on-error': '#690005',
         'dark-error-container': '#93000A',
         'dark-on-error-container': '#FFDAD6',
-        'dark-background': '#18221F',
+        'dark-background': '#111418',
         'dark-on-background': '#F7F6F0',
-        'dark-surface': '#18221F',
-        'dark-surface-dim': '#141C19',
+        'dark-surface': '#111418',
+        'dark-surface-dim': '#0D0F12',
         'dark-surface-bright': '#2B3B52',
-        'dark-surface-container-lowest': '#111815',
-        'dark-surface-container-low': '#1C2724',
+        'dark-surface-container-lowest': '#0B0D10',
+        'dark-surface-container-low': '#181C22',
         'dark-surface-container': '#202D40',
         'dark-surface-container-high': '#2B3B52',
         'dark-surface-container-highest': '#344660',
         'dark-on-surface': '#F7F6F0',
-        'dark-surface-variant': '#3D4C47',
-        'dark-on-surface-variant': '#C5CBC7',
+        'dark-surface-variant': '#3A3F47',
+        'dark-on-surface-variant': '#C9CCD1',
         'dark-outline': '#848680',
-        'dark-outline-variant': '#3D4C47',
+        'dark-outline-variant': '#3A3F47',
         'dark-inverse-surface': '#F7F6F0',
-        'dark-inverse-on-surface': '#18221F',
+        'dark-inverse-on-surface': '#111418',
         'dark-inverse-primary': '#202D40',
       },
       borderRadius: {
@@ -509,7 +511,7 @@ function buildTickerHtml(seed) {
       const pct = Math.round((m.yesProb || 0.5) * 100);
       const d = Number(m.delta24hPts || 0);
       const dSign = d >= 0 ? `+${Math.round(d)}` : `${Math.round(d)}`;
-      const colorCls = d >= 0 ? 'text-dark-tertiary' : 'text-dark-secondary';
+      const colorCls = d >= 0 ? 'text-ticker-up' : 'text-dark-secondary';
       const label = escapeHtml(m.shortTicker || m.eventTitle || 'Market').slice(0, 26);
       const href = m.postSlug ? `/flow-article/?post=${encodeURIComponent(m.postSlug)}` : '/flow-markets/';
       return `<a href="${href}" class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity">
@@ -534,7 +536,7 @@ function buildTickerHtml(seed) {
 function buildHeaderHtml(activeKey, seed) {
   const linkCls = (key) =>
     key === activeKey
-      ? 'font-label text-label-lg text-light-secondary border-b-2 border-light-secondary pb-gutter-xs'
+      ? 'font-label text-label-lg text-accent border-b-2 border-accent pb-gutter-xs'
       : 'font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
 
   const nlTarget = activeKey === 'article' ? '#article-newsletter' : '/flow-home/#newsletter';
@@ -640,7 +642,7 @@ function buildFooterHtml() {
 
     <!-- Floating Side-by-Side Comparison Switcher -->
     <div class="fixed bottom-4 right-4 z-40 flex flex-wrap items-center gap-1.5 bg-light-primary text-light-on-primary px-3 py-2 rounded-full shadow-lg border border-light-primary-container text-xs font-label">
-      <span class="px-2 py-0.5 rounded-full bg-market-up text-white uppercase tracking-wider text-[10px]">Flow Preview</span>
+      <span class="px-2 py-0.5 rounded-full bg-light-primary text-white uppercase tracking-wider text-[10px]">Flow Preview</span>
       <a href="/flow-home/" class="px-2 py-0.5 rounded-full hover:bg-light-primary-container transition-colors">Home</a>
       <a href="/flow-markets/" class="px-2 py-0.5 rounded-full hover:bg-light-primary-container transition-colors">Markets</a>
       <a href="/flow-article/" class="px-2 py-0.5 rounded-full hover:bg-light-primary-container transition-colors">Article</a>
@@ -738,7 +740,7 @@ function buildSharedBootScript(pageType, seed) {
     } else {
       posts.slice(0, 5).forEach(function(p){
         html += '<a href="/flow-article/?post=' + encodeURIComponent(p.slug) + '" class="block py-3 hover:bg-light-surface-container-low px-2 rounded-sm">' +
-          '<div class="flex items-center justify-between gap-2"><span class="font-label text-label-md uppercase text-light-secondary">' + esc(p.category) + ' Dispatch</span><span class="font-mono text-mono-sm text-light-on-surface-variant">' + esc(p.readTime || '4 min read') + '</span></div>' +
+          '<div class="flex items-center justify-between gap-2"><span class="font-label text-label-md uppercase text-accent">' + esc(p.category) + ' Dispatch</span><span class="font-mono text-mono-sm text-light-on-surface-variant">' + esc(p.readTime || '4 min read') + '</span></div>' +
           '<div class="font-headline text-headline-sm text-light-on-surface mt-0.5">' + esc(p.title) + '</div></a>';
       });
       markets.slice(0, 4).forEach(function(m){
@@ -834,7 +836,7 @@ function buildSharedBootScript(pageType, seed) {
         var pct = Math.round((m.yesProb || 0.5) * 100);
         var d = Number(m.delta24hPts || 0);
         var dSign = d >= 0 ? ('+' + Math.round(d)) : String(Math.round(d));
-        var cls = d >= 0 ? 'text-dark-tertiary' : 'text-dark-secondary';
+        var cls = d >= 0 ? 'text-ticker-up' : 'text-dark-secondary';
         var label = esc(String(m.shortTicker || m.eventTitle).slice(0, 26));
         var href = m.postSlug ? '/flow-article/?post=' + encodeURIComponent(m.postSlug) : '/flow-markets/';
         return '<a href="' + href + '" class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity"><span class="font-label text-label-md text-light-on-primary uppercase">' + label + '</span><span class="font-mono text-mono-sm ' + cls + ' tabular-nums">' + pct + '% (' + dSign + ')</span></a>';
@@ -879,7 +881,7 @@ function buildHomepage(seed) {
         </div>
         <footer class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
           <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${formatMoneyCompact(m.volume24h)} 24h Vol</span>
-          <a href="${href}" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors duration-state-change">
+          <a href="${href}" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:text-accent transition-colors duration-state-change">
             <span>Read Analysis</span>
             <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
           </a>
@@ -903,9 +905,9 @@ function buildHomepage(seed) {
         <div class="p-gutter-lg flex flex-col justify-between flex-1 gap-gutter-md">
           <div class="flex flex-col gap-gutter-sm">
             <header class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-md uppercase tracking-wider text-light-secondary">${escapeHtml(p.category)}</span>
+              <span class="font-label text-label-md uppercase tracking-wider text-accent">${escapeHtml(p.category)}</span>
               <h3 class="font-headline text-headline-sm text-light-on-surface text-balance">
-                <a href="/flow-article/?post=${encodeURIComponent(p.slug)}" class="text-light-on-surface hover:text-light-secondary transition-colors">${escapeHtml(p.title)}</a>
+                <a href="/flow-article/?post=${encodeURIComponent(p.slug)}" class="text-light-on-surface hover:text-accent transition-colors">${escapeHtml(p.title)}</a>
               </h3>
               <p class="font-body text-body-sm text-light-on-surface-variant">${escapeHtml(dStr)} · ${escapeHtml(p.readTime || '4 min read')}</p>
             </header>
@@ -913,7 +915,7 @@ function buildHomepage(seed) {
           </div>
           <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-2">
             <span class="font-mono text-mono-sm ${badgeCls} tabular-nums">${escapeHtml(pct)}</span>
-            <a href="/flow-article/?post=${encodeURIComponent(p.slug)}" class="font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors duration-state-change">Read Dispatch →</a>
+            <a href="/flow-article/?post=${encodeURIComponent(p.slug)}" class="font-label text-label-lg text-light-primary hover:text-accent transition-colors duration-state-change">Read Dispatch →</a>
           </div>
         </div>
       </article>`;
@@ -924,9 +926,9 @@ function buildHomepage(seed) {
       <header class="flex flex-col gap-gutter-xs w-full">
         <div class="flex items-center justify-between gap-2">
           <span class="font-label text-label-md uppercase ${k.accentClass}">${escapeHtml(k.tag)}</span>
-          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant group-hover:text-light-secondary">open_in_new</span>
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant group-hover:text-accent">open_in_new</span>
         </div>
-        <h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-light-secondary transition-colors duration-state-change">${escapeHtml(k.title)}</h3>
+        <h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-accent transition-colors duration-state-change">${escapeHtml(k.title)}</h3>
       </header>
       <p class="font-body text-body-md text-light-on-surface-variant">${escapeHtml(k.shortDesc)}</p>
       <span class="font-label text-label-md text-light-primary pt-1">Read Full Brief &amp; Citations →</span>
@@ -971,7 +973,7 @@ function buildHomepage(seed) {
               </a>
             </div>
             <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-md border-t border-dark-outline-variant">
-              <a id="flow-hero-cta" href="/flow-article/?post=${encodeURIComponent(leadPost.slug || '')}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-light-secondary text-light-on-secondary rounded-sm border border-light-secondary hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+              <a id="flow-hero-cta" href="/flow-article/?post=${encodeURIComponent(leadPost.slug || '')}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-light-secondary text-light-on-secondary rounded-sm border border-accent hover:opacity-90 transition-opacity duration-state-change ease-state-change">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">trending_up</span>
                 <span class="font-label text-label-lg">Read Today's Lead Brief</span>
               </a>
@@ -1030,7 +1032,7 @@ function buildHomepage(seed) {
       <div class="max-w-7xl mx-auto px-page-margin">
         <div class="grid grid-cols-12 gap-gutter-xl items-center">
           <div class="col-span-12 lg:col-span-7 flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-md uppercase tracking-wider text-light-secondary">The Morning Sentiment</span>
+            <span class="font-label text-label-md uppercase tracking-wider text-accent">The Morning Sentiment</span>
             <h2 class="font-headline text-headline-lg text-light-on-surface text-balance">Sign up to read the news before it happens.</h2>
             <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
               Get daily probability swings, catalyst breakdowns, and zero punditry straight in your inbox. We never sell your information.
@@ -1069,7 +1071,7 @@ function buildHomepage(seed) {
       <div id="flow-knowledge-panel" class="mt-gutter-xl bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-xl">
         <div class="flex flex-wrap items-start justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
           <div>
-            <span id="fk-tag" class="font-label text-label-md uppercase tracking-wider text-light-secondary">${escapeHtml(knowledge[0].tag)}</span>
+            <span id="fk-tag" class="font-label text-label-md uppercase tracking-wider text-accent">${escapeHtml(knowledge[0].tag)}</span>
             <h3 id="fk-title" class="font-headline text-headline-lg text-light-on-surface mt-1">${escapeHtml(knowledge[0].title)}</h3>
           </div>
           <a id="fk-source" href="${escapeHtml(knowledge[0].sourceLink)}" target="_blank" rel="noopener" class="font-mono text-mono-sm text-light-primary hover:underline">View Standalone Page ↗</a>
@@ -1077,7 +1079,7 @@ function buildHomepage(seed) {
         <div id="fk-highlights" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md my-gutter-lg">
           ${knowledge[0].highlights.map((h) => `
             <div class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-md">
-              <div class="font-label text-label-md uppercase text-light-secondary">${escapeHtml(h.k)}</div>
+              <div class="font-label text-label-md uppercase text-accent">${escapeHtml(h.k)}</div>
               <div class="font-body text-body-sm text-light-on-surface mt-1">${escapeHtml(h.v)}</div>
             </div>`).join('')}
         </div>
@@ -1135,7 +1137,7 @@ function buildHomepage(seed) {
         document.getElementById('fk-title').textContent = item.title;
         document.getElementById('fk-source').href = item.sourceLink;
         document.getElementById('fk-highlights').innerHTML = item.highlights.map(function(h){
-          return '<div class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-md"><div class="font-label text-label-md uppercase text-light-secondary">' + window.__FLOW_UTILS__.esc(h.k) + '</div><div class="font-body text-body-sm text-light-on-surface mt-1">' + window.__FLOW_UTILS__.esc(h.v) + '</div></div>';
+          return '<div class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-md"><div class="font-label text-label-md uppercase text-accent">' + window.__FLOW_UTILS__.esc(h.k) + '</div><div class="font-body text-body-sm text-light-on-surface mt-1">' + window.__FLOW_UTILS__.esc(h.v) + '</div></div>';
         }).join('');
         document.getElementById('fk-body').innerHTML = item.paragraphs.map(function(p){
           return '<p class="font-body text-body-md text-light-on-surface">' + window.__FLOW_UTILS__.esc(p) + '</p>';
@@ -1168,13 +1170,13 @@ function buildHomepage(seed) {
             '<a href="/flow-article/?post=' + encodeURIComponent(p.slug) + '" class="aspect-video w-full bg-light-surface-container overflow-hidden border-b border-light-outline-variant block">' +
             '<img src="' + U.esc(img) + '" alt="' + U.esc(title) + '" class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-200"></a>' +
             '<div class="p-gutter-lg flex flex-col justify-between flex-1 gap-gutter-md"><div class="flex flex-col gap-gutter-sm">' +
-            '<header class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md uppercase tracking-wider text-light-secondary">' + U.esc(cat) + '</span>' +
-            '<h3 class="font-headline text-headline-sm text-light-on-surface text-balance"><a href="/flow-article/?post=' + encodeURIComponent(p.slug) + '" class="text-light-on-surface hover:text-light-secondary transition-colors">' + U.esc(title) + '</a></h3>' +
+            '<header class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md uppercase tracking-wider text-accent">' + U.esc(cat) + '</span>' +
+            '<h3 class="font-headline text-headline-sm text-light-on-surface text-balance"><a href="/flow-article/?post=' + encodeURIComponent(p.slug) + '" class="text-light-on-surface hover:text-accent transition-colors">' + U.esc(title) + '</a></h3>' +
             '<p class="font-body text-body-sm text-light-on-surface-variant">' + U.esc(dStr) + ' · Public Sentiment Desk</p></header>' +
             '<p class="font-body text-body-md text-light-on-surface-variant text-pretty">' + U.esc(excerpt) + '</p></div>' +
             '<div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-2">' +
             '<span class="font-mono text-mono-sm ' + badgeCls + ' tabular-nums">' + U.esc(badge) + '</span>' +
-            '<a href="/flow-article/?post=' + encodeURIComponent(p.slug) + '" class="font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors">Read Dispatch →</a></div></div></article>';
+            '<a href="/flow-article/?post=' + encodeURIComponent(p.slug) + '" class="font-label text-label-lg text-light-primary hover:text-accent transition-colors">Read Dispatch →</a></div></div></article>';
         }).join('');
         if (grid && html) grid.innerHTML = html;
       }).catch(function(){});
@@ -1220,7 +1222,7 @@ function buildArticlePage(seed) {
       <a href="${rHref}" class="group flex items-center justify-between gap-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-md hover:bg-light-surface-container-lowest hover:border-light-outline transition-colors duration-state-change">
         <div class="flex flex-col gap-gutter-xs">
           <span class="font-label text-label-md uppercase text-light-on-surface-variant">${escapeHtml(getBeatDisplay(rm.category))}</span>
-          <span class="font-title text-title-sm text-light-on-surface group-hover:text-light-secondary transition-colors">${escapeHtml(rm.eventTitle)}</span>
+          <span class="font-title text-title-sm text-light-on-surface group-hover:text-accent transition-colors">${escapeHtml(rm.eventTitle)}</span>
         </div>
         <div class="flex flex-col items-end shrink-0">
           <span class="font-mono text-title-lg text-light-on-surface tabular-nums">${rPct}%</span>
@@ -1249,7 +1251,7 @@ function buildArticlePage(seed) {
     <article class="max-w-7xl mx-auto px-page-margin py-section">
       <!-- Breadcrumb Trail -->
       <nav aria-label="Breadcrumb" class="flex items-center justify-between gap-gutter-md pb-gutter-lg border-b border-light-outline-variant mb-gutter-xl">
-        <a href="/flow-home/" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:text-light-secondary transition-colors">
+        <a href="/flow-home/" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:text-accent transition-colors">
           <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_back</span>
           <span>Back to Front Page</span>
         </a>
@@ -1267,7 +1269,7 @@ function buildArticlePage(seed) {
         <div id="article-body" class="col-span-12 lg:col-span-8 flex flex-col gap-gutter-lg">
           <header class="flex flex-col gap-gutter-md">
             <div class="flex flex-wrap items-center gap-gutter-sm">
-              <span id="fa-category" class="font-label text-label-md uppercase tracking-wider text-light-secondary">${escapeHtml(p.category || 'Markets')}</span>
+              <span id="fa-category" class="font-label text-label-md uppercase tracking-wider text-accent">${escapeHtml(p.category || 'Markets')}</span>
               <span class="font-mono text-mono-sm text-light-on-surface-variant">·</span>
               <span id="fa-shift-badge" class="font-mono text-mono-sm ${dCls} tabular-nums">${formatDeltaPts(delta)} (24H) · ${pct}% IMPLIED YES</span>
             </div>
@@ -1301,7 +1303,7 @@ function buildArticlePage(seed) {
           <!-- Key Catalyst Box -->
           <aside class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
             <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
-              <span class="font-label text-label-md uppercase tracking-wider text-light-secondary">Key Catalyst Signals</span>
+              <span class="font-label text-label-md uppercase tracking-wider text-accent">Key Catalyst Signals</span>
               <span id="fa-catalyst-shift" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${formatDeltaPts(delta)} IN 24H</span>
             </div>
             <div id="fa-catalysts" class="flex flex-col gap-gutter-sm"></div>
@@ -1318,7 +1320,7 @@ function buildArticlePage(seed) {
           <!-- Inline Article Newsletter Callout -->
           <section id="article-newsletter" class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-xl mt-gutter-md flex flex-col gap-gutter-md">
             <div class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-md uppercase tracking-wider text-light-secondary">The Morning Sentiment</span>
+              <span class="font-label text-label-md uppercase tracking-wider text-accent">The Morning Sentiment</span>
               <h3 class="font-headline text-headline-md text-light-on-surface">Sign up to read the news before it happens</h3>
               <p class="font-body text-body-md text-light-on-surface-variant">
                 Daily market-implied probabilities, catalyst timelines, and verified reporting. We never sell your information.
@@ -1343,7 +1345,7 @@ function buildArticlePage(seed) {
           <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
             <header class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-md">
               <div class="flex items-center justify-between gap-gutter-sm">
-                <span class="font-label text-label-md uppercase tracking-wider text-light-secondary">Linked Contract</span>
+                <span class="font-label text-label-md uppercase tracking-wider text-accent">Linked Contract</span>
                 <span id="lm-vol" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${formatMoneyCompact(m.volume24h)} Vol</span>
               </div>
               <h2 id="lm-title" class="font-headline text-headline-sm text-light-on-surface text-balance">${escapeHtml(m.eventTitle || p.title)}</h2>
@@ -1396,7 +1398,7 @@ function buildArticlePage(seed) {
 
             <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-2">
               <span id="lm-platform" class="font-body text-body-sm text-light-on-surface-variant">Venue: ${escapeHtml(m.platform || 'Polymarket / Kalshi')}</span>
-              <a id="lm-venue-link" href="${escapeHtml(m.url || '/flow-markets/')}" target="_blank" rel="noopener" class="font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors">
+              <a id="lm-venue-link" href="${escapeHtml(m.url || '/flow-markets/')}" target="_blank" rel="noopener" class="font-label text-label-lg text-light-primary hover:text-accent transition-colors">
                 Open Contract ↗
               </a>
             </footer>
@@ -1623,14 +1625,14 @@ function buildMarketsDashboard(seed) {
           <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${formatMoneyCompact(r.volume24h)}</span>
         </td>
         <td class="px-gutter-lg py-gutter-md text-right">
-          <a href="${escapeHtml(readHref)}" class="font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors">Read →</a>
+          <a href="${escapeHtml(readHref)}" class="font-label text-label-lg text-light-primary hover:text-accent transition-colors">Read →</a>
         </td>
       </tr>`;
   }).join('\n');
 
   const breakoutHtml = (seed.markets || []).slice(0, 3).map((m, idx) => {
     const d = Number(m.delta24hPts || 0);
-    const dCls = d >= 0 ? 'text-dark-tertiary' : 'text-dark-secondary';
+    const dCls = d >= 0 ? 'text-ticker-up' : 'text-dark-secondary';
     const href = m.postSlug ? `/flow-article/?post=${encodeURIComponent(m.postSlug)}` : '/flow-article/';
     const borderCls = idx < 2 ? 'pb-gutter-md border-b border-dark-outline-variant' : '';
     return `
@@ -1653,8 +1655,8 @@ function buildMarketsDashboard(seed) {
   const grandTotal = Math.max(1, Object.values(beatTotals).reduce((a, b) => a + b, 0));
   const beatBars = [
     { label: 'Culture & Film', key: 'culture', color: 'bg-light-primary' },
-    { label: 'Sports', key: 'sports', color: 'bg-market-up' },
-    { label: 'Tech & AI', key: 'tech', color: 'bg-light-secondary' },
+    { label: 'Sports', key: 'sports', color: 'bg-light-primary' },
+    { label: 'Tech & AI', key: 'tech', color: 'bg-light-outline' },
     { label: 'Finance & Macro', key: 'finance', color: 'bg-light-outline' }
   ].map((b) => {
     const pct = Math.max(2, Math.round(((beatTotals[b.key] || 0) / grandTotal) * 100));
@@ -1683,7 +1685,7 @@ function buildMarketsDashboard(seed) {
       <section class="flex flex-col gap-gutter-lg border-b border-light-outline-variant pb-gutter-xl">
         <div class="grid grid-cols-12 gap-gutter-lg items-end">
           <div class="col-span-12 lg:col-span-7 flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-md uppercase tracking-wider text-light-secondary">Real-Time Telemetry</span>
+            <span class="font-label text-label-md uppercase tracking-wider text-accent">Real-Time Telemetry</span>
             <h1 class="flow-dash-title font-display text-display-md text-light-on-surface text-balance">Trending Topics &amp; Market Movers</h1>
             <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
               Track 24-hour probability shifts, Polymarket &amp; Kalshi volume leaders, and live dispatches across every active beat.
@@ -1742,7 +1744,7 @@ function buildMarketsDashboard(seed) {
         <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-xs">
           <span class="font-label text-label-md uppercase text-light-on-surface-variant">Active Contracts Tracked</span>
           <span class="font-mono text-display-md text-light-on-surface tabular-nums">${seed.activeTrackedCount.toLocaleString()}</span>
-          <span class="font-mono text-mono-sm text-light-secondary tabular-nums">${seed.totalScanned.toLocaleString()} total scanned daily</span>
+          <span class="font-mono text-mono-sm text-accent tabular-nums">${seed.totalScanned.toLocaleString()} total scanned daily</span>
         </div>
         <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-xs">
           <span class="font-label text-label-md uppercase text-light-on-surface-variant">Published Dispatches</span>
