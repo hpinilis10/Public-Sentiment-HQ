@@ -3721,30 +3721,18 @@ async function main() {
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
 
-  const homeHtml = buildHomepage(seed);
-  const articleHtml = buildArticlePage(seed);
-  const marketsHtml = buildMarketsDashboard(seed);
-  const dispatchesHtml = buildCategoryArchivePage(seed, 'all', 'dispatches');
-  const analysisHtml = buildCategoryArchivePage(seed, 'all', 'analysis');
-  const methodologyHtml = buildMethodologyPage(seed, 'standards');
-  const futureHtml = buildMethodologyPage(seed, 'future');
-  const aboutHtml = buildMethodologyPage(seed, 'about');
-  const faqHtml = buildMethodologyPage(seed, 'faq');
-  const subscribeHtml = buildSubscribePage(seed);
-  const searchHtml = buildSearchPage(seed);
-
   const localFiles = {
-    'flow-home.html': homeHtml,
-    'flow-article.html': articleHtml,
-    'flow-markets.html': marketsHtml,
-    'flow-archive.html': dispatchesHtml,
-    'flow-analysis.html': analysisHtml,
-    'flow-methodology.html': methodologyHtml,
-    'flow-future.html': futureHtml,
-    'flow-about.html': aboutHtml,
-    'flow-faq.html': faqHtml,
-    'flow-subscribe.html': subscribeHtml,
-    'flow-search.html': searchHtml
+    'flow-home.html': buildHomepage(seed),
+    'flow-article.html': buildArticlePage(seed),
+    'flow-markets.html': buildMarketsDashboard(seed),
+    'flow-archive.html': buildCategoryArchivePage(seed, 'all', 'dispatches'),
+    'flow-analysis.html': buildCategoryArchivePage(seed, 'all', 'analysis'),
+    'flow-methodology.html': buildMethodologyPage(seed, 'standards'),
+    'flow-future.html': buildMethodologyPage(seed, 'future'),
+    'flow-about.html': buildMethodologyPage(seed, 'about'),
+    'flow-faq.html': buildMethodologyPage(seed, 'faq'),
+    'flow-subscribe.html': buildSubscribePage(seed),
+    'flow-search.html': buildSearchPage(seed)
   };
 
   for (const [filename, htmlContent] of Object.entries(localFiles)) {
@@ -3760,23 +3748,23 @@ async function main() {
   const authHeader = 'Basic ' + Buffer.from(`${WP_USERNAME}:${WP_APP_PASSWORD}`).toString('base64');
 
   const pageTargets = [
-    { pageId: 5,   slug: 'home',           title: 'Home',                                    content: homeHtml },
-    { pageId: 6,   slug: 'markets',        title: 'Markets',                                 content: marketsHtml },
-    { pageId: 47,  slug: 'sentiments',     title: 'Track The Crowd',                         content: dispatchesHtml },
-    { pageId: 7,   slug: 'analysis',       title: 'Analysis',                                content: analysisHtml },
-    { pageId: 45,  slug: 'why-it-works',   title: 'Why It Works',                            content: methodologyHtml },
-    { pageId: 44,  slug: 'future',         title: 'Learn More',                              content: futureHtml },
-    { pageId: 9,   slug: 'about',          title: 'About',                                   content: aboutHtml },
-    { pageId: 43,  slug: 'faq-1',          title: 'FAQ',                                     content: faqHtml },
-    { pageId: 42,  slug: 'new-page',       title: 'Subscribe',                               content: subscribeHtml },
-    { pageId: null, slug: 'search-results', title: 'Search Results',                         content: searchHtml },
-    { pageId: 104, slug: 'flow-home',      title: 'Public Sentiment — Homepage',             content: homeHtml },
-    { pageId: 105, slug: 'flow-markets',   title: 'Trending Topics & Live Markets',          content: marketsHtml },
-    { pageId: 106, slug: 'flow-article',   title: 'Market Dispatch — Interactive Analysis',  content: articleHtml }
+    { pageId: 5,   slug: 'home',           title: 'Home',                                    file: 'flow-home.html' },
+    { pageId: 6,   slug: 'markets',        title: 'Markets',                                 file: 'flow-markets.html' },
+    { pageId: 47,  slug: 'sentiments',     title: 'Track The Crowd',                         file: 'flow-archive.html' },
+    { pageId: 7,   slug: 'analysis',       title: 'Analysis',                                file: 'flow-analysis.html' },
+    { pageId: 45,  slug: 'why-it-works',   title: 'Why It Works',                            file: 'flow-methodology.html' },
+    { pageId: 44,  slug: 'future',         title: 'Learn More',                              file: 'flow-future.html' },
+    { pageId: 9,   slug: 'about',          title: 'About',                                   file: 'flow-about.html' },
+    { pageId: 43,  slug: 'faq-1',          title: 'FAQ',                                     file: 'flow-faq.html' },
+    { pageId: 42,  slug: 'new-page',       title: 'Subscribe',                               file: 'flow-subscribe.html' },
+    { pageId: null, slug: 'search-results', title: 'Search Results',                         file: 'flow-search.html' },
+    { pageId: 104, slug: 'flow-home',      title: 'Public Sentiment — Homepage',             file: 'flow-home.html' },
+    { pageId: 105, slug: 'flow-markets',   title: 'Trending Topics & Live Markets',          file: 'flow-markets.html' },
+    { pageId: 106, slug: 'flow-article',   title: 'Market Dispatch — Interactive Analysis',  file: 'flow-article.html' }
   ];
 
-  for (const page of pageTargets) {
-    const r = await upsertWordPressPage({ ...page, authHeader });
+  for (const { file, ...page } of pageTargets) {
+    const r = await upsertWordPressPage({ ...page, content: localFiles[file], authHeader });
     console.log(`${r.updated ? 'Updated' : 'Created'} WordPress page ID ${r.id} (/${r.slug}/) -> ${r.link}`);
   }
 }

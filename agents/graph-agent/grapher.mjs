@@ -23,6 +23,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createExchangeFetcher, parseJsonArray, safeNum, sleep } from '../market-data.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
@@ -37,31 +38,9 @@ const KALSHI_BASES = [
   'https://api.elections.kalshi.com/trade-api/v2',
   'https://external-api.kalshi.com/trade-api/v2'
 ];
+const fetchJson = createExchangeFetcher('Public-Sentiment-HQ-GraphAgent/2.0');
 
 const MAX_OUTCOMES_PER_EVENT = 40;
-
-function safeNum(val, fallback = NaN) {
-  if (val === null || val === undefined || val === '') return fallback;
-  const n = Number(val);
-  return Number.isFinite(n) ? n : fallback;
-}
-
-function parseJsonArray(val) {
-  if (Array.isArray(val)) return val;
-  if (typeof val === 'string') {
-    try {
-      const parsed = JSON.parse(val);
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return [];
-    }
-  }
-  return [];
-}
-
-function sleep(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms));
-}
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -114,33 +93,6 @@ function formatETDateTime(date = new Date()) {
     minute: '2-digit',
     timeZoneName: 'short'
   }).format(date);
-}
-
-async function fetchJson(url, timeoutMs = 20000, maxRetries = 3) {
-  for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    try {
-      const res = await fetch(url, {
-        signal: controller.signal,
-        headers: {
-          'Accept': 'application/json',
-          'User-Agent': 'Public-Sentiment-HQ-GraphAgent/2.0'
-        }
-      });
-      if (res.status === 429 && attempt < maxRetries) {
-        const retryAfter = safeNum(res.headers.get('retry-after'), 0);
-        await sleep(retryAfter > 0 ? retryAfter * 1000 : 1200 * (attempt + 1));
-        continue;
-      }
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status} for ${url}`);
-      }
-      return await res.json();
-    } finally {
-      clearTimeout(timer);
-    }
-  }
 }
 
 async function runWithConcurrency(items, limit, worker) {
@@ -2210,24 +2162,18 @@ export async function runGraphAgent({ writeFiles = true } = {}) {
       ? story
       : (story.crossPlatformMatch?.found && story.crossPlatformMatch.platform === 'Kalshi' ? story.crossPlatformMatch : null);
 
-    let polyData = null;
-    let kalshiData = null;
-
-    if (polyTarget) {
-      try {
-        polyData = await fetchPolymarketEventData(polyTarget);
-      } catch (err) {
-        warnings.push(`Story #${storyNum} Polymarket (${polyTarget.eventId}): ${err.message}`);
-      }
+    const [polyResult, kalshiResult] = await Promise.allSettled([
+      polyTarget ? fetchPolymarketEventData(polyTarget) : null,
+      kalshiTarget ? fetchKalshiEventData(kalshiTarget) : null
+    ]);
+    if (polyResult.status === 'rejected') {
+      warnings.push(`Story #${storyNum} Polymarket (${polyTarget.eventId}): ${polyResult.reason.message}`);
     }
-
-    if (kalshiTarget) {
-      try {
-        kalshiData = await fetchKalshiEventData(kalshiTarget);
-      } catch (err) {
-        warnings.push(`Story #${storyNum} Kalshi (${kalshiTarget.eventId}): ${err.message}`);
-      }
+    if (kalshiResult.status === 'rejected') {
+      warnings.push(`Story #${storyNum} Kalshi (${kalshiTarget.eventId}): ${kalshiResult.reason.message}`);
     }
+    const polyData = polyResult.status === 'fulfilled' ? polyResult.value : null;
+    const kalshiData = kalshiResult.status === 'fulfilled' ? kalshiResult.value : null;
 
     const primaryData = story.platform === 'Polymarket' ? (polyData || kalshiData) : (kalshiData || polyData);
     const primaryDriver = primaryData?.outcomes?.find(o => o.isDriver) || primaryData?.outcomes?.[0] || null;
@@ -2252,19 +2198,23 @@ export async function runGraphAgent({ writeFiles = true } = {}) {
       ? story.outcomeLabel
       : (primaryDriver?.label || 'Yes');
 
-    const summarizePlatform = data => data ? ({
-      eventId: data.eventId,
-      url: data.url,
-      optionCount: data.outcomes.length,
-      driverOption: data.outcomes.find(o => o.isDriver)?.label || driverLabel,
-      driverProb: data.outcomes.find(o => o.isDriver)?.currentProb ?? null,
-      topOptions: data.outcomes.slice(0, 6).map(o => ({
-        label: o.label,
-        isDriver: o.isDriver,
-        currentProb: o.currentProb,
-        delta24hPts: o.delta24hPts
-      }))
-    }) : null;
+    const summarizePlatform = (data) => {
+      if (!data) return null;
+      const driver = data.outcomes.find(o => o.isDriver);
+      return {
+        eventId: data.eventId,
+        url: data.url,
+        optionCount: data.outcomes.length,
+        driverOption: driver?.label || driverLabel,
+        driverProb: driver?.currentProb ?? null,
+        topOptions: data.outcomes.slice(0, 6).map(o => ({
+          label: o.label,
+          isDriver: o.isDriver,
+          currentProb: o.currentProb,
+          delta24hPts: o.delta24hPts
+        }))
+      };
+    };
 
     charts.push({
       storyIndex: storyNum,
