@@ -1,0 +1,973 @@
+<!-- wp:html -->
+<div class="flow-preview-root alignfull bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+  
+<script>
+(function(){
+  try {
+    document.documentElement.classList.add('flow-preview-active');
+    if (document.body) document.body.classList.add('flow-preview-active');
+    else document.addEventListener('DOMContentLoaded', function(){ document.body.classList.add('flow-preview-active'); });
+  } catch (e) {}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400..700;1,400..700&family=Lato:wght@400;700;900&family=Source+Code+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'market-up': '#006A63',
+        'market-down': '#B02D25',
+        'light-primary': '#000A24',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#14213D',
+        'light-on-primary-container': '#7C89AA',
+        'light-secondary': '#B02D25',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FC6455',
+        'light-on-secondary-container': '#650003',
+        'light-tertiary': '#000E0C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#002724',
+        'light-on-tertiary-container': '#3E978E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F2',
+        'light-on-background': '#1E1B17',
+        'light-surface': '#FFF8F2',
+        'light-surface-dim': '#E0D9D2',
+        'light-surface-bright': '#FFF8F2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF2EB',
+        'light-surface-container': '#F4EDE6',
+        'light-surface-container-high': '#EEE7E0',
+        'light-surface-container-highest': '#E8E1DB',
+        'light-on-surface': '#1E1B17',
+        'light-surface-variant': '#E2E2EA',
+        'light-on-surface-variant': '#45464D',
+        'light-outline': '#75777E',
+        'light-outline-variant': '#C5C6CE',
+        'light-inverse-surface': '#33302C',
+        'light-inverse-on-surface': '#F7EFE9',
+        'light-inverse-primary': '#B9C6EA',
+        'dark-primary': '#B9C6EA',
+        'dark-on-primary': '#23304D',
+        'dark-primary-container': '#14213D',
+        'dark-on-primary-container': '#7C89AA',
+        'dark-secondary': '#FFB4AA',
+        'dark-on-secondary': '#690003',
+        'dark-secondary-container': '#911612',
+        'dark-on-secondary-container': '#FF9F93',
+        'dark-tertiary': '#80D5CB',
+        'dark-on-tertiary': '#003733',
+        'dark-tertiary-container': '#002724',
+        'dark-on-tertiary-container': '#3E978E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#15130F',
+        'dark-on-background': '#E8E1DB',
+        'dark-surface': '#15130F',
+        'dark-surface-dim': '#15130F',
+        'dark-surface-bright': '#3C3934',
+        'dark-surface-container-lowest': '#100E0A',
+        'dark-surface-container-low': '#1E1B17',
+        'dark-surface-container': '#221F1B',
+        'dark-surface-container-high': '#2D2A25',
+        'dark-surface-container-highest': '#383430',
+        'dark-on-surface': '#E8E1DB',
+        'dark-surface-variant': '#45464D',
+        'dark-on-surface-variant': '#C5C6CE',
+        'dark-outline': '#8F9098',
+        'dark-outline-variant': '#45464D',
+        'dark-inverse-surface': '#E8E1DB',
+        'dark-inverse-on-surface': '#33302C',
+        'dark-inverse-primary': '#525E7D',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'Georgia', 'serif'],
+        'headline': ['"Gelasio"', 'Georgia', 'serif'],
+        'title': ['"Lato"', 'system-ui', 'sans-serif'],
+        'body': ['"Lato"', 'system-ui', 'sans-serif'],
+        'label': ['"Lato"', 'system-ui', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+</script>
+<style>
+  /* Scope full-bleed layout override strictly to /flow-* preview pages */
+  .wp-site-blocks:has(.flow-preview-root) > header.wp-block-template-part,
+  .wp-site-blocks:has(.flow-preview-root) > footer.wp-block-template-part,
+  html.flow-preview-active .wp-site-blocks > header.wp-block-template-part,
+  html.flow-preview-active .wp-site-blocks > footer.wp-block-template-part,
+  body.flow-preview-active .wp-site-blocks > header.wp-block-template-part,
+  body.flow-preview-active .wp-site-blocks > footer.wp-block-template-part {
+    display: none !important;
+  }
+  html.flow-preview-active body,
+  body.flow-preview-active,
+  body.flow-preview-active .wp-site-blocks,
+  body.flow-preview-active #wp--skip-link--target,
+  body.flow-preview-active .entry-content,
+  body.flow-preview-active .entry-content.is-layout-constrained > *,
+  .wp-site-blocks:has(.flow-preview-root),
+  .wp-site-blocks:has(.flow-preview-root) #wp--skip-link--target,
+  .wp-site-blocks:has(.flow-preview-root) .entry-content,
+  .wp-site-blocks:has(.flow-preview-root) .entry-content.is-layout-constrained > * {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-block-start: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+    background-color: #FFF8F2 !important;
+  }
+  .entry-content > .flow-preview-root,
+  .entry-content > .wp-block-html {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .flow-preview-root {
+    background-color: #FFF8F2;
+    color: #1E1B17;
+  }
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined' !important;
+    font-weight: normal;
+    font-style: normal;
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    text-transform: none;
+    letter-spacing: normal;
+    word-wrap: normal;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+    overflow: hidden;
+  }
+  .flow-preview-root a { text-decoration: none; }
+  .flow-preview-root a.hover\:underline:hover { text-decoration: underline; }
+  [hidden] { display: none !important; }
+
+  /* Rendered WordPress post body prose aligned to Flow typography */
+  .flow-article-prose p {
+    font-family: "Lato", system-ui, sans-serif;
+    font-size: 18px;
+    line-height: 28px;
+    color: #1E1B17;
+    margin: 0 0 20px 0;
+  }
+  .flow-article-prose h2 {
+    font-family: "Gelasio", Georgia, serif;
+    font-size: 24px;
+    line-height: 30px;
+    font-weight: 600;
+    letter-spacing: -0.15px;
+    color: #1E1B17;
+    margin: 28px 0 12px 0;
+  }
+  .flow-article-prose h3 {
+    font-family: "Gelasio", Georgia, serif;
+    font-size: 20px;
+    line-height: 26px;
+    font-weight: 600;
+    color: #1E1B17;
+    margin: 22px 0 10px 0;
+  }
+  .flow-article-prose a {
+    color: #000A24;
+    text-decoration: underline;
+    text-decoration-color: #B02D25;
+    text-underline-offset: 3px;
+  }
+  .flow-article-prose a:hover {
+    color: #B02D25;
+  }
+  .flow-article-prose ul, .flow-article-prose ol {
+    font-family: "Lato", system-ui, sans-serif;
+    font-size: 18px;
+    line-height: 28px;
+    color: #1E1B17;
+    margin: 0 0 20px 20px;
+    list-style: disc;
+  }
+  .flow-article-prose blockquote {
+    border-left: 2px solid #B02D25;
+    padding-left: 24px;
+    margin: 24px 0;
+    font-family: "Gelasio", Georgia, serif;
+    font-size: 20px;
+    line-height: 28px;
+    font-style: italic;
+    color: #1E1B17;
+  }
+  .flow-article-prose .pshq-chart-embed {
+    margin: 28px 0 !important;
+    border: 1px solid #C5C6CE;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #FAF2EB;
+  }
+  @media (max-width: 640px) {
+    .flow-hero-title { font-size: 32px !important; line-height: 38px !important; }
+    .flow-dash-title { font-size: 28px !important; line-height: 34px !important; }
+  }
+</style>
+  
+    <!-- Top Live Market Ticker -->
+    <div class="bg-light-primary text-light-on-primary border-b border-light-primary-container">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <span id="flow-ticker-date" class="font-mono text-mono-sm text-light-on-primary-container uppercase tracking-wider">Tuesday, Dec 15, 2026 · Live Market Feed</span>
+        <div id="flow-ticker-items" class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="/flow-article/?post=maths-holy-grail-vs-ai-anthropics-claude-eyes-a-1-million-proof" class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity">
+        <span class="font-label text-label-md text-light-on-primary uppercase">Anthropic Millennium Prize</span>
+        <span class="font-mono text-mono-sm text-dark-tertiary tabular-nums">60% (+35)</span>
+      </a>
+<a href="/flow-article/?post=doom-and-gloom-early-avengers-doomsday-reviews-send-tomatometer-odds-p" class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity">
+        <span class="font-label text-label-md text-light-on-primary uppercase">Avengers: Doomsday: Rotten</span>
+        <span class="font-mono text-mono-sm text-dark-secondary tabular-nums">4% (-38)</span>
+      </a>
+<a href="/flow-article/?post=the-clock-is-ticking-traders-sour-on-variationals-year-end-var-token-l" class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity">
+        <span class="font-label text-label-md text-light-on-primary uppercase">Variational launch token _</span>
+        <span class="font-mono text-mono-sm text-dark-secondary tabular-nums">32% (-37)</span>
+      </a>
+<a href="/flow-article/?post=jaguars-texans-market-swings-wildly-as-lawrence-enters-concussion-prot" class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity">
+        <span class="font-label text-label-md text-light-on-primary uppercase">Jacksonville vs Houston</span>
+        <span class="font-mono text-mono-sm text-dark-tertiary tabular-nums">63% (+21)</span>
+      </a>
+        </div>
+      </div>
+    </div>
+    <!-- Masthead & Navigation -->
+    <header class="bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin pt-gutter-lg pb-gutter-md">
+        <div class="grid grid-cols-12 items-center gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+          <div class="hidden sm:flex col-span-4 items-center gap-gutter-sm">
+            <span class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">Prediction Market Journalism</span>
+          </div>
+          <div class="col-span-6 sm:col-span-4 flex sm:justify-center">
+            <a href="/flow-home/" class="font-display text-display-md-mobile sm:text-display-md text-light-on-surface tracking-tight sm:text-center">
+              Public Sentiment
+            </a>
+          </div>
+          <div class="col-span-6 sm:col-span-4 flex items-center justify-end gap-gutter-sm">
+            <button id="flow-open-search-btn" type="button" aria-label="Search markets and stories" class="inline-flex items-center justify-center w-10 h-10 bg-light-surface-container-lowest text-light-on-surface rounded-sm border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+            </button>
+            <a href="/flow-home/#newsletter" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary whitespace-nowrap">
+              <span class="font-label text-label-lg">Subscribe Free</span>
+            </a>
+          </div>
+        </div>
+
+        <nav aria-label="Primary sections" class="pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <ul class="flex flex-wrap items-center gap-gutter-md sm:gap-gutter-lg">
+            <li><a href="/flow-home/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Front Page</a></li>
+            <li><a href="/flow-markets/" class="font-label text-label-lg text-light-secondary border-b-2 border-light-secondary pb-gutter-xs">Live Markets</a></li>
+            <li><a href="/flow-markets/?beat=finance" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Macro &amp; Policy</a></li>
+            <li><a href="/flow-markets/?beat=tech" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Tech &amp; AI</a></li>
+            <li><a href="/flow-article/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Dispatches</a></li>
+            <li><a href="/flow-home/#research" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Research</a></li>
+            <li><a href="/flow-home/#methodology-section" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Methodology</a></li>
+          </ul>
+          <span id="flow-active-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">15,705 Active Markets Tracked</span>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Live Search Modal -->
+    <div id="flow-search-modal" hidden class="fixed inset-0 z-50 bg-light-primary/70 backdrop-blur-sm flex items-start justify-center pt-16 px-4">
+      <div class="w-full max-w-2xl bg-light-surface border border-light-outline-variant rounded-sm shadow-2xl overflow-hidden">
+        <div class="flex items-center gap-gutter-sm p-gutter-md border-b border-light-outline-variant bg-light-surface-container-lowest">
+          <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">search</span>
+          <input id="flow-global-search-input" type="search" placeholder="Search Public Sentiment articles, Polymarket & Kalshi topics..." class="flex-1 bg-transparent border-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0 focus:outline-none">
+          <button id="flow-close-search-btn" type="button" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container">Esc</button>
+        </div>
+        <div id="flow-search-results" class="max-h-96 overflow-y-auto divide-y divide-light-outline-variant p-gutter-md"></div>
+        <div class="px-gutter-md py-gutter-sm bg-light-surface-container-low border-t border-light-outline-variant flex items-center justify-between">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">Instant Search · Articles &amp; Prediction Contracts</span>
+          <a id="flow-wp-search-link" href="/?s=" class="font-label text-label-md text-light-primary hover:underline">Full Site Search ↗</a>
+        </div>
+      </div>
+    </div>
+
+  <main id="dashboard-top" class="flex-1">
+    <div class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+
+      <!-- Dashboard Header + Search & Beat Filter Bar -->
+      <section class="flex flex-col gap-gutter-lg border-b border-light-outline-variant pb-gutter-xl">
+        <div class="grid grid-cols-12 gap-gutter-lg items-end">
+          <div class="col-span-12 lg:col-span-7 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md uppercase tracking-wider text-light-secondary">Real-Time Telemetry</span>
+            <h1 class="flow-dash-title font-display text-display-md text-light-on-surface text-balance">Trending Topics &amp; Market Movers</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
+              Track 24-hour probability shifts, Polymarket &amp; Kalshi volume leaders, and live dispatches across every active beat.
+            </p>
+          </div>
+          <div class="col-span-12 lg:col-span-5">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface">Filter topics or contracts</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="absolute left-3 text-light-on-surface-variant pointer-events-none">
+                  <span class="material-symbols-outlined text-title-md">search</span>
+                </span>
+                <input id="topic-search" type="search" placeholder="e.g. Claude, Avengers, Variational, Jaguars" class="w-full pl-10 pr-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant border border-light-outline-variant rounded-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter dashboard by beat">
+            <button data-beat="all" aria-pressed="true" type="button" class="dash-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-light-primary transition-colors">
+              <span class="font-label text-label-md">All Beats</span>
+            </button>
+            <button data-beat="finance" aria-pressed="false" type="button" class="dash-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors">
+              <span class="font-label text-label-md">Finance &amp; Macro</span>
+            </button>
+            <button data-beat="tech" aria-pressed="false" type="button" class="dash-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors">
+              <span class="font-label text-label-md">Tech &amp; AI</span>
+            </button>
+            <button data-beat="culture" aria-pressed="false" type="button" class="dash-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors">
+              <span class="font-label text-label-md">Culture</span>
+            </button>
+            <button data-beat="sports" aria-pressed="false" type="button" class="dash-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors">
+              <span class="font-label text-label-md">Sports</span>
+            </button>
+            <button data-beat="politics" aria-pressed="false" type="button" class="dash-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors">
+              <span class="font-label text-label-md">Politics</span>
+            </button>
+          </div>
+          <span id="visible-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Showing 5 of 5 trending contracts</span>
+        </div>
+      </section>
+
+      <!-- Glanceable Top KPI Strip -->
+      <section aria-label="Market summary metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-stretch gap-gutter-lg">
+        <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-xs">
+          <span class="font-label text-label-md uppercase text-light-on-surface-variant">Top Story 24h Volume</span>
+          <span class="font-mono text-display-md text-light-on-surface tabular-nums">$1.2M</span>
+          <span class="font-mono text-mono-sm text-market-up tabular-nums">Polymarket + Kalshi combined</span>
+        </div>
+        <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-xs">
+          <span class="font-label text-label-md uppercase text-light-on-surface-variant">Biggest 24h Mover</span>
+          <span class="font-mono text-display-md text-market-down tabular-nums">-50 pts</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Avengers: Doomsday Cast</span>
+        </div>
+        <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-xs">
+          <span class="font-label text-label-md uppercase text-light-on-surface-variant">Active Contracts Tracked</span>
+          <span class="font-mono text-display-md text-light-on-surface tabular-nums">15,705</span>
+          <span class="font-mono text-mono-sm text-light-secondary tabular-nums">117,140 total scanned daily</span>
+        </div>
+        <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-xs">
+          <span class="font-label text-label-md uppercase text-light-on-surface-variant">Published Dispatches</span>
+          <span class="font-mono text-display-md text-light-on-surface tabular-nums">5</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Fact-checked with live charts</span>
+        </div>
+      </section>
+
+      <!-- Main 12-Column Dashboard Content -->
+      <section class="grid grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left 8 Columns: Trending Topics Data Table -->
+        <div class="col-span-12 lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <h2 class="font-headline text-headline-sm text-light-on-surface">Active Movers Leaderboard</h2>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">POLYMARKET &amp; KALSHI LIVE</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <th class="px-gutter-lg py-gutter-sm font-label text-label-md uppercase text-light-on-surface-variant">Market / Topic</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md uppercase text-light-on-surface-variant">Beat</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md uppercase text-light-on-surface-variant text-right">Odds</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md uppercase text-light-on-surface-variant text-right">24h Shift</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md uppercase text-light-on-surface-variant text-right">Volume</th>
+                  <th class="px-gutter-lg py-gutter-sm font-label text-label-md uppercase text-light-on-surface-variant text-right">Dispatch</th>
+                </tr>
+              </thead>
+              <tbody id="movers-tbody" class="divide-y divide-light-outline-variant">
+                
+      <tr class="mover-row hover:bg-light-surface-container-low transition-colors duration-state-change" data-beat="tech" data-search="anthropic announces a millennium prize solution by...? polymarket tech ">
+        <td class="px-gutter-lg py-gutter-md">
+          <div class="font-title text-title-sm text-light-on-surface">Anthropic announces a Millennium Prize solution by...?</div>
+          <div class="font-mono text-mono-sm text-light-on-surface-variant">Polymarket</div>
+        </td>
+        <td class="px-gutter-md py-gutter-md">
+          <span class="font-label text-label-md text-light-on-surface-variant">Tech &amp; AI</span>
+        </td>
+        <td class="px-gutter-md py-gutter-md text-right">
+          <span class="font-mono text-mono-md text-light-on-surface tabular-nums">60%</span>
+        </td>
+        <td class="px-gutter-md py-gutter-md text-right">
+          <span class="font-mono text-mono-sm text-market-up tabular-nums">+35 pts</span>
+        </td>
+        <td class="px-gutter-md py-gutter-md text-right">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">$168K</span>
+        </td>
+        <td class="px-gutter-lg py-gutter-md text-right">
+          <a href="/flow-article/?post=maths-holy-grail-vs-ai-anthropics-claude-eyes-a-1-million-proof" class="font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors">Read →</a>
+        </td>
+      </tr>
+
+      <tr class="mover-row hover:bg-light-surface-container-low transition-colors duration-state-change" data-beat="culture" data-search="avengers: doomsday: rotten tomatoes score kalshi culture ">
+        <td class="px-gutter-lg py-gutter-md">
+          <div class="font-title text-title-sm text-light-on-surface">Avengers: Doomsday: Rotten Tomatoes score</div>
+          <div class="font-mono text-mono-sm text-light-on-surface-variant">Kalshi</div>
+        </td>
+        <td class="px-gutter-md py-gutter-md">
+          <span class="font-label text-label-md text-light-on-surface-variant">Culture</span>
+        </td>
+        <td class="px-gutter-md py-gutter-md text-right">
+          <span class="font-mono text-mono-md text-light-on-surface tabular-nums">4%</span>
+        </td>
+        <td class="px-gutter-md py-gutter-md text-right">
+          <span class="font-mono text-mono-sm text-market-down tabular-nums">-38 pts</span>
+        </td>
+        <td class="px-gutter-md py-gutter-md text-right">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">$459K</span>
+        </td>
+        <td class="px-gutter-lg py-gutter-md text-right">
+          <a href="/flow-article/?post=doom-and-gloom-early-avengers-doomsday-reviews-send-tomatometer-odds-p" class="font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors">Read →</a>
+        </td>
+      </tr>
+
+      <tr class="mover-row hover:bg-light-surface-container-low transition-colors duration-state-change" data-beat="finance" data-search="will variational launch a token by ___ ? polymarket finance ">
+        <td class="px-gutter-lg py-gutter-md">
+          <div class="font-title text-title-sm text-light-on-surface">Will Variational launch a token by ___ ?</div>
+          <div class="font-mono text-mono-sm text-light-on-surface-variant">Polymarket</div>
+        </td>
+        <td class="px-gutter-md py-gutter-md">
+          <span class="font-label text-label-md text-light-on-surface-variant">Finance &amp; Macro</span>
+        </td>
+        <td class="px-gutter-md py-gutter-md text-right">
+          <span class="font-mono text-mono-md text-light-on-surface tabular-nums">32%</span>
+        </td>
+        <td class="px-gutter-md py-gutter-md text-right">
+          <span class="font-mono text-mono-sm text-market-down tabular-nums">-37 pts</span>
+        </td>
+        <td class="px-gutter-md py-gutter-md text-right">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">$94K</span>
+        </td>
+        <td class="px-gutter-lg py-gutter-md text-right">
+          <a href="/flow-article/?post=the-clock-is-ticking-traders-sour-on-variationals-year-end-var-token-l" class="font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors">Read →</a>
+        </td>
+      </tr>
+
+      <tr class="mover-row hover:bg-light-surface-container-low transition-colors duration-state-change" data-beat="sports" data-search="jacksonville vs houston kalshi sports ">
+        <td class="px-gutter-lg py-gutter-md">
+          <div class="font-title text-title-sm text-light-on-surface">Jacksonville vs Houston</div>
+          <div class="font-mono text-mono-sm text-light-on-surface-variant">Kalshi</div>
+        </td>
+        <td class="px-gutter-md py-gutter-md">
+          <span class="font-label text-label-md text-light-on-surface-variant">Sports</span>
+        </td>
+        <td class="px-gutter-md py-gutter-md text-right">
+          <span class="font-mono text-mono-md text-light-on-surface tabular-nums">63%</span>
+        </td>
+        <td class="px-gutter-md py-gutter-md text-right">
+          <span class="font-mono text-mono-sm text-market-up tabular-nums">+21 pts</span>
+        </td>
+        <td class="px-gutter-md py-gutter-md text-right">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">$448K</span>
+        </td>
+        <td class="px-gutter-lg py-gutter-md text-right">
+          <a href="/flow-article/?post=jaguars-texans-market-swings-wildly-as-lawrence-enters-concussion-prot" class="font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors">Read →</a>
+        </td>
+      </tr>
+
+      <tr class="mover-row hover:bg-light-surface-container-low transition-colors duration-state-change" data-beat="culture" data-search="avengers: doomsday cast kalshi culture ">
+        <td class="px-gutter-lg py-gutter-md">
+          <div class="font-title text-title-sm text-light-on-surface">Avengers: Doomsday Cast</div>
+          <div class="font-mono text-mono-sm text-light-on-surface-variant">Kalshi</div>
+        </td>
+        <td class="px-gutter-md py-gutter-md">
+          <span class="font-label text-label-md text-light-on-surface-variant">Culture</span>
+        </td>
+        <td class="px-gutter-md py-gutter-md text-right">
+          <span class="font-mono text-mono-md text-light-on-surface tabular-nums">3%</span>
+        </td>
+        <td class="px-gutter-md py-gutter-md text-right">
+          <span class="font-mono text-mono-sm text-market-down tabular-nums">-50 pts</span>
+        </td>
+        <td class="px-gutter-md py-gutter-md text-right">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">$78K</span>
+        </td>
+        <td class="px-gutter-lg py-gutter-md text-right">
+          <a href="/flow-article/?post=the-storm-that-never-was-halle-berrys-doomsday-cameo-rumors-fizzle-out" class="font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors">Read →</a>
+        </td>
+      </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="empty-movers" hidden class="p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+            <span class="font-title text-title-md text-light-on-surface">No contracts match that filter</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Try clearing your search query or switching back to All Beats.</span>
+          </div>
+        </div>
+
+        <!-- Right 4 Columns: Breakout Catalysts & Volume Breakdown -->
+        <aside class="col-span-12 lg:col-span-4 flex flex-col gap-gutter-lg">
+
+          <!-- Breakout Narratives (Dark Ink Spotlight) -->
+          <section class="bg-dark-surface text-dark-on-surface border border-dark-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-dark-outline-variant pb-gutter-sm">
+              <span class="font-label text-label-md uppercase tracking-wider text-dark-tertiary">Breakout Narratives</span>
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant">HIGH VELOCITY</span>
+            </div>
+            <div class="flex flex-col gap-gutter-md">
+              
+      <a href="/flow-article/?post=maths-holy-grail-vs-ai-anthropics-claude-eyes-a-1-million-proof" class="group flex flex-col gap-gutter-xs pb-gutter-md border-b border-dark-outline-variant">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md uppercase text-dark-tertiary">Tech &amp; AI</span>
+          <span class="font-mono text-mono-sm text-dark-tertiary tabular-nums">+35 pts</span>
+        </div>
+        <span class="font-title text-title-sm text-dark-on-surface group-hover:text-dark-tertiary transition-colors">Math's Holy Grail vs. AI: Anthropic's Claude Eyes a $1 Million Proof</span>
+        <span class="font-body text-body-sm text-dark-on-surface-variant">Heavy Activity (22.7x platform avg)</span>
+      </a>
+
+      <a href="/flow-article/?post=doom-and-gloom-early-avengers-doomsday-reviews-send-tomatometer-odds-p" class="group flex flex-col gap-gutter-xs pb-gutter-md border-b border-dark-outline-variant">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md uppercase text-dark-secondary">Culture</span>
+          <span class="font-mono text-mono-sm text-dark-secondary tabular-nums">-38 pts</span>
+        </div>
+        <span class="font-title text-title-sm text-dark-on-surface group-hover:text-dark-tertiary transition-colors">Doom and Gloom: Early 'Avengers: Doomsday' Reviews Send Tomatometer Odds Plunging</span>
+        <span class="font-body text-body-sm text-dark-on-surface-variant">Heavy Activity (177.2x platform avg)</span>
+      </a>
+
+      <a href="/flow-article/?post=the-clock-is-ticking-traders-sour-on-variationals-year-end-var-token-l" class="group flex flex-col gap-gutter-xs ">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md uppercase text-dark-secondary">Finance &amp; Macro</span>
+          <span class="font-mono text-mono-sm text-dark-secondary tabular-nums">-37 pts</span>
+        </div>
+        <span class="font-title text-title-sm text-dark-on-surface group-hover:text-dark-tertiary transition-colors">The Clock is Ticking: Traders Sour on Variational’s Year-End VAR Token Launch</span>
+        <span class="font-body text-body-sm text-dark-on-surface-variant">Heavy Activity (12.7x platform avg)</span>
+      </a>
+            </div>
+          </section>
+
+          <!-- Volume by Beat -->
+          <section class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+              <h2 class="font-title text-title-md text-light-on-surface">Tracked Volume Share by Beat</h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">$1.2M</span>
+            </div>
+            <div class="flex flex-col gap-gutter-md">
+              
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-sm text-light-on-surface">Culture &amp; Film</span>
+          <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">43%</span>
+        </div>
+        <div class="w-full h-2 bg-light-surface-container-high rounded-sm overflow-hidden">
+          <div class="h-full bg-light-primary" style="width:43%"></div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-sm text-light-on-surface">Sports</span>
+          <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">36%</span>
+        </div>
+        <div class="w-full h-2 bg-light-surface-container-high rounded-sm overflow-hidden">
+          <div class="h-full bg-market-up" style="width:36%"></div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-sm text-light-on-surface">Tech &amp; AI</span>
+          <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">13%</span>
+        </div>
+        <div class="w-full h-2 bg-light-surface-container-high rounded-sm overflow-hidden">
+          <div class="h-full bg-light-secondary" style="width:13%"></div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-sm text-light-on-surface">Finance &amp; Macro</span>
+          <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">8%</span>
+        </div>
+        <div class="w-full h-2 bg-light-surface-container-high rounded-sm overflow-hidden">
+          <div class="h-full bg-light-outline" style="width:8%"></div>
+        </div>
+      </div>
+            </div>
+          </section>
+
+        </aside>
+      </section>
+
+    </div>
+  </main>
+
+  
+    <!-- Editorial Footer -->
+    <footer class="bg-light-primary text-light-on-primary border-t border-light-primary-container">
+      <div class="max-w-7xl mx-auto px-page-margin py-section">
+        <div class="grid grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-primary-container">
+          <div class="col-span-12 md:col-span-5 flex flex-col gap-gutter-sm">
+            <span class="font-display text-headline-lg text-light-on-primary">Public Sentiment</span>
+            <p class="font-body text-body-sm text-light-on-primary-container max-w-prose">
+              Traditional news tells you what happened. We tell you what happens next — combining real-time Polymarket and Kalshi signals with verified reporting.
+            </p>
+            <a href="/" class="font-mono text-mono-sm text-dark-tertiary hover:underline">publicsentiment.news</a>
+          </div>
+          <div class="col-span-6 md:col-span-2 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md uppercase text-light-on-primary-container">Sections</span>
+            <a href="/flow-home/" class="font-body text-body-sm text-light-on-primary hover:underline">Front Page</a>
+            <a href="/flow-markets/" class="font-body text-body-sm text-light-on-primary hover:underline">Live Markets</a>
+            <a href="/flow-home/#dispatches" class="font-body text-body-sm text-light-on-primary hover:underline">Dispatches</a>
+            <a href="/flow-home/#research" class="font-body text-body-sm text-light-on-primary hover:underline">Research</a>
+          </div>
+          <div class="col-span-6 md:col-span-2 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md uppercase text-light-on-primary-container">Standards</span>
+            <a href="/flow-home/#methodology-section" class="font-body text-body-sm text-light-on-primary hover:underline">Methodology</a>
+            <a href="/why-it-works/" class="font-body text-body-sm text-light-on-primary hover:underline">Why It Works</a>
+            <a href="/faq-1/" class="font-body text-body-sm text-light-on-primary hover:underline">FAQ</a>
+            <a href="/flow-home/#newsletter" class="font-body text-body-sm text-light-on-primary hover:underline">Morning Brief</a>
+          </div>
+          <div class="col-span-12 md:col-span-3 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md uppercase text-light-on-primary-container">Editorial Desk</span>
+            <p class="font-body text-body-sm text-light-on-primary-container">
+              Tips, corrections, and market anomalies: <a href="mailto:desk@publicsentiment.news" class="text-dark-tertiary hover:underline">desk@publicsentiment.news</a>
+            </p>
+            <a href="/" class="mt-2 inline-flex items-center gap-1 font-mono text-mono-sm text-light-on-primary hover:text-dark-tertiary">
+              Compare with Original Site ↗
+            </a>
+          </div>
+        </div>
+        <div class="pt-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+          <span class="font-body text-body-sm text-light-on-primary-container">© 2026 Public Sentiment · Predictions bring beliefs together; signals are not guarantees.</span>
+          <span class="font-mono text-mono-sm text-light-on-primary-container">Polymarket &amp; Kalshi Feed · Informational only</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating Side-by-Side Comparison Switcher -->
+    <div class="fixed bottom-4 right-4 z-40 flex flex-wrap items-center gap-1.5 bg-light-primary text-light-on-primary px-3 py-2 rounded-full shadow-lg border border-light-primary-container text-xs font-label">
+      <span class="px-2 py-0.5 rounded-full bg-market-up text-white uppercase tracking-wider text-[10px]">Flow Preview</span>
+      <a href="/flow-home/" class="px-2 py-0.5 rounded-full hover:bg-light-primary-container transition-colors">Home</a>
+      <a href="/flow-markets/" class="px-2 py-0.5 rounded-full hover:bg-light-primary-container transition-colors">Markets</a>
+      <a href="/flow-article/" class="px-2 py-0.5 rounded-full hover:bg-light-primary-container transition-colors">Article</a>
+      <span class="text-light-on-primary-container">|</span>
+      <a href="/" class="px-2 py-0.5 rounded-full bg-light-surface text-light-primary hover:bg-light-surface-container-low transition-colors">Current Site ↗</a>
+    </div>
+  
+<script>
+(function(){
+  var SEED = {"dateLabel":"Tuesday, Dec 15, 2026","dateET":"2026-12-15","activeTrackedCount":15705,"totalScanned":117140,"posts":[{"id":102,"slug":"the-storm-that-never-was-halle-berrys-doomsday-cameo-rumors-fizzle-out","date":"2026-12-15T12:55:13","link":"https://publicsentiment.news/2026/12/15/the-storm-that-never-was-halle-berrys-doomsday-cameo-rumors-fizzle-out/","title":"The Storm That Never Was: Halle Berry’s 'Doomsday' Cameo Rumors Fizzle Out","excerpt":"As the red carpet clears at the 'Avengers: Doomsday' premiere, prediction markets are recalibrating after a massive sell-off on rumors of a mutant cameo.","content":"\n<p class=\"wp-block-paragraph\">The red carpet at the Intuit Dome has been rolled up, and for fans hoping to see Halle Berry reprise her iconic role as Storm in 'Avengers: Doomsday,' the premiere brought a cold front of reality. While the event was packed with A-listers and confirmed cast members, the much-whispered-about cameo from the X-Men star failed to materialize, sending shockwaves through the prediction markets.</p>\n\n\n\n<div class=\"pshq-chart-embed\" style=\"margin:24px 0;\">\n  <iframe src=\"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-5-embed.html\" title=\"Avengers: Doomsday Cast\" style=\"width:100%;height:560px;border:0;border-radius:14px;overflow:hidden;\" loading=\"lazy\"></iframe>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\">For weeks, speculators had been betting heavily on the possibility of a mutant crossover. However, as the lights dimmed and the credits rolled without a sign of the weather-controlling mutant, the market reaction was swift and brutal. On platforms like Kalshi and Polymarket, the probability of Berry appearing in the film plummeted by roughly 50 points in a single day. It’s a classic case of &quot;sell-the-news&quot;: traders who had built positions on the back of internet rumors were forced to liquidate as the likelihood of a surprise appearance evaporated in real-time.</p>\n\n\n\n<p class=\"wp-block-paragraph\">While the 'Doomsday' cast list remains stacked—with heavyweights like Robert Downey Jr. and Tobey Maguire holding steady at near-certain probabilities—the correction on the &quot;Halle Berry as Storm&quot; market serves as a stark reminder of how quickly sentiment can shift when concrete evidence replaces fan-driven speculation.</p>\n\n\n\n<p class=\"wp-block-paragraph\">## Public Chatter\nBefore the premiere, the internet was a hive of &quot;insider&quot; theories. Reddit threads and X (formerly Twitter) posts were rife with supposed leaks and &quot;confirmed&quot; sightings, fueling the hype train that drove the market odds up in the first place. Now, the mood has shifted from anticipation to a mix of resignation and post-mortem analysis. Some fans are expressing disappointment that the crossover didn't happen, while others are already pivoting to dissecting the next batch of rumors emerging from the premiere’s after-parties.</p>\n\n\n\n<p class=\"wp-block-paragraph\">A note on the data: These market movements reflect the collective sentiment of traders reacting to breaking news. While prediction markets offer a unique window into public expectations, they are speculative in nature and should not be viewed as financial advice or a guarantee of future events.</p>\n","category":"Culture","featuredImage":"","readTime":"2 min read","author":"Public Sentiment Desk"},{"id":101,"slug":"jaguars-texans-market-swings-wildly-as-lawrence-enters-concussion-prot","date":"2026-12-15T12:54:51","link":"https://publicsentiment.news/2026/12/15/jaguars-texans-market-swings-wildly-as-lawrence-enters-concussion-prot/","title":"Jaguars-Texans Market Swings Wildly as Lawrence Enters Concussion Protocol","excerpt":"A 21-point surge in Houston’s win probability signals deep skepticism about Jacksonville’s offensive prospects this Sunday.","content":"\n<p class=\"wp-block-paragraph\">The NFL is a quarterback-driven league, and nowhere is that reality more starkly illustrated than in the betting markets this week. As of Monday, December 15, 2026, the Jacksonville Jaguars find themselves in a precarious position: starting quarterback Trevor Lawrence has officially entered the NFL’s concussion protocol. The news has sent shockwaves through the prediction markets, with the Houston Texans seeing their win probability jump a staggering 21 points in just 24 hours, now sitting at a commanding 63% on Kalshi.</p>\n\n\n\n<div class=\"pshq-chart-embed\" style=\"margin:24px 0;\">\n  <iframe src=\"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-4-embed.html\" title=\"Jacksonville vs Houston\" style=\"width:100%;height:560px;border:0;border-radius:14px;overflow:hidden;\" loading=\"lazy\"></iframe>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\">For bettors and fans alike, the math is simple: the drop-off from a franchise quarterback to a backup is often the single most significant variable in any given Sunday’s outcome. With the Jaguars' offense now shrouded in uncertainty, the market has rapidly priced in a diminished Jacksonville squad. Volume on the outcome has surged to 172.9 times the platform’s average, reflecting the high-stakes nature of the news. Analysts are already looking toward the depth chart, with whispers circulating about whether the team might turn to backup options like Quinn Ewers, though the Jaguars have yet to make an official announcement regarding their starter for the Week 15 clash.</p>\n\n\n\n<p class=\"wp-block-paragraph\">## Public Chatter\nSocial media and sports forums are currently a hotbed of speculation. Fans are debating the ethics and strategy of the Jaguars' medical staff, with many arguing that the team should prioritize Lawrence’s long-term health over a single regular-season win, even if it means conceding the game. Meanwhile, unverified rumors are swirling about potential emergency roster moves or last-minute signings, as the fanbase scrambles to understand who will be under center when the Texans come to town.</p>\n\n\n\n<p class=\"wp-block-paragraph\">While the market clearly favors Houston, these numbers are fluid. Prediction markets like Kalshi offer a real-time pulse on how the public interprets injury reports and roster shifts, providing a window into the collective sentiment of the sports world before the first snap is even taken. As always, these markets reflect probability, not certainty—and in the NFL, the unexpected is the only guarantee.</p>\n","category":"Sports","featuredImage":"","readTime":"2 min read","author":"Public Sentiment Desk"},{"id":97,"slug":"the-clock-is-ticking-traders-sour-on-variationals-year-end-var-token-l","date":"2026-12-15T12:38:09","link":"https://publicsentiment.news/2026/12/15/the-clock-is-ticking-traders-sour-on-variationals-year-end-var-token-l/","title":"The Clock is Ticking: Traders Sour on Variational’s Year-End VAR Token Launch","excerpt":"After a flurry of early December activity, prediction markets are signaling doubt that the perpetuals DEX will cross the finish line before the calendar tu","content":"\n<p class=\"wp-block-paragraph\">The race to the end of 2026 is heating up, and for those watching the decentralized exchange (DEX) sector, the spotlight is firmly on Variational. Earlier this year, the platform set expectations high with a targeted Q4 launch for its native VAR token, promising a generous 32% supply allocation for an airdrop. While the project seemed to be hitting its marks—even opening airdrop registration on December 2—the mood in the prediction markets has shifted dramatically in the last 24 hours.</p>\n\n\n\n<div class=\"pshq-chart-embed\" style=\"margin:24px 0;\">\n  <iframe src=\"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-3-embed.html\" title=\"Will Variational launch a token by ___ ?\" style=\"width:100%;height:560px;border:0;border-radius:14px;overflow:hidden;\" loading=\"lazy\"></iframe>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\">Investors who were once bullish on a year-end debut are rapidly hitting the exits. Polymarket data shows a sharp 37-point drop in the probability of a 2026 launch, with 'Yes' odds tumbling to 32.5%. The trading volume has been intense, clocking in at 12.7 times the platform's average, suggesting that the market is reacting to something more than just typical year-end volatility. The core tension lies in the timeline: while registration is open, the actual Token Generation Event (TGE) requires significant technical and regulatory coordination that many traders now believe is too heavy a lift for the remaining two weeks of the year.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Public Chatter</h2>\n\n\n\n<p class=\"wp-block-paragraph\">On social media and crypto-focused forums, the mood is one of cautious skepticism. Users are debating the logistical feasibility of a full-scale TGE following the recent registration phase. While some die-hard supporters argue that the registration window was the final hurdle, the prevailing sentiment among traders is that the 'Q4 launch' window is rapidly closing, and the risk of a slip into early 2027 is becoming the base-case scenario.</p>\n\n\n\n<p class=\"wp-block-paragraph\">As with all speculative assets, prediction markets offer a window into collective sentiment rather than a crystal ball. Whether Variational makes the deadline or pushes into the new year, the volatility surrounding the VAR token serves as a reminder of how quickly sentiment can shift in the fast-paced world of decentralized finance.</p>\n","category":"Finance","featuredImage":"","readTime":"2 min read","author":"Public Sentiment Desk"},{"id":96,"slug":"doom-and-gloom-early-avengers-doomsday-reviews-send-tomatometer-odds-p","date":"2026-12-15T12:36:00","link":"https://publicsentiment.news/2026/12/15/doom-and-gloom-early-avengers-doomsday-reviews-send-tomatometer-odds-p/","title":"Doom and Gloom: Early 'Avengers: Doomsday' Reviews Send Tomatometer Odds Plunging","excerpt":"Traders are slashing expectations for critical acclaim as initial reactions praise Robert Downey Jr. but drag a 'messy' plot.","content":"\n<p class=\"wp-block-paragraph\">Marvel Studios’ next tentpole was supposed to be the ultimate MCU course-correction, but early critics are giving it a bumpy landing. As initial screening reactions for *Avengers: Doomsday* rolled out on December 15 ahead of its theatrical debut, prediction markets experienced immediate turbulence. Expectations for a critical darling hit a brick wall, causing probability curves on film review scores to crater in real-time.</p>\n\n\n\n<div class=\"pshq-chart-embed\" style=\"margin:24px 0;\">\n  <iframe src=\"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-2-embed.html\" title=\"Avengers: Doomsday: Rotten Tomatoes score\" style=\"width:100%;height:560px;border:0;border-radius:14px;overflow:hidden;\" loading=\"lazy\"></iframe>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\">On Kalshi, the market predicting whether *Avengers: Doomsday* will secure a Rotten Tomatoes score &quot;Above 82&quot; collapsed by 38 percentage points over 24 hours, tanking to a razor-thin 4% probability. Trading volume surged to nearly $460,000—a staggering 177 times the platform’s daily average. Initial reports from major outlets like *Forbes* and *Clarín* point to a consensus where Robert Downey Jr.’s villainous turn as Doctor Doom receives glowing reviews, but the movie’s overarching narrative structure suffers from franchise-fatigue bloat and pacing issues.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Interestingly, a sharp divide has opened up between critical expectations and prospective audience satisfaction. Over on Polymarket, traders speculating on the Rotten Tomatoes &quot;Popcornmeter&quot; (the audience score) remain stubbornly optimistic. The market for a 75+ audience score sits at a healthy 88% probability, suggesting that while critics may balk at complex multiverse lore, fans are still expected to enjoy the spectacle.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Public Chatter</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Across social media feeds, film discourse has split into two distinct camps. Fan communities are wildly celebrating the return of Robert Downey Jr., framing his performance as a triumph that anchors the film. On the flip side, film critics and industry insiders are voicing fatigue over overly intricate plotlines, warning that the cinematic universe may be sacrificing storytelling simplicity for spectacle.</p>\n\n\n\n<p class=\"wp-block-paragraph\">With the December 18 release date rapidly approaching, prediction markets like Kalshi and Polymarket offer a fascinating window into real-time movie hype and narrative shifts. As critical reviews continue to pour in, traders will be watching closely to see if audience reactions can turn the tide or if Doctor Doom's critical rating is locked in place.</p>\n","category":"Culture","featuredImage":"","readTime":"2 min read","author":"Public Sentiment Desk"},{"id":95,"slug":"maths-holy-grail-vs-ai-anthropics-claude-eyes-a-1-million-proof","date":"2026-12-15T12:33:21","link":"https://publicsentiment.news/2026/12/15/maths-holy-grail-vs-ai-anthropics-claude-eyes-a-1-million-proof/","title":"Math's Holy Grail vs. AI: Anthropic's Claude Eyes a $1 Million Proof","excerpt":"Traders are betting heavily that Claude has solved the 167-year-old Riemann Hypothesis before the ball drops on 2026.","content":"\n<p class=\"wp-block-paragraph\"><strong>Update, December 15, 2026:</strong> At 2 p.m. ET, <a href=\"https://sharpwake.com/rules/will-anthropic-announce-a-millennium-prize-solution-by-december-31-2026\">Polymarket clarified</a> that <a href=\"https://www.anthropic.com/research/economic-index-december-2026-report\">Anthropic’s December Economic Index report</a> counted as a qualifying announcement for its December 31 contract. The report said an Anthropic mathematician working with Claude had released a proof of the Riemann Hypothesis. The contract concerns Anthropic’s announcement, not whether the <a href=\"https://www.claymath.org/news/millennium-prize-problems-update/\">Clay Mathematics Institute</a> awards the $1 million prize. The original story below reflects what was known before that clarification.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Can artificial intelligence conquer one of mathematics' most stubborn, century-old mysteries before the new year? Prediction markets are suddenly betting that the answer is yes. Shares in Anthropic's potential announcement of a Millennium Prize solution surged over 35 percentage points in a single day, as traders rush to position themselves around an AI milestone that could redefine pure science.</p>\n\n\n\n<div class=\"pshq-chart-embed\" style=\"margin:24px 0;\">\n  <iframe src=\"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-1-embed.html\" title=\"Anthropic announces a Millennium Prize solution by...?\" style=\"width:100%;height:560px;border:0;border-radius:14px;overflow:hidden;\" loading=\"lazy\"></iframe>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\">The sudden frenzy follows reports that an Anthropic researcher utilized the company’s flagship model, Claude, to construct an AI-assisted proof of the Riemann Hypothesis—a legendary math problem that has stumped humans since 1859. The Clay Mathematics Institute attached a $1 million prize to the problem back in 2000, but it has remained tantalizingly out of reach. Media reports from major outlets confirm that at least two independent research groups have begun verifying the complex proof, injecting fresh credibility into what initially sounded like science fiction.</p>\n\n\n\n<p class=\"wp-block-paragraph\">For Anthropic, formally claiming a Millennium Prize solution would mark a massive PR and technological triumph over rivals like OpenAI and Google. However, validating deep mathematics is notoriously slow work. While the underlying research is generating immense excitement, the remaining bottleneck is whether Anthropic will feel confident enough to issue a full, formal announcement before the ticking clock of 2026 runs out.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Public Chatter</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Online forums and academic circles are divided between awe and skepticism. Math subreddits and X (formerly Twitter) are buzzing with debates over whether an &quot;AI-assisted&quot; proof meets the strict standards of traditional peer review, or if Claude merely hallucinated plausible-sounding steps that human reviewers are now desperately trying to patch. Speculation is also high regarding whether the Clay Mathematics Institute would actually award its $1 million bounty to a team reliant on silicon brains.</p>\n\n\n\n<p class=\"wp-block-paragraph\">On Polymarket, odds for an Anthropic Millennium Prize announcement by December 31, 2026, spiked to 60.3% amid heavy trading volume. Meanwhile, Kalshi traders present a broader timeline, pricing a solution before 2028 at a commanding 90%. As always, prediction markets offer a fascinating window into real-time consensus, but high volatility underscores that when betting on unverified scientific breakthroughs, nothing is absolute.</p>\n","category":"Tech","featuredImage":"","readTime":"2 min read","author":"Public Sentiment Desk"}],"markets":[{"storyIndex":1,"eventTitle":"Anthropic announces a Millennium Prize solution by...?","shortTicker":"Anthropic Millennium Prize solution ...?","platform":"Polymarket","category":"Tech","yesProb":0.6025,"delta24hPts":35.3,"delta1hPts":-7.9,"volume24h":167708.676251,"url":"https://polymarket.com/event/anthropic-announces-a-millennium-prize-solution-byptptpt","reasons":["Heavy Activity (22.7x platform avg)","Sharp Odds Swing (+35.3 pts in 24h)"],"postId":95,"postSlug":"maths-holy-grail-vs-ai-anthropics-claude-eyes-a-1-million-proof","postTitle":"Math's Holy Grail vs. AI: Anthropic's Claude Eyes a $1 Million Proof","chartEmbedUrl":"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-1-embed.html"},{"storyIndex":2,"eventTitle":"Avengers: Doomsday: Rotten Tomatoes score","shortTicker":"Avengers: Doomsday: Rotten Tomatoes score","platform":"Kalshi","category":"Culture","yesProb":0.04,"delta24hPts":-38,"delta1hPts":null,"volume24h":459466.43,"url":"https://kalshi.com/markets/kxrt","reasons":["Heavy Activity (177.2x platform avg)","Sharp Odds Swing (-38.0 pts in 24h)"],"postId":96,"postSlug":"doom-and-gloom-early-avengers-doomsday-reviews-send-tomatometer-odds-p","postTitle":"Doom and Gloom: Early 'Avengers: Doomsday' Reviews Send Tomatometer Odds Plunging","chartEmbedUrl":"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-2-embed.html"},{"storyIndex":3,"eventTitle":"Will Variational launch a token by ___ ?","shortTicker":"Variational launch token ___ ?","platform":"Polymarket","category":"Finance","yesProb":0.3245,"delta24hPts":-36.95,"delta1hPts":-18.8,"volume24h":94271.554299,"url":"https://polymarket.com/event/will-variational-launch-a-token-in-2025","reasons":["Heavy Activity (12.7x platform avg)","Sharp Odds Swing (-37.0 pts in 24h)"],"postId":97,"postSlug":"the-clock-is-ticking-traders-sour-on-variationals-year-end-var-token-l","postTitle":"The Clock is Ticking: Traders Sour on Variational’s Year-End VAR Token Launch","chartEmbedUrl":"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-3-embed.html"},{"storyIndex":4,"eventTitle":"Jacksonville vs Houston","shortTicker":"Jacksonville vs Houston","platform":"Kalshi","category":"Sports","yesProb":0.63,"delta24hPts":21.000000000000004,"delta1hPts":null,"volume24h":448176.32,"url":"https://kalshi.com/markets/kxnflgame","reasons":["Heavy Activity (172.9x platform avg)","Sharp Odds Swing (+21.0 pts in 24h)"],"postId":101,"postSlug":"jaguars-texans-market-swings-wildly-as-lawrence-enters-concussion-prot","postTitle":"Jaguars-Texans Market Swings Wildly as Lawrence Enters Concussion Protocol","chartEmbedUrl":"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-4-embed.html"},{"storyIndex":5,"eventTitle":"Avengers: Doomsday Cast","shortTicker":"Avengers: Doomsday Cast","platform":"Kalshi","category":"Culture","yesProb":0.03,"delta24hPts":-50,"delta1hPts":null,"volume24h":78011.54,"url":"https://kalshi.com/markets/kxroleinproductiondoomsday","reasons":["Heavy Activity (30.1x platform avg)","Sharp Odds Swing (-50.0 pts in 24h)"],"postId":102,"postSlug":"the-storm-that-never-was-halle-berrys-doomsday-cameo-rumors-fizzle-out","postTitle":"The Storm That Never Was: Halle Berry’s 'Doomsday' Cameo Rumors Fizzle Out","chartEmbedUrl":"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-5-embed.html"}],"dashboardRows":[{"storyIndex":1,"eventTitle":"Anthropic announces a Millennium Prize solution by...?","shortTicker":"Anthropic Millennium Prize solution ...?","platform":"Polymarket","category":"Tech","yesProb":0.6025,"delta24hPts":35.3,"delta1hPts":-7.9,"volume24h":167708.676251,"url":"https://polymarket.com/event/anthropic-announces-a-millennium-prize-solution-byptptpt","reasons":["Heavy Activity (22.7x platform avg)","Sharp Odds Swing (+35.3 pts in 24h)"],"postId":95,"postSlug":"maths-holy-grail-vs-ai-anthropics-claude-eyes-a-1-million-proof","postTitle":"Math's Holy Grail vs. AI: Anthropic's Claude Eyes a $1 Million Proof","chartEmbedUrl":"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-1-embed.html"},{"storyIndex":2,"eventTitle":"Avengers: Doomsday: Rotten Tomatoes score","shortTicker":"Avengers: Doomsday: Rotten Tomatoes score","platform":"Kalshi","category":"Culture","yesProb":0.04,"delta24hPts":-38,"delta1hPts":null,"volume24h":459466.43,"url":"https://kalshi.com/markets/kxrt","reasons":["Heavy Activity (177.2x platform avg)","Sharp Odds Swing (-38.0 pts in 24h)"],"postId":96,"postSlug":"doom-and-gloom-early-avengers-doomsday-reviews-send-tomatometer-odds-p","postTitle":"Doom and Gloom: Early 'Avengers: Doomsday' Reviews Send Tomatometer Odds Plunging","chartEmbedUrl":"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-2-embed.html"},{"storyIndex":3,"eventTitle":"Will Variational launch a token by ___ ?","shortTicker":"Variational launch token ___ ?","platform":"Polymarket","category":"Finance","yesProb":0.3245,"delta24hPts":-36.95,"delta1hPts":-18.8,"volume24h":94271.554299,"url":"https://polymarket.com/event/will-variational-launch-a-token-in-2025","reasons":["Heavy Activity (12.7x platform avg)","Sharp Odds Swing (-37.0 pts in 24h)"],"postId":97,"postSlug":"the-clock-is-ticking-traders-sour-on-variationals-year-end-var-token-l","postTitle":"The Clock is Ticking: Traders Sour on Variational’s Year-End VAR Token Launch","chartEmbedUrl":"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-3-embed.html"},{"storyIndex":4,"eventTitle":"Jacksonville vs Houston","shortTicker":"Jacksonville vs Houston","platform":"Kalshi","category":"Sports","yesProb":0.63,"delta24hPts":21.000000000000004,"delta1hPts":null,"volume24h":448176.32,"url":"https://kalshi.com/markets/kxnflgame","reasons":["Heavy Activity (172.9x platform avg)","Sharp Odds Swing (+21.0 pts in 24h)"],"postId":101,"postSlug":"jaguars-texans-market-swings-wildly-as-lawrence-enters-concussion-prot","postTitle":"Jaguars-Texans Market Swings Wildly as Lawrence Enters Concussion Protocol","chartEmbedUrl":"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-4-embed.html"},{"storyIndex":5,"eventTitle":"Avengers: Doomsday Cast","shortTicker":"Avengers: Doomsday Cast","platform":"Kalshi","category":"Culture","yesProb":0.03,"delta24hPts":-50,"delta1hPts":null,"volume24h":78011.54,"url":"https://kalshi.com/markets/kxroleinproductiondoomsday","reasons":["Heavy Activity (30.1x platform avg)","Sharp Odds Swing (-50.0 pts in 24h)"],"postId":102,"postSlug":"the-storm-that-never-was-halle-berrys-doomsday-cameo-rumors-fizzle-out","postTitle":"The Storm That Never Was: Halle Berry’s 'Doomsday' Cameo Rumors Fizzle Out","chartEmbedUrl":"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-5-embed.html"}]};
+  var PAGE_TYPE = "markets";
+
+  function esc(str){
+    return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function stripHtml(html){
+    var d = document.createElement('div');
+    d.innerHTML = html || '';
+    return (d.textContent || d.innerText || '').trim();
+  }
+  function beatSlug(cat){
+    var c = String(cat || '').toLowerCase();
+    if (c.indexOf('tech') !== -1 || c.indexOf('ai') !== -1) return 'tech';
+    if (c.indexOf('cult') !== -1) return 'culture';
+    if (c.indexOf('sport') !== -1) return 'sports';
+    if (c.indexOf('polit') !== -1) return 'politics';
+    return 'finance';
+  }
+  function beatLabel(cat){
+    var s = beatSlug(cat);
+    if (s === 'tech') return 'Tech & AI';
+    if (s === 'culture') return 'Culture';
+    if (s === 'sports') return 'Sports';
+    if (s === 'politics') return 'Politics';
+    return 'Finance & Macro';
+  }
+  function fmtDelta(v){
+    var n = Number(v || 0);
+    var r = Math.abs(n) >= 10 ? Math.round(n) : Number(n.toFixed(1));
+    return (n >= 0 ? '+' : '') + r + ' pts';
+  }
+  function fmtVol(v){
+    var n = Number(v || 0);
+    if (!n || isNaN(n)) return '$125K';
+    if (n >= 1000000) return '$' + (n/1000000).toFixed(1) + 'M';
+    if (n >= 1000) return '$' + Math.round(n/1000) + 'K';
+    return '$' + Math.round(n);
+  }
+
+  // Wire Jetpack Subscriptions hidden WP nonce & action into styled Flow forms
+  function wireJetpackForms(){
+    var jpSrc = document.getElementById('flow-jp-source');
+    var wpForm = jpSrc ? jpSrc.querySelector('form') : null;
+    if (!wpForm) return;
+    var action = wpForm.getAttribute('action') || 'https://wordpress.com/email-subscriptions';
+    var hiddens = Array.prototype.slice.call(wpForm.querySelectorAll('input[type="hidden"]'));
+    document.querySelectorAll('.flow-nl-form').forEach(function(form){
+      form.setAttribute('action', action);
+      form.setAttribute('method', 'post');
+      hiddens.forEach(function(inp){
+        if (!form.querySelector('input[name="' + inp.name + '"]')) {
+          var clone = inp.cloneNode(true);
+          clone.removeAttribute('id');
+          form.appendChild(clone);
+        }
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wireJetpackForms);
+  else wireJetpackForms();
+
+  // Global Search Modal
+  var searchModal = document.getElementById('flow-search-modal');
+  var openSearch = document.getElementById('flow-open-search-btn');
+  var closeSearch = document.getElementById('flow-close-search-btn');
+  var searchInput = document.getElementById('flow-global-search-input');
+  var searchResults = document.getElementById('flow-search-results');
+  var wpSearchLink = document.getElementById('flow-wp-search-link');
+
+  function renderGlobalSearch(query){
+    var q = String(query || '').trim().toLowerCase();
+    if (wpSearchLink) wpSearchLink.href = '/?s=' + encodeURIComponent(query || '');
+    var posts = (SEED.posts || []).filter(function(p){
+      return !q || (p.title + ' ' + p.category + ' ' + p.excerpt).toLowerCase().indexOf(q) !== -1;
+    });
+    var markets = (SEED.markets || []).filter(function(m){
+      return !q || (m.eventTitle + ' ' + m.category + ' ' + m.platform).toLowerCase().indexOf(q) !== -1;
+    });
+    var html = '';
+    if (posts.length === 0 && markets.length === 0) {
+      html = '<p class="py-4 text-center font-body text-body-sm text-light-on-surface-variant">No direct matches — press Enter to run Full Site Search.</p>';
+    } else {
+      posts.slice(0, 5).forEach(function(p){
+        html += '<a href="/flow-article/?post=' + encodeURIComponent(p.slug) + '" class="block py-3 hover:bg-light-surface-container-low px-2 rounded-sm">' +
+          '<div class="flex items-center justify-between gap-2"><span class="font-label text-label-md uppercase text-light-secondary">' + esc(p.category) + ' Dispatch</span><span class="font-mono text-mono-sm text-light-on-surface-variant">' + esc(p.readTime || '4 min read') + '</span></div>' +
+          '<div class="font-headline text-headline-sm text-light-on-surface mt-0.5">' + esc(p.title) + '</div></a>';
+      });
+      markets.slice(0, 4).forEach(function(m){
+        var pct = Math.round((m.yesProb || 0.5) * 100);
+        var d = fmtDelta(m.delta24hPts);
+        var cls = Number(m.delta24hPts || 0) >= 0 ? 'text-market-up' : 'text-market-down';
+        var href = m.postSlug ? '/flow-article/?post=' + encodeURIComponent(m.postSlug) : '/flow-markets/';
+        html += '<a href="' + href + '" class="block py-3 hover:bg-light-surface-container-low px-2 rounded-sm">' +
+          '<div class="flex items-center justify-between gap-2"><span class="font-label text-label-md uppercase text-light-on-surface-variant">' + esc(m.platform) + ' · Market</span><span class="font-mono text-mono-sm ' + cls + ' tabular-nums">' + pct + '% (' + d + ')</span></div>' +
+          '<div class="font-title text-title-sm text-light-on-surface mt-0.5">' + esc(m.eventTitle) + '</div></a>';
+      });
+    }
+    if (searchResults) searchResults.innerHTML = html;
+  }
+
+  if (openSearch && searchModal) {
+    openSearch.addEventListener('click', function(){
+      searchModal.hidden = false;
+      renderGlobalSearch('');
+      setTimeout(function(){ if (searchInput) searchInput.focus(); }, 40);
+    });
+  }
+  if (closeSearch && searchModal) {
+    closeSearch.addEventListener('click', function(){ searchModal.hidden = true; });
+  }
+  if (searchModal) {
+    searchModal.addEventListener('click', function(e){ if (e.target === searchModal) searchModal.hidden = true; });
+  }
+  if (searchInput) {
+    searchInput.addEventListener('input', function(){ renderGlobalSearch(searchInput.value); });
+    searchInput.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && searchModal) searchModal.hidden = true;
+      if (e.key === 'Enter' && searchInput.value.trim()) {
+        window.location.href = '/?s=' + encodeURIComponent(searchInput.value.trim());
+      }
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && searchModal && !searchModal.hidden) searchModal.hidden = true;
+  });
+
+  window.__FLOW_UTILS__ = { SEED: SEED, esc: esc, stripHtml: stripHtml, beatSlug: beatSlug, beatLabel: beatLabel, fmtDelta: fmtDelta, fmtVol: fmtVol, COVERS: {"hero":"https://hpinilis10.github.io/Public-Sentiment-HQ/wordpress-flow/assets/hero-broadsheet.jpg","tech":"https://hpinilis10.github.io/Public-Sentiment-HQ/wordpress-flow/assets/tech-lab.jpg","finance":"https://hpinilis10.github.io/Public-Sentiment-HQ/wordpress-flow/assets/macro-fed.jpg","politics":"https://hpinilis10.github.io/Public-Sentiment-HQ/wordpress-flow/assets/macro-fed.jpg","culture":"https://hpinilis10.github.io/Public-Sentiment-HQ/wordpress-flow/assets/culture-marquee.jpg","sports":"https://hpinilis10.github.io/Public-Sentiment-HQ/wordpress-flow/assets/sports-stadium.jpg"} };
+
+  // Refresh live Polymarket & Kalshi ticker + stories from GitHub Pages reports
+  Promise.all([
+    fetch('https://hpinilis10.github.io/Public-Sentiment-HQ/reports/market-scanner/latest.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
+    fetch('https://hpinilis10.github.io/Public-Sentiment-HQ/reports/newsroom/latest.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
+  ]).then(function(res){
+    var scanner = res[0];
+    var newsroom = res[1];
+    if (!scanner || !Array.isArray(scanner.topStories) || !scanner.topStories.length) return;
+    var nrResults = (newsroom && Array.isArray(newsroom.results)) ? newsroom.results : [];
+    SEED.markets = scanner.topStories.map(function(st, idx){
+      var nr = nrResults[idx] || nrResults.find(function(x){ return x.topic === st.eventTitle; }) || {};
+      var slug = '';
+      if (nr.postUrl) {
+        var mSlug = nr.postUrl.replace(/\/+$/, '').split('/').pop();
+        if (mSlug) slug = mSlug;
+      }
+      return {
+        storyIndex: idx + 1,
+        eventTitle: st.eventTitle,
+        shortTicker: String(st.eventTitle || '').replace(/\b(will|the|announce[sd]?|a|in|by)\b/gi, '').replace(/\s+/g, ' ').trim(),
+        platform: st.platform || 'Polymarket',
+        category: (st.category && st.category.label) || st.category || 'Finance',
+        yesProb: st.yesProb !== undefined ? st.yesProb : 0.5,
+        delta24hPts: st.delta24hPts !== undefined ? st.delta24hPts : 0,
+        delta1hPts: st.delta1hPts !== undefined ? st.delta1hPts : null,
+        volume24h: st.volume24h || 0,
+        url: st.url || '',
+        reasons: st.reasons || [],
+        postId: nr.postId || null,
+        postSlug: slug,
+        postTitle: nr.headline || st.eventTitle,
+        chartEmbedUrl: nr.chartEmbedUrl || ''
+      };
+    });
+
+    var activeCount = Number((scanner.baselines && scanner.baselines.polymarket && scanner.baselines.polymarket.activeMarketsWithVolume) || 0) +
+      Number((scanner.baselines && scanner.baselines.kalshi && scanner.baselines.kalshi.activeMarketsWithVolume) || 0);
+    if (activeCount > 0) {
+      var acEl = document.getElementById('flow-active-count');
+      if (acEl) acEl.textContent = activeCount.toLocaleString() + ' Active Markets Tracked';
+    }
+    if (scanner.dateET) {
+      var dObj = new Date(scanner.dateET + 'T12:00:00Z');
+      var dEl = document.getElementById('flow-ticker-date');
+      if (dEl) dEl.textContent = dObj.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' }) + ' · Live Market Feed';
+    }
+    var tickEl = document.getElementById('flow-ticker-items');
+    if (tickEl) {
+      tickEl.innerHTML = SEED.markets.slice(0, 4).map(function(m){
+        var pct = Math.round((m.yesProb || 0.5) * 100);
+        var d = Number(m.delta24hPts || 0);
+        var dSign = d >= 0 ? ('+' + Math.round(d)) : String(Math.round(d));
+        var cls = d >= 0 ? 'text-dark-tertiary' : 'text-dark-secondary';
+        var label = esc(String(m.shortTicker || m.eventTitle).slice(0, 26));
+        var href = m.postSlug ? '/flow-article/?post=' + encodeURIComponent(m.postSlug) : '/flow-markets/';
+        return '<a href="' + href + '" class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity"><span class="font-label text-label-md text-light-on-primary uppercase">' + label + '</span><span class="font-mono text-mono-sm ' + cls + ' tabular-nums">' + pct + '% (' + dSign + ')</span></a>';
+      }).join('');
+    }
+    document.dispatchEvent(new CustomEvent('flow:markets-updated', { detail: SEED }));
+  });
+})();
+</script>
+
+  <script>
+  (function () {
+    var activeBeat = new URLSearchParams(window.location.search).get('beat') || 'all';
+    var searchInput = document.getElementById('topic-search');
+    var filterBtns = document.querySelectorAll('.dash-filter-btn');
+    var rows = document.querySelectorAll('.mover-row');
+    var countEl = document.getElementById('visible-count');
+    var emptyEl = document.getElementById('empty-movers');
+
+    function syncButtonClasses(){
+      filterBtns.forEach(function (b) {
+        var isSelected = b.getAttribute('data-beat') === activeBeat;
+        b.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        if (isSelected) {
+          b.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+          b.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+        } else {
+          b.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+          b.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+        }
+      });
+    }
+
+    function applyFilters() {
+      var q = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
+      var visible = 0;
+      rows.forEach(function (row) {
+        var beat = row.getAttribute('data-beat');
+        var text = row.getAttribute('data-search') || '';
+        var matchBeat = activeBeat === 'all' || beat === activeBeat;
+        var matchSearch = !q || text.indexOf(q) !== -1;
+        var show = matchBeat && matchSearch;
+        row.hidden = !show;
+        if (show) visible++;
+      });
+      if (countEl) countEl.textContent = 'Showing ' + visible + ' of ' + rows.length + ' trending contracts';
+      if (emptyEl) emptyEl.hidden = visible > 0;
+    }
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeBeat = btn.getAttribute('data-beat');
+        syncButtonClasses();
+        applyFilters();
+      });
+    });
+
+    if (searchInput) searchInput.addEventListener('input', applyFilters);
+    syncButtonClasses();
+    applyFilters();
+  })();
+  </script>
+</div>
+<!-- /wp:html -->
