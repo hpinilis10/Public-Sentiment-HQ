@@ -244,76 +244,76 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'market-up': '#006A63',
+        'market-up': '#225B47',
         'market-down': '#B02D25',
-        'light-primary': '#000A24',
+        'light-primary': '#202D40',
         'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#14213D',
-        'light-on-primary-container': '#7C89AA',
+        'light-primary-container': '#2C3E57',
+        'light-on-primary-container': '#B8C4D6',
         'light-secondary': '#B02D25',
         'light-on-secondary': '#FFFFFF',
         'light-secondary-container': '#FC6455',
         'light-on-secondary-container': '#650003',
-        'light-tertiary': '#000E0C',
+        'light-tertiary': '#18221F',
         'light-on-tertiary': '#FFFFFF',
-        'light-tertiary-container': '#002724',
-        'light-on-tertiary-container': '#3E978E',
+        'light-tertiary-container': '#225B47',
+        'light-on-tertiary-container': '#7BDCB5',
         'light-error': '#BA1A1A',
         'light-on-error': '#FFFFFF',
         'light-error-container': '#FFDAD6',
         'light-on-error-container': '#93000A',
-        'light-background': '#FFF8F2',
-        'light-on-background': '#1E1B17',
-        'light-surface': '#FFF8F2',
-        'light-surface-dim': '#E0D9D2',
-        'light-surface-bright': '#FFF8F2',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#FAF2EB',
-        'light-surface-container': '#F4EDE6',
-        'light-surface-container-high': '#EEE7E0',
-        'light-surface-container-highest': '#E8E1DB',
-        'light-on-surface': '#1E1B17',
-        'light-surface-variant': '#E2E2EA',
-        'light-on-surface-variant': '#45464D',
-        'light-outline': '#75777E',
-        'light-outline-variant': '#C5C6CE',
-        'light-inverse-surface': '#33302C',
-        'light-inverse-on-surface': '#F7EFE9',
-        'light-inverse-primary': '#B9C6EA',
-        'dark-primary': '#B9C6EA',
-        'dark-on-primary': '#23304D',
-        'dark-primary-container': '#14213D',
-        'dark-on-primary-container': '#7C89AA',
+        'light-background': '#E0E0DB',
+        'light-on-background': '#080808',
+        'light-surface': '#E0E0DB',
+        'light-surface-dim': '#D3D4CE',
+        'light-surface-bright': '#E0E0DB',
+        'light-surface-container-lowest': '#F7F6F0',
+        'light-surface-container-low': '#EAEDE6',
+        'light-surface-container': '#E4E6DF',
+        'light-surface-container-high': '#D8DAD3',
+        'light-surface-container-highest': '#CECFC8',
+        'light-on-surface': '#080808',
+        'light-surface-variant': '#D8DAD3',
+        'light-on-surface-variant': '#59635D',
+        'light-outline': '#848680',
+        'light-outline-variant': '#A9AAA3',
+        'light-inverse-surface': '#18221F',
+        'light-inverse-on-surface': '#F7F6F0',
+        'light-inverse-primary': '#B8C4D6',
+        'dark-primary': '#B8C4D6',
+        'dark-on-primary': '#202D40',
+        'dark-primary-container': '#202D40',
+        'dark-on-primary-container': '#B8C4D6',
         'dark-secondary': '#FFB4AA',
         'dark-on-secondary': '#690003',
         'dark-secondary-container': '#911612',
         'dark-on-secondary-container': '#FF9F93',
-        'dark-tertiary': '#80D5CB',
-        'dark-on-tertiary': '#003733',
-        'dark-tertiary-container': '#002724',
-        'dark-on-tertiary-container': '#3E978E',
+        'dark-tertiary': '#7BDCB5',
+        'dark-on-tertiary': '#18221F',
+        'dark-tertiary-container': '#225B47',
+        'dark-on-tertiary-container': '#7BDCB5',
         'dark-error': '#FFB4AB',
         'dark-on-error': '#690005',
         'dark-error-container': '#93000A',
         'dark-on-error-container': '#FFDAD6',
-        'dark-background': '#15130F',
-        'dark-on-background': '#E8E1DB',
-        'dark-surface': '#15130F',
-        'dark-surface-dim': '#15130F',
-        'dark-surface-bright': '#3C3934',
-        'dark-surface-container-lowest': '#100E0A',
-        'dark-surface-container-low': '#1E1B17',
-        'dark-surface-container': '#221F1B',
-        'dark-surface-container-high': '#2D2A25',
-        'dark-surface-container-highest': '#383430',
-        'dark-on-surface': '#E8E1DB',
-        'dark-surface-variant': '#45464D',
-        'dark-on-surface-variant': '#C5C6CE',
-        'dark-outline': '#8F9098',
-        'dark-outline-variant': '#45464D',
-        'dark-inverse-surface': '#E8E1DB',
-        'dark-inverse-on-surface': '#33302C',
-        'dark-inverse-primary': '#525E7D',
+        'dark-background': '#18221F',
+        'dark-on-background': '#F7F6F0',
+        'dark-surface': '#18221F',
+        'dark-surface-dim': '#141C19',
+        'dark-surface-bright': '#2B3B52',
+        'dark-surface-container-lowest': '#111815',
+        'dark-surface-container-low': '#1C2724',
+        'dark-surface-container': '#202D40',
+        'dark-surface-container-high': '#2B3B52',
+        'dark-surface-container-highest': '#344660',
+        'dark-on-surface': '#F7F6F0',
+        'dark-surface-variant': '#3D4C47',
+        'dark-on-surface-variant': '#C5CBC7',
+        'dark-outline': '#848680',
+        'dark-outline-variant': '#3D4C47',
+        'dark-inverse-surface': '#F7F6F0',
+        'dark-inverse-on-surface': '#18221F',
+        'dark-inverse-primary': '#202D40',
       },
       borderRadius: {
         'none': '0px',
@@ -403,7 +403,7 @@ globalThis.tailwind.config = {
     padding-bottom: 0 !important;
     max-width: none !important;
     width: 100% !important;
-    background-color: #FFF8F2 !important;
+    background-color: #E0E0DB !important;
   }
   .entry-content > .flow-preview-root,
   .entry-content > .wp-block-html {
@@ -413,8 +413,8 @@ globalThis.tailwind.config = {
     padding: 0 !important;
   }
   .flow-preview-root {
-    background-color: #FFF8F2;
-    color: #1E1B17;
+    background-color: #E0E0DB;
+    color: #080808;
   }
   .material-symbols-outlined {
     font-family: 'Material Symbols Outlined' !important;
@@ -441,7 +441,7 @@ globalThis.tailwind.config = {
     font-family: "Lato", system-ui, sans-serif;
     font-size: 18px;
     line-height: 28px;
-    color: #1E1B17;
+    color: #080808;
     margin: 0 0 20px 0;
   }
   .flow-article-prose h2 {
@@ -450,7 +450,7 @@ globalThis.tailwind.config = {
     line-height: 30px;
     font-weight: 600;
     letter-spacing: -0.15px;
-    color: #1E1B17;
+    color: #080808;
     margin: 28px 0 12px 0;
   }
   .flow-article-prose h3 {
@@ -458,11 +458,11 @@ globalThis.tailwind.config = {
     font-size: 20px;
     line-height: 26px;
     font-weight: 600;
-    color: #1E1B17;
+    color: #080808;
     margin: 22px 0 10px 0;
   }
   .flow-article-prose a {
-    color: #000A24;
+    color: #202D40;
     text-decoration: underline;
     text-decoration-color: #B02D25;
     text-underline-offset: 3px;
@@ -474,26 +474,26 @@ globalThis.tailwind.config = {
     font-family: "Lato", system-ui, sans-serif;
     font-size: 18px;
     line-height: 28px;
-    color: #1E1B17;
+    color: #080808;
     margin: 0 0 20px 20px;
     list-style: disc;
   }
   .flow-article-prose blockquote {
-    border-left: 2px solid #B02D25;
+    border-left: 2px solid #202D40;
     padding-left: 24px;
     margin: 24px 0;
     font-family: "Gelasio", Georgia, serif;
     font-size: 20px;
     line-height: 28px;
     font-style: italic;
-    color: #1E1B17;
+    color: #080808;
   }
   .flow-article-prose .pshq-chart-embed {
     margin: 28px 0 !important;
-    border: 1px solid #C5C6CE;
+    border: 1px solid #A9AAA3;
     border-radius: 4px;
     overflow: hidden;
-    background: #FAF2EB;
+    background: #EAEDE6;
   }
   @media (max-width: 640px) {
     .flow-hero-title { font-size: 32px !important; line-height: 38px !important; }
@@ -1381,11 +1381,11 @@ function buildArticlePage(seed) {
 
               <div class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-md">
                 <svg id="lm-sparkline" viewBox="0 0 280 96" class="w-full h-24 overflow-visible" role="img" aria-label="Implied probability trajectory">
-                  <line x1="0" y1="20" x2="280" y2="20" stroke="#C5C6CE" stroke-dasharray="2 3" stroke-width="1"></line>
-                  <line x1="0" y1="50" x2="280" y2="50" stroke="#C5C6CE" stroke-dasharray="2 3" stroke-width="1"></line>
-                  <line x1="0" y1="80" x2="280" y2="80" stroke="#C5C6CE" stroke-dasharray="2 3" stroke-width="1"></line>
-                  <polyline id="lm-poly" fill="none" stroke="${delta >= 0 ? '#006A63' : '#B02D25'}" stroke-width="2.5" points="0,72 60,64 130,52 210,36 280,22"></polyline>
-                  <circle id="lm-dot" cx="280" cy="22" r="4" fill="${delta >= 0 ? '#006A63' : '#B02D25'}"></circle>
+                  <line x1="0" y1="20" x2="280" y2="20" stroke="#A9AAA3" stroke-dasharray="2 3" stroke-width="1"></line>
+                  <line x1="0" y1="50" x2="280" y2="50" stroke="#A9AAA3" stroke-dasharray="2 3" stroke-width="1"></line>
+                  <line x1="0" y1="80" x2="280" y2="80" stroke="#A9AAA3" stroke-dasharray="2 3" stroke-width="1"></line>
+                  <polyline id="lm-poly" fill="none" stroke="${delta >= 0 ? '#225B47' : '#B02D25'}" stroke-width="2.5" points="0,72 60,64 130,52 210,36 280,22"></polyline>
+                  <circle id="lm-dot" cx="280" cy="22" r="4" fill="${delta >= 0 ? '#225B47' : '#B02D25'}"></circle>
                 </svg>
                 <div class="flex items-center justify-between pt-gutter-xs">
                   <span id="lm-prev-label" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Prior: ${Math.max(1, Math.min(99, Math.round(pct - delta)))}%</span>
@@ -1495,7 +1495,7 @@ function buildArticlePage(seed) {
       var y1 = Math.round(82 - (prior / 100) * 66);
       var yMid = Math.round((y1 + (82 - (pct / 100) * 66)) / 2);
       var y2 = Math.round(82 - (pct / 100) * 66);
-      var stroke = up ? '#006A63' : '#B02D25';
+      var stroke = up ? '#225B47' : '#B02D25';
       var poly = document.getElementById('lm-poly');
       var dot = document.getElementById('lm-dot');
       if (poly) {
