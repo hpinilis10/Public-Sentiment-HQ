@@ -52,19 +52,26 @@ export function photoCreditHtml(credit) {
 }
 
 export async function searchCommonsPhotos(term) {
+  const searchUrl = new URL('/w/rest.php/v1/search/page', COMMONS_API);
+  searchUrl.search = new URLSearchParams({ q: term + ' filetype:bitmap', limit: '12' });
+  const headers = { 'User-Agent': USER_AGENT };
+  const search = await fetch(searchUrl, { headers, signal: AbortSignal.timeout(8000) });
+  if (!search.ok) throw new Error('Wikimedia Commons search returned HTTP ' + search.status);
+  const results = (await search.json()).pages || [];
+  const ranks = new Map(results.filter(page => page.key?.startsWith('File:') && Number.isInteger(page.id))
+    .map((page, index) => [page.id, index]));
+  if (!ranks.size) return [];
+
   const url = new URL(COMMONS_API);
   url.search = new URLSearchParams({
-    action: 'query', generator: 'search', gsrsearch: '"' + term.replace(/"/g, '') + '" filetype:bitmap',
-    gsrnamespace: '6', gsrlimit: '8', prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata',
+    action: 'query', pageids: [...ranks.keys()].join('|'), prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata',
     iiurlwidth: '1600', format: 'json', formatversion: '2',
     iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Attribution|Artist|Restrictions|ImageDescription|ObjectName|DateTimeOriginal'
   });
-  const response = await fetch(url, {
-    headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(8000)
-  });
-  if (!response.ok) throw new Error('Wikimedia Commons search returned HTTP ' + response.status);
+  const response = await fetch(url, { headers, signal: AbortSignal.timeout(8000) });
+  if (!response.ok) throw new Error('Wikimedia Commons photo metadata returned HTTP ' + response.status);
   const result = await response.json();
-  if (result.error) throw new Error('Wikimedia Commons search returned API error ' + String(result.error.code || 'unknown').slice(0, 80));
+  if (result.error) throw new Error('Wikimedia Commons photo metadata returned API error ' + String(result.error.code || 'unknown').slice(0, 80));
   const matches = [];
   for (const page of result.query?.pages || []) {
     const info = page.imageinfo?.[0];
@@ -90,7 +97,7 @@ export async function searchCommonsPhotos(term) {
     };
     if (field('Restrictions') || !isPhotoCredit(credit) || credit.author.length > 400 ||
         recordedLicense.replace(/\/$/, '') !== licenseUrl.slice(0, -1)) continue;
-    matches.push({ mediaUrl, credit, description: field('ImageDescription').slice(0, 700), rank: page.index });
+    matches.push({ mediaUrl, credit, description: field('ImageDescription').slice(0, 700), rank: ranks.get(page.pageid) });
   }
   return matches.sort((a, b) => a.rank - b.rank).slice(0, 3);
 }
