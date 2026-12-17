@@ -52,12 +52,12 @@ jobs:
             assert.ok(response.ok, 'Failed to read published article ' + post.postId);
             const source = await response.json();
             const article = { ...post, dek: source.excerpt.rendered, body: source.content.rendered };
-            const { image, subject, scene, sourceDetail, altText } = await generateImage(story, article);
+            const { image, subject, scene, sourceDetail, medium, altText } = await generateImage(story, article);
             const subjectKey = subject.toLowerCase();
             assert.ok(!subjects.has(subjectKey), 'Two stories received the same visual subject');
             subjects.add(subjectKey);
             const file = 'story-' + post.storyIndex + (image.type === 'image/png' ? '.png' : '.jpg');
-            reviews.push({ file, headline: post.headline, subject, scene, sourceDetail, altText });
+            reviews.push({ file, headline: post.headline, subject, scene, sourceDetail, medium, altText });
             console.log(JSON.stringify(reviews.at(-1)));
             await writeFile('image-samples/' + file, Buffer.from(await image.arrayBuffer()));
             console.log('Generated sample for ' + post.headline);

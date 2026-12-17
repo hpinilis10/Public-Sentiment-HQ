@@ -3,7 +3,11 @@ import { readFile } from 'node:fs/promises';
 
 const MODEL = '@cf/black-forest-labs/flux-2-klein-4b';
 const TEXT_MODEL = 'gemini-3.1-flash-lite';
-const VISUAL_STYLE = 'Landscape editorial hero crop, deliberate graphic composition, strong focal hierarchy and crisp edges at thumbnail size. No captions, watermarks, or decorative text.';
+const MEDIUM_DIRECTION = {
+  'cut-paper': 'Editorial cut-paper collage made of matte colored stock. Clean distinct silhouettes and believable overlapping layers with subtle contact shadows.',
+  'ink-gouache': 'Editorial ink and opaque gouache on uncoated paper. Use confident contours, flat painted shapes, and restrained brush texture.',
+  'studio-still-life': 'Conceptual studio still life with tangible props and plausible scale. Use one broad light source, consistent contact shadows, and natural material surfaces.'
+};
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 const CREDIT = 'AI-generated editorial illustration by Public Sentiment.';
 
@@ -39,8 +43,13 @@ async function consultEditor(instructions, context, image) {
             type: 'OBJECT',
             properties: image
               ? { approved: { type: 'BOOLEAN' }, altText: { type: 'STRING' }, reason: { type: 'STRING' } }
-              : { subject: { type: 'STRING' }, scene: { type: 'STRING' }, sourceDetail: { type: 'STRING' } },
-            required: image ? ['approved', 'altText', 'reason'] : ['subject', 'scene', 'sourceDetail']
+              : {
+                  subject: { type: 'STRING' },
+                  scene: { type: 'STRING' },
+                  sourceDetail: { type: 'STRING' },
+                  medium: { type: 'STRING', enum: Object.keys(MEDIUM_DIRECTION) }
+                },
+            required: image ? ['approved', 'altText', 'reason'] : ['subject', 'scene', 'sourceDetail', 'medium']
           },
           temperature: 0.2,
           maxOutputTokens: 1024
@@ -71,7 +80,7 @@ export async function generateImage(story, article) {
   let previousReview;
   for (let attempt = 0; attempt < 3; attempt++) {
     const brief = await consultEditor(
-      instructions + '\nReturn JSON with subject, scene, and sourceDetail. Copy sourceDetail verbatim from article or summary, using at least six words. The sourceDetail is evidence for the visual idea, not text to render. If previousReview is supplied, revise the visual idea to address the issue.',
+      instructions + '\nReturn JSON with subject, scene, sourceDetail, and medium. Describe only the visible composition in scene. Keep colors and materials coherent with the medium. Copy sourceDetail verbatim from article or summary, using at least six words. The sourceDetail is evidence for the visual idea, not text to render. If previousReview is supplied, revise the visual idea to address the issue.',
       { ...context, previousReview }
     );
     const subject = plainText(brief.subject, 160);
@@ -83,7 +92,13 @@ export async function generateImage(story, article) {
       previousReview = { subject, issue: 'The brief needs a recognizable subject, visible composition, and an exact quotation of at least six words from the supplied article or summary.' };
       continue;
     }
-    const prompt = subject + '. ' + scene + ' ' + VISUAL_STYLE;
+    const medium = brief.medium;
+    if (!Object.hasOwn(MEDIUM_DIRECTION, medium)) {
+      previousReview = { subject, issue: 'Pick one of the specified editorial media.' };
+      continue;
+    }
+    const prompt = MEDIUM_DIRECTION[medium] + ' ' + subject + '. ' + scene +
+      ' Wide editorial crop with a distinct focal point. Clean, unlettered surfaces.';
     const form = new FormData();
     form.set('prompt', prompt);
     form.set('width', '1280');
@@ -109,12 +124,12 @@ export async function generateImage(story, article) {
     if (!format || bytes.length > MAX_IMAGE_BYTES) throw new Error('Cloudflare returned an unsupported image');
     const image = new Blob([bytes], { type: 'image/' + format });
     const review = await consultEditor(
-      'Review the actual illustration as a newsroom art editor. Compare it to the article and explain what it visibly communicates. Approve only if the main subject is recognizable and the composition communicates the specific development supported by sourceDetail, and the image has a clear focal point, intentional color, and clean details at thumbnail size. Reject isolated generic props, fake text, distorted objects, clutter, or imagery that treats an unresolved outcome as fact. Reject a metaphor if an ordinary reader could mistake it for an unreported condition or cause. For predictions, reject cues that imply the event already happened. A conceptual metaphor is acceptable when it is clear from the image and article together. Return JSON with approved, factual altText, and reason.',
-      { ...context, subject, scene, sourceDetail },
+      'Review the actual illustration as a newsroom art editor. Compare it to the article and explain what it visibly communicates. Approve only if the main subject is recognizable and the composition communicates the specific development supported by sourceDetail, and the image has a clear focal point, intentional color, and clean details at thumbnail size. Reject isolated generic props, synthetic gloss, unexplained glow, inconsistent shadows, malformed transitions between objects, fake text, visibly implausible materials, distorted objects, clutter, or imagery that treats an unresolved outcome as fact. Reject a metaphor if an ordinary reader could mistake it for an unreported condition or cause. For predictions, reject cues that imply the event already happened. Check that the actual rendering reads as a single deliberate medium. A conceptual metaphor is acceptable when its story connection is clear and the visible objects are coherent. Return JSON with approved, factual altText, and reason.',
+      { ...context, subject, scene, sourceDetail, medium },
       image
     );
     const altText = plainText(review.altText, 180);
-    if (review.approved === true && altText) return { image, subject, scene, sourceDetail, altText };
+    if (review.approved === true && altText) return { image, subject, scene, sourceDetail, medium, altText };
     previousReview = { subject, issue: plainText(review.reason, 300) };
   }
   throw new Error('Generated image did not pass editorial image review: ' + previousReview.issue);
