@@ -39,8 +39,8 @@ async function consultEditor(instructions, context, image) {
             type: 'OBJECT',
             properties: image
               ? { approved: { type: 'BOOLEAN' }, altText: { type: 'STRING' }, reason: { type: 'STRING' } }
-              : { subject: { type: 'STRING' }, scene: { type: 'STRING' } },
-            required: image ? ['approved', 'altText', 'reason'] : ['subject', 'scene']
+              : { subject: { type: 'STRING' }, scene: { type: 'STRING' }, sourceDetail: { type: 'STRING' } },
+            required: image ? ['approved', 'altText', 'reason'] : ['subject', 'scene', 'sourceDetail']
           },
           temperature: 0.2,
           maxOutputTokens: 1024
@@ -66,15 +66,22 @@ export async function generateImage(story, article) {
     outcome: plainText(story.outcomeLabel, 120),
     headline: plainText(article.headline, 240),
     summary: plainText(article.dek, 600),
-    article: plainText(article.body, 2800)
+    article: plainText(article.body, 6500)
   };
   let previousReview;
   for (let attempt = 0; attempt < 3; attempt++) {
-    const brief = await consultEditor(instructions + '\nIf previousReview is supplied, change the composition to address the rejection while keeping the story-specific subject and angle. State the concrete noun first and describe only visible elements. Return JSON with subject and scene.', { ...context, previousReview });
+    const brief = await consultEditor(
+      instructions + '\nReturn JSON with subject, scene, and sourceDetail. Copy sourceDetail verbatim from article or summary, using at least six words. The sourceDetail is evidence for the visual idea, not text to render. If previousReview is supplied, revise the visual idea to address the issue.',
+      { ...context, previousReview }
+    );
     const subject = plainText(brief.subject, 160);
     const scene = plainText(brief.scene, 720);
-    if (!subject || !scene) {
-      throw new Error('The image brief did not describe a specific visible subject');
+    const sourceDetail = plainText(brief.sourceDetail, 350);
+    const hasSource = sourceDetail.split(/\s+/).length >= 6 &&
+      [context.article, context.summary].some(text => text.includes(sourceDetail));
+    if (!subject || !scene || !hasSource) {
+      previousReview = { subject, issue: 'The brief needs a recognizable subject, visible composition, and an exact quotation of at least six words from the supplied article or summary.' };
+      continue;
     }
     const prompt = subject + '. ' + scene + ' ' + VISUAL_STYLE;
     const form = new FormData();
@@ -102,12 +109,12 @@ export async function generateImage(story, article) {
     if (!format || bytes.length > MAX_IMAGE_BYTES) throw new Error('Cloudflare returned an unsupported image');
     const image = new Blob([bytes], { type: 'image/' + format });
     const review = await consultEditor(
-      'Review the actual illustration as a newsroom art editor. Compare it to the article and explain what it visibly communicates. Approve only if the main subject is recognizable, a second visual element or the composition itself signals the specific editorial angle, and the image has a clear focal point, intentional color, and clean details at thumbnail size. Reject isolated generic props, fake text, distorted objects, clutter, or imagery that treats an unresolved outcome as fact. A conceptual metaphor is acceptable when it is clear from the image and article together. Return JSON with approved, factual altText, and reason.',
-      { ...context, subject, scene },
+      'Review the actual illustration as a newsroom art editor. Compare it to the article and explain what it visibly communicates. Approve only if the main subject is recognizable and the composition communicates the specific development supported by sourceDetail, and the image has a clear focal point, intentional color, and clean details at thumbnail size. Reject isolated generic props, fake text, distorted objects, clutter, or imagery that treats an unresolved outcome as fact. Reject a metaphor if an ordinary reader could mistake it for an unreported condition or cause. For predictions, reject cues that imply the event already happened. A conceptual metaphor is acceptable when it is clear from the image and article together. Return JSON with approved, factual altText, and reason.',
+      { ...context, subject, scene, sourceDetail },
       image
     );
     const altText = plainText(review.altText, 180);
-    if (review.approved === true && altText) return { image, subject, scene, altText };
+    if (review.approved === true && altText) return { image, subject, scene, sourceDetail, altText };
     previousReview = { subject, issue: plainText(review.reason, 300) };
   }
   throw new Error('Generated image did not pass editorial image review: ' + previousReview.issue);
