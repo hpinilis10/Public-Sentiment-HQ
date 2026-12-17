@@ -1,6 +1,6 @@
-# Graph Agent — Daily Interactive Article Charts (2026-12-16)
+# Graph Agent — Daily Interactive Article Charts (2026-12-17)
 
-- **Generated:** Dec 16, 2026, 6:31 AM EST
+- **Generated:** Dec 17, 2026, 6:23 AM EST
 - **Source Brief:** `reports/market-scanner/latest.json` (5 stories)
 - **Live Interactive Gallery:** [Preview & Copy All 5 Interactive Charts](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/)
 
@@ -11,24 +11,24 @@ Each chart below is an interactive WordPress-ready graph with **3 toggleable vie
 
 ---
 
-## 1. How many Jensen Huang affairs will be reported by December 31?
-- **Category:** Culture | **Top Mover (Main Driver):** 4
-- **Platforms Included:** Polymarket
-- **Polymarket (4 live options):** 5 (50.0%), ★ 4 (29.0%), 7+ (11.6%), 6 (11.1%) — [View on Polymarket](https://polymarket.com/event/how-many-jensen-huang-affairs-will-be-reported-by-december-31)
-- **Kalshi:** No direct matching market listed today
+## 1. What price will Bitcoin hit in 2026?
+- **Category:** Finance | **Top Mover (Main Driver):** ↓ 40,000
+- **Platforms Included:** Polymarket & Kalshi
+- **Polymarket (29 live options):** ★ ↓ 40,000 (31.1%), ↑ 55,000 (13.0%), ↓ 35,000 (10.4%), ↓ 30,000 (4.0%), ↑ 60,000 (3.6%), ↑ 65,000 (2.1%) — [View on Polymarket](https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027)
+- **Kalshi (28 live options):** 45,000 to 49,999.99 (37.3%), ★ 40,000 to 44,999.99 (22.3%), 50,000 to 54,999.99 (12.4%), 35,000 to 39,999.99 (5.7%), 30,000 to 34,999.99 (4.6%), 55,000 to 59,999.99 (4.1%) — [View on Kalshi](https://kalshi.com/markets/kxbtcy)
 - **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-1-embed.html)
 - **WordPress Custom HTML Embed:**
 ```html
-<iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-1-embed.html" style="width:100%;height:640px;border:0;border-radius:14px;" loading="lazy" title="How many Jensen Huang affairs will be reported by December 31? interactive chart"></iframe>
+<iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-1-embed.html" style="width:100%;height:640px;border:0;border-radius:14px;" loading="lazy" title="What price will Bitcoin hit in 2026? interactive chart"></iframe>
 ```
 
 ---
 
 ## 2. Avengers: Doomsday: Rotten Tomatoes score
-- **Category:** Culture | **Top Mover (Main Driver):** Above 70
+- **Category:** Culture | **Top Mover (Main Driver):** Above 50
 - **Platforms Included:** Polymarket & Kalshi
-- **Polymarket (12 live options):** 46+ (74.0%), 48+ (54.0%), 51+ (30.0%), 53+ (12.5%), 56+ (5.0%), 65+ (1.9%) — [View on Polymarket](https://polymarket.com/event/avengers-doomsday-rotten-tomatoes-score-20261221)
-- **Kalshi (23 live options):** Above 35 (99.0%), Above 40 (97.0%), Above 42 (92.0%), Above 45 (72.0%), Above 47 (53.0%), Above 50 (28.0%) — [View on Kalshi](https://kalshi.com/markets/kxrt)
+- **Polymarket (5 live options):** ★ 75+ (73.0%), 80+ (29.4%), 85+ (28.0%), 90+ (11.5%), 95+ (7.0%) — [View on Polymarket](https://polymarket.com/event/avengers-doomsday-popcornmeter-score-20261221)
+- **Kalshi (34 live options):** Above 36 (99.0%), Above 35 (98.0%), Above 37 (96.0%), Above 38 (92.0%), Above 39 (83.0%), Above 40 (73.0%) — [View on Kalshi](https://kalshi.com/markets/kxrt)
 - **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-2-embed.html)
 - **WordPress Custom HTML Embed:**
 ```html
@@ -37,40 +37,40 @@ Each chart below is an interactive WordPress-ready graph with **3 toggleable vie
 
 ---
 
-## 3. Which company has best AI model end of 2026?
-- **Category:** Tech | **Top Mover (Main Driver):** OpenAI
+## 3. Avengers: Doomsday Cast
+- **Category:** Culture | **Top Mover (Main Driver):** Brie Larson as Captain Marvel?
 - **Platforms Included:** Polymarket & Kalshi
-- **Polymarket (15 live options):** ★ OpenAI (67.7%), Google (12.5%), Anthropic (11.0%), Meta (2.4%), Alibaba (0.3%), xAI (0.3%) — [View on Polymarket](https://polymarket.com/event/which-company-has-best-ai-model-end-of-2026)
-- **Kalshi (9 live options):** ★ OpenAI (57.0%), Anthropic (33.0%), Google (13.0%), Alibaba (0.5%), xAI (0.5%), DeepSeek (0.5%) — [View on Kalshi](https://kalshi.com/markets/kxcodingmodel)
+- **Polymarket (19 live options):** Tobey Maguire as Spider-Man (99.9%), Hugh Jackman as Wolverine (99.8%), Ryan Reynolds as Deadpool (99.7%), Elizabeth Olsen as Scarlet Witch (99.5%), Benedict Cumberbatch as Doctor Strange (88.4%), Benedict Wong as Wong (81.8%) — [View on Polymarket](https://polymarket.com/event/which-characters-will-appear-in-avengers-doomsday)
+- **Kalshi (14 live options):** Benedict Cumberbatch as Doctor Strange? (89.0%), Benedict Wong as Wong? (84.0%), Mark Ruffalo as Hulk? (60.0%), Teyonah Parris as Monica Rambeau? (45.0%), ★ Brie Larson as Captain Marvel? (45.0%), Tom Holland as Spider-Man? (27.0%) — [View on Kalshi](https://kalshi.com/markets/kxroleinproductiondoomsday)
 - **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-3-embed.html)
 - **WordPress Custom HTML Embed:**
 ```html
-<iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-3-embed.html" style="width:100%;height:640px;border:0;border-radius:14px;" loading="lazy" title="Which company has best AI model end of 2026? interactive chart"></iframe>
+<iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-3-embed.html" style="width:100%;height:640px;border:0;border-radius:14px;" loading="lazy" title="Avengers: Doomsday Cast interactive chart"></iframe>
 ```
 
 ---
 
-## 4. Best AI at the end of 2026? (Arena AI)
-- **Category:** Tech | **Top Mover (Main Driver):** ChatGPT
-- **Platforms Included:** Kalshi
-- **Polymarket:** No direct matching market listed today
-- **Kalshi (8 live options):** ★ ChatGPT (66.5%), Claude (11.8%), Gemini (11.5%), Muse (2.6%), Grok (2.0%), Kimi (1.0%) — [View on Kalshi](https://kalshi.com/markets/kxllm1)
+## 4. Australia vs New Zealand
+- **Category:** Sports | **Top Mover (Main Driver):** Draw/Tie
+- **Platforms Included:** Polymarket & Kalshi
+- **Polymarket (3 live options):** ★ Draw (49.0%), Australia (28.5%), New Zealand (24.0%) — [View on Polymarket](https://polymarket.com/event/crint-aus-nzl-2026-12-16)
+- **Kalshi (3 live options):** ★ Draw/Tie (50.0%), Australia (29.0%), New Zealand (25.0%) — [View on Kalshi](https://kalshi.com/markets/kxtestmatch)
 - **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-4-embed.html)
 - **WordPress Custom HTML Embed:**
 ```html
-<iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-4-embed.html" style="width:100%;height:640px;border:0;border-radius:14px;" loading="lazy" title="Best AI at the end of 2026? (Arena AI) interactive chart"></iframe>
+<iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-4-embed.html" style="width:100%;height:640px;border:0;border-radius:14px;" loading="lazy" title="Australia vs New Zealand interactive chart"></iframe>
 ```
 
 ---
 
-## 5. What price will Bitcoin hit in 2026?
-- **Category:** Finance | **Top Mover (Main Driver):** ↓ 40,000
+## 5. 2028 Democratic presidential nominee
+- **Category:** Politics | **Top Mover (Main Driver):** Abdul El-Sayed
 - **Platforms Included:** Polymarket & Kalshi
-- **Polymarket (29 live options):** ★ ↓ 40,000 (53.4%), ↓ 35,000 (20.9%), ↑ 55,000 (11.5%), ↓ 30,000 (7.8%), ↑ 60,000 (4.0%), ↓ 25,000 (3.8%) — [View on Polymarket](https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027)
-- **Kalshi (28 live options):** ★ 40,000 to 44,999.99 (29.9%), 45,000 to 49,999.99 (21.9%), 35,000 to 39,999.99 (19.5%), 50,000 to 54,999.99 (9.4%), 30,000 to 34,999.99 (8.1%), 55,000 to 59,999.99 (2.9%) — [View on Kalshi](https://kalshi.com/markets/kxbtcy)
+- **Polymarket (40 live options):** Jon Ossoff (22.8%), Gavin Newsom (13.0%), Pete Buttigieg (9.0%), Kamala Harris (6.9%), Josh Shapiro (5.5%), Raphael Warnock (5.1%) — [View on Polymarket](https://polymarket.com/event/democratic-presidential-nominee-2028)
+- **Kalshi (40 live options):** Jon Ossoff (23.0%), Gavin Newsom (13.0%), Pete Buttigieg (8.1%), Kamala Harris (6.8%), Josh Shapiro (5.5%), Andy Beshear (4.8%) — [View on Kalshi](https://kalshi.com/markets/kxpresnomd)
 - **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-5-embed.html)
 - **WordPress Custom HTML Embed:**
 ```html
-<iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-5-embed.html" style="width:100%;height:640px;border:0;border-radius:14px;" loading="lazy" title="What price will Bitcoin hit in 2026? interactive chart"></iframe>
+<iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-5-embed.html" style="width:100%;height:640px;border:0;border-radius:14px;" loading="lazy" title="2028 Democratic presidential nominee interactive chart"></iframe>
 ```
 

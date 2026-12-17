@@ -88,5 +88,50 @@
     "eventTitle": "What price will Bitcoin hit in 2026?",
     "yesProb": 0.5345,
     "vsAvgMultiple": 36.69
+  },
+  {
+    "dateET": "2026-12-17",
+    "platform": "Polymarket",
+    "eventId": "89502",
+    "marketId": "1339768",
+    "eventTitle": "What price will Bitcoin hit in 2026?",
+    "yesProb": 0.3115,
+    "vsAvgMultiple": 23.63
+  },
+  {
+    "dateET": "2026-12-17",
+    "platform": "Kalshi",
+    "eventId": "KXRT-AVE",
+    "marketId": "KXRT-AVE-50",
+    "eventTitle": "Avengers: Doomsday: Rotten Tomatoes score",
+    "yesProb": 0.02,
+    "vsAvgMultiple": 268.59
+  },
+  {
+    "dateET": "2026-12-17",
+    "platform": "Kalshi",
+    "eventId": "KXROLEINPRODUCTIONDOOMSDAY",
+    "marketId": "KXROLEINPRODUCTIONDOOMSDAY-BRI",
+    "eventTitle": "Avengers: Doomsday Cast",
+    "yesProb": 0.41,
+    "vsAvgMultiple": 57.59
+  },
+  {
+    "dateET": "2026-12-17",
+    "platform": "Kalshi",
+    "eventId": "KXTESTMATCH-26DEC161930NZAUS",
+    "marketId": "KXTESTMATCH-26DEC161930NZAUS-TIE",
+    "eventTitle": "Australia vs New Zealand",
+    "yesProb": 0.51,
+    "vsAvgMultiple": 37.62
+  },
+  {
+    "dateET": "2026-12-17",
+    "platform": "Kalshi",
+    "eventId": "KXPRESNOMD-28",
+    "marketId": "KXPRESNOMD-28-AELS",
+    "eventTitle": "2028 Democratic presidential nominee",
+    "yesProb": 0.023,
+    "vsAvgMultiple": 237.22
   }
 ]
