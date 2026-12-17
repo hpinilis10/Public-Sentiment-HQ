@@ -195,6 +195,10 @@ export async function generateImage(story, article) {
         body: form
       }
     );
+    if (response.status === 400) {
+      previousReview = { subject, issue: 'The renderer rejected the last prompt. Describe a simpler composition with fewer props and short, concrete visual language.' };
+      continue;
+    }
     if (!response.ok) throw new Error('Cloudflare image generation returned HTTP ' + response.status);
     const result = await response.json();
     const data = result.result?.image;

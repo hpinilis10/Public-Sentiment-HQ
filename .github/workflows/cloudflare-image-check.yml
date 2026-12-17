@@ -44,28 +44,36 @@ jobs:
           await mkdir('image-samples');
           const reviews = [];
           const subjects = new Set();
+          const failures = [];
           for (const post of samples) {
-            const market = scan.topStories.find(story => story.eventTitle === post.topic);
-            const story = market || { eventTitle: post.topic };
-            const url = new URL('/wp-json/wp/v2/posts/' + post.postId, 'https://publicsentiment.news');
-            url.searchParams.set('_fields', 'excerpt,content');
-            const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
-            assert.ok(response.ok, 'Failed to read published article ' + post.postId);
-            const source = await response.json();
-            const article = { ...post, dek: source.excerpt.rendered, body: source.content.rendered };
-            const { image, ...review } = await selectFeaturedImage(story, article);
-            const subject = review.subject || review.credit.title;
-            const subjectKey = subject.toLowerCase();
-            assert.ok(!subjects.has(subjectKey), 'Two stories received the same visual subject');
-            subjects.add(subjectKey);
-            const file = 'story-' + post.storyIndex + (image.type === 'image/png' ? '.png' : '.jpg');
-            reviews.push({ file, headline: post.headline, ...review });
-            console.log(JSON.stringify(reviews.at(-1)));
-            await writeFile('image-samples/' + file, Buffer.from(await image.arrayBuffer()));
-            console.log('Selected ' + review.kind + ' for ' + post.headline);
+            try {
+              const market = scan.topStories.find(story => story.eventTitle === post.topic);
+              const story = market || { eventTitle: post.topic };
+              const url = new URL('/wp-json/wp/v2/posts/' + post.postId, 'https://publicsentiment.news');
+              url.searchParams.set('_fields', 'excerpt,content');
+              const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
+              assert.ok(response.ok, 'Failed to read published article ' + post.postId);
+              const source = await response.json();
+              const article = { ...post, dek: source.excerpt.rendered, body: source.content.rendered };
+              const { image, ...review } = await selectFeaturedImage(story, article);
+              const subject = review.subject || review.credit.title;
+              const subjectKey = subject.toLowerCase();
+              assert.ok(!subjects.has(subjectKey), 'Two stories received the same visual subject');
+              subjects.add(subjectKey);
+              const file = 'story-' + post.storyIndex + (image.type === 'image/png' ? '.png' : '.jpg');
+              reviews.push({ file, headline: post.headline, ...review });
+              console.log(JSON.stringify(reviews.at(-1)));
+              await writeFile('image-samples/' + file, Buffer.from(await image.arrayBuffer()));
+              console.log('Selected ' + review.kind + ' for ' + post.headline);
+            } catch (error) {
+              failures.push({ headline: post.headline, error: error.message });
+              console.error(post.headline + ': ' + error.message);
+            }
           }
           await writeFile('image-samples/reviews.json', JSON.stringify(reviews, null, 2) + '\n');
           await writeFile('image-samples/headlines.txt', reviews.map(review => review.file + ' — ' + review.headline).join('\n') + '\n');
+          await writeFile('image-samples/failures.json', JSON.stringify(failures, null, 2) + '\n');
+          assert.equal(failures.length, 0, 'One or more stories could not produce a reviewed image');
           JS
       - name: Save sample images
         if: always()
