@@ -152,6 +152,9 @@ export function toGutenbergBlocks(article = {}) {
     blocks.push(chartBlock);
   }
 
+  if (article.generatedFeaturedImage) {
+    blocks.push('<!-- wp:paragraph -->\n<p><em>Featured image: AI-generated editorial illustration by Public Sentiment.</em></p>\n<!-- /wp:paragraph -->');
+  }
   const site = 'https://publicsentiment.news';
   let marketLink = '';
   try {
