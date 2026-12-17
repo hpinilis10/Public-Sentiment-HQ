@@ -1,0 +1,56 @@
+name: Cloudflare Image Check
+
+on:
+  push:
+    branches: [Codex]
+    paths:
+      - '.github/workflows/cloudflare-image-check.yml'
+      - 'agents/image-generator/handler.js'
+      - 'agents/image-generator/agent.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate-samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate sample images from recent articles
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { mkdir, readFile, writeFile } from 'node:fs/promises';
+          import { generateImage } from './agents/image-generator/handler.js';
+
+          const scan = JSON.parse(await readFile('reports/market-scanner/latest.json'));
+          const newsroom = JSON.parse(await readFile('reports/newsroom/latest.json'));
+          const posts = newsroom.results.filter(post => post.wpStatus === 'publish' && post.headline);
+          const samples = [...new Map(posts.map(post => [post.category, post])).values()].slice(0, 3);
+          assert.ok(samples.length, 'No published stories found');
+
+          await mkdir('image-samples');
+          for (const post of samples) {
+            const market = scan.topStories.find(story => story.eventTitle === post.topic);
+            const story = market || { eventTitle: post.topic };
+            const image = await generateImage(story, post);
+            await writeFile('image-samples/story-' + post.storyIndex + '.jpg', Buffer.from(await image.arrayBuffer()));
+            console.log('Generated sample for ' + post.headline);
+          }
+          await writeFile('image-samples/headlines.txt', samples.map(post => 'story-' + post.storyIndex + '.jpg — ' + post.headline).join('\n') + '\n');
+          JS
+      - name: Save sample images
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloudflare-editorial-samples
+          path: image-samples/
