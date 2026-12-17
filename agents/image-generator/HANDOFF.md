@@ -8,4 +8,5 @@
 - Uses Cloudflare Workers AI's FLUX.1 Schnell model at four steps. Configure the repository Actions secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`.
 - WordPress upload still uses the existing deployment credentials. Alt text uses the article headline because FLUX returns only image data.
 - The Cloudflare Free plan enforces a daily allowance. If a request fails, the publisher uses category art.
+- Art direction favors one grounded object or setting, generous negative space, and a muted palette. The market subject takes precedence over figurative headline language.
 - The image-only GitHub Actions check generates samples for recent reported stories and uploads them as an Actions artifact. It does not call the WordPress publisher.

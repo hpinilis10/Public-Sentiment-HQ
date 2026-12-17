@@ -2,7 +2,13 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 
 const MODEL = '@cf/black-forest-labs/flux-1-schnell';
-const IMAGE_EXTENSIONS = new Map([['image/png', 'png'], ['image/jpeg', 'jpg'], ['image/webp', 'webp']]);
+const ART_DIRECTION = {
+  Finance: 'Matte cut-paper editorial collage, ink and ivory with one muted accent, one or two objects.',
+  Culture: 'Quiet studio still life of one or two objects from film, publishing, or performance, with an unmarked backdrop.',
+  Sports: 'Restrained equipment or playing-surface still life, no players or crowd, soft natural light.',
+  Politics: 'Spare cut-paper illustration of a civic object or architectural detail, matte ink on paper.',
+  Tech: 'One physical component or device detail on a plain desk, muted colors, soft side light.'
+};
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 const CREDIT = 'AI-generated editorial illustration by Public Sentiment.';
 
@@ -18,16 +24,18 @@ export async function generateImage(story, article) {
 
   const spec = await readFile(new URL('./agent.md', import.meta.url), 'utf8');
   const instructions = spec.split('## Plain-English Instructions')[1].split('## Code & Abilities')[0].trim();
+  const category = article.category || story.category?.label || story.category;
+  const direction = Object.hasOwn(ART_DIRECTION, category) ? ART_DIRECTION[category] : 'Minimal editorial still life.';
   const context = [
-    ['Market', story.eventTitle, 130],
-    ['Question', story.question, 120],
-    ['Outcome', story.outcomeLabel, 60],
-    ['Headline', article.headline, 140],
-    ['Summary', article.dek || article.body, 220]
-  ].map(([label, value, limit]) =>
-    label + ': ' + String(value || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, limit)
-  ).join('\n');
-  const prompt = (instructions + '\n\nStory material:\n' + context).slice(0, 2048);
+    ['Subject', story.eventTitle || article.headline, 150],
+    ['Market question', story.question, 120],
+    ['Outcome under discussion', story.outcomeLabel, 60],
+    ['Article context', article.dek || article.body, 240]
+  ].map(([label, value, limit]) => {
+    const plain = String(value || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    return plain && label + ': ' + plain.slice(0, limit);
+  }).filter(Boolean).join('\n');
+  const prompt = [direction, context, instructions].join('\n\n');
   const response = await fetch(
     'https://api.cloudflare.com/client/v4/accounts/' + encodeURIComponent(accountId) + '/ai/run/' + MODEL,
     {
@@ -70,7 +78,7 @@ export async function runAgent({ story, article, date }) {
   const title = String(article.headline || story.eventTitle || 'Market dispatch').slice(0, 180);
   const alt = 'Editorial illustration for ' + title;
   const form = new FormData();
-  form.set('file', image, slug + '.' + IMAGE_EXTENSIONS.get(image.type));
+  form.set('file', image, slug + '.jpg');
   form.set('slug', slug);
   form.set('title', title);
   form.set('alt_text', alt.slice(0, 200));
