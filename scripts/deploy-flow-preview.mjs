@@ -1016,7 +1016,7 @@ function buildSharedBootScript(pageType, seed) {
       html = '<p class="py-4 text-center font-body text-body-sm text-light-on-surface-variant">No direct matches — press Enter to open Search Results.</p>';
     } else {
       posts.slice(0, 5).forEach(function(p){
-        html += '<a href="/flow-article/?post=' + encodeURIComponent(p.slug) + '" class="block py-3 hover:bg-light-surface-container-low px-2 rounded-sm">' +
+        html += '<a href="' + esc(p.link || '/sentiments/') + '" class="block py-3 hover:bg-light-surface-container-low px-2 rounded-sm">' +
           '<div class="flex items-center justify-between gap-2"><span class="font-label text-label-md uppercase text-accent">' + esc(p.category) + ' Dispatch</span><span class="font-mono text-mono-sm text-light-on-surface-variant">' + esc(p.readTime || '4 min read') + '</span></div>' +
           '<div class="font-headline text-headline-sm text-light-on-surface mt-0.5">' + esc(p.title) + '</div></a>';
       });
@@ -1324,7 +1324,7 @@ function buildHomepage(seed) {
 
     return `
       <article class="h-full flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden">
-        <a href="/flow-article/?post=${encodeURIComponent(p.slug)}" class="aspect-video w-full bg-light-surface-container overflow-hidden border-b border-light-outline-variant block">
+        <a href="${escapeHtml(p.link || '/sentiments/')}" class="aspect-video w-full bg-light-surface-container overflow-hidden border-b border-light-outline-variant block">
           <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-200">
         </a>
         <div class="p-gutter-lg flex flex-col justify-between flex-1 gap-gutter-md">
@@ -1332,7 +1332,7 @@ function buildHomepage(seed) {
             <header class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-md uppercase tracking-wider text-accent">${escapeHtml(getBeatDisplay(p.category))}</span>
               <h3 class="font-headline text-headline-sm text-light-on-surface text-balance">
-                <a href="/flow-article/?post=${encodeURIComponent(p.slug)}" class="text-light-on-surface hover:text-accent transition-colors">${escapeHtml(p.title)}</a>
+                <a href="${escapeHtml(p.link || '/sentiments/')}" class="text-light-on-surface hover:text-accent transition-colors">${escapeHtml(p.title)}</a>
               </h3>
               <p class="font-body text-body-sm text-light-on-surface-variant">${escapeHtml(dStr)} · ${escapeHtml(p.readTime || '4 min read')}</p>
             </header>
@@ -1340,7 +1340,7 @@ function buildHomepage(seed) {
           </div>
           <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-2">
             <span class="font-mono text-mono-sm ${badgeCls} tabular-nums">${pct}</span>
-            <a href="/flow-article/?post=${encodeURIComponent(p.slug)}" class="font-label text-label-lg text-light-primary hover:text-accent transition-colors duration-state-change">Read Dispatch →</a>
+            <a href="${escapeHtml(p.link || '/sentiments/')}" class="font-label text-label-lg text-light-primary hover:text-accent transition-colors duration-state-change">Read Dispatch →</a>
           </div>
         </div>
       </article>`;
@@ -1352,7 +1352,7 @@ function buildHomepage(seed) {
     const cls = Number(matchedMarket.delta24hPts || 0) >= 0 ? 'text-market-up' : 'text-market-down';
     const dStr = p.date ? new Date(p.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
     return `
-      <a href="/flow-article/?post=${encodeURIComponent(p.slug)}" class="group bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-md flex flex-col justify-between gap-gutter-xs hover:bg-light-surface-container-lowest transition-colors">
+      <a href="${escapeHtml(p.link || '/sentiments/')}" class="group bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-md flex flex-col justify-between gap-gutter-xs hover:bg-light-surface-container-lowest transition-colors">
         <div class="flex items-center justify-between gap-2">
           <span class="font-label text-label-sm uppercase text-light-on-surface-variant">${escapeHtml(getBeatDisplay(p.category))} · ${escapeHtml(dStr)}</span>
           <span class="font-mono text-mono-sm ${cls} tabular-nums">${pct}</span>
@@ -1408,7 +1408,7 @@ function buildHomepage(seed) {
               <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty max-w-prose">
                 Traditional news tells you what happened. We tell you what happens next. When an earnings report lands or an election takes an unexpected turn, traders put a price on what comes next — Public Sentiment follows those odds and reports the news behind the move.
               </p>
-              <a id="flow-hero-spotlight" href="/flow-article/?post=${encodeURIComponent(leadPost.slug || '')}" class="block bg-dark-surface-container border border-dark-outline-variant rounded-sm p-gutter-md hover:border-dark-tertiary transition-colors">
+              <a id="flow-hero-spotlight" href="${escapeHtml(leadPost.link || '/sentiments/')}" class="block bg-dark-surface-container border border-dark-outline-variant rounded-sm p-gutter-md hover:border-dark-tertiary transition-colors">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
                   <span class="font-label text-label-md uppercase text-dark-tertiary">Today's #1 Lead Dispatch · ${escapeHtml(getBeatDisplay(leadPost.category || 'Markets'))}</span>
                   <span class="font-mono text-mono-sm ${Number(leadMarket.delta24hPts || 0) >= 0 ? 'text-ticker-up' : 'text-dark-secondary'} tabular-nums">${leadPct} (${escapeHtml(leadDelta)})</span>
@@ -1417,7 +1417,7 @@ function buildHomepage(seed) {
               </a>
             </div>
             <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-md border-t border-dark-outline-variant">
-              <a id="flow-hero-cta" href="/flow-article/?post=${encodeURIComponent(leadPost.slug || '')}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-light-surface-container-lowest text-light-on-surface rounded-sm border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <a id="flow-hero-cta" href="${escapeHtml(leadPost.link || '/sentiments/')}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-light-surface-container-lowest text-light-on-surface rounded-sm border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">trending_up</span>
                 <span class="font-label text-label-lg">Read Today's Lead Brief</span>
               </a>
@@ -1677,7 +1677,7 @@ function buildHomepage(seed) {
           var badgeCls = m && Number(m.delta24hPts || 0) < 0 ? 'text-market-down' : 'text-market-up';
           var dStr = p.date ? new Date(p.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
           return '<article class="h-full flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden">' +
-            '<a href="/flow-article/?post=' + encodeURIComponent(p.slug) + '" class="aspect-video w-full bg-light-surface-container overflow-hidden border-b border-light-outline-variant block">' +
+            '<a href="' + U.esc(p.link || '/sentiments/') + '" class="aspect-video w-full bg-light-surface-container overflow-hidden border-b border-light-outline-variant block">' +
             '<img src="' + U.esc(img) + '" alt="' + U.esc(title) + '" class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-200"></a>' +
             '<div class="p-gutter-lg flex flex-col justify-between flex-1 gap-gutter-md"><div class="flex flex-col gap-gutter-sm">' +
             '<header class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md uppercase tracking-wider text-accent">' + U.esc(U.beatLabel(cat)) + '</span>' +
@@ -1686,7 +1686,7 @@ function buildHomepage(seed) {
             '<p class="font-body text-body-md text-light-on-surface-variant text-pretty">' + U.esc(excerpt) + '</p></div>' +
             '<div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-2">' +
             '<span class="font-mono text-mono-sm ' + badgeCls + ' tabular-nums">' + badge + '</span>' +
-            '<a href="/flow-article/?post=' + encodeURIComponent(p.slug) + '" class="font-label text-label-lg text-light-primary hover:text-accent transition-colors">Read Dispatch →</a></div></div></article>';
+            '<a href="' + U.esc(p.link || '/sentiments/') + '" class="font-label text-label-lg text-light-primary hover:text-accent transition-colors">Read Dispatch →</a></div></div></article>';
         }).join('');
         if (grid && html) {
           grid.innerHTML = html;
@@ -2774,7 +2774,7 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
     const imgUrl = pickDistinctPostImage(p, usedArchiveImgs);
 
     return `
-      <a href="/flow-article/?post=${encodeURIComponent(p.slug)}" data-beat="${bs}" class="archive-card h-full group flex flex-col justify-between bg-light-surface-container-low border border-light-outline-variant rounded-sm overflow-hidden hover:bg-light-surface-container-lowest hover:border-light-outline transition-colors">
+      <a href="${escapeHtml(p.link || '/sentiments/')}" data-beat="${bs}" class="archive-card h-full group flex flex-col justify-between bg-light-surface-container-low border border-light-outline-variant rounded-sm overflow-hidden hover:bg-light-surface-container-lowest hover:border-light-outline transition-colors">
         <div class="aspect-video w-full bg-light-surface-container border-b border-light-outline-variant overflow-hidden">
           <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200">
         </div>
@@ -2894,7 +2894,7 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
               </div>
               <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
                 <span class="font-body text-body-sm text-light-on-surface-variant">${escapeHtml(leadDate)}</span>
-                <a href="/flow-article/?post=${encodeURIComponent(leadPost.slug || '')}" class="font-label text-label-lg text-light-primary hover:underline">Read Dispatch →</a>
+                <a href="${escapeHtml(leadPost.link || '/sentiments/')}" class="font-label text-label-lg text-light-primary hover:underline">Read Dispatch →</a>
               </div>
             </div>
           </article>
@@ -3518,7 +3518,7 @@ function buildSubscribePage(seed) {
 
               <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
                 <span class="font-body text-body-sm text-light-on-surface-variant">${escapeHtml(seed.dateLabel)} · ${escapeHtml(leadPost.readTime || '4 min read')}</span>
-                <a href="/flow-article/?post=${encodeURIComponent(leadPost.slug || '')}" class="font-label text-label-lg text-light-primary hover:underline">Read Today’s Lead Issue →</a>
+                <a href="${escapeHtml(leadPost.link || '/sentiments/')}" class="font-label text-label-lg text-light-primary hover:underline">Read Today’s Lead Issue →</a>
               </div>
             </div>
           </div>
@@ -3569,7 +3569,7 @@ function buildSearchPage(seed) {
       date: p.date ? new Date(p.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase() : '',
       title: p.title,
       excerpt: p.excerpt,
-      href: `/flow-article/?post=${encodeURIComponent(p.slug)}`
+      href: p.link || '/sentiments/'
     })),
     {
       type: 'dispatch',
@@ -3754,6 +3754,23 @@ function buildSearchPage(seed) {
   return html.trim();
 }
 
+const pageSeo = {
+  home: ['Public Sentiment | Prediction Market News & Analysis', 'Follow prediction market odds on Polymarket and Kalshi with daily reporting on the events moving politics, culture, finance, tech, and sports.'],
+  markets: ['Live Prediction Market Odds | Public Sentiment', 'Track Polymarket and Kalshi odds, volume, and the biggest probability shifts. Filter prediction markets by category or search for a contract.'],
+  sentiments: ['Prediction Market News & Dispatches | Public Sentiment', 'Browse reporting on the events behind Polymarket and Kalshi odds across politics, culture, finance, tech, and sports.'],
+  analysis: ['Prediction Market Research & Analysis | Public Sentiment', 'Read analysis of what prediction market prices reveal, the news behind market moves, and how to interpret crowd forecasts.'],
+  'why-it-works': ['How Prediction Markets Work | Public Sentiment', 'Learn how prediction markets price the odds of events and how Public Sentiment checks the evidence behind market moves.'],
+  future: ['Caracas Case Study | Public Sentiment', 'Explore Public Sentiment’s Caracas case study on reading prediction market signals alongside reporting and evidence.'],
+  about: ['About Public Sentiment | Prediction Market News', 'Meet the newsroom covering prediction markets and learn how Public Sentiment reports on what Polymarket and Kalshi odds mean.'],
+  'faq-1': ['Prediction Market FAQ | Public Sentiment', 'Find answers to common questions about prediction markets, implied probabilities, and how Public Sentiment reports on Polymarket and Kalshi.'],
+  'new-page': ['Prediction Market Newsletter | Public Sentiment', 'Subscribe to The Morning Sentiment for news on overnight prediction market moves and what’s driving Polymarket and Kalshi odds.'],
+  'search-results': ['Search Public Sentiment', 'Search Public Sentiment’s dispatch archive and tracked prediction markets.'],
+  'flow-home': ['Public Sentiment | Front Page', 'Read recent prediction market reporting from Public Sentiment.'],
+  'flow-markets': ['Prediction Market Dashboard | Public Sentiment', 'Explore the Public Sentiment dashboard for Polymarket and Kalshi odds.'],
+  'flow-article': ['Interactive Market Dispatch | Public Sentiment', 'Explore an interactive chart and market context for a Public Sentiment dispatch.']
+};
+const utilityPages = new Set(['search-results', 'flow-home', 'flow-markets', 'flow-article']);
+
 async function upsertWordPressPage({ pageId: knownId, slug, title, content, authHeader }) {
   let pageId = knownId || null;
   if (!pageId) {
@@ -3769,6 +3786,7 @@ async function upsertWordPressPage({ pageId: knownId, slug, title, content, auth
     ? `${WP_SITE_URL}/wp-json/wp/v2/pages/${pageId}`
     : `${WP_SITE_URL}/wp-json/wp/v2/pages`;
 
+  const [seoTitle, description] = pageSeo[slug];
   const saveRes = await fetch(endpoint, {
     method: 'POST',
     headers: {
@@ -3780,6 +3798,12 @@ async function upsertWordPressPage({ pageId: knownId, slug, title, content, auth
       slug,
       status: 'publish',
       template: 'page-no-title',
+      excerpt: description,
+      meta: {
+        jetpack_seo_html_title: seoTitle,
+        advanced_seo_description: description,
+        ...(utilityPages.has(slug) ? { jetpack_seo_noindex: true } : {})
+      },
       content
     }),
     signal: AbortSignal.timeout(30000)

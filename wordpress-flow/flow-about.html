@@ -985,7 +985,7 @@ globalThis.tailwind.config = {
       html = '<p class="py-4 text-center font-body text-body-sm text-light-on-surface-variant">No direct matches — press Enter to open Search Results.</p>';
     } else {
       posts.slice(0, 5).forEach(function(p){
-        html += '<a href="/flow-article/?post=' + encodeURIComponent(p.slug) + '" class="block py-3 hover:bg-light-surface-container-low px-2 rounded-sm">' +
+        html += '<a href="' + esc(p.link || '/sentiments/') + '" class="block py-3 hover:bg-light-surface-container-low px-2 rounded-sm">' +
           '<div class="flex items-center justify-between gap-2"><span class="font-label text-label-md uppercase text-accent">' + esc(p.category) + ' Dispatch</span><span class="font-mono text-mono-sm text-light-on-surface-variant">' + esc(p.readTime || '4 min read') + '</span></div>' +
           '<div class="font-headline text-headline-sm text-light-on-surface mt-0.5">' + esc(p.title) + '</div></a>';
       });
