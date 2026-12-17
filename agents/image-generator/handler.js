@@ -77,11 +77,17 @@ export async function generateImage(story, article) {
     summary: plainText(article.dek, 600),
     article: plainText(article.body, 6500)
   };
+  const isTestDraw = /\b(?:draw|stalemate)\b/i.test([context.market, context.outcome, context.headline].join(' ')) &&
+    /\b(?:cricket|test match|adelaide oval)\b/i.test([context.market, context.headline, context.article].join(' '));
+  const storyDirection = isTestDraw
+    ? 'Show the prospect of time running out in a slow Test match. Use recognizable cricket equipment and a restrained cue for passing time. A cracked, split, or parched pitch suggests unsupported playing conditions and must not appear.'
+    : '';
+  const unsupportedPitch = /\b(?:crack(?:ed|s)?|parched|fissure|split pitch)\b/i;
   let previousReview;
   for (let attempt = 0; attempt < 3; attempt++) {
     const brief = await consultEditor(
       instructions + '\nReturn JSON with subject, scene, sourceDetail, and medium. Describe only the visible composition in scene. Keep colors and materials coherent with the medium. Copy sourceDetail verbatim from article or summary, using at least six words. The sourceDetail is evidence for the visual idea, not text to render. If previousReview is supplied, revise the visual idea to address the issue.',
-      { ...context, previousReview }
+      { ...context, storyDirection, previousReview }
     );
     const subject = plainText(brief.subject, 160);
     const scene = plainText(brief.scene, 720);
@@ -90,6 +96,10 @@ export async function generateImage(story, article) {
       [context.article, context.summary].some(text => text.includes(sourceDetail));
     if (!subject || !scene || !hasSource) {
       previousReview = { subject, issue: 'The brief needs a recognizable subject, visible composition, and an exact quotation of at least six words from the supplied article or summary.' };
+      continue;
+    }
+    if (isTestDraw && unsupportedPitch.test(subject + ' ' + scene)) {
+      previousReview = { subject, issue: storyDirection };
       continue;
     }
     const medium = brief.medium;
@@ -125,11 +135,11 @@ export async function generateImage(story, article) {
     const image = new Blob([bytes], { type: 'image/' + format });
     const review = await consultEditor(
       'Review the actual illustration as a newsroom art editor. Compare it to the article and explain what it visibly communicates. Approve only if the exact article subject is the dominant recognizable element and the composition communicates the specific development supported by sourceDetail, and the image has a clear focal point, intentional color, and clean details at thumbnail size. Reject generic symbols that could stand in for another story and any large prop that does not belong to the subject or setting. Reject isolated generic props, synthetic gloss, unexplained glow, inconsistent shadows, malformed transitions between objects, fake text, visibly implausible materials, distorted objects, clutter, or imagery that treats an unresolved outcome as fact. Reject a metaphor if an ordinary reader could mistake it for an unreported condition or cause. For predictions, reject cues that imply the event already happened. Check that the actual rendering reads as a single deliberate medium. A conceptual metaphor is acceptable when its story connection is clear and the visible objects are coherent. Return JSON with approved, factual altText, and reason.',
-      { ...context, subject, scene, sourceDetail, medium },
+      { ...context, storyDirection, subject, scene, sourceDetail, medium },
       image
     );
     const altText = plainText(review.altText, 180);
-    if (review.approved === true && altText) return { image, subject, scene, sourceDetail, medium, altText };
+    if (review.approved === true && altText && !(isTestDraw && unsupportedPitch.test(altText))) return { image, subject, scene, sourceDetail, medium, altText };
     previousReview = { subject, issue: plainText(review.reason, 300) };
   }
   throw new Error('Generated image did not pass editorial image review: ' + previousReview.issue);
