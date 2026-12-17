@@ -64,7 +64,7 @@ export async function searchCommonsPhotos(term) {
   });
   if (!response.ok) throw new Error('Wikimedia Commons search returned HTTP ' + response.status);
   const result = await response.json();
-  if (result.error) throw new Error('Wikimedia Commons search returned an API error');
+  if (result.error) throw new Error('Wikimedia Commons search returned API error ' + String(result.error.code || 'unknown').slice(0, 80));
   const matches = [];
   for (const page of result.query?.pages || []) {
     const info = page.imageinfo?.[0];
