@@ -46,10 +46,11 @@ async function consultEditor(instructions, context, image) {
               : {
                   subject: { type: 'STRING' },
                   scene: { type: 'STRING' },
+                  secondaryDetail: { type: 'STRING' },
                   sourceDetail: { type: 'STRING' },
                   medium: { type: 'STRING', enum: Object.keys(MEDIUM_DIRECTION) }
                 },
-            required: image ? ['approved', 'altText', 'reason'] : ['subject', 'scene', 'sourceDetail', 'medium']
+            required: image ? ['approved', 'altText', 'reason'] : ['subject', 'scene', 'secondaryDetail', 'sourceDetail', 'medium']
           },
           temperature: 0.2,
           maxOutputTokens: 1024
@@ -86,19 +87,20 @@ export async function generateImage(story, article) {
   let previousReview;
   for (let attempt = 0; attempt < 3; attempt++) {
     const brief = await consultEditor(
-      instructions + '\nReturn JSON with subject, scene, sourceDetail, and medium. Describe only the visible composition in scene. Keep colors and materials coherent with the medium. Copy sourceDetail verbatim from article or summary, using at least six words. The sourceDetail is evidence for the visual idea, not text to render. If previousReview is supplied, revise the visual idea to address the issue.',
+      instructions + '\nReturn JSON with subject, scene, secondaryDetail, sourceDetail, and medium. Describe a quieter visible detail and how it sits within the composition in secondaryDetail. Describe only the visible composition in scene. Keep colors and materials coherent with the medium. Copy sourceDetail verbatim from article or summary, using at least six words. The sourceDetail is evidence for the visual idea, not text to render. If previousReview is supplied, revise the visual idea to address the issue.',
       { ...context, storyDirection, previousReview }
     );
     const subject = plainText(brief.subject, 160);
     const scene = plainText(brief.scene, 720);
+    const secondaryDetail = plainText(brief.secondaryDetail, 280);
     const sourceDetail = plainText(brief.sourceDetail, 350);
     const hasSource = sourceDetail.split(/\s+/).length >= 6 &&
       [context.article, context.summary].some(text => text.includes(sourceDetail));
-    if (!subject || !scene || !hasSource) {
-      previousReview = { subject, issue: 'The brief needs a recognizable subject, visible composition, and an exact quotation of at least six words from the supplied article or summary.' };
+    if (!subject || !scene || !secondaryDetail || !hasSource) {
+      previousReview = { subject, issue: 'The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary.' };
       continue;
     }
-    if (isTestDraw && unsupportedPitch.test(subject + ' ' + scene)) {
+    if (isTestDraw && unsupportedPitch.test([subject, scene, secondaryDetail].join(' '))) {
       previousReview = { subject, issue: storyDirection };
       continue;
     }
@@ -107,7 +109,7 @@ export async function generateImage(story, article) {
       previousReview = { subject, issue: 'Pick one of the specified editorial media.' };
       continue;
     }
-    const prompt = MEDIUM_DIRECTION[medium] + ' ' + subject + '. ' + scene +
+    const prompt = MEDIUM_DIRECTION[medium] + ' ' + subject + '. ' + scene + ' ' + secondaryDetail +
       ' Wide editorial crop with a distinct focal point. Clean, unlettered surfaces.';
     const form = new FormData();
     form.set('prompt', prompt);
@@ -134,12 +136,12 @@ export async function generateImage(story, article) {
     if (!format || bytes.length > MAX_IMAGE_BYTES) throw new Error('Cloudflare returned an unsupported image');
     const image = new Blob([bytes], { type: 'image/' + format });
     const review = await consultEditor(
-      'Review the actual illustration as a newsroom art editor. Compare it to the article and explain what it visibly communicates. Approve only if the exact article subject is the dominant recognizable element and the composition communicates the specific development supported by sourceDetail, and the image has a clear focal point, intentional color, and clean details at thumbnail size. Reject generic symbols that could stand in for another story and any large prop that does not belong to the subject or setting. Reject isolated generic props, synthetic gloss, unexplained glow, inconsistent shadows, malformed transitions between objects, fake text, visibly implausible materials, distorted objects, clutter, or imagery that treats an unresolved outcome as fact. Reject a metaphor if an ordinary reader could mistake it for an unreported condition or cause. For predictions, reject cues that imply the event already happened. Check that the actual rendering reads as a single deliberate medium. A conceptual metaphor is acceptable when its story connection is clear and the visible objects are coherent. Return JSON with approved, factual altText, and reason.',
-      { ...context, storyDirection, subject, scene, sourceDetail, medium },
+      'Review the actual illustration as a newsroom art editor. Compare it to the article and explain what it visibly communicates. Approve only if the exact article subject is the dominant recognizable element and the composition communicates the specific development supported by sourceDetail, and the image has a clear focal point, intentional color, and a clear thumbnail read. Look for a quieter, visible detail that enriches the story at full size. Reject an image that is effectively a lone object on a plain backdrop or where secondary elements are filler and steal focus. Reject generic symbols that could stand in for another story and any large prop that does not belong to the subject or setting. Reject isolated generic props, synthetic gloss, unexplained glow, inconsistent shadows, malformed transitions between objects, fake text, visibly implausible materials, distorted objects, clutter, or imagery that treats an unresolved outcome as fact. Reject a metaphor if an ordinary reader could mistake it for an unreported condition or cause. For predictions, reject cues that imply the event already happened. Check that the actual rendering reads as a single deliberate medium. A conceptual metaphor is acceptable when its story connection is clear and the visible objects are coherent. Return JSON with approved, factual altText, and reason.',
+      { ...context, storyDirection, subject, scene, secondaryDetail, sourceDetail, medium },
       image
     );
     const altText = plainText(review.altText, 180);
-    if (review.approved === true && altText && !(isTestDraw && unsupportedPitch.test(altText))) return { image, subject, scene, sourceDetail, medium, altText };
+    if (review.approved === true && altText && !(isTestDraw && unsupportedPitch.test(altText))) return { image, subject, scene, secondaryDetail, sourceDetail, medium, altText };
     previousReview = { subject, issue: plainText(review.reason, 300) };
   }
   throw new Error('Generated image did not pass editorial image review: ' + previousReview.issue);
