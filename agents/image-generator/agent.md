@@ -1,11 +1,15 @@
 # Image Generator
 
 - **Agent ID:** `image-generator`
-- **Role:** Editorial Illustration
+- **Role:** Editorial Photography & Illustration
 - **Status:** `idle`
 - **Reports To:** Lead Journalist (`lead-journalist`)
 - **Direct Reports:** None
 - **AI Model:** FLUX.2 Klein 4B (Cloudflare Workers AI)
+
+## Photo Selection
+
+Start with a real Wikimedia Commons photo of the exact subject, venue, or person central to the finished story. Select only sharp, landscape photos with supported reuse licenses and complete attribution. Label contextual photos as file photos. If the match or rights information is weak, use the editorial illustration process below.
 
 ## Plain-English Instructions
 
@@ -19,4 +23,4 @@ Avoid stock AI motifs such as glowing symbols, floating interface graphics, chro
 
 ## Code & Abilities
 
-The morning runner calls [handler.js](./handler.js) after fact-checking. The agent uses Gemini to write a visual brief, renders it with Cloudflare Workers AI, and asks Gemini to check the resulting image against the story. It uploads approved art as disclosed editorial art to WordPress Media, and supplies the featured-media ID to the publisher. See [HANDOFF.md](./HANDOFF.md) for configuration.
+The morning runner calls [handler.js](./handler.js) after fact-checking. The agent searches and reviews licensed file photos before creating an illustration with Cloudflare Workers AI. Gemini checks the chosen image against the article. The agent uploads the approved media and returns its WordPress ID and credit or illustration label. See [HANDOFF.md](./HANDOFF.md) for configuration.

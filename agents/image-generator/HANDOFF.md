@@ -2,9 +2,11 @@
 
 - Reports to Lead Journalist, alongside the Market Scanner and Fact-Checker.
 - Intake is the scanned market and the final reviewed article. It runs once after the revision loop for each article headed to WordPress.
+- The same selection code runs in the morning workflow and the image-only check. It tries Wikimedia Commons file photos first using article-specific search terms, license metadata, minimum landscape dimensions, and a visual review. Commons requires no additional secret.
+- Accepts CC0 and supported CC BY or CC BY-SA versions with traceable credits. File photos are labeled and credited in both WordPress Media and the article. When no suitable photo is available, the agent attempts an editorial illustration.
 - Returns a WordPress featured-media ID. The same market and scan date reuse an existing image on reruns.
 - If generation or upload fails, the morning run logs the outcome and uses the publisher's existing category image.
-- Images are uploaded with alt text and an AI-generated illustration label. The article also discloses generated featured art.
+- The image review supplies alt text. Generated art is labeled as AI illustration in WordPress Media and in the article.
 - Uses Cloudflare Workers AI's FLUX.2 Klein 4B model with a 1280 × 768 landscape canvas. Configure the repository Actions secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`.
 - WordPress upload still uses the existing deployment credentials. Gemini Flash-Lite uses the existing `GEMINI_API_KEY` to write a story-specific brief and check the rendered image. The review supplies descriptive alt text. Unapproved images fall back to category art.
 - The Cloudflare Free plan enforces a daily allowance. If a request fails, the publisher uses category art.

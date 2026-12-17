@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/cloudflare-image-check.yml'
       - 'agents/image-generator/handler.js'
+      - 'agents/image-generator/commons-photos.js'
       - 'agents/image-generator/agent.md'
   workflow_dispatch:
 
@@ -15,7 +16,7 @@ permissions:
 jobs:
   generate-samples:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,7 +24,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Generate sample images from recent articles
+      - name: Select sample images from recent articles
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -32,7 +33,7 @@ jobs:
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import { mkdir, readFile, writeFile } from 'node:fs/promises';
-          import { generateImage } from './agents/image-generator/handler.js';
+          import { selectFeaturedImage } from './agents/image-generator/handler.js';
 
           const scan = JSON.parse(await readFile('reports/market-scanner/latest.json'));
           const newsroom = JSON.parse(await readFile('reports/newsroom/latest.json'));
@@ -52,15 +53,16 @@ jobs:
             assert.ok(response.ok, 'Failed to read published article ' + post.postId);
             const source = await response.json();
             const article = { ...post, dek: source.excerpt.rendered, body: source.content.rendered };
-            const { image, subject, scene, secondaryDetail, sourceDetail, medium, altText } = await generateImage(story, article);
+            const { image, ...review } = await selectFeaturedImage(story, article);
+            const subject = review.subject || review.credit.title;
             const subjectKey = subject.toLowerCase();
             assert.ok(!subjects.has(subjectKey), 'Two stories received the same visual subject');
             subjects.add(subjectKey);
             const file = 'story-' + post.storyIndex + (image.type === 'image/png' ? '.png' : '.jpg');
-            reviews.push({ file, headline: post.headline, subject, scene, secondaryDetail, sourceDetail, medium, altText });
+            reviews.push({ file, headline: post.headline, ...review });
             console.log(JSON.stringify(reviews.at(-1)));
             await writeFile('image-samples/' + file, Buffer.from(await image.arrayBuffer()));
-            console.log('Generated sample for ' + post.headline);
+            console.log('Selected ' + review.kind + ' for ' + post.headline);
           }
           await writeFile('image-samples/reviews.json', JSON.stringify(reviews, null, 2) + '\n');
           await writeFile('image-samples/headlines.txt', reviews.map(review => review.file + ' — ' + review.headline).join('\n') + '\n');

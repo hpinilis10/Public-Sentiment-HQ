@@ -9,6 +9,8 @@
  *   WP_APP_PASSWORD (WordPress Application Password)
  */
 
+import { photoCreditHtml } from '../image-generator/commons-photos.js';
+
 const CATEGORIES = ['Politics', 'Culture', 'Finance', 'Tech', 'Sports'];
 const DEFAULT_CATEGORY = 'Finance';
 
@@ -152,7 +154,10 @@ export function toGutenbergBlocks(article = {}) {
     blocks.push(chartBlock);
   }
 
-  if (article.generatedFeaturedImage) {
+  const photoCredit = photoCreditHtml(article.featuredPhotoCredit);
+  if (photoCredit) {
+    blocks.push(`<!-- wp:paragraph -->\n<p><em>${photoCredit}</em></p>\n<!-- /wp:paragraph -->`);
+  } else if (article.generatedFeaturedImage) {
     blocks.push('<!-- wp:paragraph -->\n<p><em>Featured image: AI-generated editorial illustration by Public Sentiment.</em></p>\n<!-- /wp:paragraph -->');
   }
   const site = 'https://publicsentiment.news';

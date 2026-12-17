@@ -74,7 +74,7 @@ jobs:
             git pull --rebase origin main && git push origin main || (git pull --rebase origin main && git push origin main)
           fi
 
-      - name: Run newsroom, generate featured images, and publish to WordPress
+      - name: Run newsroom, select featured images, and publish to WordPress
         if: steps.time_check.outputs.should_run == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
