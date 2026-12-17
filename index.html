@@ -1177,6 +1177,20 @@
         return state.agents.filter(a => (a.parentId || null) === (parentId || null));
       }
 
+      function groupAgentsByParent(agents) {
+        const byParent = new Map();
+        for (const agent of agents) {
+          const parentId = agent.parentId || null;
+          const children = byParent.get(parentId);
+          if (children) {
+            children.push(agent);
+          } else {
+            byParent.set(parentId, [agent]);
+          }
+        }
+        return byParent;
+      }
+
       // Check if potentialDescendantId is inside ancestorId's subtree (prevents circular hierarchy loops)
       function isDescendant(ancestorId, potentialDescendantId) {
         if (ancestorId === potentialDescendantId) return true;
@@ -1285,19 +1299,19 @@
       // ============================
       // RENDER RECURSIVE ORG CHART TREE
       // ============================
-      function buildCardNodeHtml(agent) {
+      function buildCardNodeHtml(agent, byParent) {
         const meta = statusMeta(agent.status);
         const isSelected = state.selectedAgentId === agent.id;
         const isRunning = state.runningAgentId === agent.id;
         const enabledTools = agent.tools.filter(t => t.enabled);
         const visibleTools = enabledTools.slice(0, 2);
         const extraTools = Math.max(0, enabledTools.length - 2);
-        const children = getChildren(agent.id);
+        const children = byParent.get(agent.id || null) || [];
         const manager = agent.parentId ? getAgent(agent.parentId) : null;
         const hasCustomCode = Boolean(agent.customCode && agent.customCode.trim());
 
         const childrenHtml = (!agent.collapsed && children.length > 0)
-          ? `<ul class="org-children">${children.map(c => buildCardNodeHtml(c)).join('')}</ul>`
+          ? `<ul class="org-children">${children.map(child => buildCardNodeHtml(child, byParent)).join('')}</ul>`
           : '';
 
         return `
@@ -1384,7 +1398,8 @@
 
       function renderOrgTree() {
         const rootUl = document.getElementById('org-tree-root');
-        const roots = getChildren(null);
+        const byParent = groupAgentsByParent(state.agents);
+        const roots = byParent.get(null) || [];
 
         if (roots.length === 0) {
           rootUl.innerHTML = `
@@ -1393,7 +1408,7 @@
             </li>
           `;
         } else {
-          rootUl.innerHTML = roots.map(r => buildCardNodeHtml(r)).join('');
+          rootUl.innerHTML = roots.map(agent => buildCardNodeHtml(agent, byParent)).join('');
         }
 
         function applyDropCue(card, targetId, mode) {
@@ -2212,14 +2227,17 @@
 
         // Breadth-first traversal from top-level agents down through the org chart
         const ordered = [];
-        const queue = [...getChildren(null)];
+        const byParent = groupAgentsByParent(state.agents);
+        const queue = [...(byParent.get(null) || [])];
         const seen = new Set();
-        while (queue.length > 0) {
-          const curr = queue.shift();
+        for (let index = 0; index < queue.length; index++) {
+          const curr = queue[index];
           if (!curr || seen.has(curr.id)) continue;
           seen.add(curr.id);
           ordered.push(curr);
-          getChildren(curr.id).forEach(c => queue.push(c));
+          for (const child of byParent.get(curr.id || null) || []) {
+            queue.push(child);
+          }
         }
         state.agents.forEach(a => { if (!seen.has(a.id)) ordered.push(a); });
 

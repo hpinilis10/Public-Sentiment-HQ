@@ -18,6 +18,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createExchangeFetcher, parseJsonArray, safeNum, sleep } from '../market-data.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
@@ -30,6 +31,7 @@ const KALSHI_BASES = [
   'https://external-api.kalshi.com/trade-api/v2',
   'https://api.elections.kalshi.com/trade-api/v2'
 ];
+const fetchJson = createExchangeFetcher('Public-Sentiment-HQ-MarketScanner/1.0');
 
 const MONTHS = new Set([
   'january', 'february', 'march', 'april', 'may', 'june',
@@ -86,57 +88,6 @@ const SYNONYMS = {
   ai: 'artificial'
 };
 
-function safeNum(val, fallback = 0) {
-  if (val === null || val === undefined || val === '') return fallback;
-  const n = Number(val);
-  return Number.isFinite(n) ? n : fallback;
-}
-
-function parseJsonArray(val) {
-  if (Array.isArray(val)) return val;
-  if (typeof val === 'string') {
-    try {
-      const parsed = JSON.parse(val);
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return [];
-    }
-  }
-  return [];
-}
-
-function sleep(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms));
-}
-
-async function fetchJson(url, timeoutMs = 20000, maxRetries = 3) {
-  for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    try {
-      const res = await fetch(url, {
-        signal: controller.signal,
-        headers: {
-          'Accept': 'application/json',
-          'User-Agent': 'Public-Sentiment-HQ-MarketScanner/1.0'
-        }
-      });
-      if (res.status === 429 && attempt < maxRetries) {
-        const retryAfter = safeNum(res.headers.get('retry-after'), 0);
-        const waitMs = retryAfter > 0 ? retryAfter * 1000 : 1200 * (attempt + 1);
-        await sleep(waitMs);
-        continue;
-      }
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status} for ${url}`);
-      }
-      return await res.json();
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-}
-
 function median(values) {
   if (!values.length) return 0;
   const sorted = [...values].sort((a, b) => a - b);
@@ -184,54 +135,64 @@ function formatVolumeLabel(item) {
 /**
  * Classify a market into one of the configured categories (Politics, Culture, Finance, Tech, Sports).
  */
-export function classifyCategory({ platform, rawTags = [], rawCategory = '', title = '', question = '' }, categories) {
-  const tagSet = new Set(
-    rawTags
-      .map(t => String(typeof t === 'string' ? t : (t?.slug || t?.label || '')).toLowerCase().trim())
-      .filter(Boolean)
-  );
-  const rawCatLower = String(rawCategory || '').toLowerCase().trim();
-  const text = ` ${String(title || '').toLowerCase()} ${String(question || '').toLowerCase()} `;
-
-  for (const cat of categories) {
-    if (platform === 'Polymarket') {
-      const polyTags = (cat.polymarketTags || []).map(t => t.toLowerCase());
-      if (polyTags.some(t => tagSet.has(t))) {
-        return { id: cat.id, label: cat.label };
-      }
-    } else if (platform === 'Kalshi') {
-      const kalshiCats = (cat.kalshiCategories || []).map(t => t.toLowerCase());
-      if (rawCatLower && kalshiCats.some(c => rawCatLower === c || rawCatLower.includes(c))) {
-        return { id: cat.id, label: cat.label };
-      }
-    }
-  }
-
-  let best = null;
-  let bestHits = 0;
-  for (const cat of categories) {
-    let hits = 0;
-    for (const kw of cat.keywords || []) {
-      const needle = kw.toLowerCase();
-      if (needle.length <= 4 && !needle.includes(' ') && !needle.includes('.')) {
-        const re = new RegExp(`\\b${needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
-        if (re.test(text)) hits += 1;
-      } else if (text.includes(needle)) {
-        hits += 1;
-      }
-    }
-    if (hits > bestHits) {
-      bestHits = hits;
-      best = { id: cat.id, label: cat.label };
-    }
-  }
-
-  return best;
+export function classifyCategory(market, categories) {
+  return createCategoryClassifier(categories)(market);
 }
 
-function normalizePolymarketEvents(events, categories, { allowSettledNearEdge = false } = {}) {
+function createCategoryClassifier(categories) {
+  const rules = Array.from(categories, (category) => ({
+    category,
+    polymarketTags: (category.polymarketTags || []).map(tag => tag.toLowerCase()),
+    kalshiCategories: (category.kalshiCategories || []).map(name => name.toLowerCase()),
+    keywords: Array.from(category.keywords || [], (keyword) => {
+      const needle = keyword.toLowerCase();
+      if (needle.length <= 4 && !needle.includes(' ') && !needle.includes('.')) {
+        const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return new RegExp(`\\b${escaped}\\b`, 'i');
+      }
+      return needle;
+    })
+  }));
+
+  return ({ platform, rawTags = [], rawCategory = '', title = '', question = '' }) => {
+    const tagSet = new Set(
+      rawTags
+        .map(tag => String(typeof tag === 'string' ? tag : (tag?.slug || tag?.label || '')).toLowerCase().trim())
+        .filter(Boolean)
+    );
+    const rawCatLower = String(rawCategory || '').toLowerCase().trim();
+
+    for (const rule of rules) {
+      if (platform === 'Polymarket' && rule.polymarketTags.some(tag => tagSet.has(tag))) {
+        return { id: rule.category.id, label: rule.category.label };
+      }
+      if (platform === 'Kalshi' && rawCatLower && rule.kalshiCategories.some(name => rawCatLower.includes(name))) {
+        return { id: rule.category.id, label: rule.category.label };
+      }
+    }
+
+    const text = ` ${String(title || '').toLowerCase()} ${String(question || '').toLowerCase()} `;
+    let best = null;
+    let bestHits = 0;
+
+    for (const rule of rules) {
+      let hits = 0;
+      for (const keyword of rule.keywords) {
+        const matched = typeof keyword === 'string' ? text.includes(keyword) : keyword.test(text);
+        if (matched) hits += 1;
+      }
+      if (hits > bestHits) {
+        bestHits = hits;
+        best = { id: rule.category.id, label: rule.category.label };
+      }
+    }
+
+    return best;
+  };
+}
+
+function normalizePolymarketEvents(events, classify, { allowSettledNearEdge = false, seen = new Set() } = {}) {
   const allMarkets = [];
-  const seen = new Set();
 
   for (const ev of events || []) {
     const nested = Array.isArray(ev.markets) ? ev.markets : [];
@@ -268,15 +229,12 @@ function normalizePolymarketEvents(events, categories, { allowSettledNearEdge = 
       const delta24hPts = Number.isFinite(delta24hRaw) ? delta24hRaw * 100 : null;
       const delta1hPts = Number.isFinite(delta1hRaw) ? delta1hRaw * 100 : null;
 
-      const category = classifyCategory(
-        {
-          platform: 'Polymarket',
-          rawTags: evTags,
-          title: evTitle,
-          question: m.question || m.groupItemTitle || ''
-        },
-        categories
-      );
+      const category = classify({
+        platform: 'Polymarket',
+        rawTags: evTags,
+        title: evTitle,
+        question: m.question || m.groupItemTitle || ''
+      });
 
       allMarkets.push({
         platform: 'Polymarket',
@@ -306,9 +264,8 @@ function normalizePolymarketEvents(events, categories, { allowSettledNearEdge = 
   return allMarkets;
 }
 
-function normalizeKalshiEvents(events, categories, { allowSettledNearEdge = false } = {}) {
+function normalizeKalshiEvents(events, classify, { allowSettledNearEdge = false, seen = new Set() } = {}) {
   const allMarkets = [];
-  const seenTickers = new Set();
 
   for (const ev of events || []) {
     const nested = Array.isArray(ev.markets) ? ev.markets : [];
@@ -318,8 +275,8 @@ function normalizeKalshiEvents(events, categories, { allowSettledNearEdge = fals
 
     for (const m of nested) {
       const ticker = m.ticker || '';
-      if (!ticker || seenTickers.has(ticker)) continue;
-      seenTickers.add(ticker);
+      if (!ticker || seen.has(ticker)) continue;
+      seen.add(ticker);
 
       const status = String(m.status || '').toLowerCase();
       if (status && !['active', 'open'].includes(status)) continue;
@@ -362,15 +319,12 @@ function normalizeKalshiEvents(events, categories, { allowSettledNearEdge = fals
         ? safeNum(m.open_interest_fp, 0)
         : safeNum(m.open_interest, 0);
 
-      const category = classifyCategory(
-        {
-          platform: 'Kalshi',
-          rawCategory,
-          title: evTitle,
-          question: `${m.title || ''} ${m.yes_sub_title || ''} ${m.subtitle || ''}`
-        },
-        categories
-      );
+      const category = classify({
+        platform: 'Kalshi',
+        rawCategory,
+        title: evTitle,
+        question: `${m.title || ''} ${m.yes_sub_title || ''} ${m.subtitle || ''}`
+      });
 
       allMarkets.push({
         platform: 'Kalshi',
@@ -403,8 +357,9 @@ function normalizeKalshiEvents(events, categories, { allowSettledNearEdge = fals
 /**
  * Fetch active Polymarket events sorted by 24h volume.
  */
-async function fetchPolymarketMarkets(config) {
-  const events = [];
+async function fetchPolymarketMarkets(classify) {
+  const markets = [];
+  const seen = new Set();
   const pageLimit = 100;
   const maxPages = 4;
 
@@ -413,17 +368,19 @@ async function fetchPolymarketMarkets(config) {
     const url = `${POLYMARKET_BASE}/events?active=true&closed=false&order=volume24hr&ascending=false&limit=${pageLimit}&offset=${offset}`;
     const batch = await fetchJson(url);
     if (!Array.isArray(batch) || batch.length === 0) break;
-    events.push(...batch);
+    for (const market of normalizePolymarketEvents(batch, classify, { seen })) {
+      markets.push(market);
+    }
     if (batch.length < pageLimit) break;
   }
 
-  return normalizePolymarketEvents(events, config.categories);
+  return markets;
 }
 
 /**
  * Fetch open Kalshi events with nested markets and return both markets and working API base URL.
  */
-async function fetchKalshiMarkets(config) {
+async function fetchKalshiMarkets(classify) {
   let workingBase = KALSHI_BASES[0];
   let firstBatch = null;
   let lastErr = null;
@@ -441,7 +398,8 @@ async function fetchKalshiMarkets(config) {
     throw lastErr || new Error('Could not reach Kalshi public API');
   }
 
-  const events = [...(firstBatch.events || [])];
+  const seen = new Set();
+  const markets = normalizeKalshiEvents(firstBatch.events || [], classify, { seen });
   let cursor = firstBatch.cursor || '';
   const maxExtraPages = 75; // Kalshi /events has no server-side volume sort, so scan broadly across open events
 
@@ -455,16 +413,15 @@ async function fetchKalshiMarkets(config) {
       break;
     }
     if (Array.isArray(batch.events) && batch.events.length > 0) {
-      events.push(...batch.events);
+      for (const market of normalizeKalshiEvents(batch.events, classify, { seen })) {
+        markets.push(market);
+      }
     }
     cursor = batch.cursor || '';
     if (!batch.events || batch.events.length < 200) break;
   }
 
-  return {
-    markets: normalizeKalshiEvents(events, config.categories),
-    workingBase
-  };
+  return { markets, workingBase };
 }
 
 /**
@@ -532,7 +489,7 @@ function scorePlatformMarkets(markets, platform, limits) {
   const skipLiveSports = limits.skipLiveInProgressSports !== false;
   const nowMs = Date.now();
 
-  const scored = [];
+  const bestByEvent = new Map();
   for (const m of markets) {
     if (!m.category) continue;
     if (m.volume24h < minVol) continue;
@@ -547,6 +504,9 @@ function scorePlatformMarkets(markets, platform, limits) {
     const volumeScore = Math.log10(Math.max(1, vsAvgMultiple) + 1) * 55 + Math.min(45, vsAvgMultiple * 2.2);
     const swingScore = Math.min(60, abs24hSwing * 1.8) + Math.min(25, abs1hSwing * 2.5);
     const combinedScore = Number((volumeScore + swingScore).toFixed(2));
+
+    const previous = bestByEvent.get(m.eventId);
+    if (previous && !(combinedScore > previous.score)) continue;
 
     const isHeavyMoney = vsAvgMultiple >= 2.0;
     const isSharp24h = abs24hSwing >= sharpThreshold;
@@ -570,7 +530,7 @@ function scorePlatformMarkets(markets, platform, limits) {
           ? 'Heavy Betting Activity'
           : 'Notable Mover';
 
-    scored.push({
+    bestByEvent.set(m.eventId, {
       ...m,
       vsAvgMultiple: Number(vsAvgMultiple.toFixed(2)),
       vsMedianMultiple: Number(vsMedianMultiple.toFixed(1)),
@@ -579,14 +539,6 @@ function scorePlatformMarkets(markets, platform, limits) {
       signalType,
       reasons
     });
-  }
-
-  const bestByEvent = new Map();
-  for (const item of scored) {
-    const existing = bestByEvent.get(item.eventId);
-    if (!existing || item.score > existing.score) {
-      bestByEvent.set(item.eventId, item);
-    }
   }
 
   const ranked = [...bestByEvent.values()].sort((a, b) => b.score - a.score);
@@ -646,7 +598,7 @@ function extractTokens(text) {
     if (STOPWORDS.has(mapped)) continue;
     tokens.add(mapped);
   }
-  return { tokens, years, months, norm };
+  return { tokens, years, months };
 }
 
 function areCategoriesCompatible(catA, catB) {
@@ -671,19 +623,34 @@ function tokenWeight(tok) {
   return 1.2;
 }
 
-function computeMarketSimilarity(source, candidate) {
+function prepareMatchSource(source) {
+  const outcomeLabel = source.outcomeLabel !== 'Yes' ? source.outcomeLabel : '';
+  const event = extractTokens(source.eventTitle);
+  let weight = 0;
+  for (const token of event.tokens) weight += tokenWeight(token);
+
+  return {
+    event,
+    weight,
+    full: extractTokens(`${source.eventTitle} ${outcomeLabel}`),
+    outcome: source.outcomeLabel && outcomeLabel ? extractTokens(outcomeLabel) : null,
+    outcomeNumbers: String(outcomeLabel).match(/\d+(?:\.\d+)?/g) || [],
+    matchup: extractSportsTeams(source.eventTitle)
+  };
+}
+
+function computeMarketSimilarity(source, candidate, sourceTerms) {
   // Never match across completely unrelated categories (e.g., Culture vs Weather/unmatched)
   if (!areCategoriesCompatible(source.category, candidate.category)) {
     return { score: 0, sharedCount: 0 };
   }
 
-  const srcEvent = extractTokens(source.eventTitle);
-  const srcFull = extractTokens(`${source.eventTitle} ${source.outcomeLabel !== 'Yes' ? source.outcomeLabel : ''}`);
+  const { event: srcEvent, full: srcFull, outcome: srcOut, outcomeNumbers, matchup, weight: srcWeight } =
+    sourceTerms ?? prepareMatchSource(source);
   const candEvent = extractTokens(candidate.eventTitle);
   const candFull = extractTokens(`${candidate.eventTitle} ${candidate.outcomeLabel !== 'Yes' ? candidate.outcomeLabel : ''} ${candidate.question}`);
 
   // If the source is a head-to-head sports game (Team A vs Team B), require BOTH teams to appear in candidate!
-  const matchup = extractSportsTeams(source.eventTitle);
   if (matchup) {
     const hasA = matchup.sideA.some(t => candFull.tokens.has(t));
     const hasB = matchup.sideB.some(t => candFull.tokens.has(t));
@@ -704,8 +671,6 @@ function computeMarketSimilarity(source, candidate) {
 
   if (sharedEventCount === 0) return { score: 0, sharedCount: 0 };
 
-  let srcWeight = 0;
-  for (const t of srcEvent.tokens) srcWeight += tokenWeight(t);
   let candWeight = 0;
   for (const t of candEvent.tokens) candWeight += tokenWeight(t);
 
@@ -716,15 +681,15 @@ function computeMarketSimilarity(source, candidate) {
 
   // Outcome-level alignment (strongly prefer matching the exact same sub-outcome like Team A, Movie X, or Hike 25bps)
   let outcomeBonus = 0;
-  if (source.outcomeLabel && source.outcomeLabel !== 'Yes') {
-    const srcOut = extractTokens(source.outcomeLabel);
+  if (srcOut) {
     const candLabelOnly = extractTokens(candidate.outcomeLabel !== 'Yes' ? candidate.outcomeLabel : '');
     const candQuestion = extractTokens(candidate.question);
 
     // Opposite polarity guard (e.g., "25 bps increase/hike" MUST NOT match "Cut >25bps" or "maintain")
     const srcDir = srcOut.tokens.has('hike') ? 'hike' : (srcOut.tokens.has('cut') ? 'cut' : (srcOut.tokens.has('maintain') ? 'maintain' : null));
-    const candDirText = new Set([...candLabelOnly.tokens, ...candQuestion.tokens]);
-    const candDir = candDirText.has('hike') ? 'hike' : (candDirText.has('cut') ? 'cut' : (candDirText.has('maintain') ? 'maintain' : null));
+    const candDir = ['hike', 'cut', 'maintain'].find(
+      direction => candLabelOnly.tokens.has(direction) || candQuestion.tokens.has(direction)
+    );
     if (srcDir && candDir && srcDir !== candDir) {
       return { score: 0, sharedCount: 0 };
     }
@@ -742,10 +707,9 @@ function computeMarketSimilarity(source, candidate) {
         outcomeBonus += 0.08 * (questionHits / srcOut.tokens.size);
       }
     }
-    const srcNums = (String(source.outcomeLabel).match(/\d+(?:\.\d+)?/g) || []);
-    const candNums = new Set(String(`${candidate.outcomeLabel} ${candidate.question}`).match(/\d+(?:\.\d+)?/g) || []);
-    if (srcNums.length > 0 && srcNums.every(n => candNums.has(n))) {
-      outcomeBonus += 0.14;
+    if (outcomeNumbers.length > 0) {
+      const candNums = new Set(`${candidate.outcomeLabel} ${candidate.question}`.match(/\d+(?:\.\d+)?/g) || []);
+      if (outcomeNumbers.every(number => candNums.has(number))) outcomeBonus += 0.14;
     }
   }
 
@@ -792,12 +756,12 @@ function buildSearchQuery(market) {
   return topWords.join(' ').replace(/\bpvsnp\b/g, 'P vs NP');
 }
 
-async function searchPolymarketPublic(query, categories) {
+async function searchPolymarketPublic(query, classify) {
   try {
     const url = `${POLYMARKET_BASE}/public-search?q=${encodeURIComponent(query)}&limit_per_type=10`;
     const data = await fetchJson(url, 12000, 2);
     const events = Array.isArray(data?.events) ? data.events : (Array.isArray(data) ? data : []);
-    return normalizePolymarketEvents(events, categories, { allowSettledNearEdge: true });
+    return normalizePolymarketEvents(events, classify, { allowSettledNearEdge: true });
   } catch {
     return [];
   }
@@ -812,7 +776,7 @@ async function fetchKalshiSeriesCatalog(workingBase) {
   }
 }
 
-async function searchKalshiViaSeries(sourceMarket, kalshiSeriesCatalog, workingBase, categories) {
+async function searchKalshiViaSeries(sourceMarket, kalshiSeriesCatalog, workingBase, classify) {
   if (!Array.isArray(kalshiSeriesCatalog) || kalshiSeriesCatalog.length === 0) return [];
   const srcTokens = extractTokens(`${sourceMarket.eventTitle} ${sourceMarket.outcomeLabel !== 'Yes' ? sourceMarket.outcomeLabel : ''}`).tokens;
   if (srcTokens.size === 0) return [];
@@ -846,7 +810,7 @@ async function searchKalshiViaSeries(sourceMarket, kalshiSeriesCatalog, workingB
         2
       );
       if (Array.isArray(data?.events)) {
-        extraMarkets.push(...normalizeKalshiEvents(data.events, categories, { allowSettledNearEdge: true }));
+        extraMarkets.push(...normalizeKalshiEvents(data.events, classify, { allowSettledNearEdge: true }));
       }
     } catch {
       // Ignore individual series lookup failures
@@ -855,30 +819,19 @@ async function searchKalshiViaSeries(sourceMarket, kalshiSeriesCatalog, workingB
   return extraMarkets;
 }
 
-async function findCrossPlatformMatch(sourceMarket, { polyMarkets, kalshiMarkets, kalshiSeriesCatalog, kalshiWorkingBase, categories }) {
+async function findCrossPlatformMatch(sourceMarket, { polyMarkets, kalshiMarkets, kalshiSeriesCatalog, kalshiWorkingBase, classify }) {
   const targetPlatform = sourceMarket.platform === 'Polymarket' ? 'Kalshi' : 'Polymarket';
-  let candidates = targetPlatform === 'Polymarket' ? [...polyMarkets] : [...kalshiMarkets];
+  const candidates = targetPlatform === 'Polymarket' ? [...polyMarkets] : [...kalshiMarkets];
 
-  // Live full-exchange search on the opposite platform so we never miss a match outside initial pages
-  if (targetPlatform === 'Polymarket') {
-    const query = buildSearchQuery(sourceMarket);
-    const livePoly = await searchPolymarketPublic(query, categories);
-    const existingIds = new Set(candidates.map(m => m.marketId));
-    for (const m of livePoly) {
-      if (!existingIds.has(m.marketId)) {
-        candidates.push(m);
-        existingIds.add(m.marketId);
-      }
-    }
-  } else {
-    const extraKalshi = await searchKalshiViaSeries(sourceMarket, kalshiSeriesCatalog, kalshiWorkingBase, categories);
-    const existingIds = new Set(candidates.map(m => m.marketId));
-    for (const m of extraKalshi) {
-      if (!existingIds.has(m.marketId)) {
-        candidates.push(m);
-        existingIds.add(m.marketId);
-      }
-    }
+  // Search the opposite exchange beyond the initial pages.
+  const extraMarkets = targetPlatform === 'Polymarket'
+    ? await searchPolymarketPublic(buildSearchQuery(sourceMarket), classify)
+    : await searchKalshiViaSeries(sourceMarket, kalshiSeriesCatalog, kalshiWorkingBase, classify);
+  const existingIds = new Set(candidates.map(market => market.marketId));
+  for (const market of extraMarkets) {
+    if (existingIds.has(market.marketId)) continue;
+    candidates.push(market);
+    existingIds.add(market.marketId);
   }
 
   // Require at least 2 shared core topic tokens and a High similarity score (>= 0.65)
@@ -886,8 +839,9 @@ async function findCrossPlatformMatch(sourceMarket, { polyMarkets, kalshiMarkets
   let best = null;
   let bestScore = 0;
 
+  const sourceTerms = prepareMatchSource(sourceMarket);
   for (const cand of candidates) {
-    const { score, sharedCount } = computeMarketSimilarity(sourceMarket, cand);
+    const { score, sharedCount } = computeMarketSimilarity(sourceMarket, cand, sourceTerms);
     if (sharedCount < 2) continue;
     if (score > bestScore) {
       bestScore = score;
@@ -996,8 +950,7 @@ function selectTopDailyStories(polyRanked, kalshiRanked, {
   count = 5,
   maxPerCategory = 2,
   recentPicks = [],
-  materialChangePts = 10,
-  sustainedTopMultiple = 15
+  materialChangePts = 10
 } = {}) {
   const recentByKey = new Map();
   for (const r of recentPicks) {
@@ -1007,9 +960,6 @@ function selectTopDailyStories(polyRanked, kalshiRanked, {
       recentByKey.set(key, r);
     }
   }
-
-  const top3PolyIds = new Set(polyRanked.slice(0, 3).map(m => m.eventId));
-  const top3KalshiIds = new Set(kalshiRanked.slice(0, 3).map(m => m.eventId));
 
   function evaluateRepeatStatus(candidate) {
     const key = `${candidate.platform}:${candidate.eventId}`;
@@ -1100,7 +1050,7 @@ function getEasternDateStrings(now = new Date()) {
  * Super Bowl teams, movie races, award nominees, or Fed rate tiers include the full field
  * alongside the option driving the move).
  */
-async function fetchAllOptionsForEvent(target, { polyMarkets, kalshiMarkets, kalshiWorkingBase, categories }) {
+async function fetchAllOptionsForEvent(target, { polyMarkets, kalshiMarkets, kalshiWorkingBase, classify }) {
   let rawOptions = [];
 
   if (target.platform === 'Polymarket') {
@@ -1112,7 +1062,7 @@ async function fetchAllOptionsForEvent(target, { polyMarkets, kalshiMarkets, kal
         : `${POLYMARKET_BASE}/events/${encodeURIComponent(target.eventId)}`;
       const evData = await fetchJson(url, 12000, 2);
       const evArr = Array.isArray(evData) ? evData : (evData ? [evData] : []);
-      rawOptions = normalizePolymarketEvents(evArr, categories, { allowSettledNearEdge: true });
+      rawOptions = normalizePolymarketEvents(evArr, classify, { allowSettledNearEdge: true });
     } catch {
       rawOptions = polyMarkets.filter(m => m.eventId === target.eventId);
     }
@@ -1135,7 +1085,7 @@ async function fetchAllOptionsForEvent(target, { polyMarkets, kalshiMarkets, kal
             ? evData.event.markets
             : (Array.isArray(evData.markets) ? evData.markets : [])
         };
-        rawOptions = normalizeKalshiEvents([eventObj], categories, { allowSettledNearEdge: true });
+        rawOptions = normalizeKalshiEvents([eventObj], classify, { allowSettledNearEdge: true });
       }
     } catch {
       rawOptions = kalshiMarkets.filter(m => m.eventId === target.eventId);
@@ -1279,6 +1229,7 @@ async function pruneOldHistory(retentionDays) {
 export async function runMarketScan({ writeFiles = true } = {}) {
   const config = JSON.parse(await fs.readFile(CATEGORIES_PATH, 'utf8'));
   const limits = config.limits || {};
+  const classify = createCategoryClassifier(config.categories);
   const warnings = [];
 
   let polyMarkets = [];
@@ -1286,8 +1237,8 @@ export async function runMarketScan({ writeFiles = true } = {}) {
   let kalshiWorkingBase = KALSHI_BASES[0];
 
   const [polyResult, kalshiResult] = await Promise.allSettled([
-    fetchPolymarketMarkets(config),
-    fetchKalshiMarkets(config)
+    fetchPolymarketMarkets(classify),
+    fetchKalshiMarkets(classify)
   ]);
 
   if (polyResult.status === 'fulfilled') {
@@ -1315,7 +1266,6 @@ export async function runMarketScan({ writeFiles = true } = {}) {
 
   const cooldownDays = limits.repeatCooldownDays ?? 7;
   const materialChangePts = limits.repeatMaterialOddsChangePts ?? 10;
-  const sustainedTopMultiple = limits.repeatSustainedTopAvgMultiple ?? 15;
   const recentPicks = await loadRecentPicks(cooldownDays, dateKey);
 
   const storyCount = limits.topDailyStories ?? 5;
@@ -1324,8 +1274,7 @@ export async function runMarketScan({ writeFiles = true } = {}) {
     count: storyCount,
     maxPerCategory,
     recentPicks,
-    materialChangePts,
-    sustainedTopMultiple
+    materialChangePts
   });
 
   // Load Kalshi's full series catalog once if any of our 5 stories came from Polymarket
@@ -1343,7 +1292,7 @@ export async function runMarketScan({ writeFiles = true } = {}) {
       polyMarkets,
       kalshiMarkets,
       kalshiWorkingBase,
-      categories: config.categories
+      classify
     });
 
     const crossPlatformMatch = limits.crossPlatformMatch !== false
@@ -1352,7 +1301,7 @@ export async function runMarketScan({ writeFiles = true } = {}) {
           kalshiMarkets,
           kalshiSeriesCatalog,
           kalshiWorkingBase,
-          categories: config.categories
+          classify
         })
       : { found: false, searchedPlatform: story.platform === 'Polymarket' ? 'Kalshi' : 'Polymarket', note: 'Cross-platform matching disabled.' };
 
@@ -1361,7 +1310,7 @@ export async function runMarketScan({ writeFiles = true } = {}) {
         polyMarkets,
         kalshiMarkets,
         kalshiWorkingBase,
-        categories: config.categories
+        classify
       });
     }
 

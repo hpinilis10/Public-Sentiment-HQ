@@ -2,8 +2,8 @@
   "agentId": "graph-agent",
   "agentName": "Graph Agent",
   "dateET": "2026-12-17",
-  "generatedAtISO": "2026-12-17T11:23:41.983Z",
-  "generatedAtET": "Dec 17, 2026, 6:23 AM EST",
+  "generatedAtISO": "2026-12-17T16:05:39.846Z",
+  "generatedAtET": "Dec 17, 2026, 11:05 AM EST",
   "sourceReportDateET": "2026-12-17",
   "galleryUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/",
   "warnings": [],
@@ -30,42 +30,48 @@
         "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027",
         "optionCount": 29,
         "driverOption": "↓ 40,000",
-        "driverProb": 0.3105,
+        "driverProb": 0.3615,
         "topOptions": [
           {
+            "marketId": "1339768",
             "label": "↓ 40,000",
             "isDriver": true,
-            "currentProb": 0.3105,
-            "delta24hPts": -23
+            "currentProb": 0.3615,
+            "delta24hPts": -29
           },
           {
+            "marketId": "7704664",
             "label": "↑ 55,000",
             "isDriver": false,
-            "currentProb": 0.13,
-            "delta24hPts": 1.5
+            "currentProb": 0.135,
+            "delta24hPts": 5
           },
           {
+            "marketId": "701503",
             "label": "↓ 35,000",
             "isDriver": false,
-            "currentProb": 0.104,
-            "delta24hPts": -11.5
+            "currentProb": 0.1145,
+            "delta24hPts": -11.6
           },
           {
-            "label": "↓ 30,000",
-            "isDriver": false,
-            "currentProb": 0.0405,
-            "delta24hPts": -3.7
-          },
-          {
+            "marketId": "7704663",
             "label": "↑ 60,000",
             "isDriver": false,
-            "currentProb": 0.0365,
-            "delta24hPts": -0.5
+            "currentProb": 0.044,
+            "delta24hPts": 0.9
           },
           {
+            "marketId": "1339769",
+            "label": "↓ 30,000",
+            "isDriver": false,
+            "currentProb": 0.0385,
+            "delta24hPts": -4.2
+          },
+          {
+            "marketId": "7704665",
             "label": "↑ 65,000",
             "isDriver": false,
-            "currentProb": 0.021,
+            "currentProb": 0.022,
             "delta24hPts": 0.1
           }
         ]
@@ -75,51 +81,57 @@
         "url": "https://kalshi.com/markets/kxbtcy",
         "optionCount": 28,
         "driverOption": "40,000 to 44,999.99",
-        "driverProb": 0.223,
+        "driverProb": 0.258,
         "topOptions": [
           {
+            "marketId": "KXBTCY-27JAN0100-B47500",
             "label": "45,000 to 49,999.99",
             "isDriver": false,
-            "currentProb": 0.373,
-            "delta24hPts": 11.6
+            "currentProb": 0.338,
+            "delta24hPts": 9.7
           },
           {
+            "marketId": "KXBTCY-27JAN0100-B42500",
             "label": "40,000 to 44,999.99",
             "isDriver": true,
-            "currentProb": 0.223,
-            "delta24hPts": -6
+            "currentProb": 0.258,
+            "delta24hPts": 1
           },
           {
+            "marketId": "KXBTCY-27JAN0100-B52500",
             "label": "50,000 to 54,999.99",
             "isDriver": false,
-            "currentProb": 0.124,
-            "delta24hPts": 2.4
+            "currentProb": 0.138,
+            "delta24hPts": 2.6
           },
           {
+            "marketId": "KXBTCY-27JAN0100-B37500",
             "label": "35,000 to 39,999.99",
             "isDriver": false,
-            "currentProb": 0.057,
-            "delta24hPts": -12.3
+            "currentProb": 0.132,
+            "delta24hPts": -5.2
           },
           {
+            "marketId": "KXBTCY-27JAN0100-B32500",
             "label": "30,000 to 34,999.99",
             "isDriver": false,
-            "currentProb": 0.046,
-            "delta24hPts": -3.1
+            "currentProb": 0.04,
+            "delta24hPts": -6.3
           },
           {
+            "marketId": "KXBTCY-27JAN0100-B57500",
             "label": "55,000 to 59,999.99",
             "isDriver": false,
-            "currentProb": 0.041,
-            "delta24hPts": 1.2
+            "currentProb": 0.036,
+            "delta24hPts": 1.4
           }
         ]
       },
       "files": {
-        "embedHtml": "reports/graph-agent/charts/story-1-embed.html"
+        "embedHtml": "reports/graph-agent/charts/polymarket-1339768-embed.html"
       },
       "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-1-embed.html"
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-1339768-embed.html"
       }
     },
     {
@@ -144,37 +156,42 @@
         "url": "https://polymarket.com/event/avengers-doomsday-popcornmeter-score-20261221",
         "optionCount": 5,
         "driverOption": "75+",
-        "driverProb": 0.73,
+        "driverProb": 0.56,
         "topOptions": [
           {
+            "marketId": "7206137",
             "label": "75+",
             "isDriver": true,
-            "currentProb": 0.73,
-            "delta24hPts": 16.6
+            "currentProb": 0.56,
+            "delta24hPts": -1.9
           },
           {
+            "marketId": "7206138",
             "label": "80+",
             "isDriver": false,
-            "currentProb": 0.2945,
-            "delta24hPts": -12.2
+            "currentProb": 0.2595,
+            "delta24hPts": -18.9
           },
           {
+            "marketId": "7206139",
             "label": "85+",
             "isDriver": false,
-            "currentProb": 0.28,
-            "delta24hPts": -13
+            "currentProb": 0.24,
+            "delta24hPts": -18.5
           },
           {
+            "marketId": "7206140",
             "label": "90+",
             "isDriver": false,
-            "currentProb": 0.115,
-            "delta24hPts": -18
+            "currentProb": 0.12,
+            "delta24hPts": -17
           },
           {
+            "marketId": "7206141",
             "label": "95+",
             "isDriver": false,
-            "currentProb": 0.07,
-            "delta24hPts": -6.5
+            "currentProb": 0.065,
+            "delta24hPts": -8
           }
         ]
       },
@@ -186,48 +203,54 @@
         "driverProb": 0.02,
         "topOptions": [
           {
+            "marketId": "KXRT-AVE-35",
+            "label": "Above 35",
+            "isDriver": false,
+            "currentProb": 0.995,
+            "delta24hPts": 0.5
+          },
+          {
+            "marketId": "KXRT-AVE-36",
             "label": "Above 36",
             "isDriver": false,
             "currentProb": 0.99,
             "delta24hPts": 33
           },
           {
-            "label": "Above 35",
-            "isDriver": false,
-            "currentProb": 0.98,
-            "delta24hPts": -1
-          },
-          {
+            "marketId": "KXRT-AVE-37",
             "label": "Above 37",
             "isDriver": false,
-            "currentProb": 0.96,
-            "delta24hPts": 1
+            "currentProb": 0.98,
+            "delta24hPts": 3
           },
           {
+            "marketId": "KXRT-AVE-38",
             "label": "Above 38",
             "isDriver": false,
-            "currentProb": 0.92,
-            "delta24hPts": 23
+            "currentProb": 0.96,
+            "delta24hPts": 27
           },
           {
+            "marketId": "KXRT-AVE-39",
             "label": "Above 39",
             "isDriver": false,
-            "currentProb": 0.83,
-            "delta24hPts": 14
+            "currentProb": 0.9,
+            "delta24hPts": 21
           },
           {
+            "marketId": "KXRT-AVE-40",
             "label": "Above 40",
             "isDriver": false,
-            "currentProb": 0.73,
-            "delta24hPts": -26
+            "currentProb": 0.84,
+            "delta24hPts": -12
           }
         ]
       },
       "files": {
-        "embedHtml": "reports/graph-agent/charts/story-2-embed.html"
+        "embedHtml": "reports/graph-agent/charts/kalshi-KXRT-AVE-50-embed.html"
       },
       "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-2-embed.html"
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXRT-AVE-50-embed.html"
       }
     },
     {
@@ -252,43 +275,49 @@
         "url": "https://polymarket.com/event/which-characters-will-appear-in-avengers-doomsday",
         "optionCount": 19,
         "driverOption": "Brie Larson as Captain Marvel",
-        "driverProb": 0.39,
+        "driverProb": 0.385,
         "topOptions": [
           {
+            "marketId": "1818697",
             "label": "Tobey Maguire as Spider-Man",
             "isDriver": false,
             "currentProb": 0.999,
-            "delta24hPts": -0.1
+            "delta24hPts": 0.1
           },
           {
+            "marketId": "1818690",
+            "label": "Ryan Reynolds as Deadpool",
+            "isDriver": false,
+            "currentProb": 0.9975,
+            "delta24hPts": 0.2
+          },
+          {
+            "marketId": "1818698",
             "label": "Hugh Jackman as Wolverine",
             "isDriver": false,
             "currentProb": 0.9975,
             "delta24hPts": 0
           },
           {
-            "label": "Ryan Reynolds as Deadpool",
-            "isDriver": false,
-            "currentProb": 0.997,
-            "delta24hPts": 0.5
-          },
-          {
+            "marketId": "2926644",
             "label": "Elizabeth Olsen as Scarlet Witch",
             "isDriver": false,
-            "currentProb": 0.995,
-            "delta24hPts": -0.3
+            "currentProb": 0.9325,
+            "delta24hPts": -6.6
           },
           {
-            "label": "Benedict Cumberbatch as Doctor Strange",
-            "isDriver": false,
-            "currentProb": 0.8845,
-            "delta24hPts": 3.6
-          },
-          {
+            "marketId": "1818691",
             "label": "Benedict Wong as Wong",
             "isDriver": false,
-            "currentProb": 0.8175,
-            "delta24hPts": -4.1
+            "currentProb": 0.866,
+            "delta24hPts": 12.7
+          },
+          {
+            "marketId": "1818696",
+            "label": "Benedict Cumberbatch as Doctor Strange",
+            "isDriver": false,
+            "currentProb": 0.8575,
+            "delta24hPts": 13.3
           }
         ]
       },
@@ -297,51 +326,57 @@
         "url": "https://kalshi.com/markets/kxroleinproductiondoomsday",
         "optionCount": 14,
         "driverOption": "Brie Larson as Captain Marvel?",
-        "driverProb": 0.45,
+        "driverProb": 0.41,
         "topOptions": [
           {
+            "marketId": "KXROLEINPRODUCTIONDOOMSDAY-BEN",
             "label": "Benedict Cumberbatch as Doctor Strange?",
             "isDriver": false,
             "currentProb": 0.89,
-            "delta24hPts": 1
+            "delta24hPts": 31
           },
           {
+            "marketId": "KXROLEINPRODUCTIONDOOMSDAY-BENE",
             "label": "Benedict Wong as Wong?",
             "isDriver": false,
-            "currentProb": 0.84,
-            "delta24hPts": -2
+            "currentProb": 0.87,
+            "delta24hPts": 31
           },
           {
+            "marketId": "KXROLEINPRODUCTIONDOOMSDAY-MAR",
             "label": "Mark Ruffalo as Hulk?",
             "isDriver": false,
-            "currentProb": 0.6,
-            "delta24hPts": -2
+            "currentProb": 0.75,
+            "delta24hPts": 35
           },
           {
-            "label": "Teyonah Parris as Monica Rambeau?",
-            "isDriver": false,
-            "currentProb": 0.45,
-            "delta24hPts": 19
-          },
-          {
+            "marketId": "KXROLEINPRODUCTIONDOOMSDAY-BRI",
             "label": "Brie Larson as Captain Marvel?",
             "isDriver": true,
-            "currentProb": 0.45,
-            "delta24hPts": 28
+            "currentProb": 0.41,
+            "delta24hPts": 12
           },
           {
+            "marketId": "KXROLEINPRODUCTIONDOOMSDAY-TEY",
+            "label": "Teyonah Parris as Monica Rambeau?",
+            "isDriver": false,
+            "currentProb": 0.41,
+            "delta24hPts": 9
+          },
+          {
+            "marketId": "KXROLEINPRODUCTIONDOOMSDAY-TOM",
             "label": "Tom Holland as Spider-Man?",
             "isDriver": false,
-            "currentProb": 0.27,
-            "delta24hPts": -2
+            "currentProb": 0.24,
+            "delta24hPts": -3
           }
         ]
       },
       "files": {
-        "embedHtml": "reports/graph-agent/charts/story-3-embed.html"
+        "embedHtml": "reports/graph-agent/charts/kalshi-KXROLEINPRODUCTIONDOOMSDAY-BRI-embed.html"
       },
       "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-3-embed.html"
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXROLEINPRODUCTIONDOOMSDAY-BRI-embed.html"
       }
     },
     {
@@ -366,25 +401,28 @@
         "url": "https://polymarket.com/event/crint-aus-nzl-2026-12-16",
         "optionCount": 3,
         "driverOption": "Draw",
-        "driverProb": 0.49,
+        "driverProb": 0.505,
         "topOptions": [
           {
+            "marketId": "7805922",
             "label": "Draw",
             "isDriver": true,
-            "currentProb": 0.49,
-            "delta24hPts": 24.5
+            "currentProb": 0.505,
+            "delta24hPts": 25.5
           },
           {
+            "marketId": "7805921",
             "label": "Australia",
             "isDriver": false,
-            "currentProb": 0.285,
-            "delta24hPts": -18.5
+            "currentProb": 0.295,
+            "delta24hPts": -17
           },
           {
+            "marketId": "7805923",
             "label": "New Zealand",
             "isDriver": false,
-            "currentProb": 0.24,
-            "delta24hPts": -4
+            "currentProb": 0.235,
+            "delta24hPts": -4.5
           }
         ]
       },
@@ -393,33 +431,36 @@
         "url": "https://kalshi.com/markets/kxtestmatch",
         "optionCount": 3,
         "driverOption": "Draw/Tie",
-        "driverProb": 0.5,
+        "driverProb": 0.51,
         "topOptions": [
           {
+            "marketId": "KXTESTMATCH-26DEC161930NZAUS-TIE",
             "label": "Draw/Tie",
             "isDriver": true,
-            "currentProb": 0.5,
-            "delta24hPts": 24
+            "currentProb": 0.51,
+            "delta24hPts": 25
           },
           {
+            "marketId": "KXTESTMATCH-26DEC161930NZAUS-AUS",
             "label": "Australia",
             "isDriver": false,
-            "currentProb": 0.29,
+            "currentProb": 0.27,
             "delta24hPts": -20
           },
           {
+            "marketId": "KXTESTMATCH-26DEC161930NZAUS-NZ",
             "label": "New Zealand",
             "isDriver": false,
-            "currentProb": 0.25,
-            "delta24hPts": -3.5
+            "currentProb": 0.24,
+            "delta24hPts": -5.5
           }
         ]
       },
       "files": {
-        "embedHtml": "reports/graph-agent/charts/story-4-embed.html"
+        "embedHtml": "reports/graph-agent/charts/kalshi-KXTESTMATCH-26DEC161930NZAUS-TIE-embed.html"
       },
       "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-4-embed.html"
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXTESTMATCH-26DEC161930NZAUS-TIE-embed.html"
       }
     },
     {
@@ -444,39 +485,45 @@
         "url": "https://polymarket.com/event/democratic-presidential-nominee-2028",
         "optionCount": 40,
         "driverOption": "Abdul El-Sayed",
-        "driverProb": 0.023,
+        "driverProb": 0.024,
         "topOptions": [
           {
+            "marketId": "559661",
             "label": "Jon Ossoff",
             "isDriver": false,
             "currentProb": 0.2275,
             "delta24hPts": 0
           },
           {
+            "marketId": "559652",
             "label": "Gavin Newsom",
             "isDriver": false,
-            "currentProb": 0.1295,
-            "delta24hPts": 0.3
+            "currentProb": 0.1285,
+            "delta24hPts": 0.2
           },
           {
+            "marketId": "559654",
             "label": "Pete Buttigieg",
             "isDriver": false,
             "currentProb": 0.0905,
             "delta24hPts": null
           },
           {
+            "marketId": "559658",
             "label": "Kamala Harris",
             "isDriver": false,
             "currentProb": 0.0685,
             "delta24hPts": null
           },
           {
+            "marketId": "559655",
             "label": "Josh Shapiro",
             "isDriver": false,
-            "currentProb": 0.0545,
-            "delta24hPts": -0.1
+            "currentProb": 0.055,
+            "delta24hPts": 0
           },
           {
+            "marketId": "559664",
             "label": "Raphael Warnock",
             "isDriver": false,
             "currentProb": 0.0515,
@@ -489,51 +536,57 @@
         "url": "https://kalshi.com/markets/kxpresnomd",
         "optionCount": 40,
         "driverOption": "Abdul El-Sayed",
-        "driverProb": 0.0255,
+        "driverProb": 0.026,
         "topOptions": [
           {
+            "marketId": "KXPRESNOMD-28-JOSS",
             "label": "Jon Ossoff",
             "isDriver": false,
-            "currentProb": 0.23,
-            "delta24hPts": 0
+            "currentProb": 0.24,
+            "delta24hPts": 1
           },
           {
+            "marketId": "KXPRESNOMD-28-GN",
             "label": "Gavin Newsom",
             "isDriver": false,
-            "currentProb": 0.13,
-            "delta24hPts": 0
+            "currentProb": 0.12,
+            "delta24hPts": -1
           },
           {
+            "marketId": "KXPRESNOMD-28-PB",
             "label": "Pete Buttigieg",
             "isDriver": false,
-            "currentProb": 0.081,
+            "currentProb": 0.082,
             "delta24hPts": 0
           },
           {
+            "marketId": "KXPRESNOMD-28-KH",
             "label": "Kamala Harris",
             "isDriver": false,
-            "currentProb": 0.0675,
+            "currentProb": 0.068,
             "delta24hPts": 0
           },
           {
+            "marketId": "KXPRESNOMD-28-JS",
             "label": "Josh Shapiro",
             "isDriver": false,
-            "currentProb": 0.0545,
+            "currentProb": 0.055,
             "delta24hPts": -0.1
           },
           {
+            "marketId": "KXPRESNOMD-28-AB",
             "label": "Andy Beshear",
             "isDriver": false,
-            "currentProb": 0.048,
-            "delta24hPts": 0
+            "currentProb": 0.0475,
+            "delta24hPts": -0.2
           }
         ]
       },
       "files": {
-        "embedHtml": "reports/graph-agent/charts/story-5-embed.html"
+        "embedHtml": "reports/graph-agent/charts/kalshi-KXPRESNOMD-28-AELS-embed.html"
       },
       "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-5-embed.html"
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXPRESNOMD-28-AELS-embed.html"
       }
     }
   ]
