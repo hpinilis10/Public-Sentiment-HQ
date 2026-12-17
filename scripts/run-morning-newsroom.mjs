@@ -431,10 +431,12 @@ async function main() {
       });
 
       let image = { status: 'fallback' };
+      const imageReviews = [];
       try {
-        image = await createFeaturedImage({ story, article, date: todayET });
+        image = await createFeaturedImage({ story, article, date: todayET, reviews: imageReviews });
         console.log(`      Featured image: ${image.status} (WordPress media ${image.mediaId})`);
       } catch (error) {
+        imageReviews.push({ kind: 'category', outcome: 'fallback', reason: error.message });
         console.warn(`      Featured image unavailable, using category art: ${error.message}`);
       }
 
@@ -480,6 +482,7 @@ async function main() {
         featuredImageStatus: image.status,
         featuredImageKind: image.kind || 'category',
         featuredImageSource: image.credit?.sourceUrl || null,
+        featuredImageReviews: imageReviews,
         featuredMediaId: image.mediaId || null,
         postId: isPublished ? wpResult.postId || null : null,
         postUrl,

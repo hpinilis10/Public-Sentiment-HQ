@@ -13,3 +13,11 @@
 - Art direction pairs an identifiable subject with a graphic composition or conceptual device that communicates the article angle. Each composition uses one coherent medium: cut paper, ink and gouache, or a studio still life. The main idea must read at thumbnail size, with a quieter story-specific detail to reward a closer look. Every brief must quote a supporting detail from the article or summary. The review checks that the image conveys that detail without suggesting unsupported causes or completed outcomes. The market subject takes precedence over figurative headline language. Shared examples stay out of the render prompt.
 - The image-only GitHub Actions check generates samples for recent reported stories and uploads them as an Actions artifact. It does not call the WordPress publisher.
 - Illustration review sees the finished image and the article passage without the composition brief. Unclear props and unsupported-looking objects trigger a revision.
+
+## Editorial feedback to carry forward
+
+- The wide Adelaide Oval file photo was the user's strongest preference. It gives readers a real view of the exact setting. For named venues and people, look for authentic photos that show the subject in context.
+- The user found the early drafts repetitive, even across unrelated articles. Keep story examples out of shared render prompts and ground each brief in the finished article.
+- The cracked pitch implied a playing condition the article did not establish. The apparently floating black paperweight left readers guessing what it was and how it supported the coin. Reject unsupported conditions, invented causes, and unreadable props.
+- The revised round was closer to the user's desired style. Treat that as directional feedback. Compare new examples against these lessons as more editorial feedback comes in.
+- The morning JSON report records candidate decisions and reasons in `featuredImageReviews`. The sample artifact includes them in `reviews.json` and `failures.json`. Use those records to review patterns and update these notes when there is new editorial feedback.

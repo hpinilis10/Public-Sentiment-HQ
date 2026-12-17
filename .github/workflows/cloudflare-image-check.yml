@@ -46,6 +46,7 @@ jobs:
           const subjects = new Set();
           const failures = [];
           for (const post of samples) {
+            const imageReviews = [];
             try {
               const market = scan.topStories.find(story => story.eventTitle === post.topic);
               const story = market || { eventTitle: post.topic };
@@ -55,7 +56,7 @@ jobs:
               assert.ok(response.ok, 'Failed to read published article ' + post.postId);
               const source = await response.json();
               const article = { ...post, dek: source.excerpt.rendered, body: source.content.rendered };
-              const { image, ...review } = await selectFeaturedImage(story, article);
+              const { image, ...review } = await selectFeaturedImage(story, article, imageReviews);
               const subject = review.subject || review.credit.title;
               const subjectKey = subject.toLowerCase();
               assert.ok(!subjects.has(subjectKey), 'Two stories received the same visual subject');
@@ -66,7 +67,7 @@ jobs:
               await writeFile('image-samples/' + file, Buffer.from(await image.arrayBuffer()));
               console.log('Selected ' + review.kind + ' for ' + post.headline);
             } catch (error) {
-              failures.push({ headline: post.headline, error: error.message });
+              failures.push({ headline: post.headline, error: error.message, reviews: imageReviews });
               console.error(post.headline + ': ' + error.message);
             }
           }
