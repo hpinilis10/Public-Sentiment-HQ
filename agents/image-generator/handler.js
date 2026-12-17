@@ -151,7 +151,9 @@ export async function generateImage(story, article) {
     /\b(?:cricket|test match|adelaide oval)\b/i.test([context.market, context.headline, context.article].join(' '));
   const storyDirection = isTestDraw
     ? 'Show the prospect of time running out in a slow Test match. Use recognizable cricket equipment and a restrained cue for passing time. A cracked, split, dry, or parched pitch suggests unsupported playing conditions and must not appear. Use a normal green playing surface when one is visible.'
-    : '';
+    : /\bprice floor\b/i.test(context.article)
+      ? 'For the price-floor story, use the visible supporting surface itself as the metaphor. Keep the asset symbol in clear contact with it. Avoid separate wedges, blocks, paperweights, ledges, or other props that obscure whether it is supported.'
+      : '';
   const unsupportedPitch = /\b(?:crack(?:ed|s)?|dry|yellowing|parched|fissure|split pitch)\b/i;
   let previousReview;
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -179,7 +181,7 @@ export async function generateImage(story, article) {
       continue;
     }
     const prompt = MEDIUM_DIRECTION[medium] + ' ' + subject + '. ' + scene + ' ' + secondaryDetail +
-      ' Wide editorial crop with a distinct focal point. Clean, unlettered surfaces.';
+      ' Wide editorial crop with a distinct focal point. Make load-bearing contact and contact shadows visible. Clean, unlettered surfaces.';
     const form = new FormData();
     form.set('prompt', prompt);
     form.set('width', '1280');
@@ -205,8 +207,8 @@ export async function generateImage(story, article) {
     if (!format || bytes.length > MAX_IMAGE_BYTES) throw new Error('Cloudflare returned an unsupported image');
     const image = new Blob([bytes], { type: 'image/' + format });
     const review = await consultEditor(
-      'Review the actual illustration as a newsroom art editor. Compare it to the article and explain what it visibly communicates. Approve only if the exact article subject is the dominant recognizable element and the composition communicates the specific development supported by sourceDetail, and the image has a clear focal point, intentional color, and a clear thumbnail read. Look for a quieter, visible detail that enriches the story at full size. Reject an image that is effectively a lone object on a plain backdrop or where secondary elements are filler and steal focus. Reject generic symbols that could stand in for another story and any large prop that does not belong to the subject or setting. Reject isolated generic props, synthetic gloss, unexplained glow, inconsistent shadows, malformed transitions between objects, fake text, visibly implausible materials, distorted objects, clutter, or imagery that treats an unresolved outcome as fact. Reject a metaphor if an ordinary reader could mistake it for an unreported condition or cause. For predictions, reject cues that imply the event already happened. Check that the actual rendering reads as a single deliberate medium. A conceptual metaphor is acceptable when its story connection is clear and the visible objects are coherent. Return JSON with approved, factual altText, and reason.',
-      { ...context, storyDirection, subject, scene, secondaryDetail, sourceDetail, medium },
+      'Review the finished image from the perspective of a first-time reader. Describe only what is visibly present. Identify the main subject, any prominent objects, and what visibly supports them. Reject if a prominent object is unidentifiable, appears to float without a clear cause, has contradictory contact shadows, or needs an explanation to make sense. Then compare the image to the article. Approve only if the exact story subject is recognizable at thumbnail size and the composition conveys the development in sourceDetail. Look for a useful secondary detail and a coherent medium. Reject unrelated props, synthetic gloss, distorted objects, fake text, clutter, or imagery that suggests an unsupported cause or makes an unresolved outcome look settled. Return JSON with approved, factual altText describing visible content, and reason identifying the concrete issue if rejected.',
+      { ...context, storyDirection, sourceDetail },
       image
     );
     const altText = plainText(review.altText, 180);
