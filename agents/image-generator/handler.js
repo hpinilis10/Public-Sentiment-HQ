@@ -35,6 +35,13 @@ async function consultEditor(instructions, context, image) {
         contents: [{ role: 'user', parts }],
         generationConfig: {
           responseMimeType: 'application/json',
+          responseSchema: {
+            type: 'OBJECT',
+            properties: image
+              ? { approved: { type: 'BOOLEAN' }, altText: { type: 'STRING' } }
+              : { subject: { type: 'STRING' }, scene: { type: 'STRING' } },
+            required: image ? ['approved', 'altText'] : ['subject', 'scene']
+          },
           temperature: 0.2,
           maxOutputTokens: 1024
         }
@@ -61,10 +68,10 @@ export async function generateImage(story, article) {
     summary: plainText(article.dek, 600),
     article: plainText(article.body, 2800)
   };
-  const brief = await consultEditor(instructions + '\nReturn JSON with subject and scene strings. The scene must name the subject and describe only what should be visible.', context);
+  const brief = await consultEditor(instructions + '\nReturn JSON with a short subject noun phrase and a scene string describing only what should be visible.', context);
   const subject = plainText(brief.subject, 160);
   const scene = plainText(brief.scene, 720);
-  if (!subject || !scene || !scene.toLowerCase().includes(subject.toLowerCase())) {
+  if (!subject || !scene) {
     throw new Error('The image brief did not describe a specific visible subject');
   }
   const prompt = subject + '. ' + scene + ' ' + VISUAL_STYLE;
