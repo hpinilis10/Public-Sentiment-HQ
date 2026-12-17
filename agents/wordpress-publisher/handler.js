@@ -152,6 +152,18 @@ export function toGutenbergBlocks(article = {}) {
     blocks.push(chartBlock);
   }
 
+  const site = 'https://publicsentiment.news';
+  let marketLink = '';
+  try {
+    const marketUrl = new URL(article.marketSourceUrl);
+    if (marketUrl.protocol === 'https:' && ['polymarket.com', 'kalshi.com', 'www.kalshi.com', 'www.polymarket.com'].includes(marketUrl.hostname)) {
+      marketLink = `<a href="${escapeHtml(marketUrl.href)}">View the market on ${escapeHtml(article.marketPlatform || marketUrl.hostname)}</a> · `;
+    }
+  } catch {
+    // The guide links are still useful if the story has no exchange URL.
+  }
+  blocks.push(`<!-- wp:paragraph -->\n<p>${marketLink}<a href="${site}/why-it-works/">How prediction market odds work</a> · <a href="${site}/kalshi-vs-polymarket/">How to compare Kalshi and Polymarket</a></p>\n<!-- /wp:paragraph -->`);
+
   return blocks.join('\n\n');
 }
 
@@ -179,6 +191,19 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function seoText(value, limit) {
+  const clean = String(value || '')
+    .replace(/\[CHART\]/gi, '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/<[^>]*>|[*#_`]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (clean.length <= limit) return clean;
+  const shortened = clean.slice(0, limit + 1);
+  const boundary = shortened.lastIndexOf(' ');
+  return shortened.slice(0, boundary >= limit * 0.65 ? boundary : limit).trimEnd();
+}
+
 export async function runAgent(input = {}, tools = {}, agent = {}) {
   const verdict = typeof input.verdict === 'string' ? input.verdict.trim().toUpperCase() : '';
   const isApproved = verdict === 'APPROVED';
@@ -188,8 +213,8 @@ export async function runAgent(input = {}, tools = {}, agent = {}) {
   const category = matchCategory(input);
   const title = input.headline || 'Untitled Story';
   const slug = input.slug || buildSlug(title);
-  const metaTitle = (input.metaTitle || title).slice(0, 60);
-  const metaDescription = (input.metaDescription || input.dek || '').slice(0, 155);
+  const metaTitle = seoText(input.metaTitle || title, 60);
+  const metaDescription = seoText(input.metaDescription || input.dek || input.body, 155);
   const content = toGutenbergBlocks({ ...input, slug });
   const featuredMediaId = input.featuredMediaId || CATEGORY_FEATURED_MEDIA[category] || CATEGORY_FEATURED_MEDIA.Finance;
 
@@ -306,6 +331,11 @@ export async function runAgent(input = {}, tools = {}, agent = {}) {
     title: payload.title,
     slug: payload.slug,
     excerpt: payload.excerpt,
+    meta: {
+      ...(payload.meta.seoTitle ? { jetpack_seo_html_title: payload.meta.seoTitle } : {}),
+      ...(payload.meta.seoDescription ? { advanced_seo_description: payload.meta.seoDescription } : {}),
+      jetpack_seo_schema_type: 'article'
+    },
     content: payload.content,
     status: payload.status,
     ...(payload.featured_media ? { featured_media: payload.featured_media } : {}),

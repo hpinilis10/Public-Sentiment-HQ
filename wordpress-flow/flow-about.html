@@ -403,7 +403,7 @@ globalThis.tailwind.config = {
 
         <nav aria-label="Primary sections" class="pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
           <ul class="flex flex-wrap items-center gap-gutter-md sm:gap-gutter-lg">
-            <li><a href="/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Front Page</a></li>
+            <li><a href="/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Home</a></li>
             <li><a href="/markets/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Markets</a></li>
             <li class="relative" id="flow-categories-nav">
               <button id="flow-categories-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="flow-categories-menu" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change inline-flex items-center gap-1 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
@@ -453,6 +453,7 @@ globalThis.tailwind.config = {
         <h1 class="flow-hero-title font-display text-display-lg text-light-on-surface text-balance max-w-4xl">The Crowds See The Future. Stop Guessing. Start Predicting.</h1>
         <div class="flex flex-wrap items-center gap-gutter-sm pt-2">
           <a href="/why-it-works/" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container transition-colors">Why It Works</a>
+          <a href="/kalshi-vs-polymarket/" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container transition-colors">Kalshi vs. Polymarket</a>
           <a href="/future/" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container transition-colors">4:11 AM Caracas Case Study</a>
           <a href="/about/" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-light-primary font-label text-label-md">About</a>
           <a href="/faq-1/" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container transition-colors">FAQ</a>
@@ -668,7 +669,7 @@ globalThis.tailwind.config = {
           <span class="font-mono text-mono-md text-accent tabular-nums">01 · DEPTH &amp; ACTIVITY</span>
           <h3 class="font-headline text-headline-sm text-light-on-surface">Liquidity &amp; Volume Baseline</h3>
           <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
-            Contracts are benchmarked against trailing Polymarket and Kalshi medians so anomalous thin-book spikes don’t dominate our front page.
+            Contracts are benchmarked against trailing Polymarket and Kalshi medians so anomalous thin-book spikes don’t dominate our homepage.
           </p>
         </div>
         <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-xl flex flex-col gap-gutter-sm">
@@ -855,7 +856,7 @@ globalThis.tailwind.config = {
           </div>
           <div class="col-span-6 md:col-span-2 flex flex-col gap-gutter-sm">
             <span class="font-label text-label-md uppercase text-light-on-primary-container">Sections</span>
-            <a href="/" class="font-body text-body-sm text-light-on-primary hover:underline">Front Page</a>
+            <a href="/" class="font-body text-body-sm text-light-on-primary hover:underline">Home</a>
             <a href="/markets/" class="font-body text-body-sm text-light-on-primary hover:underline">Markets</a>
             <a href="/sentiments/" class="font-body text-body-sm text-light-on-primary hover:underline">Dispatches</a>
             <a href="/analysis/" class="font-body text-body-sm text-light-on-primary hover:underline">Analysis</a>
@@ -985,7 +986,7 @@ globalThis.tailwind.config = {
       html = '<p class="py-4 text-center font-body text-body-sm text-light-on-surface-variant">No direct matches — press Enter to open Search Results.</p>';
     } else {
       posts.slice(0, 5).forEach(function(p){
-        html += '<a href="/flow-article/?post=' + encodeURIComponent(p.slug) + '" class="block py-3 hover:bg-light-surface-container-low px-2 rounded-sm">' +
+        html += '<a href="' + esc(p.link || '/sentiments/') + '" class="block py-3 hover:bg-light-surface-container-low px-2 rounded-sm">' +
           '<div class="flex items-center justify-between gap-2"><span class="font-label text-label-md uppercase text-accent">' + esc(p.category) + ' Dispatch</span><span class="font-mono text-mono-sm text-light-on-surface-variant">' + esc(p.readTime || '4 min read') + '</span></div>' +
           '<div class="font-headline text-headline-sm text-light-on-surface mt-0.5">' + esc(p.title) + '</div></a>';
       });

@@ -1,0 +1,908 @@
+<!-- wp:html -->
+<div class="flow-preview-root alignfull bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+
+<script>
+(function(){
+  try {
+    document.documentElement.classList.add('flow-preview-active');
+    if (document.body) document.body.classList.add('flow-preview-active');
+    else document.addEventListener('DOMContentLoaded', function(){ document.body.classList.add('flow-preview-active'); });
+  } catch (e) {}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400..700;1,400..700&family=Lato:wght@400;700;900&family=Source+Code+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'market-up': '#225B47',
+        'ticker-up': '#5CE0A8',
+        'accent': '#202D40',
+        'market-down': '#B02D25',
+        'light-primary': '#202D40',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2C3E57',
+        'light-on-primary-container': '#B8C4D6',
+        'light-secondary': '#B02D25',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FC6455',
+        'light-on-secondary-container': '#650003',
+        'light-tertiary': '#11161F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#2C3E57',
+        'light-on-tertiary-container': '#E0E0DB',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#E0E0DB',
+        'light-on-background': '#080808',
+        'light-surface': '#E0E0DB',
+        'light-surface-dim': '#D3D4CE',
+        'light-surface-bright': '#E0E0DB',
+        'light-surface-container-lowest': '#F7F6F0',
+        'light-surface-container-low': '#ECECE6',
+        'light-surface-container': '#E4E5DF',
+        'light-surface-container-high': '#D8DAD3',
+        'light-surface-container-highest': '#CECFC8',
+        'light-on-surface': '#080808',
+        'light-surface-variant': '#D8DAD3',
+        'light-on-surface-variant': '#525860',
+        'light-outline': '#848680',
+        'light-outline-variant': '#A9AAA3',
+        'light-inverse-surface': '#11161F',
+        'light-inverse-on-surface': '#F7F6F0',
+        'light-inverse-primary': '#B8C4D6',
+        'dark-primary': '#B8C4D6',
+        'dark-on-primary': '#202D40',
+        'dark-primary-container': '#202D40',
+        'dark-on-primary-container': '#B8C4D6',
+        'dark-secondary': '#FF9F93',
+        'dark-on-secondary': '#690003',
+        'dark-secondary-container': '#911612',
+        'dark-on-secondary-container': '#FF9F93',
+        'dark-tertiary': '#E0E0DB',
+        'dark-on-tertiary': '#11161F',
+        'dark-tertiary-container': '#2C3E57',
+        'dark-on-tertiary-container': '#E0E0DB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11161F',
+        'dark-on-background': '#F7F6F0',
+        'dark-surface': '#11161F',
+        'dark-surface-dim': '#0C1017',
+        'dark-surface-bright': '#2B3B52',
+        'dark-surface-container-lowest': '#0A0D13',
+        'dark-surface-container-low': '#171E2B',
+        'dark-surface-container': '#202D40',
+        'dark-surface-container-high': '#2B3B52',
+        'dark-surface-container-highest': '#344660',
+        'dark-on-surface': '#F7F6F0',
+        'dark-surface-variant': '#323B49',
+        'dark-on-surface-variant': '#C9CED6',
+        'dark-outline': '#848680',
+        'dark-outline-variant': '#323B49',
+        'dark-inverse-surface': '#F7F6F0',
+        'dark-inverse-on-surface': '#11161F',
+        'dark-inverse-primary': '#202D40',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'Georgia', 'serif'],
+        'headline': ['"Gelasio"', 'Georgia', 'serif'],
+        'title': ['"Lato"', 'system-ui', 'sans-serif'],
+        'body': ['"Lato"', 'system-ui', 'sans-serif'],
+        'label': ['"Lato"', 'system-ui', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+</script>
+<style>
+  /* Full-bleed layout takeover for Stitch-redesigned WordPress pages */
+  .wp-site-blocks:has(.flow-preview-root) > header.wp-block-template-part,
+  .wp-site-blocks:has(.flow-preview-root) > footer.wp-block-template-part,
+  html.flow-preview-active .wp-site-blocks > header.wp-block-template-part,
+  html.flow-preview-active .wp-site-blocks > footer.wp-block-template-part,
+  body.flow-preview-active .wp-site-blocks > header.wp-block-template-part,
+  body.flow-preview-active .wp-site-blocks > footer.wp-block-template-part {
+    display: none !important;
+  }
+  html.flow-preview-active body,
+  body.flow-preview-active,
+  body.flow-preview-active .wp-site-blocks,
+  body.flow-preview-active #wp--skip-link--target,
+  body.flow-preview-active .entry-content,
+  body.flow-preview-active .entry-content.is-layout-constrained > *,
+  .wp-site-blocks:has(.flow-preview-root),
+  .wp-site-blocks:has(.flow-preview-root) #wp--skip-link--target,
+  .wp-site-blocks:has(.flow-preview-root) .entry-content,
+  .wp-site-blocks:has(.flow-preview-root) .entry-content.is-layout-constrained > * {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-block-start: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+    background-color: #E0E0DB !important;
+  }
+  .entry-content > .flow-preview-root,
+  .entry-content > .wp-block-html {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .flow-preview-root {
+    background-color: #E0E0DB;
+    color: #080808;
+  }
+  .flow-preview-root h1, .flow-preview-root h2, .flow-preview-root h3, .flow-preview-root h4, .flow-preview-root p {
+    margin-block-start: 0;
+    margin-block-end: 0;
+  }
+  .flow-preview-root nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .flow-preview-root #flow-categories-btn {
+    background: transparent;
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    padding-top: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined' !important;
+    font-weight: normal;
+    font-style: normal;
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    text-transform: none;
+    letter-spacing: normal;
+    word-wrap: normal;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+    overflow: hidden;
+  }
+  .flow-preview-root a { text-decoration: none; }
+  .flow-preview-root a.hover\:underline:hover { text-decoration: underline; }
+  [hidden] { display: none !important; }
+  .flow-preview-root [data-odds-state="stale"]:not([data-odds-bar])::after { content: " · Stale"; font-size: .75em; }
+  .flow-preview-root [data-odds-state="snapshot"]:not([data-odds-bar])::after { content: " · Snapshot"; font-size: .75em; }
+  .flow-preview-root [data-odds-state="closed"]:not([data-odds-bar])::after { content: " · Closed"; font-size: .75em; }
+
+  /* Smooth scrolling ticker bar (pauses cleanly on hover) */
+  @keyframes ticker-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker-scroll 38s linear infinite;
+  }
+  .ticker-wrap:hover .ticker-track {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track { animation: none !important; }
+  }
+
+  /* Rendered WordPress post body prose aligned to Stitch editorial typography */
+  .flow-article-prose p {
+    font-family: "Lato", system-ui, sans-serif;
+    font-size: 18px;
+    line-height: 28px;
+    color: #080808;
+    margin: 0 0 20px 0;
+  }
+  .flow-article-prose h2 {
+    font-family: "Gelasio", Georgia, serif;
+    font-size: 24px;
+    line-height: 30px;
+    font-weight: 600;
+    letter-spacing: -0.15px;
+    color: #080808;
+    margin: 28px 0 12px 0;
+  }
+  .flow-article-prose h3 {
+    font-family: "Gelasio", Georgia, serif;
+    font-size: 20px;
+    line-height: 26px;
+    font-weight: 600;
+    color: #080808;
+    margin: 22px 0 10px 0;
+  }
+  .flow-article-prose a {
+    color: #202D40;
+    text-decoration: underline;
+    text-decoration-color: #202D40;
+    text-underline-offset: 3px;
+  }
+  .flow-article-prose a:hover {
+    color: #2C3E57;
+  }
+  .flow-article-prose ul, .flow-article-prose ol {
+    font-family: "Lato", system-ui, sans-serif;
+    font-size: 18px;
+    line-height: 28px;
+    color: #080808;
+    margin: 0 0 20px 20px;
+    list-style: disc;
+  }
+  .flow-article-prose blockquote {
+    border-left: 2px solid #202D40;
+    padding-left: 24px;
+    margin: 24px 0;
+    font-family: "Gelasio", Georgia, serif;
+    font-size: 20px;
+    line-height: 28px;
+    font-style: italic;
+    color: #080808;
+  }
+  .flow-article-prose .pshq-chart-embed {
+    margin: 28px 0 !important;
+    border: 1px solid #A9AAA3;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #ECECE6;
+  }
+  @media (max-width: 640px) {
+    .flow-hero-title { font-size: 32px !important; line-height: 38px !important; }
+    .flow-dash-title { font-size: 28px !important; line-height: 34px !important; }
+  }
+</style>
+
+    <!-- Top Live Market Ticker (Scrolling, pauses on hover) -->
+    <div class="bg-light-primary text-light-on-primary border-b border-light-primary-container">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-sm flex items-center gap-gutter-lg">
+        <span id="flow-ticker-date" class="font-mono text-mono-sm text-light-on-primary-container uppercase tracking-wider shrink-0">Thursday, Dec 17, 2026 · Morning report</span>
+        <span id="flow-odds-status" class="font-mono text-mono-sm text-light-on-primary-container shrink-0"></span>
+        <div class="ticker-wrap flex-1 overflow-hidden">
+          <div id="flow-ticker-items" class="ticker-track items-center gap-gutter-xl">
+            <a href="/flow-article/?post=bears-lose-their-grip-prediction-markets-retreat-from-40k-bitcoin-dip" class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity shrink-0">
+        <span class="font-label text-label-md text-light-on-primary uppercase">What price Bitcoin hit 202</span>
+        <span class="font-mono text-mono-sm text-dark-secondary tabular-nums"><span data-odds-platform="Polymarket" data-odds-event="89502" data-odds-market="1339768" data-odds-state="snapshot">31%</span> (-22)</span>
+      </a>
+<a href="/flow-article/?post=marvels-multiverse-meltdown-avengers-doomsday-critical-reception-stuns" class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity shrink-0">
+        <span class="font-label text-label-md text-light-on-primary uppercase">Avengers: Doomsday: Rotten</span>
+        <span class="font-mono text-mono-sm text-dark-secondary tabular-nums"><span data-odds-platform="Kalshi" data-odds-event="KXRT-AVE" data-odds-market="KXRT-AVE-50" data-odds-state="snapshot">2%</span> (-26)</span>
+      </a>
+<a href="/flow-article/?post=captain-marvel-in-doomsday-traders-bet-big-on-surprise-cameos" class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity shrink-0">
+        <span class="font-label text-label-md text-light-on-primary uppercase">Avengers: Doomsday Cast</span>
+        <span class="font-mono text-mono-sm text-ticker-up tabular-nums"><span data-odds-platform="Kalshi" data-odds-event="KXROLEINPRODUCTIONDOOMSDAY" data-odds-market="KXROLEINPRODUCTIONDOOMSDAY-BRI" data-odds-state="snapshot">41%</span> (+22)</span>
+      </a>
+<a href="/flow-article/?post=stalemate-at-the-adelaide-oval-why-markets-are-betting-on-a-draw-in-th" class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity shrink-0">
+        <span class="font-label text-label-md text-light-on-primary uppercase">Australia vs New Zealand</span>
+        <span class="font-mono text-mono-sm text-ticker-up tabular-nums"><span data-odds-platform="Kalshi" data-odds-event="KXTESTMATCH-26DEC161930NZAUS" data-odds-market="KXTESTMATCH-26DEC161930NZAUS-TIE" data-odds-state="snapshot">51%</span> (+26)</span>
+      </a>
+<a href="/flow-article/?post=the-long-shot-surge-why-bettors-are-suddenly-eyeing-abdul-el-sayed-for" class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity shrink-0">
+        <span class="font-label text-label-md text-light-on-primary uppercase">2028 Democratic presidenti</span>
+        <span class="font-mono text-mono-sm text-ticker-up tabular-nums"><span data-odds-platform="Kalshi" data-odds-event="KXPRESNOMD-28" data-odds-market="KXPRESNOMD-28-AELS" data-odds-state="snapshot">2%</span> (+0)</span>
+      </a>
+<a href="/flow-article/?post=marvels-multiverse-meltdown-avengers-doomsday-rotten-tomatoes-odds-col" class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity shrink-0">
+        <span class="font-label text-label-md text-light-on-primary uppercase">Avengers: Doomsday: Rotten</span>
+        <span class="font-mono text-mono-sm text-ticker-up tabular-nums"><span data-odds-state="snapshot">4%</span> (+0)</span>
+      </a>
+<a href="/flow-article/?post=bears-lose-their-grip-prediction-markets-retreat-from-40k-bitcoin-dip" aria-hidden="true" tabindex="-1" class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity shrink-0">
+        <span class="font-label text-label-md text-light-on-primary uppercase">What price Bitcoin hit 202</span>
+        <span class="font-mono text-mono-sm text-dark-secondary tabular-nums"><span data-odds-platform="Polymarket" data-odds-event="89502" data-odds-market="1339768" data-odds-state="snapshot">31%</span> (-22)</span>
+      </a>
+<a href="/flow-article/?post=marvels-multiverse-meltdown-avengers-doomsday-critical-reception-stuns" aria-hidden="true" tabindex="-1" class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity shrink-0">
+        <span class="font-label text-label-md text-light-on-primary uppercase">Avengers: Doomsday: Rotten</span>
+        <span class="font-mono text-mono-sm text-dark-secondary tabular-nums"><span data-odds-platform="Kalshi" data-odds-event="KXRT-AVE" data-odds-market="KXRT-AVE-50" data-odds-state="snapshot">2%</span> (-26)</span>
+      </a>
+<a href="/flow-article/?post=captain-marvel-in-doomsday-traders-bet-big-on-surprise-cameos" aria-hidden="true" tabindex="-1" class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity shrink-0">
+        <span class="font-label text-label-md text-light-on-primary uppercase">Avengers: Doomsday Cast</span>
+        <span class="font-mono text-mono-sm text-ticker-up tabular-nums"><span data-odds-platform="Kalshi" data-odds-event="KXROLEINPRODUCTIONDOOMSDAY" data-odds-market="KXROLEINPRODUCTIONDOOMSDAY-BRI" data-odds-state="snapshot">41%</span> (+22)</span>
+      </a>
+<a href="/flow-article/?post=stalemate-at-the-adelaide-oval-why-markets-are-betting-on-a-draw-in-th" aria-hidden="true" tabindex="-1" class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity shrink-0">
+        <span class="font-label text-label-md text-light-on-primary uppercase">Australia vs New Zealand</span>
+        <span class="font-mono text-mono-sm text-ticker-up tabular-nums"><span data-odds-platform="Kalshi" data-odds-event="KXTESTMATCH-26DEC161930NZAUS" data-odds-market="KXTESTMATCH-26DEC161930NZAUS-TIE" data-odds-state="snapshot">51%</span> (+26)</span>
+      </a>
+<a href="/flow-article/?post=the-long-shot-surge-why-bettors-are-suddenly-eyeing-abdul-el-sayed-for" aria-hidden="true" tabindex="-1" class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity shrink-0">
+        <span class="font-label text-label-md text-light-on-primary uppercase">2028 Democratic presidenti</span>
+        <span class="font-mono text-mono-sm text-ticker-up tabular-nums"><span data-odds-platform="Kalshi" data-odds-event="KXPRESNOMD-28" data-odds-market="KXPRESNOMD-28-AELS" data-odds-state="snapshot">2%</span> (+0)</span>
+      </a>
+<a href="/flow-article/?post=marvels-multiverse-meltdown-avengers-doomsday-rotten-tomatoes-odds-col" aria-hidden="true" tabindex="-1" class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity shrink-0">
+        <span class="font-label text-label-md text-light-on-primary uppercase">Avengers: Doomsday: Rotten</span>
+        <span class="font-mono text-mono-sm text-ticker-up tabular-nums"><span data-odds-state="snapshot">4%</span> (+0)</span>
+      </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Masthead & Navigation -->
+    <header class="bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin pt-gutter-lg pb-gutter-md">
+        <div class="grid grid-cols-12 items-center gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+          <div class="hidden sm:flex col-span-4 items-center gap-gutter-sm">
+            <span class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">Prediction Market Journalism</span>
+          </div>
+          <div class="col-span-6 sm:col-span-4 flex sm:justify-center">
+            <a href="/" class="inline-flex items-center gap-2.5 font-display text-display-md-mobile sm:text-display-md text-light-on-surface tracking-tight sm:text-center">
+              <img src="https://publicsentiment.news/wp-content/uploads/2026/12/cropped-Public-Sentiment-Mountain-Emblem.png" alt="Public Sentiment emblem" class="w-8 h-8 sm:w-9 sm:h-9 rounded-sm object-contain shrink-0">
+              <span>Public Sentiment</span>
+            </a>
+          </div>
+          <div class="col-span-6 sm:col-span-4 flex items-center justify-end gap-gutter-sm">
+            <button id="flow-open-search-btn" type="button" aria-label="Search dispatches and markets" class="inline-flex items-center justify-center w-10 h-10 bg-light-surface-container-lowest text-light-on-surface rounded-sm border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+            </button>
+            <a href="/new-page/" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary whitespace-nowrap">
+              <span class="font-label text-label-lg">Subscribe Free</span>
+            </a>
+          </div>
+        </div>
+
+        <nav aria-label="Primary sections" class="pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <ul class="flex flex-wrap items-center gap-gutter-md sm:gap-gutter-lg">
+            <li><a href="/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Home</a></li>
+            <li><a href="/markets/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Markets</a></li>
+            <li class="relative" id="flow-categories-nav">
+              <button id="flow-categories-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="flow-categories-menu" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change inline-flex items-center gap-1 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span>Categories</span>
+                <span id="flow-categories-chevron" class="material-symbols-outlined text-title-sm transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="flow-categories-menu" role="menu" aria-label="Categories" hidden class="absolute left-0 top-full mt-2 w-44 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm shadow-lg py-1 z-40">
+                <a role="menuitem" data-nav-beat="politics" href="/sentiments/?beat=politics" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Politics</a>
+                <a role="menuitem" data-nav-beat="culture" href="/sentiments/?beat=culture" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Culture</a>
+                <a role="menuitem" data-nav-beat="finance" href="/sentiments/?beat=finance" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Finance</a>
+                <a role="menuitem" data-nav-beat="tech" href="/sentiments/?beat=tech" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Tech</a>
+                <a role="menuitem" data-nav-beat="sports" href="/sentiments/?beat=sports" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Sports</a>
+              </div>
+            </li>
+            <li><a id="flow-nav-dispatches" href="/sentiments/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Dispatches</a></li>
+            <li><a href="/analysis/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Analysis</a></li>
+            <li><a href="/why-it-works/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Why It Works</a></li>
+            <li><a href="/about/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">About</a></li>
+          </ul>
+          <a href="/markets/" id="flow-active-count" class="font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary tabular-nums">14,720 Active Markets Tracked</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Instant Search Modal (Links to /search-results/ & Dispatches) -->
+    <div id="flow-search-modal" hidden class="fixed inset-0 z-50 bg-light-primary/70 backdrop-blur-sm flex items-start justify-center pt-16 px-4">
+      <div class="w-full max-w-2xl bg-light-surface border border-light-outline-variant rounded-sm shadow-2xl overflow-hidden">
+        <div class="flex items-center gap-gutter-sm p-gutter-md border-b border-light-outline-variant bg-light-surface-container-lowest">
+          <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">search</span>
+          <input id="flow-global-search-input" type="search" placeholder="Search Public Sentiment articles, Polymarket & Kalshi topics..." class="flex-1 bg-transparent border-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0 focus:outline-none">
+          <button id="flow-close-search-btn" type="button" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container">Esc</button>
+        </div>
+        <div id="flow-search-results" class="max-h-96 overflow-y-auto divide-y divide-light-outline-variant p-gutter-md"></div>
+        <div class="px-gutter-md py-gutter-sm bg-light-surface-container-low border-t border-light-outline-variant flex items-center justify-between">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">Instant Search · Articles &amp; Live Markets</span>
+          <a id="flow-wp-search-link" href="/search-results/" class="font-label text-label-md text-light-primary hover:underline">Open Full Search Page →</a>
+        </div>
+      </div>
+    </div>
+
+  <main id="methodology-top" class="flex-1">
+    <div class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+
+      <!-- Page Header + Section Switcher Sub-Nav -->
+      <section class="border-b-2 border-light-on-surface pb-gutter-xl flex flex-col gap-gutter-md">
+        <span class="font-label text-label-md uppercase tracking-wider text-accent">Prediction Market Guide</span>
+        <h1 class="flow-hero-title font-display text-display-lg text-light-on-surface text-balance max-w-4xl">Kalshi vs. Polymarket: How to compare odds</h1>
+        <div class="flex flex-wrap items-center gap-gutter-sm pt-2">
+          <a href="/why-it-works/" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container transition-colors">Why It Works</a>
+          <a href="/kalshi-vs-polymarket/" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-light-primary font-label text-label-md">Kalshi vs. Polymarket</a>
+          <a href="/future/" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container transition-colors">4:11 AM Caracas Case Study</a>
+          <a href="/about/" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container transition-colors">About</a>
+          <a href="/faq-1/" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container transition-colors">FAQ</a>
+        </div>
+      </section>
+
+
+    <section class="flex flex-col gap-gutter-md max-w-prose font-body text-body-lg">
+      <p>Kalshi and Polymarket both let traders express a view on future events. You can compare the implied odds they display when their contracts ask the same question under the same rules.</p>
+      <h2 class="font-headline text-headline-md">Check the outcome and resolution rules</h2>
+      <p>Open both contracts. Compare the exact event wording, deadline and time zone, the source that determines the result, and how each contract handles ties, cancellations, or edge cases. Similar headlines may refer to different outcomes. For example, a contract on whether a bill passes the Senate can settle differently from one on whether it becomes law by year-end.</p>
+      <h2 class="font-headline text-headline-md">Compare prices from the same moment</h2>
+      <p>Check when each price was observed and whether it represents a last trade, a bid, or an ask. A wide bid–ask spread or little trading activity can make a difference between venues look larger than it is. Check fees separately if you are comparing what a trade would cost.</p>
+      <p>See <a class="underline text-light-primary" href="/why-it-works/">how prediction market odds work</a>, then explore <a class="underline text-light-primary" href="/markets/">the contracts Public Sentiment tracks</a>.</p>
+    </section>
+
+      <!-- Newsletter Signup Band -->
+      <section class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-xl grid grid-cols-12 gap-gutter-lg items-center">
+        <div class="col-span-12 lg:col-span-6 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md uppercase text-accent">Subscribe</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface">Sign up to read the news before it happens.</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">We use your email address to send the Public Sentiment newsletter. We never sell your information.</p>
+        </div>
+        <div class="col-span-12 lg:col-span-6">
+          <form class="flow-nl-form flex flex-col sm:flex-row items-stretch sm:items-end gap-gutter-sm" action="https://wordpress.com/email-subscriptions" method="post">
+            <label class="flex-1 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface">Email address</span>
+              <input name="email" type="email" required placeholder="you@domain.com" inputmode="email" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant border border-light-outline-variant rounded-sm font-body text-body-md">
+            </label>
+            <button type="submit" name="jetpack_subscriptions_widget" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-light-primary-container transition-colors shrink-0">
+              <span class="font-label text-label-lg">See The Future</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+
+    <!-- Editorial Footer -->
+    <footer class="bg-light-primary text-light-on-primary border-t border-light-primary-container">
+      <div class="max-w-7xl mx-auto px-page-margin py-section">
+        <div class="grid grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-primary-container">
+          <div class="col-span-12 md:col-span-3 flex flex-col gap-gutter-sm">
+            <a href="/" class="inline-flex items-center gap-2.5 font-display text-headline-lg text-light-on-primary">
+              <img src="https://publicsentiment.news/wp-content/uploads/2026/12/cropped-Public-Sentiment-Mountain-Emblem.png" alt="Public Sentiment emblem" class="w-8 h-8 rounded-sm object-contain bg-white/95 p-0.5 shrink-0">
+              <span>Public Sentiment</span>
+            </a>
+            <p class="font-body text-body-sm text-light-on-primary-container max-w-prose">
+              Traditional news tells you what happened. We tell you what happens next — combining real-time Polymarket and Kalshi intelligence with verified journalism.
+            </p>
+            <a href="/" class="font-mono text-mono-sm text-dark-tertiary hover:underline">publicsentiment.news</a>
+          </div>
+          <div class="col-span-6 md:col-span-2 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md uppercase text-light-on-primary-container">Sections</span>
+            <a href="/" class="font-body text-body-sm text-light-on-primary hover:underline">Home</a>
+            <a href="/markets/" class="font-body text-body-sm text-light-on-primary hover:underline">Markets</a>
+            <a href="/sentiments/" class="font-body text-body-sm text-light-on-primary hover:underline">Dispatches</a>
+            <a href="/analysis/" class="font-body text-body-sm text-light-on-primary hover:underline">Analysis</a>
+            <a href="/search-results/" class="font-body text-body-sm text-light-on-primary hover:underline">Search Archive</a>
+          </div>
+          <div class="col-span-6 md:col-span-2 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md uppercase text-light-on-primary-container">Categories</span>
+            <a href="/sentiments/?beat=politics" class="font-body text-body-sm text-light-on-primary hover:underline">Politics</a>
+            <a href="/sentiments/?beat=culture" class="font-body text-body-sm text-light-on-primary hover:underline">Culture</a>
+            <a href="/sentiments/?beat=finance" class="font-body text-body-sm text-light-on-primary hover:underline">Finance</a>
+            <a href="/sentiments/?beat=tech" class="font-body text-body-sm text-light-on-primary hover:underline">Tech</a>
+            <a href="/sentiments/?beat=sports" class="font-body text-body-sm text-light-on-primary hover:underline">Sports</a>
+          </div>
+          <div class="col-span-6 md:col-span-2 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md uppercase text-light-on-primary-container">About &amp; Guide</span>
+            <a href="/why-it-works/" class="font-body text-body-sm text-light-on-primary hover:underline">Why It Works</a>
+            <a href="/about/" class="font-body text-body-sm text-light-on-primary hover:underline">About</a>
+            <a href="/future/" class="font-body text-body-sm text-light-on-primary hover:underline">Caracas Case Study</a>
+            <a href="/faq-1/" class="font-body text-body-sm text-light-on-primary hover:underline">FAQ</a>
+            <a href="/new-page/" class="font-body text-body-sm text-light-on-primary hover:underline">Subscribe</a>
+          </div>
+          <div class="col-span-12 md:col-span-3 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md uppercase text-light-on-primary-container">Editorial Desk</span>
+            <p class="font-body text-body-sm text-light-on-primary-container">
+              Tips, corrections, and market anomalies: <a href="mailto:desk@publicsentiment.news" class="text-dark-tertiary hover:underline">desk@publicsentiment.news</a>
+            </p>
+            <a href="/new-page/" class="mt-2 inline-flex items-center gap-1 font-mono text-mono-sm text-light-on-primary hover:text-dark-tertiary">
+              Subscribe to The Morning Sentiment →
+            </a>
+          </div>
+        </div>
+        <div class="pt-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+          <span class="font-body text-body-sm text-light-on-primary-container">© 2026 Public Sentiment · Predictions bring beliefs together; signals are not guarantees.</span>
+          <span class="font-mono text-mono-sm text-light-on-primary-container">Polymarket &amp; Kalshi Feed · Informational only</span>
+        </div>
+      </div>
+    </footer>
+
+<script src="https://hpinilis10.github.io/Public-Sentiment-HQ/wordpress-flow/assets/live-odds.js"></script>
+<script src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/odds-config.js"></script>
+<script>
+(function(){
+  var SEED = {"dateLabel":"Thursday, Dec 17, 2026","dateET":"2026-12-17","activeTrackedCount":14720,"totalScanned":121005,"posts":[{"id":135,"slug":"the-long-shot-surge-why-bettors-are-suddenly-eyeing-abdul-el-sayed-for","date":"2026-12-17T06:29:35","link":"https://publicsentiment.news/2026/12/17/the-long-shot-surge-why-bettors-are-suddenly-eyeing-abdul-el-sayed-for/","title":"The Long-Shot Surge: Why Bettors Are Suddenly Eyeing Abdul El-Sayed for 2028","excerpt":"As the Democratic field remains wide open, prediction markets are seeing a flurry of activity around progressive outsider Abdul El-Sayed, signaling a desir","content":"\n<div class=\"pshq-terminal-link\" style=\"display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;margin:0 0 22px 0;background:#F7F6F0;border:1px solid #A9AAA3;border-radius:4px;font-family:sans-serif;\">\n  <span style=\"font-size:13px;font-weight:700;color:#202D40;letter-spacing:0.03em;text-transform:uppercase;\">Live Prediction Market Telemetry &amp; Catalyst Sidebar</span>\n  <a href=\"https://publicsentiment.news/flow-article/?post=the-long-shot-surge-why-bettors-are-suddenly-eyeing-abdul-el-sayed-for\" style=\"display:inline-block;padding:8px 14px;background:#202D40;color:#FFFFFF;font-size:13px;font-weight:700;text-decoration:none;border-radius:2px;\">Open in Interactive Market Terminal →</a>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\">The race for the 2028 Democratic presidential nomination is officially in its 'wild west' phase. With no clear frontrunner dominating the conversation and established names facing lukewarm reception, prediction markets are beginning to reflect a deep-seated desire among voters for a fresh start. The latest anomaly? A massive, concentrated surge of interest in former gubernatorial candidate and progressive voice Abdul El-Sayed, who has seen trading volumes on platforms like Kalshi and Polymarket spike to levels far exceeding typical activity for a candidate of his current standing.</p>\n\n\n\n<div class=\"pshq-chart-embed\" style=\"margin:24px 0;\">\n  <iframe src=\"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-5-embed.html\" title=\"2028 Democratic presidential nominee\" style=\"width:100%;height:560px;border:0;border-radius:14px;overflow:hidden;\" loading=\"lazy\"></iframe>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\">This isn't just a random fluctuation. Market data from today shows El-Sayed as a 'top mover,' with volume on Polymarket alone reaching nearly $100,000 in a single cycle. The movement comes as recent polling—cited by outlets like NBC News—paints a picture of a Democratic electorate that is deeply conflicted. With major publications reporting that a significant portion of the base is signaling a desire to move past the 2020-2024 era of leadership, bettors are increasingly diversifying their portfolios. They are moving away from the 'safe' establishment picks and toward long-shot candidates who represent a clean break from the status quo.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Analysts point to a recent Newsweek analysis suggesting that the current perception of 'electability'—which heavily favors a specific demographic of white male candidates—may be backfiring. This has created a vacuum that progressive, outsider candidates are attempting to fill. By betting on El-Sayed, market participants are essentially hedging against the possibility that the Democratic Party will seek a radical, grassroots-driven pivot rather than a traditional coronation of a known political quantity.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Public Chatter</h2>\n\n\n\n<p class=\"wp-block-paragraph\">If you head to the digital town squares of Reddit or X, the conversation around El-Sayed is electric, if a bit speculative. There is significant chatter suggesting that progressive activists are actively organizing to 'meme' or force El-Sayed into the national conversation, mirroring the grassroots energy that has propelled outsider candidates in previous election cycles. Some users are framing him as the ultimate 'anti-establishment' choice for a party in search of its soul. Meanwhile, more cynical observers are theorizing that the sudden volume spike might be the work of political betting syndicates looking to capitalize on the volatility of a wide-open primary, rather than a genuine groundswell of grassroots support. Regardless of the motivation, the message from the markets is clear: the 2028 primary is anyone’s game.</p>\n\n\n\n<p class=\"wp-block-paragraph\">While prediction markets offer a fascinating, real-time pulse on political sentiment, they are speculative tools rather than crystal balls. These platforms reflect the collective bets of individuals, not necessarily the strategic reality of the Democratic National Committee. As the primary season inches closer, these odds will likely shift violently—so keep your eyes on the charts, but remember that in politics, the only constant is change.</p>\n","category":"Politics","featuredImage":"https://publicsentiment.news/wp-content/uploads/2026/11/The-city-before-the-headlines.jpg","readTime":"3 min read","author":"Public Sentiment Desk"},{"id":134,"slug":"stalemate-at-the-adelaide-oval-why-markets-are-betting-on-a-draw-in-th","date":"2026-12-17T06:28:53","link":"https://publicsentiment.news/2026/12/17/stalemate-at-the-adelaide-oval-why-markets-are-betting-on-a-draw-in-th/","title":"Stalemate at the Adelaide Oval: Why Markets Are Betting on a Draw in the Aus-NZ Test","excerpt":"After a grueling first day of 'attrition' cricket, bettors are shifting their focus away from a decisive victory and toward a potential deadlock.","content":"\n<div class=\"pshq-terminal-link\" style=\"display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;margin:0 0 22px 0;background:#F7F6F0;border:1px solid #A9AAA3;border-radius:4px;font-family:sans-serif;\">\n  <span style=\"font-size:13px;font-weight:700;color:#202D40;letter-spacing:0.03em;text-transform:uppercase;\">Live Prediction Market Telemetry &amp; Catalyst Sidebar</span>\n  <a href=\"https://publicsentiment.news/flow-article/?post=stalemate-at-the-adelaide-oval-why-markets-are-betting-on-a-draw-in-th\" style=\"display:inline-block;padding:8px 14px;background:#202D40;color:#FFFFFF;font-size:13px;font-weight:700;text-decoration:none;border-radius:2px;\">Open in Interactive Market Terminal →</a>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\">The second Test match between Australia and New Zealand at the Adelaide Oval has barely begun, but the financial markets are already signaling that we might be in for a long, slow slog. As of Thursday morning, the probability of the match ending in a draw has surged, with betting platforms like Kalshi and Polymarket seeing a massive 26-point swing in just 24 hours. Investors and cricket enthusiasts alike are now pricing a stalemate at roughly 51%, a stark pivot from pre-match expectations that favored a more aggressive, decisive outcome.</p>\n\n\n\n<div class=\"pshq-chart-embed\" style=\"margin:24px 0;\">\n  <iframe src=\"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-4-embed.html\" title=\"Australia vs New Zealand\" style=\"width:100%;height:560px;border:0;border-radius:14px;overflow:hidden;\" loading=\"lazy\"></iframe>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\">The shift in sentiment follows a grueling opening day characterized by what observers are calling a classic battle of 'attrition.' In the world of Test cricket, this is code for a pitch that is proving difficult for batters to dominate and equally challenging for bowlers to exploit. With scoring rates suppressed and the game moving at a glacial pace, the statistical likelihood of completing a full result within the five-day window is rapidly evaporating. Compounding the uncertainty is a late-day injury scare for Australian pace spearhead Mitchell Starc; should his ability to maintain pressure be compromised, the path to a quick Australian victory becomes significantly narrower, further bolstering the case for a draw.</p>\n\n\n\n<p class=\"wp-block-paragraph\">## Public Chatter\nWhile the official match reports focus on the tactical grind, the digital peanut gallery is telling a slightly more colorful story. Social media sentiment is currently dominated by frustration over the slow scoring rates, with many fans labeling the Adelaide pitch as 'dead' or 'flat.' Speculation is rampant that unless the conditions change drastically, the match is destined to fizzle out into a draw. This unverified, yet widespread, sentiment is acting as a feedback loop, reinforcing the betting trends as casual observers and seasoned punters alike hedge their bets against a decisive finish.</p>\n\n\n\n<p class=\"wp-block-paragraph\">For those watching the match, the current market volatility serves as a real-time barometer of the game's momentum. While prediction markets offer a fascinating way to quantify the 'vibe' of a sporting event, they are ultimately speculative instruments. Whether this match ends in a historic draw or a last-minute upset, the current odds suggest that the only certainty in Adelaide right now is that nothing is certain.</p>\n","category":"Sports","featuredImage":"https://publicsentiment.news/wp-content/uploads/2026/11/snowy-mountains.jpg","readTime":"2 min read","author":"Public Sentiment Desk"},{"id":133,"slug":"captain-marvel-in-doomsday-traders-bet-big-on-surprise-cameos","date":"2026-12-17T06:28:36","link":"https://publicsentiment.news/2026/12/17/captain-marvel-in-doomsday-traders-bet-big-on-surprise-cameos/","title":"Captain Marvel in 'Doomsday'? Traders Bet Big on Surprise Cameos","excerpt":"As 'Avengers: Doomsday' hits theaters, speculation surrounding Brie Larson's potential role has sent prediction markets into a frenzy.","content":"\n<div class=\"pshq-terminal-link\" style=\"display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;margin:0 0 22px 0;background:#F7F6F0;border:1px solid #A9AAA3;border-radius:4px;font-family:sans-serif;\">\n  <span style=\"font-size:13px;font-weight:700;color:#202D40;letter-spacing:0.03em;text-transform:uppercase;\">Live Prediction Market Telemetry &amp; Catalyst Sidebar</span>\n  <a href=\"https://publicsentiment.news/flow-article/?post=captain-marvel-in-doomsday-traders-bet-big-on-surprise-cameos\" style=\"display:inline-block;padding:8px 14px;background:#202D40;color:#FFFFFF;font-size:13px;font-weight:700;text-decoration:none;border-radius:2px;\">Open in Interactive Market Terminal →</a>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\">The Marvel Cinematic Universe has entered its most chaotic phase yet: the 'spoiler' phase. Following the recent premiere of *Avengers: Doomsday* on December 14-15, 2026, fans and financial speculators alike are scrambling to decipher exactly which heroes made the final cut. Among the most volatile assets in this cinematic guessing game is the appearance of Brie Larson as Captain Marvel, a prospect that has seen a massive surge in market activity over the last 24 hours.</p>\n\n\n\n<div class=\"pshq-chart-embed\" style=\"margin:24px 0;\">\n  <iframe src=\"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-3-embed.html\" title=\"Avengers: Doomsday Cast\" style=\"width:100%;height:560px;border:0;border-radius:14px;overflow:hidden;\" loading=\"lazy\"></iframe>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\">On platforms like Kalshi and Polymarket, the probability of Larson appearing in the film has jumped significantly—moving 22 points on Kalshi and 18.5 points on Polymarket—as traders react to a wave of post-premiere coverage. Major entertainment outlets have begun publishing comprehensive guides on the film's surprise cameos, and the market is treating these articles, alongside social media chatter, as actionable intelligence. The volume of trading, which has reached over 150,000 on Kalshi alone, suggests that for many, this isn't just about fandom; it's about front-running the confirmation of the film's secret roster.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Public Chatter</h2>\n\n\n\n<p class=\"wp-block-paragraph\">The digital rumor mill is currently operating at full capacity. On platforms like X and Reddit, users are obsessively cross-referencing red carpet attendance lists against 'leaked' cast rosters. A prevailing, though entirely unverified, theory suggests that the film's final edit underwent last-minute changes, potentially cutting or adding specific cameos. Many traders are betting that the recent surge in volume is driven by 'insiders' who have attended early screenings and are now positioning themselves before the wider public confirms the film's contents.</p>\n\n\n\n<p class=\"wp-block-paragraph\">While the excitement around *Avengers: Doomsday* is palpable, it is important to remember that these prediction markets are speculative tools driven by crowd sentiment and unverified leaks. They offer a fascinating look at how real-time information—and misinformation—can move capital, but they are not a substitute for official studio confirmation. Whether Captain Marvel makes a surprise appearance remains to be seen, but for now, the market is betting that the answer is worth a significant investment.</p>\n","category":"Culture","featuredImage":"https://publicsentiment.news/wp-content/uploads/2026/11/sentiment-analysis.png.webp","readTime":"2 min read","author":"Public Sentiment Desk"},{"id":132,"slug":"marvels-multiverse-meltdown-avengers-doomsday-critical-reception-stuns","date":"2026-12-17T06:28:18","link":"https://publicsentiment.news/2026/12/17/marvels-multiverse-meltdown-avengers-doomsday-critical-reception-stuns/","title":"Marvel’s Multiverse Meltdown: 'Avengers: Doomsday' Critical Reception Stuns Markets","excerpt":"As the latest MCU installment hits a franchise-low Rotten Tomatoes score, prediction markets are scrambling to recalibrate expectations.","content":"\n<div class=\"pshq-terminal-link\" style=\"display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;margin:0 0 22px 0;background:#F7F6F0;border:1px solid #A9AAA3;border-radius:4px;font-family:sans-serif;\">\n  <span style=\"font-size:13px;font-weight:700;color:#202D40;letter-spacing:0.03em;text-transform:uppercase;\">Live Prediction Market Telemetry &amp; Catalyst Sidebar</span>\n  <a href=\"https://publicsentiment.news/flow-article/?post=marvels-multiverse-meltdown-avengers-doomsday-critical-reception-stuns\" style=\"display:inline-block;padding:8px 14px;background:#202D40;color:#FFFFFF;font-size:13px;font-weight:700;text-decoration:none;border-radius:2px;\">Open in Interactive Market Terminal →</a>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\">The Marvel Cinematic Universe (MCU) has long been the gold standard for blockbuster reliability, but the latest entry, 'Avengers: Doomsday,' has hit a turbulence that even the Avengers couldn't assemble to fix. As of December 17, 2026, the film has settled with a Rotten Tomatoes critic score hovering between 45% and 48%, officially marking it as the lowest-rated film in the franchise's storied history. The critical reception has sent shockwaves through both the box office projections and the prediction markets, where traders were caught off guard by the sheer intensity of the negative consensus.</p>\n\n\n\n<div class=\"pshq-chart-embed\" style=\"margin:24px 0;\">\n  <iframe src=\"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-2-embed.html\" title=\"Avengers: Doomsday: Rotten Tomatoes score\" style=\"width:100%;height:560px;border:0;border-radius:14px;overflow:hidden;\" loading=\"lazy\"></iframe>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\">The market reaction was swift and brutal. On Kalshi, the contract betting on a critic score 'Above 50' saw its 'Yes' probability plummet by 26 points in a single 24-hour window. As reviews from major outlets like Variety, Forbes, and ScreenRant solidified the film's sub-50% standing, traders who had banked on a 'fresh' rating were forced to liquidate positions, leading to a massive surge in volume—nearly 268.6 times the platform's average activity. While some critics, such as those at ComicBookMovie.com, have offered praise for Robert Downey Jr.’s return as Doctor Doom, the broader consensus has been harsh, citing issues with the script and the film's overall direction.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Public Chatter</h2>\n\n\n\n<p class=\"wp-block-paragraph\">The discourse online is as chaotic as a multiversal collapse. Social media platforms are currently a battleground of fan theories and frustration. Many die-hard Marvel enthusiasts are expressing genuine bafflement at the low score, with some corners of the internet alleging 'review bombing' or systemic bias against the film’s new creative direction. Conversely, critics of the Russo Brothers' return to the franchise are pointing to these numbers as vindication. Interestingly, the conversation is now shifting toward the 'Popcornmeter'—the audience-facing metric. Traders are hedging their bets, wondering if the general public will embrace the film despite the critical drubbing, creating a fascinating divergence between professional reviews and grassroots sentiment.</p>\n\n\n\n<p class=\"wp-block-paragraph\">For those following the saga, the volatility surrounding 'Avengers: Doomsday' serves as a stark reminder of how quickly sentiment can shift in the age of real-time data. While prediction markets like Kalshi and Polymarket offer a unique lens to track this cultural temperature, they are ultimately speculative tools. Whether you believe the critics or are holding out for the audience score, the only certainty is that the MCU’s latest chapter has proven to be as unpredictable as the multiverse itself.</p>\n","category":"Culture","featuredImage":"https://publicsentiment.news/wp-content/uploads/2026/11/sentiment-analysis.png.webp","readTime":"2 min read","author":"Public Sentiment Desk"},{"id":131,"slug":"bears-lose-their-grip-prediction-markets-retreat-from-40k-bitcoin-dip","date":"2026-12-17T06:26:22","link":"https://publicsentiment.news/2026/12/17/bears-lose-their-grip-prediction-markets-retreat-from-40k-bitcoin-dip/","title":"Bears Lose Their Grip: Prediction Markets Retreat From $40k Bitcoin Dip","excerpt":"Traders are slashing odds of a deep crypto dive despite institutional ETF outflows and a turbulent December.","content":"\n<div class=\"pshq-terminal-link\" style=\"display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;margin:0 0 22px 0;background:#F7F6F0;border:1px solid #A9AAA3;border-radius:4px;font-family:sans-serif;\">\n  <span style=\"font-size:13px;font-weight:700;color:#202D40;letter-spacing:0.03em;text-transform:uppercase;\">Live Prediction Market Telemetry &amp; Catalyst Sidebar</span>\n  <a href=\"https://publicsentiment.news/flow-article/?post=bears-lose-their-grip-prediction-markets-retreat-from-40k-bitcoin-dip\" style=\"display:inline-block;padding:8px 14px;background:#202D40;color:#FFFFFF;font-size:13px;font-weight:700;text-decoration:none;border-radius:2px;\">Open in Interactive Market Terminal →</a>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\">Crypto traders are rethinking how low Bitcoin can go before the year is out. After a tumultuous month plagued by security concerns and corporate liquidations, sentiment in prediction markets has abruptly stabilized, with odds of a catastrophic dip taking a sudden nose-dive.</p>\n\n\n\n<div class=\"pshq-chart-embed\" style=\"margin:24px 0;\">\n  <iframe src=\"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-1-embed.html\" title=\"What price will Bitcoin hit in 2026?\" style=\"width:100%;height:560px;border:0;border-radius:14px;overflow:hidden;\" loading=\"lazy\"></iframe>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\">According to data from Polymarket, the probability of Bitcoin dipping to $40,000 before December 31, 2026, tumbled by a massive 22.3 percentage points in just 24 hours, landing at 31.1%. Cross-platform data from Kalshi mirrors the shift toward higher ground: the probability for the $45,000–$49,999 price bracket surged 13.8 percentage points to 36.9%, while the lower $40,000–$44,999 range slid to 23.5%.</p>\n\n\n\n<p class=\"wp-block-paragraph\">This rapid repricing comes on the heels of a brutal stretch for digital assets. Earlier in December, Bitcoin briefly broke below $50,000 for the first time in two years amid market anxiety over AI encryption developments and record-breaking security breaches—with total 2026 hack losses topping $9.6 billion, anchored by a major exploit at Binance. Sell-side pressure was further compounded by MARA's $3 billion corporate treasury liquidation and fresh reports of $294 million in net spot ETF outflows on December 17.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Yet, despite the headline headwinds, traders are increasingly pricing in a firm price floor above $40,000, treating the recent sell-off as a temporary washout rather than the start of a deeper collapse.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Public Chatter</h2>\n\n\n\n<p class=\"wp-block-paragraph\">On X (formerly Twitter) and Reddit financial subreddits, debate is raging over whether the sudden drop in $40k crash odds signals institutional accumulation or a classic relief rally trap. Unverified chatter suggests large market makers may be soaking up liquidity following mid-December forced liquidations, while retail forums remain divided on whether corporate treasuries are done dumping.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Whether this newfound floor holds will depend heavily on macro conditions and institutional flow in the final weeks of the year. For now, market sentiment suggests the worst of the downside panic may be behind us, though as always, prediction markets represent real-time probability estimates rather than guaranteed financial outcomes.</p>\n","category":"Finance","featuredImage":"https://publicsentiment.news/wp-content/uploads/2026/11/global-financial-outlook.png.webp","readTime":"2 min read","author":"Public Sentiment Desk"},{"id":111,"slug":"bitcoins-year-end-chill-is-40000-the-new-floor","date":"2026-12-16T06:40:43","link":"https://publicsentiment.news/2026/12/16/bitcoins-year-end-chill-is-40000-the-new-floor/","title":"Bitcoin’s Year-End Chill: Is $40,000 the New Floor?","excerpt":"As institutional sell-offs mount and security fears rattle the sector, crypto markets are bracing for a potential slide to $40,000 before the ball drops on","content":"\n<p class=\"wp-block-paragraph\">The crypto winter has returned with a vengeance, and this time, it’s not just retail investors feeling the frost. As of December 16, 2026, Bitcoin has slipped below the critical $50,000 support level—a psychological barrier that had held firm for two years. The asset, now down roughly 64% from its all-time peak, is facing a perfect storm of institutional capitulation and systemic anxiety that has traders scrambling to reprice risk as the year draws to a close.</p>\n\n\n\n<div class=\"pshq-chart-embed\" style=\"margin:24px 0;\">\n  <iframe src=\"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-5-embed.html\" title=\"What price will Bitcoin hit in 2026?\" style=\"width:100%;height:560px;border:0;border-radius:14px;overflow:hidden;\" loading=\"lazy\"></iframe>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\">At the heart of the current volatility is a massive wave of institutional selling. Reports indicate that Marathon Digital Holdings (MARA) recently offloaded $3 billion in assets, joining a growing list of corporate treasuries—including Nakamoto and Metaplanet—that are liquidating holdings. This &quot;cascade effect&quot; of selling pressure has sent shockwaves through the market, triggering a flurry of stop-loss orders. Compounding the misery is a broader lack of confidence in the ecosystem; 2026 has been a banner year for the wrong reasons, with a record-breaking $9.6 billion lost to hacks, most notably a devastating incident involving Binance.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Fundamental fears are also creeping into the conversation. While Bitcoin has historically been viewed as a hedge against traditional financial instability, new concerns regarding AI-driven threats to encryption standards have begun to weigh on sentiment. Whether these fears are grounded in immediate technical reality or are simply the product of a jittery market, the result is the same: a flight to liquidity. Prediction markets are reflecting this high-conviction bearishness, with Polymarket participants currently pricing in a 53.4% probability that Bitcoin will test the $40,000 level before January 1, 2027.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Public Chatter</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Social media platforms are currently a hotbed of &quot;capitulation&quot; theories. On X and Reddit, the prevailing narrative is that institutional whales are intentionally driving the price toward $40,000 to trigger liquidations in the derivatives market, creating a &quot;liquidity magnet&quot; that could force retail traders out of their positions. While some users are panic-posting about the &quot;death knell&quot; of AI encryption threats, many seasoned observers are dismissing this as alarmist FUD (Fear, Uncertainty, and Doubt). Instead, the more pragmatic chatter suggests that the current sell-off is a calculated move by corporations to lock in tax losses before the year ends, rather than a fundamental collapse of the asset class.</p>\n\n\n\n<p class=\"wp-block-paragraph\">As the year-end approaches, the question of whether Bitcoin can hold its ground remains the primary focus for the industry. While prediction markets offer a window into collective sentiment, they are speculative tools and should not be viewed as financial advice. Whether you are watching the charts for a rebound or preparing for further volatility, remember that the crypto market remains highly unpredictable.</p>\n","category":"Finance","featuredImage":"","readTime":"2 min read","author":"Public Sentiment Desk"},{"id":110,"slug":"the-ai-throne-why-traders-are-betting-big-on-chatgpt-to-close-out-2026","date":"2026-12-16T06:39:23","link":"https://publicsentiment.news/2026/12/16/the-ai-throne-why-traders-are-betting-big-on-chatgpt-to-close-out-2026/","title":"The AI Throne: Why Traders Are Betting Big on ChatGPT to Close Out 2026","excerpt":"With just two weeks left in the year, prediction markets are signaling a clear winner in the high-stakes race for AI supremacy.","content":"\n<p class=\"wp-block-paragraph\">As the calendar inches toward December 31, the tech world is holding its breath to see which Large Language Model will officially claim the crown for 2026. On the prediction platform Kalshi, the market for the 'Best AI at the end of 2026' has erupted with activity, seeing a massive 61.3-point surge in the last 24 hours alone. Traders are placing their bets with conviction, pushing the probability of ChatGPT retaining the top spot to a commanding 65.8%. This isn't just casual speculation; the market is currently seeing volume at 191.8 times the platform's average, suggesting that high-conviction players are locking in their positions as the year draws to a close.</p>\n\n\n\n<div class=\"pshq-chart-embed\" style=\"margin:24px 0;\">\n  <iframe src=\"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-4-embed.html\" title=\"Best AI at the end of 2026? (Arena AI)\" style=\"width:100%;height:560px;border:0;border-radius:14px;overflow:hidden;\" loading=\"lazy\"></iframe>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\">The frenzy is largely driven by the stability of the Arena Alignment Index, the industry's gold standard for measuring model performance. As of late November, OpenAI models held an iron grip on the top seven spots of the leaderboard, creating a formidable moat that competitors have struggled to breach. This dominance, coupled with the Arena AI platform's own valuation nearly doubling to $3.1 billion earlier this year, has turned the leaderboard into the definitive scoreboard for the AI arms race. With the deadline looming, the market is essentially pricing in the high probability that no late-stage upset will dethrone OpenAI before the clock strikes midnight on New Year's Eve.</p>\n\n\n\n<p class=\"wp-block-paragraph\">## Public Chatter\nWhile the market data points toward a steady finish, the online discourse is a bit more restless. On social platforms, speculative chatter is buzzing about a potential 'surprise' model drop from competitors like DeepSeek or Moonshot. While these rumors remain unverified and largely dismissed by the heavy trading volume favoring the incumbent, they highlight a persistent undercurrent of anxiety among those betting against the status quo. For now, the crowd seems content to bet on the proven leader, viewing ChatGPT as the safest harbor in a year defined by relentless innovation.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Prediction markets like Kalshi provide a unique, real-time pulse on how the public perceives these technological shifts, offering a fascinating look at collective sentiment. While these markets can be an engaging way to track industry trends, they are speculative in nature and should be viewed as a barometer of opinion rather than a guarantee of future outcomes.</p>\n","category":"Tech","featuredImage":"","readTime":"2 min read","author":"Public Sentiment Desk"},{"id":109,"slug":"the-ai-arms-race-why-traders-are-betting-big-on-openai-to-close-2026-s","date":"2026-12-16T06:39:03","link":"https://publicsentiment.news/2026/12/16/the-ai-arms-race-why-traders-are-betting-big-on-openai-to-close-2026-s/","title":"The AI Arms Race: Why Traders Are Betting Big on OpenAI to Close 2026 Strong","excerpt":"A massive surge in prediction market volume suggests investors are banking on a year-end breakthrough from Sam Altman’s firm, even as competitors like Anth","content":"\n<p class=\"wp-block-paragraph\">The race for AI supremacy is heating up as the calendar turns toward the end of 2026, and the betting markets are signaling a clear favorite. On Polymarket, the probability of OpenAI securing the title for the &quot;best AI model&quot; by the end of December has skyrocketed, jumping a staggering 64.3 points in the last 24 hours to hit 67.7%. This isn't just a minor fluctuation; it represents a massive influx of capital, with over $865,000 in total volume traded on the platform as investors scramble to position themselves ahead of what many anticipate will be a major year-end announcement.</p>\n\n\n\n<div class=\"pshq-chart-embed\" style=\"margin:24px 0;\">\n  <iframe src=\"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-3-embed.html\" title=\"Which company has best AI model end of 2026?\" style=\"width:100%;height:560px;border:0;border-radius:14px;overflow:hidden;\" loading=\"lazy\"></iframe>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\">While the general sentiment on Polymarket is bullish, the picture is slightly more nuanced when you zoom in on specific capabilities. Over at Kalshi, which tracks the &quot;best coding model&quot; for year-end 2026, OpenAI still leads the pack with a 57% probability, though it saw a slight 3-point dip in the last 24 hours. This divergence highlights a critical distinction in the current AI landscape: the definition of &quot;best&quot; is becoming increasingly fragmented. While OpenAI remains the frontrunner in general-purpose reasoning, competitors like Anthropic (holding 33% in the coding market) and Google (at 13%) are proving that they are far from being counted out when it comes to specialized tasks like software development.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Market analysts suggest that the dramatic swing on Polymarket is likely driven by anticipation of upcoming model releases or internal industry benchmarks that have yet to hit the public eye. In a world where AI progress is measured in weeks rather than years, traders are clearly hedging their bets on the possibility that OpenAI has an ace up its sleeve to close out the year.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Public Chatter</h2>\n\n\n\n<p class=\"wp-block-paragraph\">If you scroll through the forums and social media threads, the conversation is a mix of high-stakes analysis and pure speculation. Many users are debating whether the &quot;best model&quot; will ultimately be defined by general reasoning or raw coding power, which explains why we are seeing different odds across platforms. There is also plenty of chatter regarding &quot;leaked&quot; performance benchmarks and rumors of secret model updates that could drop before the ball drops on New Year's Eve. While these claims remain unverified, they are clearly fueling the volatility we are seeing in the markets today.</p>\n\n\n\n<p class=\"wp-block-paragraph\">As with any prediction market, these numbers reflect the collective sentiment of traders rather than a crystal ball. While the current data points toward an OpenAI-dominated finish to 2026, the rapid shifts in these markets serve as a reminder that in the world of artificial intelligence, the landscape can change in an instant. For those interested in tracking these developments, platforms like Polymarket and Kalshi offer a real-time look at how the public is weighing the odds, though it is always wise to remember that market sentiment is not a guarantee of future performance.</p>\n","category":"Tech","featuredImage":"","readTime":"3 min read","author":"Public Sentiment Desk"},{"id":108,"slug":"marvels-multiverse-meltdown-avengers-doomsday-rotten-tomatoes-odds-col","date":"2026-12-16T06:34:43","link":"https://publicsentiment.news/2026/12/16/marvels-multiverse-meltdown-avengers-doomsday-rotten-tomatoes-odds-col/","title":"Marvel’s Multiverse Meltdown: 'Avengers: Doomsday' Rotten Tomatoes Odds Collapse to 1%","excerpt":"Critical reception for Marvel’s flagship tentpole lands near 50%, sending prediction market odds of a 'Fresh' 70+ score into a freefall.","content":"\n<p class=\"wp-block-paragraph\">Marvel Studios expected a blockbuster triumph, but film critics had other plans. Following the lifting of review embargoes for *Avengers: Doomsday*, early critical consensus landed around a lukewarm 50% on Rotten Tomatoes. The response marks an unprecedented low point for the flagship *Avengers* franchise, which historically enjoyed overwhelmingly positive reviews. Outlets like Forbes and SlashFilm highlighted mixed-to-negative reactions, noting narrative fatigue and convoluted plotting as major sticking points.</p>\n\n\n\n<div class=\"pshq-chart-embed\" style=\"margin:24px 0;\">\n  <iframe src=\"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-2-embed.html\" title=\"Avengers: Doomsday: Rotten Tomatoes score\" style=\"width:100%;height:560px;border:0;border-radius:14px;overflow:hidden;\" loading=\"lazy\"></iframe>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\">The immediate fallout spilled over into financial prediction markets, where traders heavily bet on critical reception. On Kalshi, the probability of *Avengers: Doomsday* securing a Rotten Tomatoes score of 70 or higher plummeted by 39 percentage points in a single 24-hour window, bottoming out at just 1% amidst a flurry of over $1.84 million in trading volume. A similar collapse unfolded on Polymarket, where odds for a 70+ score crashed 42.85 points to 1.55%. Market participants rapidly adjusted their expectations downward, shifting focus to brackets between 46% and 53% as the most realistic outcomes.</p>\n\n\n\n<p class=\"wp-block-paragraph\">## Public Chatter\nAcross X and Reddit, movie fans and cultural commentators are locked in intense debate. While many expressed shock at the critical panning of Marvel’s major event film, others speculate that audience scores will diverge sharply from professional reviews once general moviegoers flood theaters. Speculation is ripe over whether opening weekend box office receipts will remain resilient despite the critical cold shoulder.</p>\n\n\n\n<p class=\"wp-block-paragraph\">While prediction markets offer a real-time window into collective expectations around pop culture milestones, they carry inherent risks. As the film opens globally, tracking critical and audience consensus remains a fascinating look at modern media reception.</p>\n","category":"Culture","featuredImage":"","readTime":"2 min read","author":"Public Sentiment Desk"},{"id":107,"slug":"odds-plummet-for-four-reported-jensen-huang-affairs-before-year-end","date":"2026-12-16T06:32:38","link":"https://publicsentiment.news/2026/12/16/odds-plummet-for-four-reported-jensen-huang-affairs-before-year-end/","title":"Odds Plummet for Four Reported Jensen Huang Affairs Before Year-End","excerpt":"Despite fresh headlines detailing extra-marital admissions, prediction market traders are scaling back bets on higher specific counts as December 31 approa","content":"\n<p class=\"wp-block-paragraph\">Nvidia CEO Jensen Huang’s turbulent year took another bizarre turn today as media reports surfaced detailing additional admitted personal affairs, yet prediction market traders are aggressively pricing down the likelihood that the reported count reaches four before the calendar flips.</p>\n\n\n\n<div class=\"pshq-chart-embed\" style=\"margin:24px 0;\">\n  <iframe src=\"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-1-embed.html\" title=\"How many Jensen Huang affairs will be reported by December 31?\" style=\"width:100%;height:560px;border:0;border-radius:14px;overflow:hidden;\" loading=\"lazy\"></iframe>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\">Following a dramatic mid-November scandal that briefly saw Huang step down before being reinstated as chief executive on November 23, intense scrutiny surrounding executive departures and personal trust filings spawned a series of speculative prediction contracts. Polymarket's specific threshold contract for four reported affairs by December 31 tanked by 65 percentage points over the last 24 hours, settling at a 29% probability. The sharp drop comes even as major news outlets reported fresh admissions involving foreign nationals on December 16, suggesting traders are tightening their interpretation of strict contract resolution rules or discounting the odds of further verified revelations within the remaining two weeks of the year.</p>\n\n\n\n<p class=\"wp-block-paragraph\">## Public Chatter\nAcross social platforms and crypto forums, traders are fiercely debating the exact fine print of the market. Unverified chatter centers on whether international reports and personal disclosures meet the strict documentation standards set by resolution sources, leading many market participants to hedge their bets against higher total counts.</p>\n\n\n\n<p class=\"wp-block-paragraph\">As the final days of December tick down, sentiment on platforms like Polymarket highlights how public focus has shifted from executive suites to technical resolution criteria, giving market watchers a real-time gauge of where the scandal's fallout might land.</p>\n","category":"Culture","featuredImage":"","readTime":"2 min read","author":"Public Sentiment Desk"},{"id":102,"slug":"the-storm-that-never-was-halle-berrys-doomsday-cameo-rumors-fizzle-out","date":"2026-12-15T12:55:13","link":"https://publicsentiment.news/2026/12/15/the-storm-that-never-was-halle-berrys-doomsday-cameo-rumors-fizzle-out/","title":"The Storm That Never Was: Halle Berry’s 'Doomsday' Cameo Rumors Fizzle Out","excerpt":"As the red carpet clears at the 'Avengers: Doomsday' premiere, prediction markets are recalibrating after a massive sell-off on rumors of a mutant cameo.","content":"\n<p class=\"wp-block-paragraph\">The red carpet at the Intuit Dome has been rolled up, and for fans hoping to see Halle Berry reprise her iconic role as Storm in 'Avengers: Doomsday,' the premiere brought a cold front of reality. While the event was packed with A-listers and confirmed cast members, the much-whispered-about cameo from the X-Men star failed to materialize, sending shockwaves through the prediction markets.</p>\n\n\n\n<div class=\"pshq-chart-embed\" style=\"margin:24px 0;\">\n  <iframe src=\"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-5-embed.html\" title=\"Avengers: Doomsday Cast\" style=\"width:100%;height:560px;border:0;border-radius:14px;overflow:hidden;\" loading=\"lazy\"></iframe>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\">For weeks, speculators had been betting heavily on the possibility of a mutant crossover. However, as the lights dimmed and the credits rolled without a sign of the weather-controlling mutant, the market reaction was swift and brutal. On platforms like Kalshi and Polymarket, the probability of Berry appearing in the film plummeted by roughly 50 points in a single day. It’s a classic case of &quot;sell-the-news&quot;: traders who had built positions on the back of internet rumors were forced to liquidate as the likelihood of a surprise appearance evaporated in real-time.</p>\n\n\n\n<p class=\"wp-block-paragraph\">While the 'Doomsday' cast list remains stacked—with heavyweights like Robert Downey Jr. and Tobey Maguire holding steady at near-certain probabilities—the correction on the &quot;Halle Berry as Storm&quot; market serves as a stark reminder of how quickly sentiment can shift when concrete evidence replaces fan-driven speculation.</p>\n\n\n\n<p class=\"wp-block-paragraph\">## Public Chatter\nBefore the premiere, the internet was a hive of &quot;insider&quot; theories. Reddit threads and X (formerly Twitter) posts were rife with supposed leaks and &quot;confirmed&quot; sightings, fueling the hype train that drove the market odds up in the first place. Now, the mood has shifted from anticipation to a mix of resignation and post-mortem analysis. Some fans are expressing disappointment that the crossover didn't happen, while others are already pivoting to dissecting the next batch of rumors emerging from the premiere’s after-parties.</p>\n\n\n\n<p class=\"wp-block-paragraph\">A note on the data: These market movements reflect the collective sentiment of traders reacting to breaking news. While prediction markets offer a unique window into public expectations, they are speculative in nature and should not be viewed as financial advice or a guarantee of future events.</p>\n","category":"Culture","featuredImage":"","readTime":"2 min read","author":"Public Sentiment Desk"},{"id":101,"slug":"jaguars-texans-market-swings-wildly-as-lawrence-enters-concussion-prot","date":"2026-12-15T12:54:51","link":"https://publicsentiment.news/2026/12/15/jaguars-texans-market-swings-wildly-as-lawrence-enters-concussion-prot/","title":"Jaguars-Texans Market Swings Wildly as Lawrence Enters Concussion Protocol","excerpt":"A 21-point surge in Houston’s win probability signals deep skepticism about Jacksonville’s offensive prospects this Sunday.","content":"\n<p class=\"wp-block-paragraph\">The NFL is a quarterback-driven league, and nowhere is that reality more starkly illustrated than in the betting markets this week. As of Monday, December 15, 2026, the Jacksonville Jaguars find themselves in a precarious position: starting quarterback Trevor Lawrence has officially entered the NFL’s concussion protocol. The news has sent shockwaves through the prediction markets, with the Houston Texans seeing their win probability jump a staggering 21 points in just 24 hours, now sitting at a commanding 63% on Kalshi.</p>\n\n\n\n<div class=\"pshq-chart-embed\" style=\"margin:24px 0;\">\n  <iframe src=\"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-4-embed.html\" title=\"Jacksonville vs Houston\" style=\"width:100%;height:560px;border:0;border-radius:14px;overflow:hidden;\" loading=\"lazy\"></iframe>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\">For bettors and fans alike, the math is simple: the drop-off from a franchise quarterback to a backup is often the single most significant variable in any given Sunday’s outcome. With the Jaguars' offense now shrouded in uncertainty, the market has rapidly priced in a diminished Jacksonville squad. Volume on the outcome has surged to 172.9 times the platform’s average, reflecting the high-stakes nature of the news. Analysts are already looking toward the depth chart, with whispers circulating about whether the team might turn to backup options like Quinn Ewers, though the Jaguars have yet to make an official announcement regarding their starter for the Week 15 clash.</p>\n\n\n\n<p class=\"wp-block-paragraph\">## Public Chatter\nSocial media and sports forums are currently a hotbed of speculation. Fans are debating the ethics and strategy of the Jaguars' medical staff, with many arguing that the team should prioritize Lawrence’s long-term health over a single regular-season win, even if it means conceding the game. Meanwhile, unverified rumors are swirling about potential emergency roster moves or last-minute signings, as the fanbase scrambles to understand who will be under center when the Texans come to town.</p>\n\n\n\n<p class=\"wp-block-paragraph\">While the market clearly favors Houston, these numbers are fluid. Prediction markets like Kalshi offer a real-time pulse on how the public interprets injury reports and roster shifts, providing a window into the collective sentiment of the sports world before the first snap is even taken. As always, these markets reflect probability, not certainty—and in the NFL, the unexpected is the only guarantee.</p>\n","category":"Sports","featuredImage":"","readTime":"2 min read","author":"Public Sentiment Desk"},{"id":97,"slug":"the-clock-is-ticking-traders-sour-on-variationals-year-end-var-token-l","date":"2026-12-15T12:38:09","link":"https://publicsentiment.news/2026/12/15/the-clock-is-ticking-traders-sour-on-variationals-year-end-var-token-l/","title":"The Clock is Ticking: Traders Sour on Variational’s Year-End VAR Token Launch","excerpt":"After a flurry of early December activity, prediction markets are signaling doubt that the perpetuals DEX will cross the finish line before the calendar tu","content":"\n<p class=\"wp-block-paragraph\">The race to the end of 2026 is heating up, and for those watching the decentralized exchange (DEX) sector, the spotlight is firmly on Variational. Earlier this year, the platform set expectations high with a targeted Q4 launch for its native VAR token, promising a generous 32% supply allocation for an airdrop. While the project seemed to be hitting its marks—even opening airdrop registration on December 2—the mood in the prediction markets has shifted dramatically in the last 24 hours.</p>\n\n\n\n<div class=\"pshq-chart-embed\" style=\"margin:24px 0;\">\n  <iframe src=\"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-3-embed.html\" title=\"Will Variational launch a token by ___ ?\" style=\"width:100%;height:560px;border:0;border-radius:14px;overflow:hidden;\" loading=\"lazy\"></iframe>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\">Investors who were once bullish on a year-end debut are rapidly hitting the exits. Polymarket data shows a sharp 37-point drop in the probability of a 2026 launch, with 'Yes' odds tumbling to 32.5%. The trading volume has been intense, clocking in at 12.7 times the platform's average, suggesting that the market is reacting to something more than just typical year-end volatility. The core tension lies in the timeline: while registration is open, the actual Token Generation Event (TGE) requires significant technical and regulatory coordination that many traders now believe is too heavy a lift for the remaining two weeks of the year.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Public Chatter</h2>\n\n\n\n<p class=\"wp-block-paragraph\">On social media and crypto-focused forums, the mood is one of cautious skepticism. Users are debating the logistical feasibility of a full-scale TGE following the recent registration phase. While some die-hard supporters argue that the registration window was the final hurdle, the prevailing sentiment among traders is that the 'Q4 launch' window is rapidly closing, and the risk of a slip into early 2027 is becoming the base-case scenario.</p>\n\n\n\n<p class=\"wp-block-paragraph\">As with all speculative assets, prediction markets offer a window into collective sentiment rather than a crystal ball. Whether Variational makes the deadline or pushes into the new year, the volatility surrounding the VAR token serves as a reminder of how quickly sentiment can shift in the fast-paced world of decentralized finance.</p>\n","category":"Finance","featuredImage":"","readTime":"2 min read","author":"Public Sentiment Desk"},{"id":96,"slug":"doom-and-gloom-early-avengers-doomsday-reviews-send-tomatometer-odds-p","date":"2026-12-15T12:36:00","link":"https://publicsentiment.news/2026/12/15/doom-and-gloom-early-avengers-doomsday-reviews-send-tomatometer-odds-p/","title":"Doom and Gloom: Early 'Avengers: Doomsday' Reviews Send Tomatometer Odds Plunging","excerpt":"Traders are slashing expectations for critical acclaim as initial reactions praise Robert Downey Jr. but drag a 'messy' plot.","content":"\n<p class=\"wp-block-paragraph\">Marvel Studios’ next tentpole was supposed to be the ultimate MCU course-correction, but early critics are giving it a bumpy landing. As initial screening reactions for *Avengers: Doomsday* rolled out on December 15 ahead of its theatrical debut, prediction markets experienced immediate turbulence. Expectations for a critical darling hit a brick wall, causing probability curves on film review scores to crater in real-time.</p>\n\n\n\n<div class=\"pshq-chart-embed\" style=\"margin:24px 0;\">\n  <iframe src=\"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-2-embed.html\" title=\"Avengers: Doomsday: Rotten Tomatoes score\" style=\"width:100%;height:560px;border:0;border-radius:14px;overflow:hidden;\" loading=\"lazy\"></iframe>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\">On Kalshi, the market predicting whether *Avengers: Doomsday* will secure a Rotten Tomatoes score &quot;Above 82&quot; collapsed by 38 percentage points over 24 hours, tanking to a razor-thin 4% probability. Trading volume surged to nearly $460,000—a staggering 177 times the platform’s daily average. Initial reports from major outlets like *Forbes* and *Clarín* point to a consensus where Robert Downey Jr.’s villainous turn as Doctor Doom receives glowing reviews, but the movie’s overarching narrative structure suffers from franchise-fatigue bloat and pacing issues.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Interestingly, a sharp divide has opened up between critical expectations and prospective audience satisfaction. Over on Polymarket, traders speculating on the Rotten Tomatoes &quot;Popcornmeter&quot; (the audience score) remain stubbornly optimistic. The market for a 75+ audience score sits at a healthy 88% probability, suggesting that while critics may balk at complex multiverse lore, fans are still expected to enjoy the spectacle.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Public Chatter</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Across social media feeds, film discourse has split into two distinct camps. Fan communities are wildly celebrating the return of Robert Downey Jr., framing his performance as a triumph that anchors the film. On the flip side, film critics and industry insiders are voicing fatigue over overly intricate plotlines, warning that the cinematic universe may be sacrificing storytelling simplicity for spectacle.</p>\n\n\n\n<p class=\"wp-block-paragraph\">With the December 18 release date rapidly approaching, prediction markets like Kalshi and Polymarket offer a fascinating window into real-time movie hype and narrative shifts. As critical reviews continue to pour in, traders will be watching closely to see if audience reactions can turn the tide or if Doctor Doom's critical rating is locked in place.</p>\n","category":"Culture","featuredImage":"","readTime":"2 min read","author":"Public Sentiment Desk"},{"id":95,"slug":"maths-holy-grail-vs-ai-anthropics-claude-eyes-a-1-million-proof","date":"2026-12-15T12:33:21","link":"https://publicsentiment.news/2026/12/15/maths-holy-grail-vs-ai-anthropics-claude-eyes-a-1-million-proof/","title":"Math's Holy Grail vs. AI: Anthropic's Claude Eyes a $1 Million Proof","excerpt":"Traders are betting heavily that Claude has solved the 167-year-old Riemann Hypothesis before the ball drops on 2026.","content":"\n<p class=\"wp-block-paragraph\"><strong>Update, December 15, 2026:</strong> At 2 p.m. ET, <a href=\"https://sharpwake.com/rules/will-anthropic-announce-a-millennium-prize-solution-by-december-31-2026\">Polymarket clarified</a> that <a href=\"https://www.anthropic.com/research/economic-index-december-2026-report\">Anthropic’s December Economic Index report</a> counted as a qualifying announcement for its December 31 contract. The report said an Anthropic mathematician working with Claude had released a proof of the Riemann Hypothesis. The contract concerns Anthropic’s announcement, not whether the <a href=\"https://www.claymath.org/news/millennium-prize-problems-update/\">Clay Mathematics Institute</a> awards the $1 million prize. The original story below reflects what was known before that clarification.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Can artificial intelligence conquer one of mathematics' most stubborn, century-old mysteries before the new year? Prediction markets are suddenly betting that the answer is yes. Shares in Anthropic's potential announcement of a Millennium Prize solution surged over 35 percentage points in a single day, as traders rush to position themselves around an AI milestone that could redefine pure science.</p>\n\n\n\n<div class=\"pshq-chart-embed\" style=\"margin:24px 0;\">\n  <iframe src=\"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-1-embed.html\" title=\"Anthropic announces a Millennium Prize solution by...?\" style=\"width:100%;height:560px;border:0;border-radius:14px;overflow:hidden;\" loading=\"lazy\"></iframe>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\">The sudden frenzy follows reports that an Anthropic researcher utilized the company’s flagship model, Claude, to construct an AI-assisted proof of the Riemann Hypothesis—a legendary math problem that has stumped humans since 1859. The Clay Mathematics Institute attached a $1 million prize to the problem back in 2000, but it has remained tantalizingly out of reach. Media reports from major outlets confirm that at least two independent research groups have begun verifying the complex proof, injecting fresh credibility into what initially sounded like science fiction.</p>\n\n\n\n<p class=\"wp-block-paragraph\">For Anthropic, formally claiming a Millennium Prize solution would mark a massive PR and technological triumph over rivals like OpenAI and Google. However, validating deep mathematics is notoriously slow work. While the underlying research is generating immense excitement, the remaining bottleneck is whether Anthropic will feel confident enough to issue a full, formal announcement before the ticking clock of 2026 runs out.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Public Chatter</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Online forums and academic circles are divided between awe and skepticism. Math subreddits and X (formerly Twitter) are buzzing with debates over whether an &quot;AI-assisted&quot; proof meets the strict standards of traditional peer review, or if Claude merely hallucinated plausible-sounding steps that human reviewers are now desperately trying to patch. Speculation is also high regarding whether the Clay Mathematics Institute would actually award its $1 million bounty to a team reliant on silicon brains.</p>\n\n\n\n<p class=\"wp-block-paragraph\">On Polymarket, odds for an Anthropic Millennium Prize announcement by December 31, 2026, spiked to 60.3% amid heavy trading volume. Meanwhile, Kalshi traders present a broader timeline, pricing a solution before 2028 at a commanding 90%. As always, prediction markets offer a fascinating window into real-time consensus, but high volatility underscores that when betting on unverified scientific breakthroughs, nothing is absolute.</p>\n","category":"Tech","featuredImage":"","readTime":"2 min read","author":"Public Sentiment Desk"}],"markets":[{"storyIndex":1,"eventId":"89502","marketId":"1339768","eventTitle":"What price will Bitcoin hit in 2026?","outcomeLabel":"↓ 40,000","shortTicker":"What price Bitcoin hit 2026?","platform":"Polymarket","category":"Finance","yesProb":0.3115,"delta24hPts":-22.3,"delta1hPts":-5.8999999999999995,"volume24h":185495.844592,"volume24hUnit":"usd","url":"https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027","reasons":["Heavy Activity (23.6x platform avg)","Sharp Odds Swing (-22.3 pts in 24h)","Material Update (22.3 pt shift since 2026-12-16)"],"postId":131,"postSlug":"bears-lose-their-grip-prediction-markets-retreat-from-40k-bitcoin-dip","postTitle":"Bears Lose Their Grip: Prediction Markets Retreat From $40k Bitcoin Dip","chartEmbedUrl":"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-1339768-embed.html"},{"storyIndex":2,"eventId":"KXRT-AVE","marketId":"KXRT-AVE-50","eventTitle":"Avengers: Doomsday: Rotten Tomatoes score","outcomeLabel":"Above 50","shortTicker":"Avengers: Doomsday: Rotten Tomatoes score","platform":"Kalshi","category":"Culture","yesProb":0.02,"delta24hPts":-26,"delta1hPts":null,"volume24h":703913.12,"volume24hUnit":"contracts","url":"https://kalshi.com/markets/kxrt","reasons":["Heavy Activity (268.6x platform avg)","Sharp Odds Swing (-26.0 pts in 24h)","Material Update (1.0 pt shift since 2026-12-16)"],"postId":132,"postSlug":"marvels-multiverse-meltdown-avengers-doomsday-critical-reception-stuns","postTitle":"Marvel’s Multiverse Meltdown: 'Avengers: Doomsday' Critical Reception Stuns Markets","chartEmbedUrl":"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXRT-AVE-50-embed.html"},{"storyIndex":3,"eventId":"KXROLEINPRODUCTIONDOOMSDAY","marketId":"KXROLEINPRODUCTIONDOOMSDAY-BRI","eventTitle":"Avengers: Doomsday Cast","outcomeLabel":"Brie Larson as Captain Marvel?","shortTicker":"Avengers: Doomsday Cast","platform":"Kalshi","category":"Culture","yesProb":0.41,"delta24hPts":21.999999999999996,"delta1hPts":null,"volume24h":150937.23,"volume24hUnit":"contracts","url":"https://kalshi.com/markets/kxroleinproductiondoomsday","reasons":["Heavy Activity (57.6x platform avg)","Sharp Odds Swing (+22.0 pts in 24h)","Material Update (38.0 pt shift since 2026-12-15)"],"postId":133,"postSlug":"captain-marvel-in-doomsday-traders-bet-big-on-surprise-cameos","postTitle":"Captain Marvel in 'Doomsday'? Traders Bet Big on Surprise Cameos","chartEmbedUrl":"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXROLEINPRODUCTIONDOOMSDAY-BRI-embed.html"},{"storyIndex":4,"eventId":"KXTESTMATCH-26DEC161930NZAUS","marketId":"KXTESTMATCH-26DEC161930NZAUS-TIE","eventTitle":"Australia vs New Zealand","outcomeLabel":"Draw/Tie","shortTicker":"Australia vs New Zealand","platform":"Kalshi","category":"Sports","yesProb":0.51,"delta24hPts":26,"delta1hPts":null,"volume24h":98596.78,"volume24hUnit":"contracts","url":"https://kalshi.com/markets/kxtestmatch","reasons":["Heavy Activity (37.6x platform avg)","Sharp Odds Swing (+26.0 pts in 24h)"],"postId":134,"postSlug":"stalemate-at-the-adelaide-oval-why-markets-are-betting-on-a-draw-in-th","postTitle":"Stalemate at the Adelaide Oval: Why Markets Are Betting on a Draw in the Aus-NZ Test","chartEmbedUrl":"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXTESTMATCH-26DEC161930NZAUS-TIE-embed.html"},{"storyIndex":5,"eventId":"KXPRESNOMD-28","marketId":"KXPRESNOMD-28-AELS","eventTitle":"2028 Democratic presidential nominee","outcomeLabel":"Abdul El-Sayed","shortTicker":"2028 Democratic presidential nominee","platform":"Kalshi","category":"Politics","yesProb":0.023,"delta24hPts":0.10000000000000009,"delta1hPts":null,"volume24h":621714.65,"volume24hUnit":"contracts","url":"https://kalshi.com/markets/kxpresnomd","reasons":["Heavy Activity (237.2x platform avg)"],"postId":135,"postSlug":"the-long-shot-surge-why-bettors-are-suddenly-eyeing-abdul-el-sayed-for","postTitle":"The Long-Shot Surge: Why Bettors Are Suddenly Eyeing Abdul El-Sayed for 2028","chartEmbedUrl":"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXPRESNOMD-28-AELS-embed.html"}],"historicalMarkets":[{"eventTitle":"Avengers: Doomsday: Rotten Tomatoes score","outcomeLabel":"","shortTicker":"Avengers: Doomsday: Rotten","platform":"Kalshi","category":"Culture","yesProb":0.04,"delta24hPts":0,"delta1hPts":null,"volume24h":125000,"volume24hUnit":"contracts","url":"","reasons":["Flagged at 177.24x platform volume average on 2026-12-15"],"postId":108,"postSlug":"marvels-multiverse-meltdown-avengers-doomsday-rotten-tomatoes-odds-col","postTitle":"Marvel’s Multiverse Meltdown: 'Avengers: Doomsday' Rotten Tomatoes Odds Collapse to 1%"},{"eventTitle":"Avengers: Doomsday Cast (Halle Berry as Storm?)","outcomeLabel":"Halle Berry as Storm?","shortTicker":"STORM CAMEO","platform":"Kalshi","category":"Culture","yesProb":0.03,"delta24hPts":-50,"delta1hPts":null,"volume24h":78200,"volume24hUnit":"contracts","url":"https://kalshi.com/markets/kxroleinproductiondoomsday","catalyst":"30.1x Volume · Premiere","reasons":["Heavy Activity (30.1x platform avg)","Sharp Odds Swing (-50.0 pts in 24h)"],"postId":102,"postSlug":"the-storm-that-never-was-halle-berrys-doomsday-cameo-rumors-fizzle-out","postTitle":"The Storm That Never Was: Halle Berry’s 'Doomsday' Cameo Rumors Fizzle Out"},{"eventTitle":"Jacksonville vs Houston (Houston Winner)","outcomeLabel":"Houston","shortTicker":"JAX VS HOU","platform":"Kalshi","category":"Sports","yesProb":0.63,"delta24hPts":21,"delta1hPts":null,"volume24h":449500,"volume24hUnit":"contracts","url":"https://kalshi.com/markets/kxnflgame","catalyst":"172.9x Volume · QB Protocol","reasons":["Heavy Activity (172.9x platform avg)","Sharp Odds Swing (+21.0 pts in 24h)"],"postId":101,"postSlug":"jaguars-texans-market-swings-wildly-as-lawrence-enters-concussion-prot","postTitle":"Jaguars-Texans Market Swings Wildly as Lawrence Enters Concussion Protocol"},{"eventTitle":"Will Variational launch a token by ___ ?","outcomeLabel":"December 31, 2026","shortTicker":"VARIATIONAL TOKEN","platform":"Polymarket","category":"Finance","yesProb":0.3245,"delta24hPts":-37,"delta1hPts":null,"volume24h":94350,"volume24hUnit":"usd","url":"https://polymarket.com/event/will-variational-launch-a-token-in-2025","catalyst":"12.8x Volume · Token Deadline","reasons":["Heavy Activity (12.8x platform avg)","Sharp Odds Swing (-37.0 pts in 24h)"],"postId":97,"postSlug":"the-clock-is-ticking-traders-sour-on-variationals-year-end-var-token-l","postTitle":"The Clock is Ticking: Traders Sour on Variational’s Year-End VAR Token Launch"},{"eventTitle":"Avengers: Doomsday: Rotten Tomatoes score","outcomeLabel":"Above 82","shortTicker":"DOOMSDAY RT 82+","platform":"Kalshi","category":"Culture","yesProb":0.04,"delta24hPts":-38,"delta1hPts":null,"volume24h":459500,"volume24hUnit":"contracts","url":"https://kalshi.com/markets/kxrt","catalyst":"177.2x Volume · Tomatometer","reasons":["Heavy Activity (177.2x platform avg)","Sharp Odds Swing (-38.0 pts in 24h)"],"postId":96,"postSlug":"doom-and-gloom-early-avengers-doomsday-reviews-send-tomatometer-odds-p","postTitle":"Doom and Gloom: Early 'Avengers: Doomsday' Reviews Send Tomatometer Odds Plunging"},{"eventTitle":"Anthropic announces a Millennium Prize solution by...?","outcomeLabel":"December 31, 2026","shortTicker":"ANTHROPIC MILLENNIUM","platform":"Polymarket","category":"Tech","yesProb":0.6025,"delta24hPts":35.3,"delta1hPts":null,"volume24h":167700,"volume24hUnit":"usd","url":"https://polymarket.com/event/anthropic-announces-a-millennium-prize-solution-byptptpt","catalyst":"22.7x Volume · Millennium Prize","reasons":["Heavy Activity (22.7x platform avg)","Sharp Odds Swing (+35.3 pts in 24h)"],"postId":95,"postSlug":"maths-holy-grail-vs-ai-anthropics-claude-eyes-a-1-million-proof","postTitle":"Math's Holy Grail vs. AI: Anthropic's Claude Eyes a $1 Million Proof"}],"allMarkets":[{"storyIndex":1,"eventId":"89502","marketId":"1339768","eventTitle":"What price will Bitcoin hit in 2026?","outcomeLabel":"↓ 40,000","shortTicker":"What price Bitcoin hit 2026?","platform":"Polymarket","category":"Finance","yesProb":0.3115,"delta24hPts":-22.3,"delta1hPts":-5.8999999999999995,"volume24h":185495.844592,"volume24hUnit":"usd","url":"https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027","reasons":["Heavy Activity (23.6x platform avg)","Sharp Odds Swing (-22.3 pts in 24h)","Material Update (22.3 pt shift since 2026-12-16)"],"postId":131,"postSlug":"bears-lose-their-grip-prediction-markets-retreat-from-40k-bitcoin-dip","postTitle":"Bears Lose Their Grip: Prediction Markets Retreat From $40k Bitcoin Dip","chartEmbedUrl":"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-1339768-embed.html"},{"storyIndex":2,"eventId":"KXRT-AVE","marketId":"KXRT-AVE-50","eventTitle":"Avengers: Doomsday: Rotten Tomatoes score","outcomeLabel":"Above 50","shortTicker":"Avengers: Doomsday: Rotten Tomatoes score","platform":"Kalshi","category":"Culture","yesProb":0.02,"delta24hPts":-26,"delta1hPts":null,"volume24h":703913.12,"volume24hUnit":"contracts","url":"https://kalshi.com/markets/kxrt","reasons":["Heavy Activity (268.6x platform avg)","Sharp Odds Swing (-26.0 pts in 24h)","Material Update (1.0 pt shift since 2026-12-16)"],"postId":132,"postSlug":"marvels-multiverse-meltdown-avengers-doomsday-critical-reception-stuns","postTitle":"Marvel’s Multiverse Meltdown: 'Avengers: Doomsday' Critical Reception Stuns Markets","chartEmbedUrl":"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXRT-AVE-50-embed.html"},{"storyIndex":3,"eventId":"KXROLEINPRODUCTIONDOOMSDAY","marketId":"KXROLEINPRODUCTIONDOOMSDAY-BRI","eventTitle":"Avengers: Doomsday Cast","outcomeLabel":"Brie Larson as Captain Marvel?","shortTicker":"Avengers: Doomsday Cast","platform":"Kalshi","category":"Culture","yesProb":0.41,"delta24hPts":21.999999999999996,"delta1hPts":null,"volume24h":150937.23,"volume24hUnit":"contracts","url":"https://kalshi.com/markets/kxroleinproductiondoomsday","reasons":["Heavy Activity (57.6x platform avg)","Sharp Odds Swing (+22.0 pts in 24h)","Material Update (38.0 pt shift since 2026-12-15)"],"postId":133,"postSlug":"captain-marvel-in-doomsday-traders-bet-big-on-surprise-cameos","postTitle":"Captain Marvel in 'Doomsday'? Traders Bet Big on Surprise Cameos","chartEmbedUrl":"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXROLEINPRODUCTIONDOOMSDAY-BRI-embed.html"},{"storyIndex":4,"eventId":"KXTESTMATCH-26DEC161930NZAUS","marketId":"KXTESTMATCH-26DEC161930NZAUS-TIE","eventTitle":"Australia vs New Zealand","outcomeLabel":"Draw/Tie","shortTicker":"Australia vs New Zealand","platform":"Kalshi","category":"Sports","yesProb":0.51,"delta24hPts":26,"delta1hPts":null,"volume24h":98596.78,"volume24hUnit":"contracts","url":"https://kalshi.com/markets/kxtestmatch","reasons":["Heavy Activity (37.6x platform avg)","Sharp Odds Swing (+26.0 pts in 24h)"],"postId":134,"postSlug":"stalemate-at-the-adelaide-oval-why-markets-are-betting-on-a-draw-in-th","postTitle":"Stalemate at the Adelaide Oval: Why Markets Are Betting on a Draw in the Aus-NZ Test","chartEmbedUrl":"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXTESTMATCH-26DEC161930NZAUS-TIE-embed.html"},{"storyIndex":5,"eventId":"KXPRESNOMD-28","marketId":"KXPRESNOMD-28-AELS","eventTitle":"2028 Democratic presidential nominee","outcomeLabel":"Abdul El-Sayed","shortTicker":"2028 Democratic presidential nominee","platform":"Kalshi","category":"Politics","yesProb":0.023,"delta24hPts":0.10000000000000009,"delta1hPts":null,"volume24h":621714.65,"volume24hUnit":"contracts","url":"https://kalshi.com/markets/kxpresnomd","reasons":["Heavy Activity (237.2x platform avg)"],"postId":135,"postSlug":"the-long-shot-surge-why-bettors-are-suddenly-eyeing-abdul-el-sayed-for","postTitle":"The Long-Shot Surge: Why Bettors Are Suddenly Eyeing Abdul El-Sayed for 2028","chartEmbedUrl":"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXPRESNOMD-28-AELS-embed.html"},{"eventTitle":"Avengers: Doomsday: Rotten Tomatoes score","outcomeLabel":"","shortTicker":"Avengers: Doomsday: Rotten","platform":"Kalshi","category":"Culture","yesProb":0.04,"delta24hPts":0,"delta1hPts":null,"volume24h":125000,"volume24hUnit":"contracts","url":"","reasons":["Flagged at 177.24x platform volume average on 2026-12-15"],"postId":108,"postSlug":"marvels-multiverse-meltdown-avengers-doomsday-rotten-tomatoes-odds-col","postTitle":"Marvel’s Multiverse Meltdown: 'Avengers: Doomsday' Rotten Tomatoes Odds Collapse to 1%"},{"eventTitle":"Avengers: Doomsday Cast (Halle Berry as Storm?)","outcomeLabel":"Halle Berry as Storm?","shortTicker":"STORM CAMEO","platform":"Kalshi","category":"Culture","yesProb":0.03,"delta24hPts":-50,"delta1hPts":null,"volume24h":78200,"volume24hUnit":"contracts","url":"https://kalshi.com/markets/kxroleinproductiondoomsday","catalyst":"30.1x Volume · Premiere","reasons":["Heavy Activity (30.1x platform avg)","Sharp Odds Swing (-50.0 pts in 24h)"],"postId":102,"postSlug":"the-storm-that-never-was-halle-berrys-doomsday-cameo-rumors-fizzle-out","postTitle":"The Storm That Never Was: Halle Berry’s 'Doomsday' Cameo Rumors Fizzle Out"},{"eventTitle":"Jacksonville vs Houston (Houston Winner)","outcomeLabel":"Houston","shortTicker":"JAX VS HOU","platform":"Kalshi","category":"Sports","yesProb":0.63,"delta24hPts":21,"delta1hPts":null,"volume24h":449500,"volume24hUnit":"contracts","url":"https://kalshi.com/markets/kxnflgame","catalyst":"172.9x Volume · QB Protocol","reasons":["Heavy Activity (172.9x platform avg)","Sharp Odds Swing (+21.0 pts in 24h)"],"postId":101,"postSlug":"jaguars-texans-market-swings-wildly-as-lawrence-enters-concussion-prot","postTitle":"Jaguars-Texans Market Swings Wildly as Lawrence Enters Concussion Protocol"},{"eventTitle":"Will Variational launch a token by ___ ?","outcomeLabel":"December 31, 2026","shortTicker":"VARIATIONAL TOKEN","platform":"Polymarket","category":"Finance","yesProb":0.3245,"delta24hPts":-37,"delta1hPts":null,"volume24h":94350,"volume24hUnit":"usd","url":"https://polymarket.com/event/will-variational-launch-a-token-in-2025","catalyst":"12.8x Volume · Token Deadline","reasons":["Heavy Activity (12.8x platform avg)","Sharp Odds Swing (-37.0 pts in 24h)"],"postId":97,"postSlug":"the-clock-is-ticking-traders-sour-on-variationals-year-end-var-token-l","postTitle":"The Clock is Ticking: Traders Sour on Variational’s Year-End VAR Token Launch"},{"eventTitle":"Avengers: Doomsday: Rotten Tomatoes score","outcomeLabel":"Above 82","shortTicker":"DOOMSDAY RT 82+","platform":"Kalshi","category":"Culture","yesProb":0.04,"delta24hPts":-38,"delta1hPts":null,"volume24h":459500,"volume24hUnit":"contracts","url":"https://kalshi.com/markets/kxrt","catalyst":"177.2x Volume · Tomatometer","reasons":["Heavy Activity (177.2x platform avg)","Sharp Odds Swing (-38.0 pts in 24h)"],"postId":96,"postSlug":"doom-and-gloom-early-avengers-doomsday-reviews-send-tomatometer-odds-p","postTitle":"Doom and Gloom: Early 'Avengers: Doomsday' Reviews Send Tomatometer Odds Plunging"},{"eventTitle":"Anthropic announces a Millennium Prize solution by...?","outcomeLabel":"December 31, 2026","shortTicker":"ANTHROPIC MILLENNIUM","platform":"Polymarket","category":"Tech","yesProb":0.6025,"delta24hPts":35.3,"delta1hPts":null,"volume24h":167700,"volume24hUnit":"usd","url":"https://polymarket.com/event/anthropic-announces-a-millennium-prize-solution-byptptpt","catalyst":"22.7x Volume · Millennium Prize","reasons":["Heavy Activity (22.7x platform avg)","Sharp Odds Swing (+35.3 pts in 24h)"],"postId":95,"postSlug":"maths-holy-grail-vs-ai-anthropics-claude-eyes-a-1-million-proof","postTitle":"Math's Holy Grail vs. AI: Anthropic's Claude Eyes a $1 Million Proof"}],"dashboardRows":[{"storyIndex":1,"eventId":"89502","marketId":"1339768","eventTitle":"What price will Bitcoin hit in 2026?","outcomeLabel":"↓ 40,000","shortTicker":"What price Bitcoin hit 2026?","platform":"Polymarket","category":"Finance","yesProb":0.3115,"delta24hPts":-22.3,"delta1hPts":-5.8999999999999995,"volume24h":185495.844592,"volume24hUnit":"usd","url":"https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027","reasons":["Heavy Activity (23.6x platform avg)","Sharp Odds Swing (-22.3 pts in 24h)","Material Update (22.3 pt shift since 2026-12-16)"],"postId":131,"postSlug":"bears-lose-their-grip-prediction-markets-retreat-from-40k-bitcoin-dip","postTitle":"Bears Lose Their Grip: Prediction Markets Retreat From $40k Bitcoin Dip","chartEmbedUrl":"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-1339768-embed.html"},{"storyIndex":2,"eventId":"KXRT-AVE","marketId":"KXRT-AVE-50","eventTitle":"Avengers: Doomsday: Rotten Tomatoes score","outcomeLabel":"Above 50","shortTicker":"Avengers: Doomsday: Rotten Tomatoes score","platform":"Kalshi","category":"Culture","yesProb":0.02,"delta24hPts":-26,"delta1hPts":null,"volume24h":703913.12,"volume24hUnit":"contracts","url":"https://kalshi.com/markets/kxrt","reasons":["Heavy Activity (268.6x platform avg)","Sharp Odds Swing (-26.0 pts in 24h)","Material Update (1.0 pt shift since 2026-12-16)"],"postId":132,"postSlug":"marvels-multiverse-meltdown-avengers-doomsday-critical-reception-stuns","postTitle":"Marvel’s Multiverse Meltdown: 'Avengers: Doomsday' Critical Reception Stuns Markets","chartEmbedUrl":"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXRT-AVE-50-embed.html"},{"storyIndex":3,"eventId":"KXROLEINPRODUCTIONDOOMSDAY","marketId":"KXROLEINPRODUCTIONDOOMSDAY-BRI","eventTitle":"Avengers: Doomsday Cast","outcomeLabel":"Brie Larson as Captain Marvel?","shortTicker":"Avengers: Doomsday Cast","platform":"Kalshi","category":"Culture","yesProb":0.41,"delta24hPts":21.999999999999996,"delta1hPts":null,"volume24h":150937.23,"volume24hUnit":"contracts","url":"https://kalshi.com/markets/kxroleinproductiondoomsday","reasons":["Heavy Activity (57.6x platform avg)","Sharp Odds Swing (+22.0 pts in 24h)","Material Update (38.0 pt shift since 2026-12-15)"],"postId":133,"postSlug":"captain-marvel-in-doomsday-traders-bet-big-on-surprise-cameos","postTitle":"Captain Marvel in 'Doomsday'? Traders Bet Big on Surprise Cameos","chartEmbedUrl":"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXROLEINPRODUCTIONDOOMSDAY-BRI-embed.html"},{"storyIndex":4,"eventId":"KXTESTMATCH-26DEC161930NZAUS","marketId":"KXTESTMATCH-26DEC161930NZAUS-TIE","eventTitle":"Australia vs New Zealand","outcomeLabel":"Draw/Tie","shortTicker":"Australia vs New Zealand","platform":"Kalshi","category":"Sports","yesProb":0.51,"delta24hPts":26,"delta1hPts":null,"volume24h":98596.78,"volume24hUnit":"contracts","url":"https://kalshi.com/markets/kxtestmatch","reasons":["Heavy Activity (37.6x platform avg)","Sharp Odds Swing (+26.0 pts in 24h)"],"postId":134,"postSlug":"stalemate-at-the-adelaide-oval-why-markets-are-betting-on-a-draw-in-th","postTitle":"Stalemate at the Adelaide Oval: Why Markets Are Betting on a Draw in the Aus-NZ Test","chartEmbedUrl":"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXTESTMATCH-26DEC161930NZAUS-TIE-embed.html"},{"storyIndex":5,"eventId":"KXPRESNOMD-28","marketId":"KXPRESNOMD-28-AELS","eventTitle":"2028 Democratic presidential nominee","outcomeLabel":"Abdul El-Sayed","shortTicker":"2028 Democratic presidential nominee","platform":"Kalshi","category":"Politics","yesProb":0.023,"delta24hPts":0.10000000000000009,"delta1hPts":null,"volume24h":621714.65,"volume24hUnit":"contracts","url":"https://kalshi.com/markets/kxpresnomd","reasons":["Heavy Activity (237.2x platform avg)"],"postId":135,"postSlug":"the-long-shot-surge-why-bettors-are-suddenly-eyeing-abdul-el-sayed-for","postTitle":"The Long-Shot Surge: Why Bettors Are Suddenly Eyeing Abdul El-Sayed for 2028","chartEmbedUrl":"https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXPRESNOMD-28-AELS-embed.html"},{"eventTitle":"Avengers: Doomsday: Rotten Tomatoes score","outcomeLabel":"","shortTicker":"Avengers: Doomsday: Rotten","platform":"Kalshi","category":"Culture","yesProb":0.04,"delta24hPts":0,"delta1hPts":null,"volume24h":125000,"volume24hUnit":"contracts","url":"","reasons":["Flagged at 177.24x platform volume average on 2026-12-15"],"postId":108,"postSlug":"marvels-multiverse-meltdown-avengers-doomsday-rotten-tomatoes-odds-col","postTitle":"Marvel’s Multiverse Meltdown: 'Avengers: Doomsday' Rotten Tomatoes Odds Collapse to 1%"},{"eventTitle":"Avengers: Doomsday Cast (Halle Berry as Storm?)","outcomeLabel":"Halle Berry as Storm?","shortTicker":"STORM CAMEO","platform":"Kalshi","category":"Culture","yesProb":0.03,"delta24hPts":-50,"delta1hPts":null,"volume24h":78200,"volume24hUnit":"contracts","url":"https://kalshi.com/markets/kxroleinproductiondoomsday","catalyst":"30.1x Volume · Premiere","reasons":["Heavy Activity (30.1x platform avg)","Sharp Odds Swing (-50.0 pts in 24h)"],"postId":102,"postSlug":"the-storm-that-never-was-halle-berrys-doomsday-cameo-rumors-fizzle-out","postTitle":"The Storm That Never Was: Halle Berry’s 'Doomsday' Cameo Rumors Fizzle Out"},{"eventTitle":"Jacksonville vs Houston (Houston Winner)","outcomeLabel":"Houston","shortTicker":"JAX VS HOU","platform":"Kalshi","category":"Sports","yesProb":0.63,"delta24hPts":21,"delta1hPts":null,"volume24h":449500,"volume24hUnit":"contracts","url":"https://kalshi.com/markets/kxnflgame","catalyst":"172.9x Volume · QB Protocol","reasons":["Heavy Activity (172.9x platform avg)","Sharp Odds Swing (+21.0 pts in 24h)"],"postId":101,"postSlug":"jaguars-texans-market-swings-wildly-as-lawrence-enters-concussion-prot","postTitle":"Jaguars-Texans Market Swings Wildly as Lawrence Enters Concussion Protocol"},{"eventTitle":"Will Variational launch a token by ___ ?","outcomeLabel":"December 31, 2026","shortTicker":"VARIATIONAL TOKEN","platform":"Polymarket","category":"Finance","yesProb":0.3245,"delta24hPts":-37,"delta1hPts":null,"volume24h":94350,"volume24hUnit":"usd","url":"https://polymarket.com/event/will-variational-launch-a-token-in-2025","catalyst":"12.8x Volume · Token Deadline","reasons":["Heavy Activity (12.8x platform avg)","Sharp Odds Swing (-37.0 pts in 24h)"],"postId":97,"postSlug":"the-clock-is-ticking-traders-sour-on-variationals-year-end-var-token-l","postTitle":"The Clock is Ticking: Traders Sour on Variational’s Year-End VAR Token Launch"},{"eventTitle":"Avengers: Doomsday: Rotten Tomatoes score","outcomeLabel":"Above 82","shortTicker":"DOOMSDAY RT 82+","platform":"Kalshi","category":"Culture","yesProb":0.04,"delta24hPts":-38,"delta1hPts":null,"volume24h":459500,"volume24hUnit":"contracts","url":"https://kalshi.com/markets/kxrt","catalyst":"177.2x Volume · Tomatometer","reasons":["Heavy Activity (177.2x platform avg)","Sharp Odds Swing (-38.0 pts in 24h)"],"postId":96,"postSlug":"doom-and-gloom-early-avengers-doomsday-reviews-send-tomatometer-odds-p","postTitle":"Doom and Gloom: Early 'Avengers: Doomsday' Reviews Send Tomatometer Odds Plunging"},{"eventTitle":"Anthropic announces a Millennium Prize solution by...?","outcomeLabel":"December 31, 2026","shortTicker":"ANTHROPIC MILLENNIUM","platform":"Polymarket","category":"Tech","yesProb":0.6025,"delta24hPts":35.3,"delta1hPts":null,"volume24h":167700,"volume24hUnit":"usd","url":"https://polymarket.com/event/anthropic-announces-a-millennium-prize-solution-byptptpt","catalyst":"22.7x Volume · Millennium Prize","reasons":["Heavy Activity (22.7x platform avg)","Sharp Odds Swing (+35.3 pts in 24h)"],"postId":95,"postSlug":"maths-holy-grail-vs-ai-anthropics-claude-eyes-a-1-million-proof","postTitle":"Math's Holy Grail vs. AI: Anthropic's Claude Eyes a $1 Million Proof"},{"eventTitle":"What price will Bitcoin hit in 2026?: ↓ 40,000","outcomeLabel":"","platform":"Polymarket","eventId":"89502","marketId":"1339768","subLabel":"Option Contract","category":"Finance","yesProb":0.3615,"delta24hPts":-29,"volume24h":83473.1300664,"volume24hUnit":"usd","postSlug":"bears-lose-their-grip-prediction-markets-retreat-from-40k-bitcoin-dip","url":"https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"},{"eventTitle":"Avengers: Doomsday: Rotten Tomatoes score: 75+","outcomeLabel":"","platform":"Polymarket","eventId":"1433199","marketId":"7206137","subLabel":"Option Contract","category":"Culture","yesProb":0.56,"delta24hPts":-1.9,"volume24h":316760.904,"volume24hUnit":"usd","postSlug":"marvels-multiverse-meltdown-avengers-doomsday-critical-reception-stuns","url":"https://polymarket.com/event/avengers-doomsday-popcornmeter-score-20261221"},{"eventTitle":"Avengers: Doomsday Cast: Tobey Maguire as Spider-Man","outcomeLabel":"","platform":"Polymarket","eventId":"333162","marketId":"1818697","subLabel":"Option Contract","category":"Culture","yesProb":0.999,"delta24hPts":0.1,"volume24h":67921.7535,"volume24hUnit":"usd","postSlug":"captain-marvel-in-doomsday-traders-bet-big-on-surprise-cameos","url":"https://polymarket.com/event/which-characters-will-appear-in-avengers-doomsday"},{"eventTitle":"Australia vs New Zealand: Draw","outcomeLabel":"","platform":"Polymarket","eventId":"1557769","marketId":"7805922","subLabel":"Option Contract","category":"Sports","yesProb":0.505,"delta24hPts":25.5,"volume24h":44368.551,"volume24hUnit":"usd","postSlug":"stalemate-at-the-adelaide-oval-why-markets-are-betting-on-a-draw-in-th","url":"https://polymarket.com/event/crint-aus-nzl-2026-12-16"},{"eventTitle":"2028 Democratic presidential nominee: Jon Ossoff","outcomeLabel":"","platform":"Polymarket","eventId":"30829","marketId":"559661","subLabel":"Option Contract","category":"Politics","yesProb":0.2275,"delta24hPts":0,"volume24h":279771.5925,"volume24hUnit":"usd","postSlug":"the-long-shot-surge-why-bettors-are-suddenly-eyeing-abdul-el-sayed-for","url":"https://polymarket.com/event/democratic-presidential-nominee-2028"}]};
+  var PAGE_TYPE = "methodology";
+
+  function esc(str){
+    return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function stripHtml(html){
+    var d = document.createElement('div');
+    d.innerHTML = html || '';
+    return (d.textContent || d.innerText || '').trim();
+  }
+  function beatSlug(cat){
+    var c = String(cat || '').toLowerCase();
+    if (c.indexOf('tech') !== -1 || c.indexOf('ai') !== -1) return 'tech';
+    if (c.indexOf('cult') !== -1 || c.indexOf('film') !== -1 || c.indexOf('media') !== -1) return 'culture';
+    if (c.indexOf('sport') !== -1 || c.indexOf('nfl') !== -1) return 'sports';
+    if (c.indexOf('polit') !== -1 || c.indexOf('policy') !== -1) return 'politics';
+    return 'finance';
+  }
+  function beatLabel(cat){
+    var s = beatSlug(cat);
+    if (s === 'politics') return 'Politics';
+    if (s === 'culture') return 'Culture';
+    if (s === 'finance') return 'Finance';
+    if (s === 'tech') return 'Tech';
+    if (s === 'sports') return 'Sports';
+    return 'Finance';
+  }
+  function fmtDelta(v){
+    var n = Number(v || 0);
+    var r = Math.abs(n) >= 10 ? Math.round(n) : Number(n.toFixed(1));
+    return (n >= 0 ? '+' : '') + r + ' pts';
+  }
+  function fmtVol(v, unit){
+    var n = Number(v || 0);
+    if (!n || isNaN(n)) return '$125K';
+    var pfx = unit === 'contracts' ? '' : '$';
+    var sfx = unit === 'contracts' ? ' cts' : '';
+    if (n >= 1000000) return pfx + (n/1000000).toFixed(1) + 'M' + sfx;
+    if (n >= 1000) return pfx + Math.round(n/1000) + 'K' + sfx;
+    return pfx + Math.round(n) + sfx;
+  }
+
+  // Wire Jetpack Subscriptions hidden WP nonce & action into styled Stitch newsletter forms
+  function wireJetpackForms(){
+    var jpSrc = document.getElementById('flow-jp-source');
+    var wpForm = jpSrc ? jpSrc.querySelector('form') : null;
+    if (!wpForm) return;
+    var action = wpForm.getAttribute('action') || 'https://wordpress.com/email-subscriptions';
+    var hiddens = Array.prototype.slice.call(wpForm.querySelectorAll('input[type="hidden"]'));
+    document.querySelectorAll('.flow-nl-form').forEach(function(form){
+      form.setAttribute('action', action);
+      form.setAttribute('method', 'post');
+      hiddens.forEach(function(inp){
+        if (!form.querySelector('input[name="' + inp.name + '"]')) {
+          var clone = inp.cloneNode(true);
+          clone.removeAttribute('id');
+          form.appendChild(clone);
+        }
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wireJetpackForms);
+  else wireJetpackForms();
+
+  // Global Instant Search Modal
+  var searchModal = document.getElementById('flow-search-modal');
+  var openSearch = document.getElementById('flow-open-search-btn');
+  var closeSearch = document.getElementById('flow-close-search-btn');
+  var searchInput = document.getElementById('flow-global-search-input');
+  var searchResults = document.getElementById('flow-search-results');
+  var wpSearchLink = document.getElementById('flow-wp-search-link');
+
+  function renderGlobalSearch(query){
+    var q = String(query || '').trim().toLowerCase();
+    if (wpSearchLink) wpSearchLink.href = '/search-results/' + (q ? ('?q=' + encodeURIComponent(query.trim())) : '');
+    var posts = (SEED.posts || []).filter(function(p){
+      return !q || (p.title + ' ' + p.category + ' ' + p.excerpt).toLowerCase().indexOf(q) !== -1;
+    });
+    var markets = (SEED.allMarkets || SEED.markets || []).filter(function(m){
+      return !q || (m.eventTitle + ' ' + m.category + ' ' + m.platform).toLowerCase().indexOf(q) !== -1;
+    });
+    var html = '';
+    if (posts.length === 0 && markets.length === 0) {
+      html = '<p class="py-4 text-center font-body text-body-sm text-light-on-surface-variant">No direct matches — press Enter to open Search Results.</p>';
+    } else {
+      posts.slice(0, 5).forEach(function(p){
+        html += '<a href="' + esc(p.link || '/sentiments/') + '" class="block py-3 hover:bg-light-surface-container-low px-2 rounded-sm">' +
+          '<div class="flex items-center justify-between gap-2"><span class="font-label text-label-md uppercase text-accent">' + esc(p.category) + ' Dispatch</span><span class="font-mono text-mono-sm text-light-on-surface-variant">' + esc(p.readTime || '4 min read') + '</span></div>' +
+          '<div class="font-headline text-headline-sm text-light-on-surface mt-0.5">' + esc(p.title) + '</div></a>';
+      });
+      markets.slice(0, 4).forEach(function(m){
+        var pct = Math.round((m.yesProb || 0.5) * 100);
+        var d = fmtDelta(m.delta24hPts);
+        var cls = Number(m.delta24hPts || 0) >= 0 ? 'text-market-up' : 'text-market-down';
+        var href = m.postSlug ? '/flow-article/?post=' + encodeURIComponent(m.postSlug) : '/markets/';
+        html += '<a href="' + href + '" class="block py-3 hover:bg-light-surface-container-low px-2 rounded-sm">' +
+          '<div class="flex items-center justify-between gap-2"><span class="font-label text-label-md uppercase text-light-on-surface-variant">' + esc(m.platform) + ' · Market</span><span class="font-mono text-mono-sm ' + cls + ' tabular-nums">' + pct + '% (' + d + ')</span></div>' +
+          '<div class="font-title text-title-sm text-light-on-surface mt-0.5">' + esc(m.eventTitle) + '</div></a>';
+      });
+    }
+    if (searchResults) searchResults.innerHTML = html;
+  }
+
+  if (openSearch && searchModal) {
+    openSearch.addEventListener('click', function(){
+      searchModal.hidden = false;
+      renderGlobalSearch('');
+      setTimeout(function(){ if (searchInput) searchInput.focus(); }, 40);
+    });
+  }
+  if (closeSearch && searchModal) {
+    closeSearch.addEventListener('click', function(){ searchModal.hidden = true; });
+  }
+  if (searchModal) {
+    searchModal.addEventListener('click', function(e){ if (e.target === searchModal) searchModal.hidden = true; });
+  }
+  if (searchInput) {
+    searchInput.addEventListener('input', function(){ renderGlobalSearch(searchInput.value); });
+    searchInput.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && searchModal) searchModal.hidden = true;
+      if (e.key === 'Enter' && searchInput.value.trim()) {
+        window.location.href = '/search-results/?q=' + encodeURIComponent(searchInput.value.trim());
+      }
+    });
+  }
+  // Top-Nav Categories Dropdown (Politics, Culture, Finance, Tech, Sports)
+  var catNav = document.getElementById('flow-categories-nav');
+  var catBtn = document.getElementById('flow-categories-btn');
+  var catMenu = document.getElementById('flow-categories-menu');
+  var catChevron = document.getElementById('flow-categories-chevron');
+  var catCloseTimer = null;
+  var catOpenedByHover = false;
+
+  function setCategoriesOpen(open){
+    if (!catBtn || !catMenu) return;
+    catMenu.hidden = !open;
+    catBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (catChevron) catChevron.style.transform = open ? 'rotate(180deg)' : '';
+  }
+
+  if (catNav && catBtn && catMenu) {
+    var catItems = Array.from(catMenu.querySelectorAll('[data-nav-beat]'));
+    var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+    if (canHover) {
+      catNav.addEventListener('mouseenter', function(){
+        if (catCloseTimer) { clearTimeout(catCloseTimer); catCloseTimer = null; }
+        if (catMenu.hidden) {
+          catOpenedByHover = true;
+          setCategoriesOpen(true);
+        }
+      });
+      catNav.addEventListener('mouseleave', function(){
+        catCloseTimer = setTimeout(function(){
+          if (catMenu.contains(document.activeElement)) return;
+          catOpenedByHover = false;
+          setCategoriesOpen(false);
+        }, 140);
+      });
+    }
+    catBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      if (catMenu.hidden) {
+        catOpenedByHover = false;
+        setCategoriesOpen(true);
+        if (e.detail === 0 && catItems.length) catItems[0].focus();
+      } else if (catOpenedByHover) {
+        catOpenedByHover = false;
+      } else {
+        setCategoriesOpen(false);
+      }
+    });
+    catNav.addEventListener('keydown', function(e){
+      if ((e.key !== 'ArrowDown' && e.key !== 'ArrowUp') || !catItems.length) return;
+      e.preventDefault();
+      catOpenedByHover = false;
+      setCategoriesOpen(true);
+      var currentIndex = catItems.indexOf(document.activeElement);
+      var nextIndex = e.key === 'ArrowDown'
+        ? (currentIndex + 1) % catItems.length
+        : (currentIndex <= 0 ? catItems.length - 1 : currentIndex - 1);
+      catItems[nextIndex].focus();
+    });
+    catNav.addEventListener('focusout', function(e){
+      if (catNav.contains(e.relatedTarget)) return;
+      catOpenedByHover = false;
+      setCategoriesOpen(false);
+    });
+    document.addEventListener('click', function(e){
+      if (!catMenu.hidden && !catNav.contains(e.target)) {
+        catOpenedByHover = false;
+        setCategoriesOpen(false);
+      }
+    });
+
+    // Highlight Categories dropdown & active category when viewing /sentiments/?beat=<category>
+    var navBeatParam = new URLSearchParams(window.location.search).get('beat');
+    if (navBeatParam === 'macro') navBeatParam = 'finance';
+    if (navBeatParam && ['politics', 'culture', 'finance', 'tech', 'sports'].indexOf(navBeatParam) !== -1) {
+      var activeNavItem = catMenu.querySelector('[data-nav-beat="' + navBeatParam + '"]');
+      if (activeNavItem) {
+        activeNavItem.classList.add('bg-light-surface-container-low', 'text-light-primary');
+      }
+      if (PAGE_TYPE === 'dispatches') {
+        catBtn.className = 'font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-gutter-xs inline-flex items-center gap-1 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
+        var dispNav = document.getElementById('flow-nav-dispatches');
+        if (dispNav) {
+          dispNav.className = 'font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+        }
+      }
+    }
+  }
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') {
+      if (searchModal && !searchModal.hidden) searchModal.hidden = true;
+      if (catMenu && !catMenu.hidden) {
+        catOpenedByHover = false;
+        setCategoriesOpen(false);
+        if (catBtn && catNav && catNav.contains(document.activeElement)) catBtn.focus();
+      }
+    }
+  });
+
+  window.__FLOW_UTILS__ = {
+    SEED: SEED,
+    esc: esc,
+    stripHtml: stripHtml,
+    beatSlug: beatSlug,
+    beatLabel: beatLabel,
+    fmtDelta: fmtDelta,
+    fmtVol: fmtVol,
+    COVERS: {"hero":"https://hpinilis10.github.io/Public-Sentiment-HQ/wordpress-flow/assets/hero-broadsheet.jpg","tech":"https://hpinilis10.github.io/Public-Sentiment-HQ/wordpress-flow/assets/tech-lab.jpg","finance":"https://hpinilis10.github.io/Public-Sentiment-HQ/wordpress-flow/assets/macro-fed.jpg","politics":"https://publicsentiment.news/wp-content/uploads/2026/11/The-city-before-the-headlines.jpg","culture":"https://hpinilis10.github.io/Public-Sentiment-HQ/wordpress-flow/assets/culture-marquee.jpg","sports":"https://hpinilis10.github.io/Public-Sentiment-HQ/wordpress-flow/assets/sports-stadium.jpg"},
+    IMAGE_POOL: ["https://hpinilis10.github.io/Public-Sentiment-HQ/wordpress-flow/assets/macro-fed.jpg","https://hpinilis10.github.io/Public-Sentiment-HQ/wordpress-flow/assets/tech-lab.jpg","https://hpinilis10.github.io/Public-Sentiment-HQ/wordpress-flow/assets/culture-marquee.jpg","https://hpinilis10.github.io/Public-Sentiment-HQ/wordpress-flow/assets/sports-stadium.jpg","https://publicsentiment.news/wp-content/uploads/2026/11/The-city-before-the-headlines.jpg","https://publicsentiment.news/wp-content/uploads/2026/11/forecasting.png","https://publicsentiment.news/wp-content/uploads/2026/11/global-financial-outlook.png.webp","https://publicsentiment.news/wp-content/uploads/2026/11/sentiment-analysis.png.webp","https://publicsentiment.news/wp-content/uploads/2026/11/newspapers.png.webp","https://publicsentiment.news/wp-content/uploads/2026/11/collective-signal-editorial-4e2c5a9f.webp","https://publicsentiment.news/wp-content/uploads/2026/11/snowy-mountains.jpg","https://hpinilis10.github.io/Public-Sentiment-HQ/wordpress-flow/assets/hero-broadsheet.jpg"],
+    oddsText: browserOddsText,
+    refreshOdds: refreshOdds
+  };
+
+  var odds = window.PublicSentimentOdds;
+  var oddsClient = odds && odds.createClient("" || window.PublicSentimentOddsFeedUrl || '');
+  var refreshingOdds = false;
+  async function refreshOdds(){
+    if (!oddsClient || refreshingOdds || document.hidden) return;
+    refreshingOdds = true;
+    try {
+      await odds.updateMarkedOdds(document, oddsClient);
+      var statuses = Array.from(document.querySelectorAll('[data-odds-market]:not([data-odds-bar])'));
+      var checkedAt = Math.max(0, ...statuses.filter(function(el){ return el.dataset.oddsState === 'live'; })
+        .map(function(el){ return Number(el.dataset.oddsChecked) || 0; }));
+      var status = document.getElementById('flow-odds-status');
+      if (status) status.textContent = checkedAt ? 'Odds checked ' + odds.formatTime(checkedAt)
+        : statuses.length ? 'Snapshot / last available odds' : '';
+      document.dispatchEvent(new Event('flow:odds-updated'));
+    } finally {
+      refreshingOdds = false;
+    }
+  }
+
+  function browserOddsText(market, pct){
+    if (!market.eventId || !market.marketId) return '<span data-odds-state="snapshot">' + pct + '%</span>';
+    return '<span data-odds-platform="' + esc(market.platform) + '" data-odds-event="' +
+      esc(market.eventId) + '" data-odds-market="' + esc(market.marketId) + '" data-odds-state="snapshot">' + pct + '%</span>';
+  }
+  if (oddsClient) {
+    setInterval(refreshOdds, odds.interval);
+    document.addEventListener('visibilitychange', refreshOdds);
+  }
+
+  // Refresh live Polymarket & Kalshi ticker + stories from GitHub Pages reports whenever new agent runs finish
+  Promise.all([
+    fetch('https://hpinilis10.github.io/Public-Sentiment-HQ/reports/market-scanner/latest.json', { signal: AbortSignal.timeout(8000) }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
+    fetch('https://hpinilis10.github.io/Public-Sentiment-HQ/reports/newsroom/latest.json', { signal: AbortSignal.timeout(8000) }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
+  ]).then(function(res){
+    var scanner = res[0];
+    var newsroom = res[1];
+    if (!scanner || !Array.isArray(scanner.topStories) || !scanner.topStories.length) { refreshOdds(); return; }
+    var nrResults = (newsroom && Array.isArray(newsroom.results)) ? newsroom.results : [];
+    SEED.markets = scanner.topStories.map(function(st, idx){
+      var nr = nrResults[idx] || nrResults.find(function(x){ return x.topic === st.eventTitle; }) || {};
+      var publicPost = !nr.wpStatus || nr.wpStatus === 'publish';
+      var slug = '';
+      if (publicPost && nr.postUrl) {
+        var mSlug = nr.postUrl.replace(/\/+$/, '').split('/').pop();
+        if (mSlug) slug = mSlug;
+      }
+      return {
+        storyIndex: idx + 1,
+        eventId: st.eventId,
+        marketId: st.marketId,
+        eventTitle: st.eventTitle,
+        outcomeLabel: st.outcomeLabel || '',
+        shortTicker: String(st.eventTitle || '').replace(/\b(will|the|announce[sd]?|a|in|by)\b/gi, '').replace(/\s+/g, ' ').trim(),
+        platform: st.platform || 'Polymarket',
+        category: (st.category && st.category.label) || st.category || 'Finance',
+        yesProb: st.yesProb !== undefined ? st.yesProb : 0.5,
+        delta24hPts: st.delta24hPts !== undefined ? st.delta24hPts : 0,
+        delta1hPts: st.delta1hPts !== undefined ? st.delta1hPts : null,
+        volume24h: st.volume24h || 0,
+        volume24hUnit: st.volume24hUnit || 'usd',
+        url: st.url || '',
+        reasons: st.reasons || [],
+        postId: publicPost ? nr.postId || null : null,
+        postSlug: slug,
+        postTitle: (publicPost && nr.headline) || st.eventTitle,
+        chartEmbedUrl: nr.chartEmbedUrl || ''
+      };
+    });
+    SEED.allMarkets = SEED.markets.concat(SEED.historicalMarkets || []);
+
+    var activeCount = Number((scanner.baselines && scanner.baselines.polymarket && scanner.baselines.polymarket.activeMarketsWithVolume) || 0) +
+      Number((scanner.baselines && scanner.baselines.kalshi && scanner.baselines.kalshi.activeMarketsWithVolume) || 0);
+    if (activeCount > 0) {
+      var acEl = document.getElementById('flow-active-count');
+      if (acEl) acEl.textContent = activeCount.toLocaleString() + ' Active Markets Tracked';
+    }
+    if (scanner.dateET) {
+      var dObj = new Date(scanner.dateET + 'T12:00:00Z');
+      var dEl = document.getElementById('flow-ticker-date');
+      if (dEl) dEl.textContent = dObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' · Morning report';
+    }
+    var tickEl = document.getElementById('flow-ticker-items');
+    if (tickEl) {
+      var tickList = SEED.allMarkets.slice(0, 6);
+      function renderTrack(isClone){
+        return tickList.map(function(m){
+          var pct = Math.round((m.yesProb || 0.5) * 100);
+          var d = Number(m.delta24hPts || 0);
+          var dSign = d >= 0 ? ('+' + Math.round(d)) : String(Math.round(d));
+          var cls = d >= 0 ? 'text-ticker-up' : 'text-dark-secondary';
+          var label = esc(String(m.shortTicker || m.eventTitle).slice(0, 26));
+          var href = m.postSlug ? '/flow-article/?post=' + encodeURIComponent(m.postSlug) : '/markets/';
+          return '<a href="' + href + '"' + (isClone ? ' aria-hidden="true" tabindex="-1"' : '') + ' class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity shrink-0"><span class="font-label text-label-md text-light-on-primary uppercase">' + label + '</span><span class="font-mono text-mono-sm ' + cls + ' tabular-nums">' + browserOddsText(m, pct) + ' (' + dSign + ')</span></a>';
+        }).join('');
+      }
+      tickEl.innerHTML = renderTrack(false) + renderTrack(true);
+    }
+    document.dispatchEvent(new CustomEvent('flow:markets-updated', { detail: SEED }));
+    refreshOdds();
+  });
+})();
+</script>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div id="flow-jp-source" style="display:none" aria-hidden="true">
+<!-- /wp:html -->
+
+<!-- wp:jetpack/subscriptions {"submitButtonText":"See The Future","subscribePlaceholder":"you@domain.com","showSubscribersTotal":false} /-->
+
+<!-- wp:html -->
+</div>
+<!-- /wp:html -->
