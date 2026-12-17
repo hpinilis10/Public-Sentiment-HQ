@@ -9,7 +9,7 @@
 
 ## Photo Selection
 
-Start with a real Wikimedia Commons photo of the exact subject, venue, or person central to the finished story. Select only sharp, landscape photos with supported reuse licenses and complete attribution. Label contextual photos as file photos. If the match or rights information is weak, use the editorial illustration process below.
+Start with a real Wikimedia Commons photo of the exact subject, venue, or person central to the finished story. Look for a wide view with a recognizable real setting and an identifiable subject. Try a second named subject from the article when it would make an equally relevant file photo. Select only sharp, landscape photos with supported reuse licenses and complete attribution. Label contextual photos as file photos. If the match or rights information is weak, use the editorial illustration process below.
 
 ## Plain-English Instructions
 

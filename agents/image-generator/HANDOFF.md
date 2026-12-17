@@ -2,7 +2,7 @@
 
 - Reports to Lead Journalist, alongside the Market Scanner and Fact-Checker.
 - Intake is the scanned market and the final reviewed article. It runs once after the revision loop for each article headed to WordPress.
-- The same selection code runs in the morning workflow and the image-only check. It tries Wikimedia Commons file photos first using article-specific search terms, license metadata, minimum landscape dimensions, and a visual review. Commons requires no additional secret.
+- The same selection code runs in the morning workflow and the image-only check. It tries Wikimedia Commons file photos first using article-specific search terms, license metadata, minimum landscape dimensions, and a visual review. Look for wide photos with a recognizable setting and try a second article subject where appropriate. Commons requires no additional secret.
 - Accepts CC0 and supported CC BY or CC BY-SA versions with traceable credits. File photos are labeled and credited in both WordPress Media and the article. When no suitable photo is available, the agent attempts an editorial illustration.
 - Returns a WordPress featured-media ID. The same market and scan date reuse an existing image on reruns.
 - If generation or upload fails, the morning run logs the outcome and uses the publisher's existing category image.

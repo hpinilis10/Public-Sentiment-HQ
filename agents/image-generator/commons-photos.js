@@ -55,7 +55,12 @@ export async function searchCommonsPhotos(term) {
   const searchUrl = new URL('/w/rest.php/v1/search/page', COMMONS_API);
   searchUrl.search = new URLSearchParams({ q: term + ' filetype:bitmap', limit: '12' });
   const headers = { 'User-Agent': USER_AGENT };
-  const search = await fetch(searchUrl, { headers, signal: AbortSignal.timeout(8000) });
+  const request = () => fetch(searchUrl, { headers, signal: AbortSignal.timeout(8000) });
+  let search = await request();
+  if (search.status >= 500) {
+    await search.body?.cancel();
+    search = await request();
+  }
   if (!search.ok) throw new Error('Wikimedia Commons search returned HTTP ' + search.status);
   const results = (await search.json()).pages || [];
   const ranks = new Map(results.filter(page => page.key?.startsWith('File:') && Number.isInteger(page.id))
