@@ -205,6 +205,15 @@ globalThis.tailwind.config = {
     margin: 0;
     padding: 0;
   }
+  .flow-preview-root #flow-categories-btn {
+    background: transparent;
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    padding-top: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
   .material-symbols-outlined {
     font-family: 'Material Symbols Outlined' !important;
     font-weight: normal;
@@ -391,11 +400,24 @@ globalThis.tailwind.config = {
         <nav aria-label="Primary sections" class="pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
           <ul class="flex flex-wrap items-center gap-gutter-md sm:gap-gutter-lg">
             <li><a href="/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Front Page</a></li>
-            <li><a href="/markets/" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-gutter-xs">Live Markets</a></li>
-            <li><a href="/sentiments/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Dispatches</a></li>
-            <li><a href="/sentiments/?beat=finance" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Macro &amp; Policy</a></li>
-            <li><a href="/sentiments/?beat=tech" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Tech &amp; AI</a></li>
-            <li><a href="/why-it-works/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Methodology</a></li>
+            <li><a href="/markets/" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-gutter-xs">Markets</a></li>
+            <li class="relative" id="flow-categories-nav">
+              <button id="flow-categories-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="flow-categories-menu" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change inline-flex items-center gap-1 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span>Categories</span>
+                <span id="flow-categories-chevron" class="material-symbols-outlined text-title-sm transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="flow-categories-menu" role="menu" aria-label="Categories" hidden class="absolute left-0 top-full mt-2 w-44 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm shadow-lg py-1 z-40">
+                <a role="menuitem" data-nav-beat="politics" href="/sentiments/?beat=politics" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Politics</a>
+                <a role="menuitem" data-nav-beat="culture" href="/sentiments/?beat=culture" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Culture</a>
+                <a role="menuitem" data-nav-beat="finance" href="/sentiments/?beat=finance" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Finance</a>
+                <a role="menuitem" data-nav-beat="tech" href="/sentiments/?beat=tech" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Tech</a>
+                <a role="menuitem" data-nav-beat="sports" href="/sentiments/?beat=sports" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Sports</a>
+              </div>
+            </li>
+            <li><a id="flow-nav-dispatches" href="/sentiments/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Dispatches</a></li>
+            <li><a href="/analysis/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Analysis</a></li>
+            <li><a href="/why-it-works/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Why It Works</a></li>
+            <li><a href="/about/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">About</a></li>
           </ul>
           <a href="/markets/" id="flow-active-count" class="font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary tabular-nums">15,034 Active Markets Tracked</a>
         </nav>
@@ -445,24 +467,24 @@ globalThis.tailwind.config = {
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-gutter-md">
-          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter dashboard by beat">
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter dashboard by category">
             <button data-beat="all" aria-pressed="true" type="button" class="dash-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-light-primary transition-colors">
-              <span class="font-label text-label-md">All Beats</span>
-            </button>
-            <button data-beat="finance" aria-pressed="false" type="button" class="dash-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors">
-              <span class="font-label text-label-md">Macro &amp; Finance</span>
-            </button>
-            <button data-beat="tech" aria-pressed="false" type="button" class="dash-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors">
-              <span class="font-label text-label-md">Tech &amp; AI</span>
-            </button>
-            <button data-beat="culture" aria-pressed="false" type="button" class="dash-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors">
-              <span class="font-label text-label-md">Culture &amp; Media</span>
-            </button>
-            <button data-beat="sports" aria-pressed="false" type="button" class="dash-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors">
-              <span class="font-label text-label-md">Sports</span>
+              <span class="font-label text-label-md">All Categories</span>
             </button>
             <button data-beat="politics" aria-pressed="false" type="button" class="dash-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors">
               <span class="font-label text-label-md">Politics</span>
+            </button>
+            <button data-beat="culture" aria-pressed="false" type="button" class="dash-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors">
+              <span class="font-label text-label-md">Culture</span>
+            </button>
+            <button data-beat="finance" aria-pressed="false" type="button" class="dash-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors">
+              <span class="font-label text-label-md">Finance</span>
+            </button>
+            <button data-beat="tech" aria-pressed="false" type="button" class="dash-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors">
+              <span class="font-label text-label-md">Tech</span>
+            </button>
+            <button data-beat="sports" aria-pressed="false" type="button" class="dash-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors">
+              <span class="font-label text-label-md">Sports</span>
             </button>
           </div>
           <span id="visible-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Showing 14 of 14 trending contracts</span>
@@ -548,32 +570,32 @@ globalThis.tailwind.config = {
 
             <!-- Layer 1: Live Contract Nodes -->
             
-            <button type="button" data-node="n0" data-side="left" class="radial-node is-active ring-2 ring-light-primary/20 absolute flex flex-col items-center justify-center text-center rounded-full bg-light-surface-container-lowest border-2 border-market-down text-light-on-surface hover:border-light-primary transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer" style="width:108px;height:108px;left:45.3%;top:29.8%;transform:translate(-50%,-50%);" data-beat="Culture &amp; Media" data-title="How many Jensen Huang affairs will be reported by December 31? (4)" data-catalyst="Catalyst: 32.2x Avg Vol · Huang" data-odds="29%" data-shift="-65 pts" data-vol="$246K Vol" data-up="false" data-article="Odds Plummet for Four Reported Jensen Huang Affairs Before Year-End" data-summary="Despite fresh headlines detailing extra-marital admissions, prediction market traders are scaling back bets on higher specific counts as December 31 approa" data-byline="By Public Sentiment Desk · Dec 16" data-href="/flow-article/?post=odds-plummet-for-four-reported-jensen-huang-affairs-before-year-end">
+            <button type="button" data-node="n0" data-side="left" class="radial-node is-active ring-2 ring-light-primary/20 absolute flex flex-col items-center justify-center text-center rounded-full bg-light-surface-container-lowest border-2 border-market-down text-light-on-surface hover:border-light-primary transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer" style="width:108px;height:108px;left:45.3%;top:29.8%;transform:translate(-50%,-50%);" data-beat="Culture" data-title="How many Jensen Huang affairs will be reported by December 31? (4)" data-catalyst="Catalyst: 32.2x Avg Vol · Huang" data-odds="29%" data-shift="-65 pts" data-vol="$246K Vol" data-up="false" data-article="Odds Plummet for Four Reported Jensen Huang Affairs Before Year-End" data-summary="Despite fresh headlines detailing extra-marital admissions, prediction market traders are scaling back bets on higher specific counts as December 31 approa" data-byline="By Public Sentiment Desk · Dec 16" data-href="/flow-article/?post=odds-plummet-for-four-reported-jensen-huang-affairs-before-year-end">
               <span class="font-label text-label-sm leading-tight px-1">Huang (4)</span>
               <span class="font-mono text-title-md text-market-down tabular-nums">29%</span>
               <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">$246K</span>
             </button>
-            <button type="button" data-node="n1" data-side="right" class="radial-node  absolute flex flex-col items-center justify-center text-center rounded-full bg-light-surface-container-lowest border-2 border-market-down text-light-on-surface hover:border-light-primary transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer" style="width:96px;height:96px;left:60.6%;top:35.7%;transform:translate(-50%,-50%);" data-beat="Culture &amp; Media" data-title="Avengers: Doomsday: Rotten Tomatoes score (Above 70)" data-catalyst="Catalyst: 530.2x Avg Vol · Doomsday" data-odds="1%" data-shift="-39 pts" data-vol="1.8M cts Vol" data-up="false" data-article="Marvel’s Multiverse Meltdown: 'Avengers: Doomsday' Rotten Tomatoes Odds Collapse to 1%" data-summary="Critical reception for Marvel’s flagship tentpole lands near 50%, sending prediction market odds of a 'Fresh' 70+ score into a freefall." data-byline="By Public Sentiment Desk · Dec 16" data-href="/flow-article/?post=marvels-multiverse-meltdown-avengers-doomsday-rotten-tomatoes-odds-col">
+            <button type="button" data-node="n1" data-side="right" class="radial-node  absolute flex flex-col items-center justify-center text-center rounded-full bg-light-surface-container-lowest border-2 border-market-down text-light-on-surface hover:border-light-primary transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer" style="width:96px;height:96px;left:60.6%;top:35.7%;transform:translate(-50%,-50%);" data-beat="Culture" data-title="Avengers: Doomsday: Rotten Tomatoes score (Above 70)" data-catalyst="Catalyst: 530.2x Avg Vol · Doomsday" data-odds="1%" data-shift="-39 pts" data-vol="1.8M cts Vol" data-up="false" data-article="Marvel’s Multiverse Meltdown: 'Avengers: Doomsday' Rotten Tomatoes Odds Collapse to 1%" data-summary="Critical reception for Marvel’s flagship tentpole lands near 50%, sending prediction market odds of a 'Fresh' 70+ score into a freefall." data-byline="By Public Sentiment Desk · Dec 16" data-href="/flow-article/?post=marvels-multiverse-meltdown-avengers-doomsday-rotten-tomatoes-odds-col">
               <span class="font-label text-label-sm leading-tight px-1">Doomsday &gt;70</span>
               <span class="font-mono text-title-md text-market-down tabular-nums">1%</span>
               <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">1.8M cts</span>
             </button>
-            <button type="button" data-node="n2" data-side="right" class="radial-node  absolute flex flex-col items-center justify-center text-center rounded-full bg-light-surface-container-lowest border-2 border-market-up text-light-on-surface hover:border-light-primary transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer" style="width:90px;height:90px;left:62.2%;top:60.3%;transform:translate(-50%,-50%);" data-beat="Tech &amp; AI" data-title="Which company has best AI model end of 2026? (OpenAI)" data-catalyst="Catalyst: 31.0x Avg Vol · OpenAI" data-odds="68%" data-shift="+64 pts" data-vol="$237K Vol" data-up="true" data-article="The AI Arms Race: Why Traders Are Betting Big on OpenAI to Close 2026 Strong" data-summary="A massive surge in prediction market volume suggests investors are banking on a year-end breakthrough from Sam Altman’s firm, even as competitors like Anth" data-byline="By Public Sentiment Desk · Dec 16" data-href="/flow-article/?post=the-ai-arms-race-why-traders-are-betting-big-on-openai-to-close-2026-s">
+            <button type="button" data-node="n2" data-side="right" class="radial-node  absolute flex flex-col items-center justify-center text-center rounded-full bg-light-surface-container-lowest border-2 border-market-up text-light-on-surface hover:border-light-primary transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer" style="width:90px;height:90px;left:62.2%;top:60.3%;transform:translate(-50%,-50%);" data-beat="Tech" data-title="Which company has best AI model end of 2026? (OpenAI)" data-catalyst="Catalyst: 31.0x Avg Vol · OpenAI" data-odds="68%" data-shift="+64 pts" data-vol="$237K Vol" data-up="true" data-article="The AI Arms Race: Why Traders Are Betting Big on OpenAI to Close 2026 Strong" data-summary="A massive surge in prediction market volume suggests investors are banking on a year-end breakthrough from Sam Altman’s firm, even as competitors like Anth" data-byline="By Public Sentiment Desk · Dec 16" data-href="/flow-article/?post=the-ai-arms-race-why-traders-are-betting-big-on-openai-to-close-2026-s">
               <span class="font-label text-label-sm leading-tight px-1">OpenAI</span>
               <span class="font-mono text-title-md text-market-up tabular-nums">68%</span>
               <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">$237K</span>
             </button>
-            <button type="button" data-node="n3" data-side="left" class="radial-node  absolute flex flex-col items-center justify-center text-center rounded-full bg-light-surface-container-lowest border-2 border-market-up text-light-on-surface hover:border-light-primary transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer" style="width:84px;height:84px;left:49.1%;top:71.7%;transform:translate(-50%,-50%);" data-beat="Tech &amp; AI" data-title="Best AI at the end of 2026? (Arena AI) (ChatGPT)" data-catalyst="Catalyst: 191.8x Avg Vol · ChatGPT" data-odds="66%" data-shift="+61 pts" data-vol="668K cts Vol" data-up="true" data-article="The AI Throne: Why Traders Are Betting Big on ChatGPT to Close Out 2026" data-summary="With just two weeks left in the year, prediction markets are signaling a clear winner in the high-stakes race for AI supremacy." data-byline="By Public Sentiment Desk · Dec 16" data-href="/flow-article/?post=the-ai-throne-why-traders-are-betting-big-on-chatgpt-to-close-out-2026">
+            <button type="button" data-node="n3" data-side="left" class="radial-node  absolute flex flex-col items-center justify-center text-center rounded-full bg-light-surface-container-lowest border-2 border-market-up text-light-on-surface hover:border-light-primary transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer" style="width:84px;height:84px;left:49.1%;top:71.7%;transform:translate(-50%,-50%);" data-beat="Tech" data-title="Best AI at the end of 2026? (Arena AI) (ChatGPT)" data-catalyst="Catalyst: 191.8x Avg Vol · ChatGPT" data-odds="66%" data-shift="+61 pts" data-vol="668K cts Vol" data-up="true" data-article="The AI Throne: Why Traders Are Betting Big on ChatGPT to Close Out 2026" data-summary="With just two weeks left in the year, prediction markets are signaling a clear winner in the high-stakes race for AI supremacy." data-byline="By Public Sentiment Desk · Dec 16" data-href="/flow-article/?post=the-ai-throne-why-traders-are-betting-big-on-chatgpt-to-close-out-2026">
               <span class="font-label text-label-sm leading-tight px-1">ChatGPT</span>
               <span class="font-mono text-title-md text-market-up tabular-nums">66%</span>
               <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">668K cts</span>
             </button>
-            <button type="button" data-node="n4" data-side="left" class="radial-node  absolute flex flex-col items-center justify-center text-center rounded-full bg-light-surface-container-lowest border-2 border-market-up text-light-on-surface hover:border-light-primary transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer" style="width:82px;height:82px;left:37.8%;top:60.3%;transform:translate(-50%,-50%);" data-beat="Macro &amp; Finance" data-title="What price will Bitcoin hit in 2026? (↓ 40,000)" data-catalyst="Catalyst: 36.7x Avg Vol · BTC" data-odds="53%" data-shift="+12 pts" data-vol="$280K Vol" data-up="true" data-article="Bitcoin’s Year-End Chill: Is $40,000 the New Floor?" data-summary="As institutional sell-offs mount and security fears rattle the sector, crypto markets are bracing for a potential slide to $40,000 before the ball drops on" data-byline="By Public Sentiment Desk · Dec 16" data-href="/flow-article/?post=bitcoins-year-end-chill-is-40000-the-new-floor">
+            <button type="button" data-node="n4" data-side="left" class="radial-node  absolute flex flex-col items-center justify-center text-center rounded-full bg-light-surface-container-lowest border-2 border-market-up text-light-on-surface hover:border-light-primary transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer" style="width:82px;height:82px;left:37.8%;top:60.3%;transform:translate(-50%,-50%);" data-beat="Finance" data-title="What price will Bitcoin hit in 2026? (↓ 40,000)" data-catalyst="Catalyst: 36.7x Avg Vol · BTC" data-odds="53%" data-shift="+12 pts" data-vol="$280K Vol" data-up="true" data-article="Bitcoin’s Year-End Chill: Is $40,000 the New Floor?" data-summary="As institutional sell-offs mount and security fears rattle the sector, crypto markets are bracing for a potential slide to $40,000 before the ball drops on" data-byline="By Public Sentiment Desk · Dec 16" data-href="/flow-article/?post=bitcoins-year-end-chill-is-40000-the-new-floor">
               <span class="font-label text-label-sm leading-tight px-1">BTC 40,000</span>
               <span class="font-mono text-title-md text-market-up tabular-nums">53%</span>
               <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">$280K</span>
             </button>
-            <button type="button" data-node="n5" data-side="left" class="radial-node  absolute flex flex-col items-center justify-center text-center rounded-full bg-light-surface-container-lowest border-2 border-market-down text-light-on-surface hover:border-light-primary transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer" style="width:78px;height:78px;left:36.9%;top:43.4%;transform:translate(-50%,-50%);" data-beat="Culture &amp; Media" data-title="Avengers: Doomsday Cast (Halle Berry as Storm?)" data-catalyst="Catalyst: 30.1x Volume · Premiere" data-odds="3%" data-shift="-50 pts" data-vol="78K cts Vol" data-up="false" data-article="The Storm That Never Was: Halle Berry’s 'Doomsday' Cameo Rumors Fizzle Out" data-summary="As the red carpet clears at the 'Avengers: Doomsday' premiere, prediction markets are recalibrating after a massive sell-off on rumors of a mutant cameo." data-byline="By Public Sentiment Desk · Dec 15" data-href="/flow-article/?post=the-storm-that-never-was-halle-berrys-doomsday-cameo-rumors-fizzle-out">
+            <button type="button" data-node="n5" data-side="left" class="radial-node  absolute flex flex-col items-center justify-center text-center rounded-full bg-light-surface-container-lowest border-2 border-market-down text-light-on-surface hover:border-light-primary transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer" style="width:78px;height:78px;left:36.9%;top:43.4%;transform:translate(-50%,-50%);" data-beat="Culture" data-title="Avengers: Doomsday Cast (Halle Berry as Storm?)" data-catalyst="Catalyst: 30.1x Volume · Premiere" data-odds="3%" data-shift="-50 pts" data-vol="78K cts Vol" data-up="false" data-article="The Storm That Never Was: Halle Berry’s 'Doomsday' Cameo Rumors Fizzle Out" data-summary="As the red carpet clears at the 'Avengers: Doomsday' premiere, prediction markets are recalibrating after a massive sell-off on rumors of a mutant cameo." data-byline="By Public Sentiment Desk · Dec 15" data-href="/flow-article/?post=the-storm-that-never-was-halle-berrys-doomsday-cameo-rumors-fizzle-out">
               <span class="font-label text-label-sm leading-tight px-1">Storm Cameo</span>
               <span class="font-mono text-title-md text-market-down tabular-nums">3%</span>
               <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">78K cts</span>
@@ -600,7 +622,7 @@ globalThis.tailwind.config = {
             <!-- Floating Related Dispatch Summary Card (updates dynamically on hover/click) -->
             <aside id="radial-popover" class="hidden lg:flex absolute left-4 top-4 w-72 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-md flex-col gap-gutter-xs transition-all duration-state-change shadow-sm">
               <div class="flex items-center justify-between gap-gutter-sm">
-                <span id="pop-beat" class="font-label text-label-sm uppercase tracking-wider text-accent">Culture &amp; Media</span>
+                <span id="pop-beat" class="font-label text-label-sm uppercase tracking-wider text-accent">Culture</span>
                 <span id="pop-odds" class="font-mono text-mono-sm text-market-down tabular-nums">29% (-65 pts)</span>
               </div>
               <h3 id="pop-article" class="font-display text-title-sm text-light-on-surface leading-snug">Odds Plummet for Four Reported Jensen Huang Affairs Before Year-End</h3>
@@ -615,7 +637,7 @@ globalThis.tailwind.config = {
 
         <div class="px-gutter-xl py-gutter-md bg-light-surface-container-low border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
           <div class="flex flex-wrap items-center gap-gutter-md">
-            <span id="radial-beat" class="font-mono text-mono-sm text-accent uppercase">Culture &amp; Media</span>
+            <span id="radial-beat" class="font-mono text-mono-sm text-accent uppercase">Culture</span>
             <span id="radial-title" class="font-title text-title-sm text-light-on-surface">How many Jensen Huang affairs will be reported by December 31? (4)</span>
             <span id="radial-catalyst" class="font-body text-body-sm text-light-on-surface-variant">Catalyst: 32.2x Avg Vol · Huang</span>
           </div>
@@ -658,7 +680,7 @@ globalThis.tailwind.config = {
           <div class="font-mono text-mono-sm text-light-on-surface-variant">Polymarket</div>
         </td>
         <td class="px-gutter-md py-gutter-md">
-          <span class="font-label text-label-md text-light-on-surface-variant">Culture &amp; Media</span>
+          <span class="font-label text-label-md text-light-on-surface-variant">Culture</span>
         </td>
         <td class="px-gutter-md py-gutter-md text-right">
           <span class="font-mono text-mono-md text-light-on-surface tabular-nums">29%</span>
@@ -680,7 +702,7 @@ globalThis.tailwind.config = {
           <div class="font-mono text-mono-sm text-light-on-surface-variant">Kalshi</div>
         </td>
         <td class="px-gutter-md py-gutter-md">
-          <span class="font-label text-label-md text-light-on-surface-variant">Culture &amp; Media</span>
+          <span class="font-label text-label-md text-light-on-surface-variant">Culture</span>
         </td>
         <td class="px-gutter-md py-gutter-md text-right">
           <span class="font-mono text-mono-md text-light-on-surface tabular-nums">1%</span>
@@ -702,7 +724,7 @@ globalThis.tailwind.config = {
           <div class="font-mono text-mono-sm text-light-on-surface-variant">Polymarket</div>
         </td>
         <td class="px-gutter-md py-gutter-md">
-          <span class="font-label text-label-md text-light-on-surface-variant">Tech &amp; AI</span>
+          <span class="font-label text-label-md text-light-on-surface-variant">Tech</span>
         </td>
         <td class="px-gutter-md py-gutter-md text-right">
           <span class="font-mono text-mono-md text-light-on-surface tabular-nums">68%</span>
@@ -724,7 +746,7 @@ globalThis.tailwind.config = {
           <div class="font-mono text-mono-sm text-light-on-surface-variant">Kalshi</div>
         </td>
         <td class="px-gutter-md py-gutter-md">
-          <span class="font-label text-label-md text-light-on-surface-variant">Tech &amp; AI</span>
+          <span class="font-label text-label-md text-light-on-surface-variant">Tech</span>
         </td>
         <td class="px-gutter-md py-gutter-md text-right">
           <span class="font-mono text-mono-md text-light-on-surface tabular-nums">66%</span>
@@ -746,7 +768,7 @@ globalThis.tailwind.config = {
           <div class="font-mono text-mono-sm text-light-on-surface-variant">Polymarket</div>
         </td>
         <td class="px-gutter-md py-gutter-md">
-          <span class="font-label text-label-md text-light-on-surface-variant">Macro &amp; Finance</span>
+          <span class="font-label text-label-md text-light-on-surface-variant">Finance</span>
         </td>
         <td class="px-gutter-md py-gutter-md text-right">
           <span class="font-mono text-mono-md text-light-on-surface tabular-nums">53%</span>
@@ -768,7 +790,7 @@ globalThis.tailwind.config = {
           <div class="font-mono text-mono-sm text-light-on-surface-variant">Kalshi</div>
         </td>
         <td class="px-gutter-md py-gutter-md">
-          <span class="font-label text-label-md text-light-on-surface-variant">Culture &amp; Media</span>
+          <span class="font-label text-label-md text-light-on-surface-variant">Culture</span>
         </td>
         <td class="px-gutter-md py-gutter-md text-right">
           <span class="font-mono text-mono-md text-light-on-surface tabular-nums">3%</span>
@@ -812,7 +834,7 @@ globalThis.tailwind.config = {
           <div class="font-mono text-mono-sm text-light-on-surface-variant">Polymarket</div>
         </td>
         <td class="px-gutter-md py-gutter-md">
-          <span class="font-label text-label-md text-light-on-surface-variant">Macro &amp; Finance</span>
+          <span class="font-label text-label-md text-light-on-surface-variant">Finance</span>
         </td>
         <td class="px-gutter-md py-gutter-md text-right">
           <span class="font-mono text-mono-md text-light-on-surface tabular-nums">32%</span>
@@ -834,7 +856,7 @@ globalThis.tailwind.config = {
           <div class="font-mono text-mono-sm text-light-on-surface-variant">Kalshi</div>
         </td>
         <td class="px-gutter-md py-gutter-md">
-          <span class="font-label text-label-md text-light-on-surface-variant">Culture &amp; Media</span>
+          <span class="font-label text-label-md text-light-on-surface-variant">Culture</span>
         </td>
         <td class="px-gutter-md py-gutter-md text-right">
           <span class="font-mono text-mono-md text-light-on-surface tabular-nums">4%</span>
@@ -856,7 +878,7 @@ globalThis.tailwind.config = {
           <div class="font-mono text-mono-sm text-light-on-surface-variant">Polymarket</div>
         </td>
         <td class="px-gutter-md py-gutter-md">
-          <span class="font-label text-label-md text-light-on-surface-variant">Tech &amp; AI</span>
+          <span class="font-label text-label-md text-light-on-surface-variant">Tech</span>
         </td>
         <td class="px-gutter-md py-gutter-md text-right">
           <span class="font-mono text-mono-md text-light-on-surface tabular-nums">60%</span>
@@ -878,7 +900,7 @@ globalThis.tailwind.config = {
           <div class="font-mono text-mono-sm text-light-on-surface-variant">Polymarket · Option Contract</div>
         </td>
         <td class="px-gutter-md py-gutter-md">
-          <span class="font-label text-label-md text-light-on-surface-variant">Culture &amp; Media</span>
+          <span class="font-label text-label-md text-light-on-surface-variant">Culture</span>
         </td>
         <td class="px-gutter-md py-gutter-md text-right">
           <span class="font-mono text-mono-md text-light-on-surface tabular-nums">50%</span>
@@ -900,7 +922,7 @@ globalThis.tailwind.config = {
           <div class="font-mono text-mono-sm text-light-on-surface-variant">Polymarket · Option Contract</div>
         </td>
         <td class="px-gutter-md py-gutter-md">
-          <span class="font-label text-label-md text-light-on-surface-variant">Culture &amp; Media</span>
+          <span class="font-label text-label-md text-light-on-surface-variant">Culture</span>
         </td>
         <td class="px-gutter-md py-gutter-md text-right">
           <span class="font-mono text-mono-md text-light-on-surface tabular-nums">74%</span>
@@ -922,7 +944,7 @@ globalThis.tailwind.config = {
           <div class="font-mono text-mono-sm text-light-on-surface-variant">Polymarket · Option Contract</div>
         </td>
         <td class="px-gutter-md py-gutter-md">
-          <span class="font-label text-label-md text-light-on-surface-variant">Tech &amp; AI</span>
+          <span class="font-label text-label-md text-light-on-surface-variant">Tech</span>
         </td>
         <td class="px-gutter-md py-gutter-md text-right">
           <span class="font-mono text-mono-md text-light-on-surface tabular-nums">68%</span>
@@ -944,7 +966,7 @@ globalThis.tailwind.config = {
           <div class="font-mono text-mono-sm text-light-on-surface-variant">Polymarket · Option Contract</div>
         </td>
         <td class="px-gutter-md py-gutter-md">
-          <span class="font-label text-label-md text-light-on-surface-variant">Macro &amp; Finance</span>
+          <span class="font-label text-label-md text-light-on-surface-variant">Finance</span>
         </td>
         <td class="px-gutter-md py-gutter-md text-right">
           <span class="font-mono text-mono-md text-light-on-surface tabular-nums">53%</span>
@@ -965,7 +987,7 @@ globalThis.tailwind.config = {
 
           <div id="empty-movers" hidden class="p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
             <span class="font-title text-title-md text-light-on-surface">No contracts match that filter</span>
-            <span class="font-body text-body-sm text-light-on-surface-variant">Try clearing your search query or switching back to All Beats.</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Try clearing your search query or switching back to All Categories.</span>
           </div>
         </div>
 
@@ -982,7 +1004,7 @@ globalThis.tailwind.config = {
               
       <a href="/flow-article/?post=odds-plummet-for-four-reported-jensen-huang-affairs-before-year-end" class="group flex flex-col gap-gutter-xs pb-gutter-md border-b border-dark-outline-variant">
         <div class="flex items-center justify-between">
-          <span class="font-label text-label-md uppercase text-dark-tertiary">Culture &amp; Media</span>
+          <span class="font-label text-label-md uppercase text-dark-tertiary">Culture</span>
           <span class="font-mono text-mono-sm text-dark-secondary tabular-nums">-65 pts</span>
         </div>
         <span class="font-title text-title-sm text-dark-on-surface group-hover:text-dark-primary transition-colors">Odds Plummet for Four Reported Jensen Huang Affairs Before Year-End</span>
@@ -991,7 +1013,7 @@ globalThis.tailwind.config = {
 
       <a href="/flow-article/?post=marvels-multiverse-meltdown-avengers-doomsday-rotten-tomatoes-odds-col" class="group flex flex-col gap-gutter-xs pb-gutter-md border-b border-dark-outline-variant">
         <div class="flex items-center justify-between">
-          <span class="font-label text-label-md uppercase text-dark-tertiary">Culture &amp; Media</span>
+          <span class="font-label text-label-md uppercase text-dark-tertiary">Culture</span>
           <span class="font-mono text-mono-sm text-dark-secondary tabular-nums">-39 pts</span>
         </div>
         <span class="font-title text-title-sm text-dark-on-surface group-hover:text-dark-primary transition-colors">Marvel’s Multiverse Meltdown: 'Avengers: Doomsday' Rotten Tomatoes Odds Collapse to 1%</span>
@@ -1000,7 +1022,7 @@ globalThis.tailwind.config = {
 
       <a href="/flow-article/?post=the-ai-arms-race-why-traders-are-betting-big-on-openai-to-close-2026-s" class="group flex flex-col gap-gutter-xs ">
         <div class="flex items-center justify-between">
-          <span class="font-label text-label-md uppercase text-dark-tertiary">Tech &amp; AI</span>
+          <span class="font-label text-label-md uppercase text-dark-tertiary">Tech</span>
           <span class="font-mono text-mono-sm text-ticker-up tabular-nums">+64 pts</span>
         </div>
         <span class="font-title text-title-sm text-dark-on-surface group-hover:text-dark-primary transition-colors">The AI Arms Race: Why Traders Are Betting Big on OpenAI to Close 2026 Strong</span>
@@ -1019,7 +1041,7 @@ globalThis.tailwind.config = {
               
       <a href="/sentiments/?beat=culture" class="flex flex-col gap-gutter-xs hover:opacity-90">
         <div class="flex items-center justify-between">
-          <span class="font-body text-body-sm text-light-on-surface">Culture &amp; Media</span>
+          <span class="font-body text-body-sm text-light-on-surface">Culture</span>
           <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">63%</span>
         </div>
         <div class="w-full h-2 bg-light-surface-container-high rounded-sm overflow-hidden">
@@ -1029,7 +1051,7 @@ globalThis.tailwind.config = {
 
       <a href="/sentiments/?beat=tech" class="flex flex-col gap-gutter-xs hover:opacity-90">
         <div class="flex items-center justify-between">
-          <span class="font-body text-body-sm text-light-on-surface">Tech &amp; AI</span>
+          <span class="font-body text-body-sm text-light-on-surface">Tech</span>
           <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">21%</span>
         </div>
         <div class="w-full h-2 bg-light-surface-container-high rounded-sm overflow-hidden">
@@ -1049,7 +1071,7 @@ globalThis.tailwind.config = {
 
       <a href="/sentiments/?beat=finance" class="flex flex-col gap-gutter-xs hover:opacity-90">
         <div class="flex items-center justify-between">
-          <span class="font-body text-body-sm text-light-on-surface">Macro &amp; Finance</span>
+          <span class="font-body text-body-sm text-light-on-surface">Finance</span>
           <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">9%</span>
         </div>
         <div class="w-full h-2 bg-light-surface-container-high rounded-sm overflow-hidden">
@@ -1115,7 +1137,7 @@ globalThis.tailwind.config = {
     <footer class="bg-light-primary text-light-on-primary border-t border-light-primary-container">
       <div class="max-w-7xl mx-auto px-page-margin py-section">
         <div class="grid grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-primary-container">
-          <div class="col-span-12 md:col-span-5 flex flex-col gap-gutter-sm">
+          <div class="col-span-12 md:col-span-3 flex flex-col gap-gutter-sm">
             <a href="/" class="inline-flex items-center gap-2.5 font-display text-headline-lg text-light-on-primary">
               <img src="https://publicsentiment.news/wp-content/uploads/2026/12/cropped-Public-Sentiment-Mountain-Emblem.png" alt="Public Sentiment emblem" class="w-8 h-8 rounded-sm object-contain bg-white/95 p-0.5 shrink-0">
               <span>Public Sentiment</span>
@@ -1128,18 +1150,26 @@ globalThis.tailwind.config = {
           <div class="col-span-6 md:col-span-2 flex flex-col gap-gutter-sm">
             <span class="font-label text-label-md uppercase text-light-on-primary-container">Sections</span>
             <a href="/" class="font-body text-body-sm text-light-on-primary hover:underline">Front Page</a>
-            <a href="/markets/" class="font-body text-body-sm text-light-on-primary hover:underline">Live Markets</a>
+            <a href="/markets/" class="font-body text-body-sm text-light-on-primary hover:underline">Markets</a>
             <a href="/sentiments/" class="font-body text-body-sm text-light-on-primary hover:underline">Dispatches</a>
             <a href="/analysis/" class="font-body text-body-sm text-light-on-primary hover:underline">Analysis</a>
             <a href="/search-results/" class="font-body text-body-sm text-light-on-primary hover:underline">Search Archive</a>
           </div>
           <div class="col-span-6 md:col-span-2 flex flex-col gap-gutter-sm">
-            <span class="font-label text-label-md uppercase text-light-on-primary-container">Standards</span>
-            <a href="/why-it-works/" class="font-body text-body-sm text-light-on-primary hover:underline">Methodology</a>
-            <a href="/future/" class="font-body text-body-sm text-light-on-primary hover:underline">Caracas Case Study</a>
+            <span class="font-label text-label-md uppercase text-light-on-primary-container">Categories</span>
+            <a href="/sentiments/?beat=politics" class="font-body text-body-sm text-light-on-primary hover:underline">Politics</a>
+            <a href="/sentiments/?beat=culture" class="font-body text-body-sm text-light-on-primary hover:underline">Culture</a>
+            <a href="/sentiments/?beat=finance" class="font-body text-body-sm text-light-on-primary hover:underline">Finance</a>
+            <a href="/sentiments/?beat=tech" class="font-body text-body-sm text-light-on-primary hover:underline">Tech</a>
+            <a href="/sentiments/?beat=sports" class="font-body text-body-sm text-light-on-primary hover:underline">Sports</a>
+          </div>
+          <div class="col-span-6 md:col-span-2 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md uppercase text-light-on-primary-container">About &amp; Guide</span>
+            <a href="/why-it-works/" class="font-body text-body-sm text-light-on-primary hover:underline">Why It Works</a>
             <a href="/about/" class="font-body text-body-sm text-light-on-primary hover:underline">About</a>
+            <a href="/future/" class="font-body text-body-sm text-light-on-primary hover:underline">Caracas Case Study</a>
             <a href="/faq-1/" class="font-body text-body-sm text-light-on-primary hover:underline">FAQ</a>
-            <a href="/new-page/" class="font-body text-body-sm text-light-on-primary hover:underline">Morning Brief</a>
+            <a href="/new-page/" class="font-body text-body-sm text-light-on-primary hover:underline">Subscribe</a>
           </div>
           <div class="col-span-12 md:col-span-3 flex flex-col gap-gutter-sm">
             <span class="font-label text-label-md uppercase text-light-on-primary-container">Editorial Desk</span>
@@ -1181,11 +1211,12 @@ globalThis.tailwind.config = {
   }
   function beatLabel(cat){
     var s = beatSlug(cat);
-    if (s === 'tech') return 'Tech & AI';
-    if (s === 'culture') return 'Culture & Media';
+    if (s === 'politics') return 'Politics';
+    if (s === 'culture') return 'Culture';
+    if (s === 'finance') return 'Finance';
+    if (s === 'tech') return 'Tech';
     if (s === 'sports') return 'Sports';
-    if (s === 'politics') return 'Politics & Policy';
-    return 'Macro & Finance';
+    return 'Finance';
   }
   function fmtDelta(v){
     var n = Number(v || 0);
@@ -1285,8 +1316,102 @@ globalThis.tailwind.config = {
       }
     });
   }
+  // Top-Nav Categories Dropdown (Politics, Culture, Finance, Tech, Sports)
+  var catNav = document.getElementById('flow-categories-nav');
+  var catBtn = document.getElementById('flow-categories-btn');
+  var catMenu = document.getElementById('flow-categories-menu');
+  var catChevron = document.getElementById('flow-categories-chevron');
+  var catCloseTimer = null;
+  var catOpenedByHover = false;
+
+  function setCategoriesOpen(open){
+    if (!catBtn || !catMenu) return;
+    catMenu.hidden = !open;
+    catBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (catChevron) catChevron.style.transform = open ? 'rotate(180deg)' : '';
+  }
+
+  if (catNav && catBtn && catMenu) {
+    var catItems = Array.from(catMenu.querySelectorAll('[data-nav-beat]'));
+    var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+    if (canHover) {
+      catNav.addEventListener('mouseenter', function(){
+        if (catCloseTimer) { clearTimeout(catCloseTimer); catCloseTimer = null; }
+        if (catMenu.hidden) {
+          catOpenedByHover = true;
+          setCategoriesOpen(true);
+        }
+      });
+      catNav.addEventListener('mouseleave', function(){
+        catCloseTimer = setTimeout(function(){
+          if (catMenu.contains(document.activeElement)) return;
+          catOpenedByHover = false;
+          setCategoriesOpen(false);
+        }, 140);
+      });
+    }
+    catBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      if (catMenu.hidden) {
+        catOpenedByHover = false;
+        setCategoriesOpen(true);
+        if (e.detail === 0 && catItems.length) catItems[0].focus();
+      } else if (catOpenedByHover) {
+        catOpenedByHover = false;
+      } else {
+        setCategoriesOpen(false);
+      }
+    });
+    catNav.addEventListener('keydown', function(e){
+      if ((e.key !== 'ArrowDown' && e.key !== 'ArrowUp') || !catItems.length) return;
+      e.preventDefault();
+      catOpenedByHover = false;
+      setCategoriesOpen(true);
+      var currentIndex = catItems.indexOf(document.activeElement);
+      var nextIndex = e.key === 'ArrowDown'
+        ? (currentIndex + 1) % catItems.length
+        : (currentIndex <= 0 ? catItems.length - 1 : currentIndex - 1);
+      catItems[nextIndex].focus();
+    });
+    catNav.addEventListener('focusout', function(e){
+      if (catNav.contains(e.relatedTarget)) return;
+      catOpenedByHover = false;
+      setCategoriesOpen(false);
+    });
+    document.addEventListener('click', function(e){
+      if (!catMenu.hidden && !catNav.contains(e.target)) {
+        catOpenedByHover = false;
+        setCategoriesOpen(false);
+      }
+    });
+
+    // Highlight Categories dropdown & active category when viewing /sentiments/?beat=<category>
+    var navBeatParam = new URLSearchParams(window.location.search).get('beat');
+    if (navBeatParam === 'macro') navBeatParam = 'finance';
+    if (navBeatParam && ['politics', 'culture', 'finance', 'tech', 'sports'].indexOf(navBeatParam) !== -1) {
+      var activeNavItem = catMenu.querySelector('[data-nav-beat="' + navBeatParam + '"]');
+      if (activeNavItem) {
+        activeNavItem.classList.add('bg-light-surface-container-low', 'text-light-primary');
+      }
+      if (PAGE_TYPE === 'dispatches') {
+        catBtn.className = 'font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-gutter-xs inline-flex items-center gap-1 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
+        var dispNav = document.getElementById('flow-nav-dispatches');
+        if (dispNav) {
+          dispNav.className = 'font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+        }
+      }
+    }
+  }
+
   document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && searchModal && !searchModal.hidden) searchModal.hidden = true;
+    if (e.key === 'Escape') {
+      if (searchModal && !searchModal.hidden) searchModal.hidden = true;
+      if (catMenu && !catMenu.hidden) {
+        catOpenedByHover = false;
+        setCategoriesOpen(false);
+        if (catBtn && catNav && catNav.contains(document.activeElement)) catBtn.focus();
+      }
+    }
   });
 
   window.__FLOW_UTILS__ = {
@@ -1312,8 +1437,9 @@ globalThis.tailwind.config = {
     var nrResults = (newsroom && Array.isArray(newsroom.results)) ? newsroom.results : [];
     SEED.markets = scanner.topStories.map(function(st, idx){
       var nr = nrResults[idx] || nrResults.find(function(x){ return x.topic === st.eventTitle; }) || {};
+      var publicPost = !nr.wpStatus || nr.wpStatus === 'publish';
       var slug = '';
-      if (nr.postUrl) {
+      if (publicPost && nr.postUrl) {
         var mSlug = nr.postUrl.replace(/\/+$/, '').split('/').pop();
         if (mSlug) slug = mSlug;
       }
@@ -1331,9 +1457,9 @@ globalThis.tailwind.config = {
         volume24hUnit: st.volume24hUnit || 'usd',
         url: st.url || '',
         reasons: st.reasons || [],
-        postId: nr.postId || null,
+        postId: publicPost ? nr.postId || null : null,
         postSlug: slug,
-        postTitle: nr.headline || st.eventTitle,
+        postTitle: (publicPost && nr.headline) || st.eventTitle,
         chartEmbedUrl: nr.chartEmbedUrl || ''
       };
     });

@@ -205,6 +205,15 @@ globalThis.tailwind.config = {
     margin: 0;
     padding: 0;
   }
+  .flow-preview-root #flow-categories-btn {
+    background: transparent;
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    padding-top: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
   .material-symbols-outlined {
     font-family: 'Material Symbols Outlined' !important;
     font-weight: normal;
@@ -391,11 +400,24 @@ globalThis.tailwind.config = {
         <nav aria-label="Primary sections" class="pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
           <ul class="flex flex-wrap items-center gap-gutter-md sm:gap-gutter-lg">
             <li><a href="/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Front Page</a></li>
-            <li><a href="/markets/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Live Markets</a></li>
-            <li><a href="/sentiments/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Dispatches</a></li>
-            <li><a href="/sentiments/?beat=finance" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Macro &amp; Policy</a></li>
-            <li><a href="/sentiments/?beat=tech" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Tech &amp; AI</a></li>
-            <li><a href="/why-it-works/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Methodology</a></li>
+            <li><a href="/markets/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Markets</a></li>
+            <li class="relative" id="flow-categories-nav">
+              <button id="flow-categories-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="flow-categories-menu" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change inline-flex items-center gap-1 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span>Categories</span>
+                <span id="flow-categories-chevron" class="material-symbols-outlined text-title-sm transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="flow-categories-menu" role="menu" aria-label="Categories" hidden class="absolute left-0 top-full mt-2 w-44 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm shadow-lg py-1 z-40">
+                <a role="menuitem" data-nav-beat="politics" href="/sentiments/?beat=politics" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Politics</a>
+                <a role="menuitem" data-nav-beat="culture" href="/sentiments/?beat=culture" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Culture</a>
+                <a role="menuitem" data-nav-beat="finance" href="/sentiments/?beat=finance" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Finance</a>
+                <a role="menuitem" data-nav-beat="tech" href="/sentiments/?beat=tech" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Tech</a>
+                <a role="menuitem" data-nav-beat="sports" href="/sentiments/?beat=sports" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Sports</a>
+              </div>
+            </li>
+            <li><a id="flow-nav-dispatches" href="/sentiments/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Dispatches</a></li>
+            <li><a href="/analysis/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Analysis</a></li>
+            <li><a href="/why-it-works/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Why It Works</a></li>
+            <li><a href="/about/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">About</a></li>
           </ul>
           <a href="/markets/" id="flow-active-count" class="font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary tabular-nums">15,034 Active Markets Tracked</a>
         </nav>
@@ -470,7 +492,7 @@ globalThis.tailwind.config = {
     <footer class="bg-light-primary text-light-on-primary border-t border-light-primary-container">
       <div class="max-w-7xl mx-auto px-page-margin py-section">
         <div class="grid grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-primary-container">
-          <div class="col-span-12 md:col-span-5 flex flex-col gap-gutter-sm">
+          <div class="col-span-12 md:col-span-3 flex flex-col gap-gutter-sm">
             <a href="/" class="inline-flex items-center gap-2.5 font-display text-headline-lg text-light-on-primary">
               <img src="https://publicsentiment.news/wp-content/uploads/2026/12/cropped-Public-Sentiment-Mountain-Emblem.png" alt="Public Sentiment emblem" class="w-8 h-8 rounded-sm object-contain bg-white/95 p-0.5 shrink-0">
               <span>Public Sentiment</span>
@@ -483,18 +505,26 @@ globalThis.tailwind.config = {
           <div class="col-span-6 md:col-span-2 flex flex-col gap-gutter-sm">
             <span class="font-label text-label-md uppercase text-light-on-primary-container">Sections</span>
             <a href="/" class="font-body text-body-sm text-light-on-primary hover:underline">Front Page</a>
-            <a href="/markets/" class="font-body text-body-sm text-light-on-primary hover:underline">Live Markets</a>
+            <a href="/markets/" class="font-body text-body-sm text-light-on-primary hover:underline">Markets</a>
             <a href="/sentiments/" class="font-body text-body-sm text-light-on-primary hover:underline">Dispatches</a>
             <a href="/analysis/" class="font-body text-body-sm text-light-on-primary hover:underline">Analysis</a>
             <a href="/search-results/" class="font-body text-body-sm text-light-on-primary hover:underline">Search Archive</a>
           </div>
           <div class="col-span-6 md:col-span-2 flex flex-col gap-gutter-sm">
-            <span class="font-label text-label-md uppercase text-light-on-primary-container">Standards</span>
-            <a href="/why-it-works/" class="font-body text-body-sm text-light-on-primary hover:underline">Methodology</a>
-            <a href="/future/" class="font-body text-body-sm text-light-on-primary hover:underline">Caracas Case Study</a>
+            <span class="font-label text-label-md uppercase text-light-on-primary-container">Categories</span>
+            <a href="/sentiments/?beat=politics" class="font-body text-body-sm text-light-on-primary hover:underline">Politics</a>
+            <a href="/sentiments/?beat=culture" class="font-body text-body-sm text-light-on-primary hover:underline">Culture</a>
+            <a href="/sentiments/?beat=finance" class="font-body text-body-sm text-light-on-primary hover:underline">Finance</a>
+            <a href="/sentiments/?beat=tech" class="font-body text-body-sm text-light-on-primary hover:underline">Tech</a>
+            <a href="/sentiments/?beat=sports" class="font-body text-body-sm text-light-on-primary hover:underline">Sports</a>
+          </div>
+          <div class="col-span-6 md:col-span-2 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md uppercase text-light-on-primary-container">About &amp; Guide</span>
+            <a href="/why-it-works/" class="font-body text-body-sm text-light-on-primary hover:underline">Why It Works</a>
             <a href="/about/" class="font-body text-body-sm text-light-on-primary hover:underline">About</a>
+            <a href="/future/" class="font-body text-body-sm text-light-on-primary hover:underline">Caracas Case Study</a>
             <a href="/faq-1/" class="font-body text-body-sm text-light-on-primary hover:underline">FAQ</a>
-            <a href="/new-page/" class="font-body text-body-sm text-light-on-primary hover:underline">Morning Brief</a>
+            <a href="/new-page/" class="font-body text-body-sm text-light-on-primary hover:underline">Subscribe</a>
           </div>
           <div class="col-span-12 md:col-span-3 flex flex-col gap-gutter-sm">
             <span class="font-label text-label-md uppercase text-light-on-primary-container">Editorial Desk</span>
@@ -536,11 +566,12 @@ globalThis.tailwind.config = {
   }
   function beatLabel(cat){
     var s = beatSlug(cat);
-    if (s === 'tech') return 'Tech & AI';
-    if (s === 'culture') return 'Culture & Media';
+    if (s === 'politics') return 'Politics';
+    if (s === 'culture') return 'Culture';
+    if (s === 'finance') return 'Finance';
+    if (s === 'tech') return 'Tech';
     if (s === 'sports') return 'Sports';
-    if (s === 'politics') return 'Politics & Policy';
-    return 'Macro & Finance';
+    return 'Finance';
   }
   function fmtDelta(v){
     var n = Number(v || 0);
@@ -640,8 +671,102 @@ globalThis.tailwind.config = {
       }
     });
   }
+  // Top-Nav Categories Dropdown (Politics, Culture, Finance, Tech, Sports)
+  var catNav = document.getElementById('flow-categories-nav');
+  var catBtn = document.getElementById('flow-categories-btn');
+  var catMenu = document.getElementById('flow-categories-menu');
+  var catChevron = document.getElementById('flow-categories-chevron');
+  var catCloseTimer = null;
+  var catOpenedByHover = false;
+
+  function setCategoriesOpen(open){
+    if (!catBtn || !catMenu) return;
+    catMenu.hidden = !open;
+    catBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (catChevron) catChevron.style.transform = open ? 'rotate(180deg)' : '';
+  }
+
+  if (catNav && catBtn && catMenu) {
+    var catItems = Array.from(catMenu.querySelectorAll('[data-nav-beat]'));
+    var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+    if (canHover) {
+      catNav.addEventListener('mouseenter', function(){
+        if (catCloseTimer) { clearTimeout(catCloseTimer); catCloseTimer = null; }
+        if (catMenu.hidden) {
+          catOpenedByHover = true;
+          setCategoriesOpen(true);
+        }
+      });
+      catNav.addEventListener('mouseleave', function(){
+        catCloseTimer = setTimeout(function(){
+          if (catMenu.contains(document.activeElement)) return;
+          catOpenedByHover = false;
+          setCategoriesOpen(false);
+        }, 140);
+      });
+    }
+    catBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      if (catMenu.hidden) {
+        catOpenedByHover = false;
+        setCategoriesOpen(true);
+        if (e.detail === 0 && catItems.length) catItems[0].focus();
+      } else if (catOpenedByHover) {
+        catOpenedByHover = false;
+      } else {
+        setCategoriesOpen(false);
+      }
+    });
+    catNav.addEventListener('keydown', function(e){
+      if ((e.key !== 'ArrowDown' && e.key !== 'ArrowUp') || !catItems.length) return;
+      e.preventDefault();
+      catOpenedByHover = false;
+      setCategoriesOpen(true);
+      var currentIndex = catItems.indexOf(document.activeElement);
+      var nextIndex = e.key === 'ArrowDown'
+        ? (currentIndex + 1) % catItems.length
+        : (currentIndex <= 0 ? catItems.length - 1 : currentIndex - 1);
+      catItems[nextIndex].focus();
+    });
+    catNav.addEventListener('focusout', function(e){
+      if (catNav.contains(e.relatedTarget)) return;
+      catOpenedByHover = false;
+      setCategoriesOpen(false);
+    });
+    document.addEventListener('click', function(e){
+      if (!catMenu.hidden && !catNav.contains(e.target)) {
+        catOpenedByHover = false;
+        setCategoriesOpen(false);
+      }
+    });
+
+    // Highlight Categories dropdown & active category when viewing /sentiments/?beat=<category>
+    var navBeatParam = new URLSearchParams(window.location.search).get('beat');
+    if (navBeatParam === 'macro') navBeatParam = 'finance';
+    if (navBeatParam && ['politics', 'culture', 'finance', 'tech', 'sports'].indexOf(navBeatParam) !== -1) {
+      var activeNavItem = catMenu.querySelector('[data-nav-beat="' + navBeatParam + '"]');
+      if (activeNavItem) {
+        activeNavItem.classList.add('bg-light-surface-container-low', 'text-light-primary');
+      }
+      if (PAGE_TYPE === 'dispatches') {
+        catBtn.className = 'font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-gutter-xs inline-flex items-center gap-1 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
+        var dispNav = document.getElementById('flow-nav-dispatches');
+        if (dispNav) {
+          dispNav.className = 'font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+        }
+      }
+    }
+  }
+
   document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && searchModal && !searchModal.hidden) searchModal.hidden = true;
+    if (e.key === 'Escape') {
+      if (searchModal && !searchModal.hidden) searchModal.hidden = true;
+      if (catMenu && !catMenu.hidden) {
+        catOpenedByHover = false;
+        setCategoriesOpen(false);
+        if (catBtn && catNav && catNav.contains(document.activeElement)) catBtn.focus();
+      }
+    }
   });
 
   window.__FLOW_UTILS__ = {
@@ -667,8 +792,9 @@ globalThis.tailwind.config = {
     var nrResults = (newsroom && Array.isArray(newsroom.results)) ? newsroom.results : [];
     SEED.markets = scanner.topStories.map(function(st, idx){
       var nr = nrResults[idx] || nrResults.find(function(x){ return x.topic === st.eventTitle; }) || {};
+      var publicPost = !nr.wpStatus || nr.wpStatus === 'publish';
       var slug = '';
-      if (nr.postUrl) {
+      if (publicPost && nr.postUrl) {
         var mSlug = nr.postUrl.replace(/\/+$/, '').split('/').pop();
         if (mSlug) slug = mSlug;
       }
@@ -686,9 +812,9 @@ globalThis.tailwind.config = {
         volume24hUnit: st.volume24hUnit || 'usd',
         url: st.url || '',
         reasons: st.reasons || [],
-        postId: nr.postId || null,
+        postId: publicPost ? nr.postId || null : null,
         postSlug: slug,
-        postTitle: nr.headline || st.eventTitle,
+        postTitle: (publicPost && nr.headline) || st.eventTitle,
         chartEmbedUrl: nr.chartEmbedUrl || ''
       };
     });
@@ -729,7 +855,7 @@ globalThis.tailwind.config = {
   <script>
   (function () {
     var U = window.__FLOW_UTILS__;
-    var DOCS = [{"type":"dispatch","category":"Macro & Finance","date":"DEC 16, 2026","title":"Bitcoin’s Year-End Chill: Is $40,000 the New Floor?","excerpt":"As institutional sell-offs mount and security fears rattle the sector, crypto markets are bracing for a potential slide to $40,000 before the ball drops on","href":"/flow-article/?post=bitcoins-year-end-chill-is-40000-the-new-floor"},{"type":"dispatch","category":"Tech & AI","date":"DEC 16, 2026","title":"The AI Throne: Why Traders Are Betting Big on ChatGPT to Close Out 2026","excerpt":"With just two weeks left in the year, prediction markets are signaling a clear winner in the high-stakes race for AI supremacy.","href":"/flow-article/?post=the-ai-throne-why-traders-are-betting-big-on-chatgpt-to-close-out-2026"},{"type":"dispatch","category":"Tech & AI","date":"DEC 16, 2026","title":"The AI Arms Race: Why Traders Are Betting Big on OpenAI to Close 2026 Strong","excerpt":"A massive surge in prediction market volume suggests investors are banking on a year-end breakthrough from Sam Altman’s firm, even as competitors like Anth","href":"/flow-article/?post=the-ai-arms-race-why-traders-are-betting-big-on-openai-to-close-2026-s"},{"type":"dispatch","category":"Culture & Media","date":"DEC 16, 2026","title":"Marvel’s Multiverse Meltdown: 'Avengers: Doomsday' Rotten Tomatoes Odds Collapse to 1%","excerpt":"Critical reception for Marvel’s flagship tentpole lands near 50%, sending prediction market odds of a 'Fresh' 70+ score into a freefall.","href":"/flow-article/?post=marvels-multiverse-meltdown-avengers-doomsday-rotten-tomatoes-odds-col"},{"type":"dispatch","category":"Culture & Media","date":"DEC 16, 2026","title":"Odds Plummet for Four Reported Jensen Huang Affairs Before Year-End","excerpt":"Despite fresh headlines detailing extra-marital admissions, prediction market traders are scaling back bets on higher specific counts as December 31 approa","href":"/flow-article/?post=odds-plummet-for-four-reported-jensen-huang-affairs-before-year-end"},{"type":"dispatch","category":"Culture & Media","date":"DEC 15, 2026","title":"The Storm That Never Was: Halle Berry’s 'Doomsday' Cameo Rumors Fizzle Out","excerpt":"As the red carpet clears at the 'Avengers: Doomsday' premiere, prediction markets are recalibrating after a massive sell-off on rumors of a mutant cameo.","href":"/flow-article/?post=the-storm-that-never-was-halle-berrys-doomsday-cameo-rumors-fizzle-out"},{"type":"dispatch","category":"Sports","date":"DEC 15, 2026","title":"Jaguars-Texans Market Swings Wildly as Lawrence Enters Concussion Protocol","excerpt":"A 21-point surge in Houston’s win probability signals deep skepticism about Jacksonville’s offensive prospects this Sunday.","href":"/flow-article/?post=jaguars-texans-market-swings-wildly-as-lawrence-enters-concussion-prot"},{"type":"dispatch","category":"Macro & Finance","date":"DEC 15, 2026","title":"The Clock is Ticking: Traders Sour on Variational’s Year-End VAR Token Launch","excerpt":"After a flurry of early December activity, prediction markets are signaling doubt that the perpetuals DEX will cross the finish line before the calendar tu","href":"/flow-article/?post=the-clock-is-ticking-traders-sour-on-variationals-year-end-var-token-l"},{"type":"dispatch","category":"Culture & Media","date":"DEC 15, 2026","title":"Doom and Gloom: Early 'Avengers: Doomsday' Reviews Send Tomatometer Odds Plunging","excerpt":"Traders are slashing expectations for critical acclaim as initial reactions praise Robert Downey Jr. but drag a 'messy' plot.","href":"/flow-article/?post=doom-and-gloom-early-avengers-doomsday-reviews-send-tomatometer-odds-p"},{"type":"dispatch","category":"Tech & AI","date":"DEC 15, 2026","title":"Math's Holy Grail vs. AI: Anthropic's Claude Eyes a $1 Million Proof","excerpt":"Traders are betting heavily that Claude has solved the 167-year-old Riemann Hypothesis before the ball drops on 2026.","href":"/flow-article/?post=maths-holy-grail-vs-ai-anthropics-claude-eyes-a-1-million-proof"},{"type":"dispatch","category":"Case Study","date":"ARCHIVE","title":"A New Way To Read The News: The 4:11 AM Caracas Smoke Alarm","excerpt":"How a $40,000 Polymarket bet before the Caracas raid highlighted why collective capital tracks breaking catalysts.","href":"/future/"},{"type":"dispatch","category":"Methodology","date":"STANDARDS","title":"Why It Works: Wisdom of Crowds, The Economist, WSJ & Forbes Record","excerpt":"Primary reporting and third-party evidence on why real-money prediction markets outperform pundits.","href":"/why-it-works/"}];
+    var DOCS = [{"type":"dispatch","category":"Finance","date":"DEC 16, 2026","title":"Bitcoin’s Year-End Chill: Is $40,000 the New Floor?","excerpt":"As institutional sell-offs mount and security fears rattle the sector, crypto markets are bracing for a potential slide to $40,000 before the ball drops on","href":"/flow-article/?post=bitcoins-year-end-chill-is-40000-the-new-floor"},{"type":"dispatch","category":"Tech","date":"DEC 16, 2026","title":"The AI Throne: Why Traders Are Betting Big on ChatGPT to Close Out 2026","excerpt":"With just two weeks left in the year, prediction markets are signaling a clear winner in the high-stakes race for AI supremacy.","href":"/flow-article/?post=the-ai-throne-why-traders-are-betting-big-on-chatgpt-to-close-out-2026"},{"type":"dispatch","category":"Tech","date":"DEC 16, 2026","title":"The AI Arms Race: Why Traders Are Betting Big on OpenAI to Close 2026 Strong","excerpt":"A massive surge in prediction market volume suggests investors are banking on a year-end breakthrough from Sam Altman’s firm, even as competitors like Anth","href":"/flow-article/?post=the-ai-arms-race-why-traders-are-betting-big-on-openai-to-close-2026-s"},{"type":"dispatch","category":"Culture","date":"DEC 16, 2026","title":"Marvel’s Multiverse Meltdown: 'Avengers: Doomsday' Rotten Tomatoes Odds Collapse to 1%","excerpt":"Critical reception for Marvel’s flagship tentpole lands near 50%, sending prediction market odds of a 'Fresh' 70+ score into a freefall.","href":"/flow-article/?post=marvels-multiverse-meltdown-avengers-doomsday-rotten-tomatoes-odds-col"},{"type":"dispatch","category":"Culture","date":"DEC 16, 2026","title":"Odds Plummet for Four Reported Jensen Huang Affairs Before Year-End","excerpt":"Despite fresh headlines detailing extra-marital admissions, prediction market traders are scaling back bets on higher specific counts as December 31 approa","href":"/flow-article/?post=odds-plummet-for-four-reported-jensen-huang-affairs-before-year-end"},{"type":"dispatch","category":"Culture","date":"DEC 15, 2026","title":"The Storm That Never Was: Halle Berry’s 'Doomsday' Cameo Rumors Fizzle Out","excerpt":"As the red carpet clears at the 'Avengers: Doomsday' premiere, prediction markets are recalibrating after a massive sell-off on rumors of a mutant cameo.","href":"/flow-article/?post=the-storm-that-never-was-halle-berrys-doomsday-cameo-rumors-fizzle-out"},{"type":"dispatch","category":"Sports","date":"DEC 15, 2026","title":"Jaguars-Texans Market Swings Wildly as Lawrence Enters Concussion Protocol","excerpt":"A 21-point surge in Houston’s win probability signals deep skepticism about Jacksonville’s offensive prospects this Sunday.","href":"/flow-article/?post=jaguars-texans-market-swings-wildly-as-lawrence-enters-concussion-prot"},{"type":"dispatch","category":"Finance","date":"DEC 15, 2026","title":"The Clock is Ticking: Traders Sour on Variational’s Year-End VAR Token Launch","excerpt":"After a flurry of early December activity, prediction markets are signaling doubt that the perpetuals DEX will cross the finish line before the calendar tu","href":"/flow-article/?post=the-clock-is-ticking-traders-sour-on-variationals-year-end-var-token-l"},{"type":"dispatch","category":"Culture","date":"DEC 15, 2026","title":"Doom and Gloom: Early 'Avengers: Doomsday' Reviews Send Tomatometer Odds Plunging","excerpt":"Traders are slashing expectations for critical acclaim as initial reactions praise Robert Downey Jr. but drag a 'messy' plot.","href":"/flow-article/?post=doom-and-gloom-early-avengers-doomsday-reviews-send-tomatometer-odds-p"},{"type":"dispatch","category":"Tech","date":"DEC 15, 2026","title":"Math's Holy Grail vs. AI: Anthropic's Claude Eyes a $1 Million Proof","excerpt":"Traders are betting heavily that Claude has solved the 167-year-old Riemann Hypothesis before the ball drops on 2026.","href":"/flow-article/?post=maths-holy-grail-vs-ai-anthropics-claude-eyes-a-1-million-proof"},{"type":"dispatch","category":"Case Study","date":"ARCHIVE","title":"A New Way To Read The News: The 4:11 AM Caracas Smoke Alarm","excerpt":"How a $40,000 Polymarket bet before the Caracas raid highlighted why collective capital tracks breaking catalysts.","href":"/future/"},{"type":"dispatch","category":"Methodology","date":"STANDARDS","title":"Why It Works: Wisdom of Crowds, The Economist, WSJ & Forbes Record","excerpt":"Primary reporting and third-party evidence on why real-money prediction markets outperform pundits.","href":"/why-it-works/"}];
     var MARKETS = (U.SEED.allMarkets || U.SEED.markets || []).slice();
     var form = document.getElementById('site-search-form');
     var input = document.getElementById('site-search-input');

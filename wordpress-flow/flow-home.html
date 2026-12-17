@@ -205,6 +205,15 @@ globalThis.tailwind.config = {
     margin: 0;
     padding: 0;
   }
+  .flow-preview-root #flow-categories-btn {
+    background: transparent;
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    padding-top: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
   .material-symbols-outlined {
     font-family: 'Material Symbols Outlined' !important;
     font-weight: normal;
@@ -391,11 +400,24 @@ globalThis.tailwind.config = {
         <nav aria-label="Primary sections" class="pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
           <ul class="flex flex-wrap items-center gap-gutter-md sm:gap-gutter-lg">
             <li><a href="/" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-gutter-xs">Front Page</a></li>
-            <li><a href="/markets/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Live Markets</a></li>
-            <li><a href="/sentiments/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Dispatches</a></li>
-            <li><a href="/sentiments/?beat=finance" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Macro &amp; Policy</a></li>
-            <li><a href="/sentiments/?beat=tech" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Tech &amp; AI</a></li>
-            <li><a href="/why-it-works/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Methodology</a></li>
+            <li><a href="/markets/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Markets</a></li>
+            <li class="relative" id="flow-categories-nav">
+              <button id="flow-categories-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="flow-categories-menu" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change inline-flex items-center gap-1 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span>Categories</span>
+                <span id="flow-categories-chevron" class="material-symbols-outlined text-title-sm transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="flow-categories-menu" role="menu" aria-label="Categories" hidden class="absolute left-0 top-full mt-2 w-44 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm shadow-lg py-1 z-40">
+                <a role="menuitem" data-nav-beat="politics" href="/sentiments/?beat=politics" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Politics</a>
+                <a role="menuitem" data-nav-beat="culture" href="/sentiments/?beat=culture" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Culture</a>
+                <a role="menuitem" data-nav-beat="finance" href="/sentiments/?beat=finance" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Finance</a>
+                <a role="menuitem" data-nav-beat="tech" href="/sentiments/?beat=tech" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Tech</a>
+                <a role="menuitem" data-nav-beat="sports" href="/sentiments/?beat=sports" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Sports</a>
+              </div>
+            </li>
+            <li><a id="flow-nav-dispatches" href="/sentiments/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Dispatches</a></li>
+            <li><a href="/analysis/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Analysis</a></li>
+            <li><a href="/why-it-works/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Why It Works</a></li>
+            <li><a href="/about/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">About</a></li>
           </ul>
           <a href="/markets/" id="flow-active-count" class="font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary tabular-nums">15,034 Active Markets Tracked</a>
         </nav>
@@ -441,7 +463,7 @@ globalThis.tailwind.config = {
               </p>
               <a id="flow-hero-spotlight" href="/flow-article/?post=bitcoins-year-end-chill-is-40000-the-new-floor" class="block bg-dark-surface-container border border-dark-outline-variant rounded-sm p-gutter-md hover:border-dark-tertiary transition-colors">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                  <span class="font-label text-label-md uppercase text-dark-tertiary">Today's #1 Lead Dispatch · Macro &amp; Finance</span>
+                  <span class="font-label text-label-md uppercase text-dark-tertiary">Today's #1 Lead Dispatch · Finance</span>
                   <span class="font-mono text-mono-sm text-ticker-up tabular-nums">53% YES (+12 pts)</span>
                 </div>
                 <div class="font-headline text-headline-sm text-dark-on-surface">Bitcoin’s Year-End Chill: Is $40,000 the New Floor?</div>
@@ -466,28 +488,34 @@ globalThis.tailwind.config = {
               <h2 class="font-headline text-headline-md text-light-on-surface">Market Pulse</h2>
               <span class="font-mono text-mono-sm text-light-on-surface-variant">24H IMPLIED SHIFT</span>
             </div>
-            <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter markets by beat">
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter markets by category">
               <button data-filter="all" aria-pressed="true" type="button" class="market-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-light-primary transition-colors">
-                <span class="font-label text-label-md">All Markets</span>
+                <span class="font-label text-label-md">All</span>
               </button>
-              <button data-filter="macro" aria-pressed="false" type="button" class="market-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors">
-                <span class="font-label text-label-md">Finance &amp; Macro</span>
+              <button data-filter="politics" aria-pressed="false" type="button" class="market-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors">
+                <span class="font-label text-label-md">Politics</span>
+              </button>
+              <button data-filter="culture" aria-pressed="false" type="button" class="market-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors">
+                <span class="font-label text-label-md">Culture</span>
+              </button>
+              <button data-filter="finance" aria-pressed="false" type="button" class="market-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors">
+                <span class="font-label text-label-md">Finance</span>
               </button>
               <button data-filter="tech" aria-pressed="false" type="button" class="market-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors">
-                <span class="font-label text-label-md">Tech &amp; AI</span>
+                <span class="font-label text-label-md">Tech</span>
               </button>
-              <button data-filter="culture-sports" aria-pressed="false" type="button" class="market-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors">
-                <span class="font-label text-label-md">Culture &amp; Sports</span>
+              <button data-filter="sports" aria-pressed="false" type="button" class="market-filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors">
+                <span class="font-label text-label-md">Sports</span>
               </button>
             </div>
           </div>
 
           <div id="flow-pulse-list" class="flex flex-col gap-gutter-md flex-1 justify-between">
             
-      <article data-category="culture-sports" class="market-card flex flex-col justify-between bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg gap-gutter-sm">
+      <article data-category="culture" class="market-card flex flex-col justify-between bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg gap-gutter-sm">
         <header class="flex items-start justify-between gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-md uppercase text-light-on-surface-variant">Culture &amp; Media · Polymarket</span>
+            <span class="font-label text-label-md uppercase text-light-on-surface-variant">Culture · Polymarket</span>
             <h3 class="font-title text-title-md text-light-on-surface text-balance">How many Jensen Huang affairs will be reported by December 31? <span class="font-body text-body-sm text-light-on-surface-variant">(4)</span></h3>
           </div>
           <div class="flex flex-col items-end shrink-0">
@@ -507,10 +535,10 @@ globalThis.tailwind.config = {
         </footer>
       </article>
 
-      <article data-category="culture-sports" class="market-card flex flex-col justify-between bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg gap-gutter-sm">
+      <article data-category="culture" class="market-card flex flex-col justify-between bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg gap-gutter-sm">
         <header class="flex items-start justify-between gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-md uppercase text-light-on-surface-variant">Culture &amp; Media · Kalshi</span>
+            <span class="font-label text-label-md uppercase text-light-on-surface-variant">Culture · Kalshi</span>
             <h3 class="font-title text-title-md text-light-on-surface text-balance">Avengers: Doomsday: Rotten Tomatoes score <span class="font-body text-body-sm text-light-on-surface-variant">(Above 70)</span></h3>
           </div>
           <div class="flex flex-col items-end shrink-0">
@@ -533,7 +561,7 @@ globalThis.tailwind.config = {
       <article data-category="tech" class="market-card flex flex-col justify-between bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg gap-gutter-sm">
         <header class="flex items-start justify-between gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-md uppercase text-light-on-surface-variant">Tech &amp; AI · Polymarket</span>
+            <span class="font-label text-label-md uppercase text-light-on-surface-variant">Tech · Polymarket</span>
             <h3 class="font-title text-title-md text-light-on-surface text-balance">Which company has best AI model end of 2026? <span class="font-body text-body-sm text-light-on-surface-variant">(OpenAI)</span></h3>
           </div>
           <div class="flex flex-col items-end shrink-0">
@@ -556,7 +584,7 @@ globalThis.tailwind.config = {
       <article data-category="tech" class="market-card flex flex-col justify-between bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg gap-gutter-sm">
         <header class="flex items-start justify-between gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-md uppercase text-light-on-surface-variant">Tech &amp; AI · Kalshi</span>
+            <span class="font-label text-label-md uppercase text-light-on-surface-variant">Tech · Kalshi</span>
             <h3 class="font-title text-title-md text-light-on-surface text-balance">Best AI at the end of 2026? (Arena AI) <span class="font-body text-body-sm text-light-on-surface-variant">(ChatGPT)</span></h3>
           </div>
           <div class="flex flex-col items-end shrink-0">
@@ -575,6 +603,33 @@ globalThis.tailwind.config = {
           </a>
         </footer>
       </article>
+
+      <article data-category="finance" hidden class="market-card flex flex-col justify-between bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg gap-gutter-sm">
+        <header class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md uppercase text-light-on-surface-variant">Finance · Polymarket</span>
+            <h3 class="font-title text-title-md text-light-on-surface text-balance">What price will Bitcoin hit in 2026? <span class="font-body text-body-sm text-light-on-surface-variant">(↓ 40,000)</span></h3>
+          </div>
+          <div class="flex flex-col items-end shrink-0">
+            <span class="font-mono text-headline-md text-light-on-surface tabular-nums">53%</span>
+            <span class="font-mono text-mono-sm text-market-up tabular-nums">+12 pts</span>
+          </div>
+        </header>
+        <div class="w-full h-2 bg-light-surface-container-high rounded-sm overflow-hidden">
+          <div class="h-full bg-light-primary" style="width:53%"></div>
+        </div>
+        <footer class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">$280K 24h Vol</span>
+          <a href="/flow-article/?post=bitcoins-year-end-chill-is-40000-the-new-floor" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:text-accent transition-colors duration-state-change">
+            <span>Read Analysis</span>
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+          </a>
+        </footer>
+      </article>
+            <div id="flow-pulse-empty" hidden class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-lg text-center flex flex-col items-center gap-gutter-xs">
+              <span class="font-title text-title-sm text-light-on-surface">No top pulse movers in this category right now</span>
+              <a href="/markets/" class="font-label text-label-md text-light-primary hover:underline">Explore all tracked markets →</a>
+            </div>
           </div>
         </div>
 
@@ -600,7 +655,7 @@ globalThis.tailwind.config = {
         <div class="p-gutter-lg flex flex-col justify-between flex-1 gap-gutter-md">
           <div class="flex flex-col gap-gutter-sm">
             <header class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-md uppercase tracking-wider text-accent">Macro &amp; Finance</span>
+              <span class="font-label text-label-md uppercase tracking-wider text-accent">Finance</span>
               <h3 class="font-headline text-headline-sm text-light-on-surface text-balance">
                 <a href="/flow-article/?post=bitcoins-year-end-chill-is-40000-the-new-floor" class="text-light-on-surface hover:text-accent transition-colors">Bitcoin’s Year-End Chill: Is $40,000 the New Floor?</a>
               </h3>
@@ -622,7 +677,7 @@ globalThis.tailwind.config = {
         <div class="p-gutter-lg flex flex-col justify-between flex-1 gap-gutter-md">
           <div class="flex flex-col gap-gutter-sm">
             <header class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-md uppercase tracking-wider text-accent">Tech &amp; AI</span>
+              <span class="font-label text-label-md uppercase tracking-wider text-accent">Tech</span>
               <h3 class="font-headline text-headline-sm text-light-on-surface text-balance">
                 <a href="/flow-article/?post=the-ai-throne-why-traders-are-betting-big-on-chatgpt-to-close-out-2026" class="text-light-on-surface hover:text-accent transition-colors">The AI Throne: Why Traders Are Betting Big on ChatGPT to Close Out 2026</a>
               </h3>
@@ -644,7 +699,7 @@ globalThis.tailwind.config = {
         <div class="p-gutter-lg flex flex-col justify-between flex-1 gap-gutter-md">
           <div class="flex flex-col gap-gutter-sm">
             <header class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-md uppercase tracking-wider text-accent">Tech &amp; AI</span>
+              <span class="font-label text-label-md uppercase tracking-wider text-accent">Tech</span>
               <h3 class="font-headline text-headline-sm text-light-on-surface text-balance">
                 <a href="/flow-article/?post=the-ai-arms-race-why-traders-are-betting-big-on-openai-to-close-2026-s" class="text-light-on-surface hover:text-accent transition-colors">The AI Arms Race: Why Traders Are Betting Big on OpenAI to Close 2026 Strong</a>
               </h3>
@@ -666,7 +721,7 @@ globalThis.tailwind.config = {
         <div class="p-gutter-lg flex flex-col justify-between flex-1 gap-gutter-md">
           <div class="flex flex-col gap-gutter-sm">
             <header class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-md uppercase tracking-wider text-accent">Culture &amp; Media</span>
+              <span class="font-label text-label-md uppercase tracking-wider text-accent">Culture</span>
               <h3 class="font-headline text-headline-sm text-light-on-surface text-balance">
                 <a href="/flow-article/?post=marvels-multiverse-meltdown-avengers-doomsday-rotten-tomatoes-odds-col" class="text-light-on-surface hover:text-accent transition-colors">Marvel’s Multiverse Meltdown: 'Avengers: Doomsday' Rotten Tomatoes Odds Collapse to 1%</a>
               </h3>
@@ -688,7 +743,7 @@ globalThis.tailwind.config = {
         <div class="p-gutter-lg flex flex-col justify-between flex-1 gap-gutter-md">
           <div class="flex flex-col gap-gutter-sm">
             <header class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-md uppercase tracking-wider text-accent">Culture &amp; Media</span>
+              <span class="font-label text-label-md uppercase tracking-wider text-accent">Culture</span>
               <h3 class="font-headline text-headline-sm text-light-on-surface text-balance">
                 <a href="/flow-article/?post=odds-plummet-for-four-reported-jensen-huang-affairs-before-year-end" class="text-light-on-surface hover:text-accent transition-colors">Odds Plummet for Four Reported Jensen Huang Affairs Before Year-End</a>
               </h3>
@@ -710,7 +765,7 @@ globalThis.tailwind.config = {
         <div class="p-gutter-lg flex flex-col justify-between flex-1 gap-gutter-md">
           <div class="flex flex-col gap-gutter-sm">
             <header class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-md uppercase tracking-wider text-accent">Culture &amp; Media</span>
+              <span class="font-label text-label-md uppercase tracking-wider text-accent">Culture</span>
               <h3 class="font-headline text-headline-sm text-light-on-surface text-balance">
                 <a href="/flow-article/?post=the-storm-that-never-was-halle-berrys-doomsday-cameo-rumors-fizzle-out" class="text-light-on-surface hover:text-accent transition-colors">The Storm That Never Was: Halle Berry’s 'Doomsday' Cameo Rumors Fizzle Out</a>
               </h3>
@@ -744,7 +799,7 @@ globalThis.tailwind.config = {
 
       <a href="/flow-article/?post=the-clock-is-ticking-traders-sour-on-variationals-year-end-var-token-l" class="group bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-md flex flex-col justify-between gap-gutter-xs hover:bg-light-surface-container-lowest transition-colors">
         <div class="flex items-center justify-between gap-2">
-          <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Macro &amp; Finance · Dec 15</span>
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Finance · Dec 15</span>
           <span class="font-mono text-mono-sm text-market-down tabular-nums">32% (-37 pts)</span>
         </div>
         <h4 class="font-headline text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">The Clock is Ticking: Traders Sour on Variational’s Year-End VAR Token Launch</h4>
@@ -752,7 +807,7 @@ globalThis.tailwind.config = {
 
       <a href="/flow-article/?post=doom-and-gloom-early-avengers-doomsday-reviews-send-tomatometer-odds-p" class="group bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-md flex flex-col justify-between gap-gutter-xs hover:bg-light-surface-container-lowest transition-colors">
         <div class="flex items-center justify-between gap-2">
-          <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Culture &amp; Media · Dec 15</span>
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Culture · Dec 15</span>
           <span class="font-mono text-mono-sm text-market-down tabular-nums">4% (-38 pts)</span>
         </div>
         <h4 class="font-headline text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">Doom and Gloom: Early 'Avengers: Doomsday' Reviews Send Tomatometer Odds Plunging</h4>
@@ -760,7 +815,7 @@ globalThis.tailwind.config = {
 
       <a href="/flow-article/?post=maths-holy-grail-vs-ai-anthropics-claude-eyes-a-1-million-proof" class="group bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-md flex flex-col justify-between gap-gutter-xs hover:bg-light-surface-container-lowest transition-colors">
         <div class="flex items-center justify-between gap-2">
-          <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Tech &amp; AI · Dec 15</span>
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Tech · Dec 15</span>
           <span class="font-mono text-mono-sm text-market-up tabular-nums">60% (+35 pts)</span>
         </div>
         <h4 class="font-headline text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">Math's Holy Grail vs. AI: Anthropic's Claude Eyes a $1 Million Proof</h4>
@@ -917,7 +972,7 @@ globalThis.tailwind.config = {
     <footer class="bg-light-primary text-light-on-primary border-t border-light-primary-container">
       <div class="max-w-7xl mx-auto px-page-margin py-section">
         <div class="grid grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-primary-container">
-          <div class="col-span-12 md:col-span-5 flex flex-col gap-gutter-sm">
+          <div class="col-span-12 md:col-span-3 flex flex-col gap-gutter-sm">
             <a href="/" class="inline-flex items-center gap-2.5 font-display text-headline-lg text-light-on-primary">
               <img src="https://publicsentiment.news/wp-content/uploads/2026/12/cropped-Public-Sentiment-Mountain-Emblem.png" alt="Public Sentiment emblem" class="w-8 h-8 rounded-sm object-contain bg-white/95 p-0.5 shrink-0">
               <span>Public Sentiment</span>
@@ -930,18 +985,26 @@ globalThis.tailwind.config = {
           <div class="col-span-6 md:col-span-2 flex flex-col gap-gutter-sm">
             <span class="font-label text-label-md uppercase text-light-on-primary-container">Sections</span>
             <a href="/" class="font-body text-body-sm text-light-on-primary hover:underline">Front Page</a>
-            <a href="/markets/" class="font-body text-body-sm text-light-on-primary hover:underline">Live Markets</a>
+            <a href="/markets/" class="font-body text-body-sm text-light-on-primary hover:underline">Markets</a>
             <a href="/sentiments/" class="font-body text-body-sm text-light-on-primary hover:underline">Dispatches</a>
             <a href="/analysis/" class="font-body text-body-sm text-light-on-primary hover:underline">Analysis</a>
             <a href="/search-results/" class="font-body text-body-sm text-light-on-primary hover:underline">Search Archive</a>
           </div>
           <div class="col-span-6 md:col-span-2 flex flex-col gap-gutter-sm">
-            <span class="font-label text-label-md uppercase text-light-on-primary-container">Standards</span>
-            <a href="/why-it-works/" class="font-body text-body-sm text-light-on-primary hover:underline">Methodology</a>
-            <a href="/future/" class="font-body text-body-sm text-light-on-primary hover:underline">Caracas Case Study</a>
+            <span class="font-label text-label-md uppercase text-light-on-primary-container">Categories</span>
+            <a href="/sentiments/?beat=politics" class="font-body text-body-sm text-light-on-primary hover:underline">Politics</a>
+            <a href="/sentiments/?beat=culture" class="font-body text-body-sm text-light-on-primary hover:underline">Culture</a>
+            <a href="/sentiments/?beat=finance" class="font-body text-body-sm text-light-on-primary hover:underline">Finance</a>
+            <a href="/sentiments/?beat=tech" class="font-body text-body-sm text-light-on-primary hover:underline">Tech</a>
+            <a href="/sentiments/?beat=sports" class="font-body text-body-sm text-light-on-primary hover:underline">Sports</a>
+          </div>
+          <div class="col-span-6 md:col-span-2 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md uppercase text-light-on-primary-container">About &amp; Guide</span>
+            <a href="/why-it-works/" class="font-body text-body-sm text-light-on-primary hover:underline">Why It Works</a>
             <a href="/about/" class="font-body text-body-sm text-light-on-primary hover:underline">About</a>
+            <a href="/future/" class="font-body text-body-sm text-light-on-primary hover:underline">Caracas Case Study</a>
             <a href="/faq-1/" class="font-body text-body-sm text-light-on-primary hover:underline">FAQ</a>
-            <a href="/new-page/" class="font-body text-body-sm text-light-on-primary hover:underline">Morning Brief</a>
+            <a href="/new-page/" class="font-body text-body-sm text-light-on-primary hover:underline">Subscribe</a>
           </div>
           <div class="col-span-12 md:col-span-3 flex flex-col gap-gutter-sm">
             <span class="font-label text-label-md uppercase text-light-on-primary-container">Editorial Desk</span>
@@ -983,11 +1046,12 @@ globalThis.tailwind.config = {
   }
   function beatLabel(cat){
     var s = beatSlug(cat);
-    if (s === 'tech') return 'Tech & AI';
-    if (s === 'culture') return 'Culture & Media';
+    if (s === 'politics') return 'Politics';
+    if (s === 'culture') return 'Culture';
+    if (s === 'finance') return 'Finance';
+    if (s === 'tech') return 'Tech';
     if (s === 'sports') return 'Sports';
-    if (s === 'politics') return 'Politics & Policy';
-    return 'Macro & Finance';
+    return 'Finance';
   }
   function fmtDelta(v){
     var n = Number(v || 0);
@@ -1087,8 +1151,102 @@ globalThis.tailwind.config = {
       }
     });
   }
+  // Top-Nav Categories Dropdown (Politics, Culture, Finance, Tech, Sports)
+  var catNav = document.getElementById('flow-categories-nav');
+  var catBtn = document.getElementById('flow-categories-btn');
+  var catMenu = document.getElementById('flow-categories-menu');
+  var catChevron = document.getElementById('flow-categories-chevron');
+  var catCloseTimer = null;
+  var catOpenedByHover = false;
+
+  function setCategoriesOpen(open){
+    if (!catBtn || !catMenu) return;
+    catMenu.hidden = !open;
+    catBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (catChevron) catChevron.style.transform = open ? 'rotate(180deg)' : '';
+  }
+
+  if (catNav && catBtn && catMenu) {
+    var catItems = Array.from(catMenu.querySelectorAll('[data-nav-beat]'));
+    var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+    if (canHover) {
+      catNav.addEventListener('mouseenter', function(){
+        if (catCloseTimer) { clearTimeout(catCloseTimer); catCloseTimer = null; }
+        if (catMenu.hidden) {
+          catOpenedByHover = true;
+          setCategoriesOpen(true);
+        }
+      });
+      catNav.addEventListener('mouseleave', function(){
+        catCloseTimer = setTimeout(function(){
+          if (catMenu.contains(document.activeElement)) return;
+          catOpenedByHover = false;
+          setCategoriesOpen(false);
+        }, 140);
+      });
+    }
+    catBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      if (catMenu.hidden) {
+        catOpenedByHover = false;
+        setCategoriesOpen(true);
+        if (e.detail === 0 && catItems.length) catItems[0].focus();
+      } else if (catOpenedByHover) {
+        catOpenedByHover = false;
+      } else {
+        setCategoriesOpen(false);
+      }
+    });
+    catNav.addEventListener('keydown', function(e){
+      if ((e.key !== 'ArrowDown' && e.key !== 'ArrowUp') || !catItems.length) return;
+      e.preventDefault();
+      catOpenedByHover = false;
+      setCategoriesOpen(true);
+      var currentIndex = catItems.indexOf(document.activeElement);
+      var nextIndex = e.key === 'ArrowDown'
+        ? (currentIndex + 1) % catItems.length
+        : (currentIndex <= 0 ? catItems.length - 1 : currentIndex - 1);
+      catItems[nextIndex].focus();
+    });
+    catNav.addEventListener('focusout', function(e){
+      if (catNav.contains(e.relatedTarget)) return;
+      catOpenedByHover = false;
+      setCategoriesOpen(false);
+    });
+    document.addEventListener('click', function(e){
+      if (!catMenu.hidden && !catNav.contains(e.target)) {
+        catOpenedByHover = false;
+        setCategoriesOpen(false);
+      }
+    });
+
+    // Highlight Categories dropdown & active category when viewing /sentiments/?beat=<category>
+    var navBeatParam = new URLSearchParams(window.location.search).get('beat');
+    if (navBeatParam === 'macro') navBeatParam = 'finance';
+    if (navBeatParam && ['politics', 'culture', 'finance', 'tech', 'sports'].indexOf(navBeatParam) !== -1) {
+      var activeNavItem = catMenu.querySelector('[data-nav-beat="' + navBeatParam + '"]');
+      if (activeNavItem) {
+        activeNavItem.classList.add('bg-light-surface-container-low', 'text-light-primary');
+      }
+      if (PAGE_TYPE === 'dispatches') {
+        catBtn.className = 'font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-gutter-xs inline-flex items-center gap-1 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
+        var dispNav = document.getElementById('flow-nav-dispatches');
+        if (dispNav) {
+          dispNav.className = 'font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+        }
+      }
+    }
+  }
+
   document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && searchModal && !searchModal.hidden) searchModal.hidden = true;
+    if (e.key === 'Escape') {
+      if (searchModal && !searchModal.hidden) searchModal.hidden = true;
+      if (catMenu && !catMenu.hidden) {
+        catOpenedByHover = false;
+        setCategoriesOpen(false);
+        if (catBtn && catNav && catNav.contains(document.activeElement)) catBtn.focus();
+      }
+    }
   });
 
   window.__FLOW_UTILS__ = {
@@ -1114,8 +1272,9 @@ globalThis.tailwind.config = {
     var nrResults = (newsroom && Array.isArray(newsroom.results)) ? newsroom.results : [];
     SEED.markets = scanner.topStories.map(function(st, idx){
       var nr = nrResults[idx] || nrResults.find(function(x){ return x.topic === st.eventTitle; }) || {};
+      var publicPost = !nr.wpStatus || nr.wpStatus === 'publish';
       var slug = '';
-      if (nr.postUrl) {
+      if (publicPost && nr.postUrl) {
         var mSlug = nr.postUrl.replace(/\/+$/, '').split('/').pop();
         if (mSlug) slug = mSlug;
       }
@@ -1133,9 +1292,9 @@ globalThis.tailwind.config = {
         volume24hUnit: st.volume24hUnit || 'usd',
         url: st.url || '',
         reasons: st.reasons || [],
-        postId: nr.postId || null,
+        postId: publicPost ? nr.postId || null : null,
         postSlug: slug,
-        postTitle: nr.headline || st.eventTitle,
+        postTitle: (publicPost && nr.headline) || st.eventTitle,
         chartEmbedUrl: nr.chartEmbedUrl || ''
       };
     });
@@ -1175,7 +1334,7 @@ globalThis.tailwind.config = {
 
   <script>
   (function(){
-    var KNOWLEDGE = [{"id":"caracas-case-study","tag":"Case Study · Why Markets Matter","accentClass":"text-accent","title":"A New Way To Read The News: The 4:11 AM Smoke Alarm","shortDesc":"How a $40,000 prediction market wager ten minutes before the January 2026 Caracas raid revealed why collective capital acts as the world’s fastest early-warning system.","highlights":[{"k":"Geopolitical","v":"The Maduro capture; potential for a shadow cabinet and leadership transitions."},{"k":"Economic","v":"Rate hikes, recession odds, or energy deals (Oil for Security following Caracas)."},{"k":"Technological","v":"AI breakthroughs & rules — Public Integrity in Financial Prediction Markets Act of 2026."}],"paragraphs":["The world of geopolitical forecasting changed forever at 4:11 AM on a Saturday in early January 2026. Ten minutes before the U.S. government announced the capture of Nicolás Maduro in a surprise Caracas raid, a lone trader on Polymarket dropped roughly $40,000 on a long shot bet that the Venezuelan leader would be ousted by the end of the month. By sunrise, that trader was looking at a payout of over $400,000.","The Maduro Bet is an extreme example of what happens when someone knows something the rest of us don’t. However, the true power of prediction markets lies in the collective thoughts of hundreds of thousands of participants forcing every participant to make a definitive choice.","A chart without a story is just a line. In Venezuela, the market responded to months of escalating signals — contested July 2024 elections, the $50 million U.S. reward in August 2025, and Caribbean strikes in late 2025. Pairing market odds with primary reporting provides foresight traditional media often misses."],"sourceLink":"/future/"},{"id":"wisdom-of-crowds","tag":"Wisdom of Crowds · Trust The Record","accentClass":"text-market-up","title":"Why Real-Money Crowds Outperform Solo Experts","shortDesc":"From The Economist and The Wall Street Journal to Forbes and Investopedia, empirical evidence shows real-money odds reprice breaking reality faster than pundits.","highlights":[{"k":"The Economist","v":"“A large number of rookies better predict the future than any expert.”"},{"k":"Wall Street Journal","v":"How Polymarket odds became an embedded signal in mainstream newsrooms."},{"k":"Forbes & Investopedia","v":"Polling missed NYC mayoral shifts that prediction markets caught first."}],"paragraphs":["People bring different information to the same question. When their judgments are independent, their combined forecast can be more accurate than any one person’s estimate.","In “When is a suit not a suit?”, The Economist’s The Weekend Intelligence describes the idea behind prediction markets: “…a large number of rookies better predict the future than any expert. Call it the wisdom of the crowd.”","At Public Sentiment, we don’t just report the news — we follow the intelligence that predicts it. By combining verified news sources with live prediction-market data, we deliver forecasts grounded in the crowd’s best consensus."],"sourceLink":"/why-it-works/"},{"id":"methodology-rules","tag":"Methodology · Markets & Analysis","accentClass":"text-accent","title":"How Public Sentiment Audits Contracts, Liquidity & Resolution Rules","shortDesc":"Every forecast is read through three lenses — 01 The Question, 02 The Crowd, and 03 The Uncertainty — separating genuine conviction from thin-book noise.","highlights":[{"k":"01 / The Question","v":"Start with the contract wording, deadline, and settlement source before reading the price."},{"k":"02 / The Crowd","v":"Examine participation, trading activity, incentives, and liquidity depth."},{"k":"03 / The Uncertainty","v":"A signal, not a certainty — leave room for surprise and shifting conditions."}],"paragraphs":["Prediction markets turn competing beliefs about future events into a shared signal. Understanding the forecast starts with understanding the market: read the terms, examine participation, and keep the context.","A signal is only as clear as the contract behind it. Thin trading can make a signal fragile; participants can share the same blind spots; resolution rules can differ from the question a reader thinks is being asked.","A collective forecast is not a settled fact or a guarantee of what happens next. Read it alongside the evidence, the contract, and its structural limitations."],"sourceLink":"/markets/#framework"},{"id":"about-faq","tag":"Editorial Standards · About & FAQ","accentClass":"text-light-primary","title":"Traditional News Tells You What Happened. We Tell You What Happens Next.","shortDesc":"Read how Public Sentiment turns live Polymarket and Kalshi order books into readable reporting — and answers every reader FAQ from refresh cadence to participation.","highlights":[{"k":"What 60¢ Means","v":"A YES contract trading at 60¢ on a $1 payout implies roughly a 60% probability."},{"k":"Automated Refresh","v":"Live market ticker and scanners track moves every few minutes and publish daily at 6 AM ET."},{"k":"Editorial Ground Truth","v":"Covering Politics, Finance, Tech & AI, Sports, and Culture without pundits."}],"paragraphs":["Every forecast starts with a question. We follow what people are willing to wager on the answer, then look for the reporting that helps explain the price.","Our coverage spans politics, finance, technology, sports, and culture. Each story connects a live market move across Polymarket or Kalshi to the reporting its traders are watching.","Can readers participate? We provide the data and the story behind the numbers for reader context; any participation in underlying contracts happens directly on third-party platforms."],"sourceLink":"/faq-1/"}];
+    var KNOWLEDGE = [{"id":"caracas-case-study","tag":"Case Study · Why Markets Matter","accentClass":"text-accent","title":"A New Way To Read The News: The 4:11 AM Smoke Alarm","shortDesc":"How a $40,000 prediction market wager ten minutes before the January 2026 Caracas raid revealed why collective capital acts as the world’s fastest early-warning system.","highlights":[{"k":"Geopolitical","v":"The Maduro capture; potential for a shadow cabinet and leadership transitions."},{"k":"Economic","v":"Rate hikes, recession odds, or energy deals (Oil for Security following Caracas)."},{"k":"Technological","v":"AI breakthroughs & rules — Public Integrity in Financial Prediction Markets Act of 2026."}],"paragraphs":["The world of geopolitical forecasting changed forever at 4:11 AM on a Saturday in early January 2026. Ten minutes before the U.S. government announced the capture of Nicolás Maduro in a surprise Caracas raid, a lone trader on Polymarket dropped roughly $40,000 on a long shot bet that the Venezuelan leader would be ousted by the end of the month. By sunrise, that trader was looking at a payout of over $400,000.","The Maduro Bet is an extreme example of what happens when someone knows something the rest of us don’t. However, the true power of prediction markets lies in the collective thoughts of hundreds of thousands of participants forcing every participant to make a definitive choice.","A chart without a story is just a line. In Venezuela, the market responded to months of escalating signals — contested July 2024 elections, the $50 million U.S. reward in August 2025, and Caribbean strikes in late 2025. Pairing market odds with primary reporting provides foresight traditional media often misses."],"sourceLink":"/future/"},{"id":"wisdom-of-crowds","tag":"Wisdom of Crowds · Trust The Record","accentClass":"text-market-up","title":"Why Real-Money Crowds Outperform Solo Experts","shortDesc":"From The Economist and The Wall Street Journal to Forbes and Investopedia, empirical evidence shows real-money odds reprice breaking reality faster than pundits.","highlights":[{"k":"The Economist","v":"“A large number of rookies better predict the future than any expert.”"},{"k":"Wall Street Journal","v":"How Polymarket odds became an embedded signal in mainstream newsrooms."},{"k":"Forbes & Investopedia","v":"Polling missed NYC mayoral shifts that prediction markets caught first."}],"paragraphs":["People bring different information to the same question. When their judgments are independent, their combined forecast can be more accurate than any one person’s estimate.","In “When is a suit not a suit?”, The Economist’s The Weekend Intelligence describes the idea behind prediction markets: “…a large number of rookies better predict the future than any expert. Call it the wisdom of the crowd.”","At Public Sentiment, we don’t just report the news — we follow the intelligence that predicts it. By combining verified news sources with live prediction-market data, we deliver forecasts grounded in the crowd’s best consensus."],"sourceLink":"/why-it-works/"},{"id":"methodology-rules","tag":"Methodology · Markets & Analysis","accentClass":"text-accent","title":"How Public Sentiment Audits Contracts, Liquidity & Resolution Rules","shortDesc":"Every forecast is read through three lenses — 01 The Question, 02 The Crowd, and 03 The Uncertainty — separating genuine conviction from thin-book noise.","highlights":[{"k":"01 / The Question","v":"Start with the contract wording, deadline, and settlement source before reading the price."},{"k":"02 / The Crowd","v":"Examine participation, trading activity, incentives, and liquidity depth."},{"k":"03 / The Uncertainty","v":"A signal, not a certainty — leave room for surprise and shifting conditions."}],"paragraphs":["Prediction markets turn competing beliefs about future events into a shared signal. Understanding the forecast starts with understanding the market: read the terms, examine participation, and keep the context.","A signal is only as clear as the contract behind it. Thin trading can make a signal fragile; participants can share the same blind spots; resolution rules can differ from the question a reader thinks is being asked.","A collective forecast is not a settled fact or a guarantee of what happens next. Read it alongside the evidence, the contract, and its structural limitations."],"sourceLink":"/markets/#framework"},{"id":"about-faq","tag":"Editorial Standards · About & FAQ","accentClass":"text-light-primary","title":"Traditional News Tells You What Happened. We Tell You What Happens Next.","shortDesc":"Read how Public Sentiment turns live Polymarket and Kalshi order books into readable reporting — and answers every reader FAQ from refresh cadence to participation.","highlights":[{"k":"What 60¢ Means","v":"A YES contract trading at 60¢ on a $1 payout implies roughly a 60% probability."},{"k":"Automated Refresh","v":"Live market ticker and scanners track moves every few minutes and publish daily at 6 AM ET."},{"k":"Editorial Ground Truth","v":"Covering Politics, Culture, Finance, Tech, and Sports without pundits."}],"paragraphs":["Every forecast starts with a question. We follow what people are willing to wager on the answer, then look for the reporting that helps explain the price.","Our coverage spans politics, finance, technology, sports, and culture. Each story connects a live market move across Polymarket or Kalshi to the reporting its traders are watching.","Can readers participate? We provide the data and the story behind the numbers for reader context; any participation in underlying contracts happens directly on third-party platforms."],"sourceLink":"/faq-1/"}];
     var filterButtons = document.querySelectorAll('.market-filter-btn');
 
     function bindPulseFilter(){
@@ -1194,10 +1353,15 @@ globalThis.tailwind.config = {
               b.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
             }
           });
-          marketCards.forEach(function (card) {
+          var visibleCards = 0;
+          marketCards.forEach(function (card, index) {
             var cat = card.getAttribute('data-category');
-            card.hidden = !(filter === 'all' || cat === filter);
+            var show = filter === 'all' ? index < 4 : cat === filter;
+            card.hidden = !show;
+            if (show) visibleCards++;
           });
+          var pulseEmpty = document.getElementById('flow-pulse-empty');
+          if (pulseEmpty) pulseEmpty.hidden = visibleCards > 0;
         };
       });
     }
