@@ -50,6 +50,31 @@ jobs:
             dek: plain(source.excerpt.rendered),
             body: plain(source.content.rendered)
           };
+          const fetchOriginal = globalThis.fetch;
+          globalThis.fetch = async (input, options) => {
+            const response = await fetchOriginal(input, options);
+            if (new URL(input).hostname === 'generativelanguage.googleapis.com' && !response.ok) {
+              const body = await response.clone().json().catch(() => ({}));
+              for (const detail of body.error?.details || []) {
+                if (detail['@type'] === 'type.googleapis.com/google.rpc.QuotaFailure') {
+                  for (const violation of detail.violations || []) {
+                    console.log('Gemini quota:', JSON.stringify({
+                      metric: violation.quotaMetric,
+                      rule: violation.quotaId,
+                      limit: violation.quotaValue ?? (violation.description?.match(/limit:\s*(\d+)/i)?.[1]),
+                      model: violation.quotaDimensions?.model
+                    }));
+                  }
+                }
+                if (detail['@type'] === 'type.googleapis.com/google.rpc.RetryInfo') {
+                  console.log('Gemini retry hint:', detail.retryDelay);
+                }
+              }
+              const limits = Array.from(new Set((body.error?.message || '').match(/limit:\s*\d+/gi) || []));
+              console.log('Gemini response:', body.error?.status, limits.join(', '));
+            }
+            return response;
+          };
           const image = await createImage({ story, article, date: scan.dateET });
           const mediaResponse = await fetch(site + '/wp-json/wp/v2/media/' + image.mediaId + '?_fields=id,mime_type,source_url,alt_text,caption,media_details');
           assert.equal(mediaResponse.status, 200);
