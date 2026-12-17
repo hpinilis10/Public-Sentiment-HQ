@@ -1,0 +1,73 @@
+name: Image Agent Live Check
+
+on:
+  push:
+    branches: [test/image-agent-live]
+    paths: ['.github/workflows/image-agent-live-check.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  generate-one-featured-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate and verify one WordPress media item
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL }}
+          WP_SITE_URL: ${{ secrets.WP_SITE_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import { runAgent as createImage } from './agents/image-generator/handler.js';
+          import { runAgent as publish } from './agents/wordpress-publisher/handler.js';
+
+          const scan = JSON.parse(fs.readFileSync('reports/market-scanner/latest.json'));
+          const newsroom = JSON.parse(fs.readFileSync('reports/newsroom/latest.json'));
+          assert.equal(scan.dateET, newsroom.dateET, 'The reports must cover the same edition');
+          const post = newsroom.results.find(item => item.wpStatus === 'publish' && item.postId);
+          assert.ok(post);
+          const story = scan.topStories[post.storyIndex - 1];
+          assert.equal(story.eventTitle, post.topic);
+          const site = (process.env.WP_SITE_URL || 'https://publicsentiment.news').replace(/\/$/, '');
+          const articleResponse = await fetch(site + '/wp-json/wp/v2/posts/' + post.postId + '?_fields=title,excerpt,content');
+          assert.equal(articleResponse.status, 200);
+          const source = await articleResponse.json();
+          const plain = text => text.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+          const article = {
+            headline: post.headline,
+            dek: plain(source.excerpt.rendered),
+            body: plain(source.content.rendered)
+          };
+          const image = await createImage({ story, article, date: scan.dateET });
+          const mediaResponse = await fetch(site + '/wp-json/wp/v2/media/' + image.mediaId + '?_fields=id,mime_type,source_url,alt_text,caption,media_details');
+          assert.equal(mediaResponse.status, 200);
+          const media = await mediaResponse.json();
+          assert.match(media.mime_type, /^image\//);
+          assert.ok(media.alt_text);
+          assert.match(media.caption.rendered, /AI-generated editorial illustration/);
+          assert.ok(media.media_details.width >= 1000);
+          const payload = await publish({ ...article, verdict: 'APPROVED', dryRun: true, featuredMediaId: image.mediaId, generatedFeaturedImage: true });
+          assert.equal(payload.payload.featured_media, media.id);
+          assert.match(payload.payload.content, /AI-generated editorial illustration/);
+          console.log('Live image verification:', JSON.stringify({
+            status: image.status,
+            model: image.model,
+            mediaId: media.id,
+            width: media.media_details.width,
+            height: media.media_details.height,
+            sourceUrl: media.source_url,
+            headline: article.headline
+          }));
+          JS
