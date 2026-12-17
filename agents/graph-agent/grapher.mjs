@@ -31,6 +31,7 @@ const MARKET_SCANNER_LATEST = path.join(REPO_ROOT, 'reports', 'market-scanner', 
 const REPORTS_DIR = path.join(REPO_ROOT, 'reports', 'graph-agent');
 const CHARTS_DIR = path.join(REPORTS_DIR, 'charts');
 const PAGES_BASE_URL = 'https://hpinilis10.github.io/Public-Sentiment-HQ';
+const LIVE_ODDS_FEED_URL = process.env.LIVE_ODDS_FEED_URL || '';
 
 const POLYMARKET_GAMMA_BASE = 'https://gamma-api.polymarket.com';
 const POLYMARKET_DATA_BASE = 'https://data-api.polymarket.com';
@@ -239,6 +240,7 @@ async function fetchPolymarketEventData(marketInfo) {
           id: String(m.id || driverMarketId),
           label: yesLabel,
           isDriver: true,
+          tokenId: tokens[0],
           currentProb: Number(latestYes.toFixed(4)),
           delta24hPts: computeSeriesDelta(yesTf['24h']) ?? (Number.isFinite(marketInfo.delta24hPts) ? Number(marketInfo.delta24hPts.toFixed(1)) : null),
           volume24h: safeNum(m.volume24hr, 0),
@@ -248,6 +250,7 @@ async function fetchPolymarketEventData(marketInfo) {
           id: `${m.id || driverMarketId}-no`,
           label: noLabel,
           isDriver: false,
+          tokenId: tokens[1],
           currentProb: latestNo,
           delta24hPts: computeSeriesDelta(noTf['24h']),
           volume24h: safeNum(m.volume24hr, 0),
@@ -1134,7 +1137,7 @@ function buildInteractiveEmbedHtml({ story, storyIndex, polyData, kalshiData, de
 
   <div class="pshq-footer">
     <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
-      <span class="pshq-live-pill" id="pshq-live-pill"><span class="pshq-live-dot"></span><span id="pshq-live-text">Live</span></span>
+      <span class="pshq-live-pill" id="pshq-live-pill"><span class="pshq-live-dot"></span><span id="pshq-live-text" aria-live="polite">Snapshot</span></span>
       <button type="button" class="pshq-refresh-btn" id="pshq-refresh-btn" title="Fetch latest live odds">↻ Refresh</button>
       <span id="pshq-source"></span>
     </div>
@@ -1142,6 +1145,8 @@ function buildInteractiveEmbedHtml({ story, storyIndex, polyData, kalshiData, de
   </div>
 </div>
 
+<script src="${PAGES_BASE_URL}/wordpress-flow/assets/live-odds.js"></script>
+<script src="${PAGES_BASE_URL}/reports/graph-agent/odds-config.js"></script>
 <script>
 (function() {
   const DATA = ${safeJson};
@@ -1225,11 +1230,11 @@ function buildInteractiveEmbedHtml({ story, storyIndex, polyData, kalshiData, de
 
   function getPts(outcome, tf) {
     if (!outcome || !outcome.timeframes) return [];
-    if (outcome.timeframes[tf] && outcome.timeframes[tf].length >= 2) return outcome.timeframes[tf];
-    if (outcome.timeframes['7d'] && outcome.timeframes['7d'].length >= 2) return outcome.timeframes['7d'];
-    if (outcome.timeframes['30d'] && outcome.timeframes['30d'].length >= 2) return outcome.timeframes['30d'];
-    if (outcome.timeframes['24h'] && outcome.timeframes['24h'].length >= 1) return outcome.timeframes['24h'];
-    return [];
+    const history = [tf, '7d', '30d'].map(key => outcome.timeframes[key]).find(points => points?.length >= 2)
+      || outcome.timeframes['24h'] || [];
+    const lastHistoryTime = history.at(-1)?.t || 0;
+    const livePoints = (outcome.livePoints || []).filter(point => point.t > lastHistoryTime);
+    return history.concat(livePoints);
   }
 
   // Static header elements
@@ -1449,9 +1454,9 @@ function buildInteractiveEmbedHtml({ story, storyIndex, polyData, kalshiData, de
       const coords = s.pts.map(pt => xOf(pt.t).toFixed(1) + ',' + yOf(pt.p).toFixed(1));
       const d = coords.length === 1
         ? 'M ' + pad.left + ',' + yOf(s.pts[0].p).toFixed(1) + ' L ' + (W - pad.right) + ',' + yOf(s.pts[0].p).toFixed(1)
-        : 'M ' + coords.join(' L ');
+        : coords.map((point, i) => (i === 0 || s.pts[i].gap ? 'M ' : 'L ') + point).join(' ');
 
-      if (idx === 0 && active.length === 1 && coords.length > 1) {
+      if (idx === 0 && active.length === 1 && coords.length > 1 && !s.pts.some(point => point.gap)) {
         html += '<path d="' + d + ' L ' + xOf(s.pts[s.pts.length - 1].t).toFixed(1) + ',' + (pad.top + ph) + ' L ' + xOf(s.pts[0].t).toFixed(1) + ',' + (pad.top + ph) + ' Z" fill="url(#gArea)"/>';
       }
 
@@ -1845,82 +1850,112 @@ function buildInteractiveEmbedHtml({ story, storyIndex, polyData, kalshiData, de
     });
   });
 
-  async function refreshLiveOdds() {
-    if (liveTextEl) liveTextEl.textContent = 'Updating...';
-    let updatedAny = false;
+  const odds = window.PublicSentimentOdds;
+  const oddsClient = odds?.createClient(window.PublicSentimentOddsFeedUrl || '');
+  const chartMarkets = [
+    { platform: 'Polymarket', data: DATA.polymarket },
+    { platform: 'Kalshi', data: DATA.kalshi }
+  ].filter(market => market.data?.eventId);
+  let refreshing = false;
+  const historyChecks = new Map();
+
+  function recordLivePoint(outcome, time, price) {
+    outcome.currentProb = price;
+    outcome.livePoints ??= [];
+    const previous = outcome.livePoints.at(-1);
+    if (previous && previous.t >= time) return;
+    outcome.livePoints.push({ t: time, p: price, gap: !previous || time - previous.t > 120 });
+    if (outcome.livePoints.length > 96) outcome.livePoints.shift();
+  }
+
+  async function refreshPolymarketHistory() {
+    const timeframe = state.tf;
+    const interval = { '24h': '1d', '7d': '1w', '30d': '1m' }[timeframe];
+    const outcomes = (DATA.polymarket?.outcomes || [])
+      .filter(outcome => outcome.tokenId && (outcome.isDriver || state.selectedIds.polymarket.has(outcome.id)))
+      .slice(0, 6);
+    const changed = await Promise.all(outcomes.map(async outcome => {
+      const key = outcome.tokenId + ':' + timeframe;
+      if (Date.now() - (historyChecks.get(key) || 0) < 300000) return false;
+      historyChecks.set(key, Date.now());
+      try {
+        const url = '${POLYMARKET_DATA_BASE}/v2/prices-history?tokenId=' + encodeURIComponent(outcome.tokenId) + '&interval=' + interval;
+        const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
+        if (!response.ok) return false;
+        const result = await response.json();
+        const points = (Array.isArray(result.data) ? result.data : [])
+          .map(point => ({ t: Number(point.timestamp), p: Number(point.price) }))
+          .filter(point => Number.isFinite(point.t) && Number.isFinite(point.p) && point.p >= 0 && point.p <= 1)
+          .sort((a, b) => a.t - b.t);
+        if (points.length < 2) return false;
+        outcome.timeframes[timeframe] = points;
+        return true;
+      } catch {
+        return false;
+      }
+    }));
+    if (changed.some(Boolean) && state.tf === timeframe) render();
+  }
+
+  async function refreshLiveOdds(force = false) {
+    if (!oddsClient || refreshing || document.hidden) return;
+    refreshing = true;
     try {
-      if (DATA.polymarket?.eventId) {
-        const evRes = await fetch('https://gamma-api.polymarket.com/events/' + encodeURIComponent(DATA.polymarket.eventId));
-        if (evRes.ok) {
-          const ev = await evRes.json();
-          const markets = Array.isArray(ev?.markets) ? ev.markets : [];
-          for (const m of markets) {
-            const out = DATA.polymarket.outcomes.find(o => String(o.id) === String(m.id));
-            if (!out) continue;
-            let prices = m.outcomePrices;
-            if (typeof prices === 'string') { try { prices = JSON.parse(prices); } catch {} }
-            const p = Array.isArray(prices) ? Number(prices[0]) : NaN;
-            if (Number.isFinite(p) && p >= 0 && p <= 1) {
-              out.currentProb = p;
-              updatedAny = true;
-            }
+      const results = await Promise.all(chartMarkets.map(async ({ platform, data }) => {
+        const { checkedAt, quotes, stale } = await oddsClient.getEvent(platform, data.eventId, force);
+        let active = 0;
+        let closed = 0;
+        for (const outcome of data.outcomes) {
+          const id = String(outcome.id);
+          const direct = quotes.get(id);
+          const inverse = !direct && id.endsWith('-no') ? quotes.get(id.slice(0, -3)) : null;
+          const quote = direct || inverse;
+          if (!quote || stale) continue;
+          const price = inverse ? 1 - quote.price : quote.price;
+          if (quote.closed) {
+            closed++;
+            if (!outcome.closed || outcome.currentProb !== price) recordLivePoint(outcome, Math.floor(checkedAt / 1000), price);
+            outcome.closed = true;
+            continue;
           }
-          const tfParam = state.tf === '24h' ? '1d' : state.tf === '30d' ? '1m' : '1w';
-          const visibleOuts = DATA.polymarket.outcomes.filter(o => o.tokenId && (o.isDriver || state.selectedIds.polymarket.has(o.id))).slice(0, 6);
-          await Promise.all(visibleOuts.map(async o => {
-            try {
-              const hRes = await fetch('https://data-api.polymarket.com/v2/prices-history?tokenId=' + encodeURIComponent(o.tokenId) + '&interval=' + tfParam);
-              if (!hRes.ok) return;
-              const hJson = await hRes.json();
-              const pts = (Array.isArray(hJson?.data) ? hJson.data : [])
-                .map(d => ({ t: Number(d.timestamp), p: Number(d.price) }))
-                .filter(d => Number.isFinite(d.t) && Number.isFinite(d.p));
-              if (pts.length >= 2) {
-                o.timeframes[state.tf] = pts;
-                o.currentProb = pts[pts.length - 1].p;
-                updatedAny = true;
-              }
-            } catch {}
-          }));
+          active++;
+          outcome.closed = false;
+          recordLivePoint(outcome, Math.floor(checkedAt / 1000), price);
         }
+        return { checkedAt, active, closed };
+      }));
+
+      const fresh = results.filter(result => result.active > 0);
+      const checkedAt = Math.max(0, ...fresh.map(result => result.checkedAt));
+      const allClosed = results.length && results.every(result => result.closed > 0 && !result.active);
+      if (liveTextEl) {
+        liveTextEl.textContent = checkedAt
+          ? (results.every(result => result.active || result.closed) ? 'Live' : 'Partial live data') + ' · ' + odds.formatTime(checkedAt)
+          : allClosed ? 'Market closed' : 'Snapshot / last available odds';
       }
-      if (DATA.kalshi?.eventId) {
-        try {
-          const kRes = await fetch('https://api.elections.kalshi.com/trade-api/v2/events/' + encodeURIComponent(DATA.kalshi.eventId) + '?with_nested_markets=true');
-          if (kRes.ok) {
-            const kJson = await kRes.json();
-            const kMarkets = Array.isArray(kJson?.markets) ? kJson.markets : (Array.isArray(kJson?.event?.markets) ? kJson.event.markets : []);
-            for (const km of kMarkets) {
-              const out = DATA.kalshi.outcomes.find(o => String(o.id) === String(km.ticker));
-              if (!out) continue;
-              const p = Number.isFinite(Number(km.last_price)) ? Number(km.last_price) / 100 : NaN;
-              if (Number.isFinite(p) && p >= 0 && p <= 1) {
-                out.currentProb = p;
-                updatedAny = true;
-              }
-            }
-          }
-        } catch {}
+      if (results.some(result => result.active || result.closed)) {
+        const selected = betOutcomeSelect.value;
+        populateBetOutcomes();
+        if (Array.from(betOutcomeSelect.options).some(option => option.value === selected)) betOutcomeSelect.value = selected;
+        render();
+        renderPayout();
       }
-    } catch {}
-    if (updatedAny) {
-      const nowStr = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-      if (liveTextEl) liveTextEl.textContent = 'Live · ' + nowStr;
-      populateBetOutcomes();
-      render();
-      renderPayout();
-    } else if (liveTextEl) {
-      liveTextEl.textContent = 'Live';
+      void refreshPolymarketHistory();
+    } finally {
+      refreshing = false;
     }
   }
 
-  if (refreshBtn) refreshBtn.addEventListener('click', refreshLiveOdds);
+  if (refreshBtn) refreshBtn.addEventListener('click', () => refreshLiveOdds(true));
 
   populateBetOutcomes();
   render();
   renderPayout();
-  refreshLiveOdds();
-  setInterval(() => { if (!document.hidden) refreshLiveOdds(); }, 60000);
+  if (oddsClient) {
+    refreshLiveOdds();
+    setInterval(refreshLiveOdds, odds.interval);
+    document.addEventListener('visibilitychange', () => refreshLiveOdds());
+  }
 })();
 </script>
 </body>
@@ -2188,7 +2223,8 @@ export async function runGraphAgent({ writeFiles = true } = {}) {
       generatedAtET
     });
 
-    const embedRel = `reports/graph-agent/charts/story-${storyNum}-embed.html`;
+    const contract = encodeURIComponent(String(story.marketId || story.eventId || `${dateET}-${storyNum}`));
+    const embedRel = `reports/graph-agent/charts/${story.platform.toLowerCase()}-${contract}-embed.html`;
     if (writeFiles) {
       await fs.writeFile(path.join(REPO_ROOT, embedRel), embedHtml, 'utf8');
     }
@@ -2208,6 +2244,7 @@ export async function runGraphAgent({ writeFiles = true } = {}) {
         driverOption: driver?.label || driverLabel,
         driverProb: driver?.currentProb ?? null,
         topOptions: data.outcomes.slice(0, 6).map(o => ({
+          marketId: o.id.endsWith('-no') ? null : o.id,
           label: o.label,
           isDriver: o.isDriver,
           currentProb: o.currentProb,
@@ -2257,6 +2294,8 @@ export async function runGraphAgent({ writeFiles = true } = {}) {
   const galleryHtml = buildGalleryHtml(report);
 
   if (writeFiles) {
+    await fs.writeFile(path.join(REPORTS_DIR, 'odds-config.js'),
+      `window.PublicSentimentOddsFeedUrl = ${JSON.stringify(LIVE_ODDS_FEED_URL)};\n`, 'utf8');
     await fs.writeFile(path.join(REPORTS_DIR, 'latest.json'), JSON.stringify(report, null, 2) + '\n', 'utf8');
     await fs.writeFile(path.join(REPORTS_DIR, 'latest.md'), markdown + '\n', 'utf8');
     await fs.writeFile(path.join(REPORTS_DIR, 'index.html'), galleryHtml, 'utf8');

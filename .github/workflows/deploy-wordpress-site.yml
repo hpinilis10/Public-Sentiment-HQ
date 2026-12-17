@@ -52,6 +52,7 @@ jobs:
 
       - name: Build and publish all redesigned Stitch pages to WordPress
         env:
+          LIVE_ODDS_FEED_URL: ${{ vars.LIVE_ODDS_FEED_URL }}
           WP_SITE_URL: ${{ secrets.WP_SITE_URL }}
           WP_USERNAME: ${{ secrets.WP_USERNAME }}
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}

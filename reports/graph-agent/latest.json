@@ -2,8 +2,8 @@
   "agentId": "graph-agent",
   "agentName": "Graph Agent",
   "dateET": "2026-12-16",
-  "generatedAtISO": "2026-12-16T11:31:25.265Z",
-  "generatedAtET": "Dec 16, 2026, 6:31 AM EST",
+  "generatedAtISO": "2026-12-17T00:18:13.753Z",
+  "generatedAtET": "Dec 16, 2026, 7:18 PM EST",
   "sourceReportDateET": "2026-12-16",
   "galleryUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/",
   "warnings": [],
@@ -29,40 +29,44 @@
         "url": "https://polymarket.com/event/how-many-jensen-huang-affairs-will-be-reported-by-december-31",
         "optionCount": 4,
         "driverOption": "4",
-        "driverProb": 0.29,
+        "driverProb": 0.37,
         "topOptions": [
           {
-            "label": "5",
-            "isDriver": false,
-            "currentProb": 0.4995,
-            "delta24hPts": 46
-          },
-          {
+            "marketId": "6999516",
             "label": "4",
             "isDriver": true,
-            "currentProb": 0.29,
-            "delta24hPts": -65
+            "currentProb": 0.37,
+            "delta24hPts": -34.5
           },
           {
+            "marketId": "6999517",
+            "label": "5",
+            "isDriver": false,
+            "currentProb": 0.3575,
+            "delta24hPts": 19.1
+          },
+          {
+            "marketId": "6999519",
             "label": "7+",
             "isDriver": false,
-            "currentProb": 0.116,
-            "delta24hPts": 10.6
+            "currentProb": 0.1335,
+            "delta24hPts": 7.6
           },
           {
+            "marketId": "6999518",
             "label": "6",
             "isDriver": false,
-            "currentProb": 0.111,
-            "delta24hPts": 9.3
+            "currentProb": 0.1325,
+            "delta24hPts": 3.1
           }
         ]
       },
       "kalshiSummary": null,
       "files": {
-        "embedHtml": "reports/graph-agent/charts/story-1-embed.html"
+        "embedHtml": "reports/graph-agent/charts/polymarket-6999516-embed.html"
       },
       "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-1-embed.html"
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-6999516-embed.html"
       }
     },
     {
@@ -87,96 +91,108 @@
         "url": "https://polymarket.com/event/avengers-doomsday-rotten-tomatoes-score-20261221",
         "optionCount": 12,
         "driverOption": "70+",
-        "driverProb": 0.0155,
+        "driverProb": 0.003,
         "topOptions": [
           {
+            "marketId": "7850566",
             "label": "46+",
             "isDriver": false,
-            "currentProb": 0.74,
-            "delta24hPts": 24
+            "currentProb": 0.22,
+            "delta24hPts": -55.5
           },
           {
+            "marketId": "7850567",
             "label": "48+",
             "isDriver": false,
-            "currentProb": 0.54,
-            "delta24hPts": 4
+            "currentProb": 0.07,
+            "delta24hPts": -47.5
           },
           {
+            "marketId": "7850565",
             "label": "51+",
             "isDriver": false,
-            "currentProb": 0.3,
-            "delta24hPts": -20.5
+            "currentProb": 0.0255,
+            "delta24hPts": -50
           },
           {
+            "marketId": "7850568",
             "label": "53+",
             "isDriver": false,
-            "currentProb": 0.125,
-            "delta24hPts": -37.5
+            "currentProb": 0.023,
+            "delta24hPts": -29.7
           },
           {
+            "marketId": "7850564",
             "label": "56+",
             "isDriver": false,
-            "currentProb": 0.05,
-            "delta24hPts": -45.5
+            "currentProb": 0.017,
+            "delta24hPts": -22.8
           },
           {
-            "label": "65+",
+            "marketId": "5178322",
+            "label": "80+",
             "isDriver": false,
-            "currentProb": 0.019,
-            "delta24hPts": -59.1
+            "currentProb": 0.0045,
+            "delta24hPts": -0.5
           }
         ]
       },
       "kalshiSummary": {
         "eventId": "KXRT-AVE",
         "url": "https://kalshi.com/markets/kxrt",
-        "optionCount": 23,
+        "optionCount": 31,
         "driverOption": "Above 70",
         "driverProb": 0.01,
         "topOptions": [
           {
+            "marketId": "KXRT-AVE-35",
             "label": "Above 35",
             "isDriver": false,
-            "currentProb": 0.99,
-            "delta24hPts": 0
+            "currentProb": 0.98,
+            "delta24hPts": -1
           },
           {
+            "marketId": "KXRT-AVE-37",
+            "label": "Above 37",
+            "isDriver": false,
+            "currentProb": 0.9,
+            "delta24hPts": -5
+          },
+          {
+            "marketId": "KXRT-AVE-40",
             "label": "Above 40",
             "isDriver": false,
-            "currentProb": 0.97,
-            "delta24hPts": 5
+            "currentProb": 0.84,
+            "delta24hPts": -13
           },
           {
+            "marketId": "KXRT-AVE-41",
+            "label": "Above 41",
+            "isDriver": false,
+            "currentProb": 0.74,
+            "delta24hPts": 3
+          },
+          {
+            "marketId": "KXRT-AVE-42",
             "label": "Above 42",
             "isDriver": false,
-            "currentProb": 0.92,
-            "delta24hPts": 1.5
+            "currentProb": 0.57,
+            "delta24hPts": -35
           },
           {
-            "label": "Above 45",
+            "marketId": "KXRT-AVE-43",
+            "label": "Above 43",
             "isDriver": false,
-            "currentProb": 0.72,
-            "delta24hPts": -25
-          },
-          {
-            "label": "Above 47",
-            "isDriver": false,
-            "currentProb": 0.53,
-            "delta24hPts": -20
-          },
-          {
-            "label": "Above 50",
-            "isDriver": false,
-            "currentProb": 0.28,
-            "delta24hPts": -63
+            "currentProb": 0.42,
+            "delta24hPts": -6
           }
         ]
       },
       "files": {
-        "embedHtml": "reports/graph-agent/charts/story-2-embed.html"
+        "embedHtml": "reports/graph-agent/charts/kalshi-KXRT-AVE-70-embed.html"
       },
       "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-2-embed.html"
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXRT-AVE-70-embed.html"
       }
     },
     {
@@ -201,43 +217,49 @@
         "url": "https://polymarket.com/event/which-company-has-best-ai-model-end-of-2026",
         "optionCount": 15,
         "driverOption": "OpenAI",
-        "driverProb": 0.6765,
+        "driverProb": 0.6365,
         "topOptions": [
           {
+            "marketId": "2431414",
             "label": "OpenAI",
             "isDriver": true,
-            "currentProb": 0.6765,
-            "delta24hPts": 64.3
+            "currentProb": 0.6365,
+            "delta24hPts": 5.4
           },
           {
-            "label": "Google",
-            "isDriver": false,
-            "currentProb": 0.125,
-            "delta24hPts": -77
-          },
-          {
+            "marketId": "2431413",
             "label": "Anthropic",
             "isDriver": false,
-            "currentProb": 0.11,
-            "delta24hPts": 4
+            "currentProb": 0.175,
+            "delta24hPts": 1
           },
           {
+            "marketId": "2431412",
+            "label": "Google",
+            "isDriver": false,
+            "currentProb": 0.155,
+            "delta24hPts": -2
+          },
+          {
+            "marketId": "2431423",
             "label": "Meta",
             "isDriver": false,
-            "currentProb": 0.024,
-            "delta24hPts": 1.9
+            "currentProb": 0.019,
+            "delta24hPts": 1.1
           },
           {
+            "marketId": "2431415",
             "label": "Alibaba",
             "isDriver": false,
-            "currentProb": 0.0025,
+            "currentProb": 0.0035,
             "delta24hPts": 0.1
           },
           {
+            "marketId": "2431417",
             "label": "xAI",
             "isDriver": false,
-            "currentProb": 0.0025,
-            "delta24hPts": 0
+            "currentProb": 0.003,
+            "delta24hPts": -0.1
           }
         ]
       },
@@ -246,39 +268,45 @@
         "url": "https://kalshi.com/markets/kxcodingmodel",
         "optionCount": 9,
         "driverOption": "OpenAI",
-        "driverProb": 0.57,
+        "driverProb": 0.68,
         "topOptions": [
           {
+            "marketId": "KXCODINGMODEL-26DEC-OPEN",
             "label": "OpenAI",
             "isDriver": true,
-            "currentProb": 0.57,
-            "delta24hPts": -2.5
+            "currentProb": 0.68,
+            "delta24hPts": 11
           },
           {
+            "marketId": "KXCODINGMODEL-26DEC-ANTH",
             "label": "Anthropic",
             "isDriver": false,
-            "currentProb": 0.33,
-            "delta24hPts": 0.5
+            "currentProb": 0.27,
+            "delta24hPts": -5
           },
           {
+            "marketId": "KXCODINGMODEL-26DEC-GOOG",
             "label": "Google",
             "isDriver": false,
-            "currentProb": 0.13,
-            "delta24hPts": 2.5
+            "currentProb": 0.06,
+            "delta24hPts": -7
           },
           {
+            "marketId": "KXCODINGMODEL-26DEC-ALIB",
             "label": "Alibaba",
             "isDriver": false,
             "currentProb": 0.005,
             "delta24hPts": 0
           },
           {
+            "marketId": "KXCODINGMODEL-26DEC-XAI",
             "label": "xAI",
             "isDriver": false,
             "currentProb": 0.005,
             "delta24hPts": 0
           },
           {
+            "marketId": "KXCODINGMODEL-26DEC-DEEP",
             "label": "DeepSeek",
             "isDriver": false,
             "currentProb": 0.005,
@@ -287,10 +315,10 @@
         ]
       },
       "files": {
-        "embedHtml": "reports/graph-agent/charts/story-3-embed.html"
+        "embedHtml": "reports/graph-agent/charts/polymarket-2431414-embed.html"
       },
       "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-3-embed.html"
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-2431414-embed.html"
       }
     },
     {
@@ -315,51 +343,57 @@
         "url": "https://kalshi.com/markets/kxllm1",
         "optionCount": 8,
         "driverOption": "ChatGPT",
-        "driverProb": 0.665,
+        "driverProb": 0.617,
         "topOptions": [
           {
+            "marketId": "KXLLM1-26DEC31-OAI",
             "label": "ChatGPT",
             "isDriver": true,
-            "currentProb": 0.665,
-            "delta24hPts": 62.3
-          },
-          {
-            "label": "Claude",
-            "isDriver": false,
-            "currentProb": 0.118,
-            "delta24hPts": 4.9
-          },
-          {
-            "label": "Gemini",
-            "isDriver": false,
-            "currentProb": 0.115,
-            "delta24hPts": -76.4
-          },
-          {
-            "label": "Muse",
-            "isDriver": false,
-            "currentProb": 0.026,
+            "currentProb": 0.617,
             "delta24hPts": 2
           },
           {
-            "label": "Grok",
+            "marketId": "KXLLM1-26DEC31-A",
+            "label": "Claude",
             "isDriver": false,
-            "currentProb": 0.02,
-            "delta24hPts": 1.5
+            "currentProb": 0.171,
+            "delta24hPts": -0.3
           },
           {
+            "marketId": "KXLLM1-26DEC31-GOOG",
+            "label": "Gemini",
+            "isDriver": false,
+            "currentProb": 0.16,
+            "delta24hPts": -0.3
+          },
+          {
+            "marketId": "KXLLM1-26DEC31-META",
+            "label": "Muse",
+            "isDriver": false,
+            "currentProb": 0.02,
+            "delta24hPts": 1.1
+          },
+          {
+            "marketId": "KXLLM1-26DEC31-XAI",
+            "label": "Grok",
+            "isDriver": false,
+            "currentProb": 0.015,
+            "delta24hPts": 0.4
+          },
+          {
+            "marketId": "KXLLM1-26DEC31-MOON",
             "label": "Kimi",
             "isDriver": false,
             "currentProb": 0.01,
-            "delta24hPts": 0.5
+            "delta24hPts": 0
           }
         ]
       },
       "files": {
-        "embedHtml": "reports/graph-agent/charts/story-4-embed.html"
+        "embedHtml": "reports/graph-agent/charts/kalshi-KXLLM1-26DEC31-OAI-embed.html"
       },
       "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-4-embed.html"
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXLLM1-26DEC31-OAI-embed.html"
       }
     },
     {
@@ -384,43 +418,49 @@
         "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027",
         "optionCount": 29,
         "driverOption": "↓ 40,000",
-        "driverProb": 0.5345,
+        "driverProb": 0.5095,
         "topOptions": [
           {
+            "marketId": "1339768",
             "label": "↓ 40,000",
             "isDriver": true,
-            "currentProb": 0.5345,
-            "delta24hPts": 12
+            "currentProb": 0.5095,
+            "delta24hPts": 1.9
           },
           {
+            "marketId": "701503",
             "label": "↓ 35,000",
             "isDriver": false,
-            "currentProb": 0.209,
-            "delta24hPts": 5.6
+            "currentProb": 0.1775,
+            "delta24hPts": -0.2
           },
           {
+            "marketId": "7704664",
             "label": "↑ 55,000",
             "isDriver": false,
-            "currentProb": 0.115,
-            "delta24hPts": -3.5
+            "currentProb": 0.105,
+            "delta24hPts": 0
           },
           {
+            "marketId": "1339769",
             "label": "↓ 30,000",
             "isDriver": false,
-            "currentProb": 0.0775,
-            "delta24hPts": 2.7
+            "currentProb": 0.0685,
+            "delta24hPts": -0.2
           },
           {
+            "marketId": "7704663",
             "label": "↑ 60,000",
             "isDriver": false,
-            "currentProb": 0.0405,
-            "delta24hPts": -0.6
+            "currentProb": 0.036,
+            "delta24hPts": -0.5
           },
           {
+            "marketId": "701504",
             "label": "↓ 25,000",
             "isDriver": false,
-            "currentProb": 0.038,
-            "delta24hPts": 0.9
+            "currentProb": 0.032,
+            "delta24hPts": -0.3
           }
         ]
       },
@@ -429,51 +469,57 @@
         "url": "https://kalshi.com/markets/kxbtcy",
         "optionCount": 28,
         "driverOption": "40,000 to 44,999.99",
-        "driverProb": 0.299,
+        "driverProb": 0.286,
         "topOptions": [
           {
+            "marketId": "KXBTCY-27JAN0100-B42500",
             "label": "40,000 to 44,999.99",
             "isDriver": true,
-            "currentProb": 0.299,
-            "delta24hPts": 6.1
+            "currentProb": 0.286,
+            "delta24hPts": 0.1
           },
           {
+            "marketId": "KXBTCY-27JAN0100-B47500",
             "label": "45,000 to 49,999.99",
             "isDriver": false,
-            "currentProb": 0.219,
-            "delta24hPts": -12.2
+            "currentProb": 0.285,
+            "delta24hPts": -2.5
           },
           {
+            "marketId": "KXBTCY-27JAN0100-B37500",
             "label": "35,000 to 39,999.99",
             "isDriver": false,
-            "currentProb": 0.195,
-            "delta24hPts": 7.8
+            "currentProb": 0.146,
+            "delta24hPts": 0.6
           },
           {
+            "marketId": "KXBTCY-27JAN0100-B52500",
             "label": "50,000 to 54,999.99",
             "isDriver": false,
-            "currentProb": 0.094,
-            "delta24hPts": -6.5
+            "currentProb": 0.116,
+            "delta24hPts": 0.5
           },
           {
+            "marketId": "KXBTCY-27JAN0100-B32500",
             "label": "30,000 to 34,999.99",
             "isDriver": false,
-            "currentProb": 0.081,
-            "delta24hPts": 3.4
+            "currentProb": 0.07,
+            "delta24hPts": 1.8
           },
           {
+            "marketId": "KXBTCY-27JAN0100-B57500",
             "label": "55,000 to 59,999.99",
             "isDriver": false,
-            "currentProb": 0.029,
-            "delta24hPts": -1.4
+            "currentProb": 0.028,
+            "delta24hPts": -0.4
           }
         ]
       },
       "files": {
-        "embedHtml": "reports/graph-agent/charts/story-5-embed.html"
+        "embedHtml": "reports/graph-agent/charts/polymarket-1339768-embed.html"
       },
       "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/story-5-embed.html"
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-1339768-embed.html"
       }
     }
   ]

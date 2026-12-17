@@ -31,6 +31,7 @@ const OUT_DIR = path.join(ROOT, 'wordpress-flow');
 const WP_SITE_URL = (process.env.WP_SITE_URL || 'https://publicsentiment.news').replace(/\/$/, '');
 const WP_USERNAME = process.env.WP_USERNAME || '';
 const WP_APP_PASSWORD = process.env.WP_APP_PASSWORD || '';
+const LIVE_ODDS_FEED_URL = process.env.LIVE_ODDS_FEED_URL || '';
 
 const ASSETS_BASE = 'https://hpinilis10.github.io/Public-Sentiment-HQ/wordpress-flow/assets';
 const REPORTS_BASE = 'https://hpinilis10.github.io/Public-Sentiment-HQ/reports';
@@ -651,6 +652,9 @@ globalThis.tailwind.config = {
   .flow-preview-root a { text-decoration: none; }
   .flow-preview-root a.hover\\:underline:hover { text-decoration: underline; }
   [hidden] { display: none !important; }
+  .flow-preview-root [data-odds-state="stale"]:not([data-odds-bar])::after { content: " · Stale"; font-size: .75em; }
+  .flow-preview-root [data-odds-state="snapshot"]:not([data-odds-bar])::after { content: " · Snapshot"; font-size: .75em; }
+  .flow-preview-root [data-odds-state="closed"]:not([data-odds-bar])::after { content: " · Closed"; font-size: .75em; }
 
   /* Smooth scrolling ticker bar (pauses cleanly on hover) */
   @keyframes ticker-scroll {
@@ -735,6 +739,15 @@ globalThis.tailwind.config = {
 </style>`;
 }
 
+function liveOddsAttributes(market) {
+  if (!market.eventId || !market.marketId) return '';
+  return ` data-odds-platform="${escapeHtml(market.platform)}" data-odds-event="${escapeHtml(market.eventId)}" data-odds-market="${escapeHtml(market.marketId)}"`;
+}
+
+function liveOddsText(market, percent) {
+  return `<span${liveOddsAttributes(market)} data-odds-state="snapshot">${percent}%</span>`;
+}
+
 function buildTickerItemsMarkup(markets = [], hiddenClone = false) {
   return markets
     .slice(0, 6)
@@ -748,7 +761,7 @@ function buildTickerItemsMarkup(markets = [], hiddenClone = false) {
       const cloneAttrs = hiddenClone ? ' aria-hidden="true" tabindex="-1"' : '';
       return `<a href="${href}"${cloneAttrs} class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity shrink-0">
         <span class="font-label text-label-md text-light-on-primary uppercase">${label}</span>
-        <span class="font-mono text-mono-sm ${colorCls} tabular-nums">${pct}% (${dSign})</span>
+        <span class="font-mono text-mono-sm ${colorCls} tabular-nums">${liveOddsText(m, pct)} (${dSign})</span>
       </a>`;
     })
     .join('\n');
@@ -765,7 +778,8 @@ function buildTickerHtml(seed) {
     <!-- Top Live Market Ticker (Scrolling, pauses on hover) -->
     <div class="bg-light-primary text-light-on-primary border-b border-light-primary-container">
       <div class="max-w-7xl mx-auto px-page-margin py-gutter-sm flex items-center gap-gutter-lg">
-        <span id="flow-ticker-date" class="font-mono text-mono-sm text-light-on-primary-container uppercase tracking-wider shrink-0">${escapeHtml(seed.dateLabel)} · Live</span>
+        <span id="flow-ticker-date" class="font-mono text-mono-sm text-light-on-primary-container uppercase tracking-wider shrink-0">${escapeHtml(seed.dateLabel)} · Morning report</span>
+        <span id="flow-odds-status" class="font-mono text-mono-sm text-light-on-primary-container shrink-0"></span>
         <div class="ticker-wrap flex-1 overflow-hidden">
           <div id="flow-ticker-items" class="ticker-track items-center gap-gutter-xl">
             ${trackHtml}
@@ -911,6 +925,8 @@ function buildFooterHtml() {
 
 function buildSharedBootScript(pageType, seed) {
   return `
+<script src="${ASSETS_BASE}/live-odds.js"><\/script>
+<script src="${REPORTS_BASE}/graph-agent/odds-config.js"><\/script>
 <script>
 (function(){
   var SEED = ${safeJsonForScript(seed)};
@@ -1146,17 +1162,49 @@ function buildSharedBootScript(pageType, seed) {
     fmtDelta: fmtDelta,
     fmtVol: fmtVol,
     COVERS: ${safeJsonForScript(COVER_MAP)},
-    IMAGE_POOL: ${safeJsonForScript(STORY_IMAGE_POOL)}
+    IMAGE_POOL: ${safeJsonForScript(STORY_IMAGE_POOL)},
+    oddsText: browserOddsText,
+    refreshOdds: refreshOdds
   };
+
+  var odds = window.PublicSentimentOdds;
+  var oddsClient = odds && odds.createClient(${safeJsonForScript(LIVE_ODDS_FEED_URL)} || window.PublicSentimentOddsFeedUrl || '');
+  var refreshingOdds = false;
+  async function refreshOdds(){
+    if (!oddsClient || refreshingOdds || document.hidden) return;
+    refreshingOdds = true;
+    try {
+      await odds.updateMarkedOdds(document, oddsClient);
+      var statuses = Array.from(document.querySelectorAll('[data-odds-market]:not([data-odds-bar])'));
+      var checkedAt = Math.max(0, ...statuses.filter(function(el){ return el.dataset.oddsState === 'live'; })
+        .map(function(el){ return Number(el.dataset.oddsChecked) || 0; }));
+      var status = document.getElementById('flow-odds-status');
+      if (status) status.textContent = checkedAt ? 'Odds checked ' + odds.formatTime(checkedAt)
+        : statuses.length ? 'Snapshot / last available odds' : '';
+      document.dispatchEvent(new Event('flow:odds-updated'));
+    } finally {
+      refreshingOdds = false;
+    }
+  }
+
+  function browserOddsText(market, pct){
+    if (!market.eventId || !market.marketId) return '<span data-odds-state="snapshot">' + pct + '%</span>';
+    return '<span data-odds-platform="' + esc(market.platform) + '" data-odds-event="' +
+      esc(market.eventId) + '" data-odds-market="' + esc(market.marketId) + '" data-odds-state="snapshot">' + pct + '%</span>';
+  }
+  if (oddsClient) {
+    setInterval(refreshOdds, odds.interval);
+    document.addEventListener('visibilitychange', refreshOdds);
+  }
 
   // Refresh live Polymarket & Kalshi ticker + stories from GitHub Pages reports whenever new agent runs finish
   Promise.all([
-    fetch('${REPORTS_BASE}/market-scanner/latest.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
-    fetch('${REPORTS_BASE}/newsroom/latest.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
+    fetch('${REPORTS_BASE}/market-scanner/latest.json', { signal: AbortSignal.timeout(8000) }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
+    fetch('${REPORTS_BASE}/newsroom/latest.json', { signal: AbortSignal.timeout(8000) }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
   ]).then(function(res){
     var scanner = res[0];
     var newsroom = res[1];
-    if (!scanner || !Array.isArray(scanner.topStories) || !scanner.topStories.length) return;
+    if (!scanner || !Array.isArray(scanner.topStories) || !scanner.topStories.length) { refreshOdds(); return; }
     var nrResults = (newsroom && Array.isArray(newsroom.results)) ? newsroom.results : [];
     SEED.markets = scanner.topStories.map(function(st, idx){
       var nr = nrResults[idx] || nrResults.find(function(x){ return x.topic === st.eventTitle; }) || {};
@@ -1168,6 +1216,8 @@ function buildSharedBootScript(pageType, seed) {
       }
       return {
         storyIndex: idx + 1,
+        eventId: st.eventId,
+        marketId: st.marketId,
         eventTitle: st.eventTitle,
         outcomeLabel: st.outcomeLabel || '',
         shortTicker: String(st.eventTitle || '').replace(/\\b(will|the|announce[sd]?|a|in|by)\\b/gi, '').replace(/\\s+/g, ' ').trim(),
@@ -1197,7 +1247,7 @@ function buildSharedBootScript(pageType, seed) {
     if (scanner.dateET) {
       var dObj = new Date(scanner.dateET + 'T12:00:00Z');
       var dEl = document.getElementById('flow-ticker-date');
-      if (dEl) dEl.textContent = dObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' · Live';
+      if (dEl) dEl.textContent = dObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' · Morning report';
     }
     var tickEl = document.getElementById('flow-ticker-items');
     if (tickEl) {
@@ -1210,12 +1260,13 @@ function buildSharedBootScript(pageType, seed) {
           var cls = d >= 0 ? 'text-ticker-up' : 'text-dark-secondary';
           var label = esc(String(m.shortTicker || m.eventTitle).slice(0, 26));
           var href = m.postSlug ? '/flow-article/?post=' + encodeURIComponent(m.postSlug) : '/markets/';
-          return '<a href="' + href + '"' + (isClone ? ' aria-hidden="true" tabindex="-1"' : '') + ' class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity shrink-0"><span class="font-label text-label-md text-light-on-primary uppercase">' + label + '</span><span class="font-mono text-mono-sm ' + cls + ' tabular-nums">' + pct + '% (' + dSign + ')</span></a>';
+          return '<a href="' + href + '"' + (isClone ? ' aria-hidden="true" tabindex="-1"' : '') + ' class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity shrink-0"><span class="font-label text-label-md text-light-on-primary uppercase">' + label + '</span><span class="font-mono text-mono-sm ' + cls + ' tabular-nums">' + browserOddsText(m, pct) + ' (' + dSign + ')</span></a>';
         }).join('');
       }
       tickEl.innerHTML = renderTrack(false) + renderTrack(true);
     }
     document.dispatchEvent(new CustomEvent('flow:markets-updated', { detail: SEED }));
+    refreshOdds();
   });
 })();
 <\/script>`;
@@ -1245,12 +1296,12 @@ function buildHomepage(seed) {
             <h3 class="font-title text-title-md text-light-on-surface text-balance">${escapeHtml(m.eventTitle)}${m.outcomeLabel ? ` <span class="font-body text-body-sm text-light-on-surface-variant">(${escapeHtml(m.outcomeLabel)})</span>` : ''}</h3>
           </div>
           <div class="flex flex-col items-end shrink-0">
-            <span class="font-mono text-headline-md text-light-on-surface tabular-nums">${pct}%</span>
+            <span class="font-mono text-headline-md text-light-on-surface tabular-nums">${liveOddsText(m, pct)}</span>
             <span class="font-mono text-mono-sm ${deltaCls} tabular-nums">${formatDeltaPts(delta)}</span>
           </div>
         </header>
         <div class="w-full h-2 bg-light-surface-container-high rounded-sm overflow-hidden">
-          <div class="h-full ${barCls}" style="width:${pct}%"></div>
+          <div class="h-full ${barCls}"${liveOddsAttributes(m)} data-odds-bar style="width:${pct}%"></div>
         </div>
         <footer class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
           <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${formatMoneyCompact(m.volume24h, m.volume24hUnit)} 24h Vol</span>
@@ -1266,7 +1317,7 @@ function buildHomepage(seed) {
   const dispatchCardsHtml = posts.slice(0, 6).map((p) => {
     const matchedMarket = (seed.allMarkets || []).find((m) => m.postId === p.id || m.postSlug === p.slug) || {};
     const imgUrl = pickDistinctPostImage(p, usedDispatchImgs);
-    const pct = matchedMarket.yesProb !== undefined ? `${Math.round(matchedMarket.yesProb * 100)}% Implied Yes` : `${p.category} Dispatch`;
+    const pct = matchedMarket.yesProb !== undefined ? `${liveOddsText(matchedMarket, Math.round(matchedMarket.yesProb * 100))} Implied Yes` : escapeHtml(p.category + ' Dispatch');
     const delta = Number(matchedMarket.delta24hPts || 0);
     const badgeCls = delta >= 0 ? 'text-market-up' : 'text-market-down';
     const dStr = p.date ? new Date(p.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : seed.dateLabel;
@@ -1288,7 +1339,7 @@ function buildHomepage(seed) {
             <p class="font-body text-body-md text-light-on-surface-variant text-pretty">${escapeHtml(p.excerpt)}</p>
           </div>
           <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-2">
-            <span class="font-mono text-mono-sm ${badgeCls} tabular-nums">${escapeHtml(pct)}</span>
+            <span class="font-mono text-mono-sm ${badgeCls} tabular-nums">${pct}</span>
             <a href="/flow-article/?post=${encodeURIComponent(p.slug)}" class="font-label text-label-lg text-light-primary hover:text-accent transition-colors duration-state-change">Read Dispatch →</a>
           </div>
         </div>
@@ -1297,14 +1348,14 @@ function buildHomepage(seed) {
 
   const moreDispatchesHtml = posts.slice(6, 10).map((p) => {
     const matchedMarket = (seed.allMarkets || []).find((m) => m.postId === p.id || m.postSlug === p.slug) || {};
-    const pct = matchedMarket.yesProb !== undefined ? `${Math.round(matchedMarket.yesProb * 100)}% (${formatDeltaPts(matchedMarket.delta24hPts)})` : `${p.category}`;
+    const pct = matchedMarket.yesProb !== undefined ? `${liveOddsText(matchedMarket, Math.round(matchedMarket.yesProb * 100))} (${formatDeltaPts(matchedMarket.delta24hPts)})` : escapeHtml(p.category);
     const cls = Number(matchedMarket.delta24hPts || 0) >= 0 ? 'text-market-up' : 'text-market-down';
     const dStr = p.date ? new Date(p.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
     return `
       <a href="/flow-article/?post=${encodeURIComponent(p.slug)}" class="group bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-md flex flex-col justify-between gap-gutter-xs hover:bg-light-surface-container-lowest transition-colors">
         <div class="flex items-center justify-between gap-2">
           <span class="font-label text-label-sm uppercase text-light-on-surface-variant">${escapeHtml(getBeatDisplay(p.category))} · ${escapeHtml(dStr)}</span>
-          <span class="font-mono text-mono-sm ${cls} tabular-nums">${escapeHtml(pct)}</span>
+          <span class="font-mono text-mono-sm ${cls} tabular-nums">${pct}</span>
         </div>
         <h4 class="font-headline text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">${escapeHtml(p.title)}</h4>
       </a>`;
@@ -1327,7 +1378,7 @@ function buildHomepage(seed) {
     </button>
   `).join('\n');
 
-  const leadPct = leadMarket.yesProb !== undefined ? `${Math.round(leadMarket.yesProb * 100)}% YES` : 'Live Odds';
+  const leadPct = leadMarket.yesProb !== undefined ? liveOddsText(leadMarket, Math.round(leadMarket.yesProb * 100)) + ' YES' : 'Market Odds';
   const leadDelta = leadMarket.delta24hPts !== undefined ? formatDeltaPts(leadMarket.delta24hPts) : '';
 
   const html = `
@@ -1360,7 +1411,7 @@ function buildHomepage(seed) {
               <a id="flow-hero-spotlight" href="/flow-article/?post=${encodeURIComponent(leadPost.slug || '')}" class="block bg-dark-surface-container border border-dark-outline-variant rounded-sm p-gutter-md hover:border-dark-tertiary transition-colors">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
                   <span class="font-label text-label-md uppercase text-dark-tertiary">Today's #1 Lead Dispatch · ${escapeHtml(getBeatDisplay(leadPost.category || 'Markets'))}</span>
-                  <span class="font-mono text-mono-sm ${Number(leadMarket.delta24hPts || 0) >= 0 ? 'text-ticker-up' : 'text-dark-secondary'} tabular-nums">${escapeHtml(leadPct)} (${escapeHtml(leadDelta)})</span>
+                  <span class="font-mono text-mono-sm ${Number(leadMarket.delta24hPts || 0) >= 0 ? 'text-ticker-up' : 'text-dark-secondary'} tabular-nums">${leadPct} (${escapeHtml(leadDelta)})</span>
                 </div>
                 <div class="font-headline text-headline-sm text-dark-on-surface">${escapeHtml(leadPost.title || "Read today's top moving market story")}</div>
               </a>
@@ -1622,7 +1673,7 @@ function buildHomepage(seed) {
           var title = U.stripHtml(p.title && p.title.rendered);
           var excerpt = U.stripHtml(p.excerpt && p.excerpt.rendered);
           var m = (U.SEED.allMarkets || U.SEED.markets || []).find(function(x){ return x.postId === p.id || x.postSlug === p.slug; });
-          var badge = m && m.yesProb !== undefined ? Math.round(m.yesProb * 100) + '% Implied Yes' : cat + ' Dispatch';
+          var badge = m && m.yesProb !== undefined ? U.oddsText(m, Math.round(m.yesProb * 100)) + ' Implied Yes' : U.esc(cat + ' Dispatch');
           var badgeCls = m && Number(m.delta24hPts || 0) < 0 ? 'text-market-down' : 'text-market-up';
           var dStr = p.date ? new Date(p.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
           return '<article class="h-full flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden">' +
@@ -1634,10 +1685,13 @@ function buildHomepage(seed) {
             '<p class="font-body text-body-sm text-light-on-surface-variant">' + U.esc(dStr) + ' · Public Sentiment Desk</p></header>' +
             '<p class="font-body text-body-md text-light-on-surface-variant text-pretty">' + U.esc(excerpt) + '</p></div>' +
             '<div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-2">' +
-            '<span class="font-mono text-mono-sm ' + badgeCls + ' tabular-nums">' + U.esc(badge) + '</span>' +
+            '<span class="font-mono text-mono-sm ' + badgeCls + ' tabular-nums">' + badge + '</span>' +
             '<a href="/flow-article/?post=' + encodeURIComponent(p.slug) + '" class="font-label text-label-lg text-light-primary hover:text-accent transition-colors">Read Dispatch →</a></div></div></article>';
         }).join('');
-        if (grid && html) grid.innerHTML = html;
+        if (grid && html) {
+          grid.innerHTML = html;
+          U.refreshOdds();
+        }
       }).catch(function(){});
   })();
   <\/script>
@@ -1854,7 +1908,7 @@ function buildArticlePage(seed) {
                 </svg>
                 <div class="flex items-center justify-between pt-gutter-xs">
                   <span id="lm-prev-label" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Prior: ${Math.max(1, Math.min(99, Math.round(pct - delta)))}%</span>
-                  <span id="lm-now-label" class="font-mono text-mono-sm ${dCls} tabular-nums">Now: ${pct}%</span>
+                  <span id="lm-now-label" class="font-mono text-mono-sm ${dCls} tabular-nums">At publication: ${pct}%</span>
                 </div>
               </div>
             </div>
@@ -1940,6 +1994,10 @@ function buildArticlePage(seed) {
 
       // Fallback chart if body lacked iframe
       var fb = document.getElementById('fa-chart-fallback');
+      var legacyChart = document.querySelector('#fa-prose iframe[src*="/reports/graph-agent/charts/story-"]');
+      if (legacyChart && m.chartEmbedUrl && (m.postId === p.id || m.postSlug === p.slug)) {
+        legacyChart.src = m.chartEmbedUrl;
+      }
       if (fb) {
         if ((p.content || '').indexOf('<iframe') === -1 && m.chartEmbedUrl) {
           fb.innerHTML = '<iframe src="' + U.esc(m.chartEmbedUrl) + '" style="width:100%;height:520px;border:0;" loading="lazy"></iframe>';
@@ -1986,7 +2044,7 @@ function buildArticlePage(seed) {
       if (dot) { dot.setAttribute('cy', y2); dot.setAttribute('fill', stroke); }
       document.getElementById('lm-prev-label').textContent = '24h Ago: ' + prior + '%';
       var nl = document.getElementById('lm-now-label');
-      nl.textContent = 'Now: ' + pct + '%';
+      nl.textContent = 'At publication: ' + pct + '%';
       nl.className = 'font-mono text-mono-sm tabular-nums ' + (up ? 'text-market-up' : 'text-market-down');
 
       // Timeframe toggle
@@ -2106,6 +2164,7 @@ function buildMarketsDashboard(seed) {
       ...g,
       up,
       pct: `${pct}%`,
+      market: m,
       shift: formatDeltaPts(delta),
       vol: formatMoneyCompact(m.volume24h, m.volume24hUnit),
       beat: getBeatDisplay(m.category),
@@ -2140,7 +2199,7 @@ function buildMarketsDashboard(seed) {
           <span class="font-label text-label-md text-light-on-surface-variant">${escapeHtml(getBeatDisplay(r.category))}</span>
         </td>
         <td class="px-gutter-md py-gutter-md text-right">
-          <span class="font-mono text-mono-md text-light-on-surface tabular-nums">${pct}%</span>
+          <span class="font-mono text-mono-md text-light-on-surface tabular-nums">${liveOddsText(r, pct)}</span>
         </td>
         <td class="px-gutter-md py-gutter-md text-right">
           <span class="font-mono text-mono-sm ${dCls} tabular-nums">${formatDeltaPts(d)}</span>
@@ -2325,7 +2384,7 @@ function buildMarketsDashboard(seed) {
               return `
             <button type="button" data-node="${it.key}" data-side="${it.side}" class="radial-node ${activeCls} absolute flex flex-col items-center justify-center text-center rounded-full bg-light-surface-container-lowest ${borderCls} text-light-on-surface hover:border-light-primary transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer" style="width:${it.nw}px;height:${it.nw}px;left:${it.nx};top:${it.ny};transform:translate(-50%,-50%);" data-beat="${escapeHtml(it.beat)}" data-title="${escapeHtml(it.title)}" data-catalyst="${escapeHtml('Catalyst: ' + it.catalyst)}" data-odds="${escapeHtml(it.pct)}" data-shift="${escapeHtml(it.shift)}" data-vol="${escapeHtml(it.vol + ' Vol')}" data-up="${it.up}" data-article="${escapeHtml(it.articleTitle)}" data-summary="${escapeHtml(it.summary)}" data-byline="${escapeHtml(it.byline)}" data-href="${escapeHtml(it.href)}">
               <span class="font-label text-label-sm leading-tight px-1">${escapeHtml(it.shortTitle)}</span>
-              <span class="font-mono text-title-md ${numCls} tabular-nums">${escapeHtml(it.pct)}</span>
+              <span class="font-mono text-title-md ${numCls} tabular-nums"${liveOddsAttributes(it.market)} data-radial-odds>${escapeHtml(it.pct)}</span>
               <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">${escapeHtml(it.vol)}</span>
             </button>`;
             }).join('')}
@@ -2592,7 +2651,12 @@ function buildMarketsDashboard(seed) {
       var accentHex = isUp ? '#225B47' : '#B02D25';
       var href = el.getAttribute('data-href') || '/sentiments/';
 
-      nodes.forEach(function (n) {
+      document.addEventListener('flow:odds-updated', function(){
+      var activeNode = stage && stage.querySelector('.radial-node.is-active');
+      if (activeNode) selectNode(activeNode);
+    });
+
+    nodes.forEach(function (n) {
         var active = n === el;
         n.classList.toggle('is-active', active);
         n.classList.toggle('ring-2', active);
@@ -2704,7 +2768,7 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
   const archiveCardsHtml = posts.map((p) => {
     const m = allMarkets.find((x) => x.postId === p.id || x.postSlug === p.slug) || {};
     const bs = getBeatSlug(p.category);
-    const pct = m.yesProb !== undefined ? `${Math.round(m.yesProb * 100)}% (${formatDeltaPts(m.delta24hPts)})` : p.category;
+    const pct = m.yesProb !== undefined ? `${liveOddsText(m, Math.round(m.yesProb * 100))} (${formatDeltaPts(m.delta24hPts)})` : escapeHtml(p.category);
     const mCls = Number(m.delta24hPts || 0) >= 0 ? 'text-market-up' : 'text-market-down';
     const dStr = p.date ? new Date(p.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
     const imgUrl = pickDistinctPostImage(p, usedArchiveImgs);
@@ -2718,7 +2782,7 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
           <div class="flex flex-col gap-gutter-xs">
             <div class="flex items-center justify-between gap-2">
               <span class="font-label text-label-md uppercase text-light-on-surface-variant">${escapeHtml(getBeatDisplay(p.category))}</span>
-              <span class="font-mono text-mono-sm ${mCls} tabular-nums">${escapeHtml(pct)}</span>
+              <span class="font-mono text-mono-sm ${mCls} tabular-nums">${pct}</span>
             </div>
             <h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-light-primary transition-colors text-balance">${escapeHtml(p.title)}</h3>
             <p class="font-body text-body-md text-light-on-surface-variant text-pretty">${escapeHtml(p.excerpt)}</p>
@@ -2741,12 +2805,12 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
         <div class="flex items-start justify-between gap-gutter-md">
           <h3 class="font-title text-title-sm text-light-on-surface">${escapeHtml(m.eventTitle)}${m.outcomeLabel ? ` (${escapeHtml(m.outcomeLabel)})` : ''}</h3>
           <div class="flex flex-col items-end shrink-0">
-            <span class="font-mono text-title-lg text-light-on-surface tabular-nums">${pct}%</span>
+            <span class="font-mono text-title-lg text-light-on-surface tabular-nums">${liveOddsText(m, pct)}</span>
             <span class="font-mono text-mono-sm ${dCls} tabular-nums">${formatDeltaPts(delta)}</span>
           </div>
         </div>
         <div class="w-full h-2 bg-light-surface-container-high rounded-sm overflow-hidden">
-          <div class="h-full ${barCls}" style="width:${pct}%"></div>
+          <div class="h-full ${barCls}"${liveOddsAttributes(m)} data-odds-bar style="width:${pct}%"></div>
         </div>
         <div class="flex items-center justify-between pt-gutter-xs">
           <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${formatMoneyCompact(m.volume24h, m.volume24hUnit)} Vol · ${escapeHtml(m.platform)}</span>
@@ -2823,7 +2887,7 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
               <div class="flex flex-col gap-gutter-sm">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-label text-label-md uppercase tracking-wider text-accent">Lead Dispatch · ${escapeHtml(getBeatDisplay(leadPost.category || 'Markets'))}</span>
-                  <span class="font-mono text-mono-sm ${Number(leadMarket.delta24hPts || 0) >= 0 ? 'text-market-up' : 'text-market-down'} tabular-nums">${Math.round((leadMarket.yesProb ?? 0.5) * 100)}% (${formatDeltaPts(leadMarket.delta24hPts)})</span>
+                  <span class="font-mono text-mono-sm ${Number(leadMarket.delta24hPts || 0) >= 0 ? 'text-market-up' : 'text-market-down'} tabular-nums">${liveOddsText(leadMarket, Math.round((leadMarket.yesProb ?? 0.5) * 100))} (${formatDeltaPts(leadMarket.delta24hPts)})</span>
                 </div>
                 <h2 class="font-headline text-headline-md text-light-on-surface text-balance">${escapeHtml(leadPost.title || '')}</h2>
                 <p class="font-body text-body-md text-light-on-surface-variant text-pretty">${escapeHtml(leadPost.excerpt || '')}</p>
@@ -3653,7 +3717,7 @@ function buildSearchPage(seed) {
               var href = m.postSlug ? ('/flow-article/?post=' + encodeURIComponent(m.postSlug)) : '/markets/';
               return '<article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-sm">' +
                 '<div class="flex items-start justify-between gap-gutter-md"><h3 class="font-title text-title-sm text-light-on-surface">' + U.esc(m.eventTitle) + '</h3>' +
-                '<div class="flex flex-col items-end shrink-0"><span class="font-mono text-title-lg text-light-on-surface tabular-nums">' + pct + '%</span>' +
+                '<div class="flex flex-col items-end shrink-0"><span class="font-mono text-title-lg text-light-on-surface tabular-nums">' + U.oddsText(m, pct) + '</span>' +
                 '<span class="font-mono text-mono-sm ' + cls + ' tabular-nums">' + U.fmtDelta(d) + '</span></div></div>' +
                 '<div class="w-full h-2 bg-light-surface-container-high rounded-sm overflow-hidden"><div class="h-full ' + bar + '" style="width:' + pct + '%"></div></div>' +
                 '<div class="flex items-center justify-between pt-gutter-xs"><span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">' + U.fmtVol(m.volume24h, m.volume24hUnit) + ' · ' + U.esc(m.platform) + '</span>' +
@@ -3750,6 +3814,8 @@ async function main() {
       : {};
     return {
       storyIndex: idx + 1,
+      eventId: st.eventId,
+      marketId: st.marketId,
       eventTitle: st.eventTitle,
       outcomeLabel: st.outcomeLabel || '',
       shortTicker: String(st.eventTitle || '').replace(/\b(will|the|announce[sd]?|a|in|by)\b/gi, '').replace(/\s+/g, ' ').trim(),
@@ -3765,7 +3831,7 @@ async function main() {
       postId: matchedPost.id || (publicPost && nr.postId) || null,
       postSlug: matchedPost.slug || '',
       postTitle: matchedPost.title || (publicPost && nr.headline) || st.eventTitle,
-      chartEmbedUrl: nr.chartEmbedUrl || ch.urls?.embedUrl || ''
+      chartEmbedUrl: ch.eventTitle === st.eventTitle ? ch.urls?.embedUrl || nr.chartEmbedUrl || '' : nr.chartEmbedUrl || ''
     };
   });
 
@@ -3823,6 +3889,8 @@ async function main() {
         eventTitle: `${ch.eventTitle}: ${o.label}`,
         outcomeLabel: '',
         platform: 'Polymarket',
+        eventId: polySummary.eventId,
+        marketId: o.marketId,
         subLabel: 'Option Contract',
         category: parent.category,
         yesProb: o.currentProb,
@@ -3839,6 +3907,8 @@ async function main() {
         eventTitle: `${ch.eventTitle}: ${topK.label}`,
         outcomeLabel: '',
         platform: 'Kalshi',
+        eventId: kalshiSummary.eventId,
+        marketId: topK.marketId,
         subLabel: 'Cross-Venue Match',
         category: parent.category,
         yesProb: topK.currentProb,
