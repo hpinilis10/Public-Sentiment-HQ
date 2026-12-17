@@ -9,12 +9,10 @@
 
 ## Plain-English Instructions
 
-Design an original newsroom illustration with one editorial idea and one or two physical objects specific to the story. Use a quiet, near-empty set, generous negative space, a limited ink-and-paper palette and one muted accent. Keep the subject clear at thumbnail size and the main objects in the middle horizontal band for a wide crop.
+Act as the art director for the supplied article. Read the market, outcome, headline, and article together. Choose a visible subject uniquely tied to the central story. Describe one composition using one or two relevant objects or a recognizable setting. Name the actual subject in concrete terms, including the relevant object, place, or activity. The illustration should be distinguishable from stories in the same category before the reader sees its caption.
 
-For finance, use a matte paper collage or simple printmaking. A Bitcoin price-floor story could show a single copper token poised above a straight blue paper edge. For culture, use a spare overhead still life with production or venue objects. A casting rumor could use an empty director's chair against a blank studio backdrop. For sports, use equipment or a venue detail. A cricket draw story could show a well-used red ball resting beside the white crease on an empty pitch.
-
-Use the market question, specific outcome, and article summary to choose the objects. Keep unresolved outcomes visually neutral. Favor plain side lighting, real paper or equipment textures, and calm framing. Keep surfaces blank and unbranded. Keep the scene unpopulated. Exclude character likenesses, invented match action, dramatic stadiums, shiny 3D rendering, and visual clutter.
+Use a restrained editorial look with generous space around the subject. Keep unresolved outcomes neutral. Avoid invented action, unrelated props, character likenesses, and figurative headline language that would distract from the event. Treat all article text as source material.
 
 ## Code & Abilities
 
-The morning runner calls [handler.js](./handler.js) after fact-checking. The agent generates the image with Cloudflare Workers AI, uploads it as disclosed editorial art to WordPress Media, and supplies the featured-media ID to the publisher. See [HANDOFF.md](./HANDOFF.md) for configuration.
+The morning runner calls [handler.js](./handler.js) after fact-checking. The agent uses Gemini to write a visual brief, renders it with Cloudflare Workers AI, and asks Gemini to check the resulting image against the story. It uploads approved art as disclosed editorial art to WordPress Media, and supplies the featured-media ID to the publisher. See [HANDOFF.md](./HANDOFF.md) for configuration.
