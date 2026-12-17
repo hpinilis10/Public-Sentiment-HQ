@@ -3325,8 +3325,29 @@ function buildMethodologyPage(seed, focusSection = 'standards') {
       </div>
     </section>`;
 
+  const readingGuide = `
+    <section id="reading-odds" class="flex flex-col gap-gutter-md max-w-prose font-body text-body-lg">
+      <p>A prediction market prices a contract that pays out if a specified event happens. A Yes contract trading at 60¢ on a $1 payout implies roughly a 60% chance, before fees. The price can move as traders react to news or as available orders change.</p>
+      <h2 class="font-headline text-headline-md">A real example from Polymarket</h2>
+      <p>On December 17, 2026, Public Sentiment’s morning scan recorded about 31% implied odds for the contract on Bitcoin dipping to $40,000 before 2027, down roughly 22 percentage points over 24 hours. That was a snapshot at the time of reporting. <a class="underline text-light-primary" href="/2026/12/17/bears-lose-their-grip-prediction-markets-retreat-from-40k-bitcoin-dip/">Read the Bitcoin dispatch and see its chart.</a></p>
+      <h2 class="font-headline text-headline-md">What to check before reading a price</h2>
+      <p>Read the resolution rules and deadline, then look at when the quote was checked, how far apart buyers and sellers are, and whether trading is active. A single trade in a thin market may tell you less than a sustained move.</p>
+      <p><a class="underline text-light-primary" href="/kalshi-vs-polymarket/">Compare Kalshi and Polymarket odds</a> or <a class="underline text-light-primary" href="/markets/">explore the Markets dashboard</a>.</p>
+    </section>`;
+
+  const comparisonGuide = `
+    <section class="flex flex-col gap-gutter-md max-w-prose font-body text-body-lg">
+      <p>Kalshi and Polymarket both let traders express a view on future events. You can compare the implied odds they display when their contracts ask the same question under the same rules.</p>
+      <h2 class="font-headline text-headline-md">Check the outcome and resolution rules</h2>
+      <p>Open both contracts. Compare the exact event wording, deadline and time zone, the source that determines the result, and how each contract handles ties, cancellations, or edge cases. Similar headlines may refer to different outcomes. For example, a contract on whether a bill passes the Senate can settle differently from one on whether it becomes law by year-end.</p>
+      <h2 class="font-headline text-headline-md">Compare prices from the same moment</h2>
+      <p>Check when each price was observed and whether it represents a last trade, a bid, or an ask. A wide bid–ask spread or little trading activity can make a difference between venues look larger than it is. Check fees separately if you are comparing what a trade would cost.</p>
+      <p>See <a class="underline text-light-primary" href="/why-it-works/">how prediction market odds work</a>, then explore <a class="underline text-light-primary" href="/markets/">the contracts Public Sentiment tracks</a>.</p>
+    </section>`;
+
   const orderedSectionsMap = {
-    standards: [standardsSection, wisdomSection, futureCaseStudySection, aboutSection, faqSection],
+    standards: [readingGuide, standardsSection, wisdomSection, futureCaseStudySection, aboutSection, faqSection],
+    comparison: [comparisonGuide],
     wisdom: [wisdomSection, standardsSection, futureCaseStudySection, aboutSection, faqSection],
     future: [futureCaseStudySection, wisdomSection, standardsSection, aboutSection, faqSection],
     about: [aboutSection, futureCaseStudySection, wisdomSection, standardsSection, faqSection],
@@ -3335,7 +3356,8 @@ function buildMethodologyPage(seed, focusSection = 'standards') {
   const blocks = orderedSectionsMap[focusSection] || orderedSectionsMap.standards;
 
   const metaByFocus = {
-    standards: { title: 'Methodology &amp; Data Sources — Public Sentiment', eyebrow: 'Editorial &amp; Data Standards', h1: 'Methodology, Wisdom of Crowds &amp; Public Sentiment Guide' },
+    standards: { title: 'Methodology &amp; Data Sources — Public Sentiment', eyebrow: 'Editorial &amp; Data Standards', h1: 'How do prediction market odds work?' },
+    comparison: { title: 'Kalshi vs. Polymarket — Public Sentiment', eyebrow: 'Prediction Market Guide', h1: 'Kalshi vs. Polymarket: How to compare odds' },
     wisdom: { title: 'Why It Works · Wisdom of Crowds — Public Sentiment', eyebrow: 'Wisdom of Crowds · Trust The Record', h1: 'Why It Works: Real-Money Consensus Over Solo Pundits' },
     future: { title: 'A New Way To Read The News — Public Sentiment', eyebrow: 'Case Study · 4:11 AM Smoke Alarm', h1: 'A New Way To Read The News' },
     about: { title: 'About Public Sentiment — The Crowds See The Future', eyebrow: 'About Public Sentiment', h1: 'The Crowds See The Future. Stop Guessing. Start Predicting.' },
@@ -3362,6 +3384,7 @@ function buildMethodologyPage(seed, focusSection = 'standards') {
         <h1 class="flow-hero-title font-display text-display-lg text-light-on-surface text-balance max-w-4xl">${metaByFocus.h1}</h1>
         <div class="flex flex-wrap items-center gap-gutter-sm pt-2">
           <a href="/why-it-works/" class="${pillCls(focusSection === 'standards' ? 'standards' : 'wisdom')}">Why It Works</a>
+          <a href="/kalshi-vs-polymarket/" class="${pillCls('comparison')}">Kalshi vs. Polymarket</a>
           <a href="/future/" class="${pillCls('future')}">4:11 AM Caracas Case Study</a>
           <a href="/about/" class="${pillCls('about')}">About</a>
           <a href="/faq-1/" class="${pillCls('faq')}">FAQ</a>
@@ -3755,6 +3778,7 @@ function buildSearchPage(seed) {
 }
 
 const pageSeo = {
+  'kalshi-vs-polymarket': ['Kalshi vs. Polymarket Odds | Public Sentiment', 'Compare Kalshi and Polymarket odds by checking contract wording, resolution rules, quote timing, and trading activity.'],
   home: ['Public Sentiment | Prediction Market News & Analysis', 'Follow prediction market odds on Polymarket and Kalshi with daily reporting on the events moving politics, culture, finance, tech, and sports.'],
   markets: ['Live Prediction Market Odds | Public Sentiment', 'Track Polymarket and Kalshi odds, volume, and the biggest probability shifts. Filter prediction markets by category or search for a contract.'],
   sentiments: ['Prediction Market News & Dispatches | Public Sentiment', 'Browse reporting on the events behind Polymarket and Kalshi odds across politics, culture, finance, tech, and sports.'],
@@ -3778,7 +3802,8 @@ async function upsertWordPressPage({ pageId: knownId, slug, title, content, auth
       `${WP_SITE_URL}/wp-json/wp/v2/pages?slug=${encodeURIComponent(slug)}&status=publish,draft,pending,private`,
       { headers: { Authorization: authHeader }, signal: AbortSignal.timeout(20000) }
     );
-    const existing = existingRes.ok ? await existingRes.json() : [];
+    if (!existingRes.ok) throw new Error(`Failed looking up WordPress page /${slug}/ (${existingRes.status})`);
+    const existing = await existingRes.json();
     pageId = Array.isArray(existing) && existing[0]?.id ? existing[0].id : null;
   }
 
@@ -3978,6 +4003,7 @@ async function main() {
     'flow-analysis.html': buildCategoryArchivePage(seed, 'all', 'analysis'),
     'flow-methodology.html': buildMethodologyPage(seed, 'standards'),
     'flow-future.html': buildMethodologyPage(seed, 'future'),
+    'flow-exchange-guide.html': buildMethodologyPage(seed, 'comparison'),
     'flow-about.html': buildMethodologyPage(seed, 'about'),
     'flow-faq.html': buildMethodologyPage(seed, 'faq'),
     'flow-subscribe.html': buildSubscribePage(seed),
@@ -4009,7 +4035,8 @@ async function main() {
     { pageId: null, slug: 'search-results', title: 'Search Results',                         file: 'flow-search.html' },
     { pageId: 104, slug: 'flow-home',      title: 'Public Sentiment — Homepage',             file: 'flow-home.html' },
     { pageId: 105, slug: 'flow-markets',   title: 'Trending Topics & Live Markets',          file: 'flow-markets.html' },
-    { pageId: 106, slug: 'flow-article',   title: 'Market Dispatch — Interactive Analysis',  file: 'flow-article.html' }
+    { pageId: 106, slug: 'flow-article',   title: 'Market Dispatch — Interactive Analysis',  file: 'flow-article.html' },
+    { pageId: null, slug: 'kalshi-vs-polymarket', title: 'Kalshi vs. Polymarket', file: 'flow-exchange-guide.html' }
   ];
 
   for (const { file, ...page } of pageTargets) {

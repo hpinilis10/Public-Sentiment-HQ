@@ -305,7 +305,7 @@ async function prepareArticle({ todayET, storyCategory, cleanStory, liveHeadline
       console.log('[1/4] News Researcher building dossier...');
       const researchRes = await callGemini(
         prompts.researcher,
-        `Today's date is ${todayET}. Using the market data and live news headlines below, build a verified research dossier explaining why this prediction market is moving or attracting volume. Do not invent facts or quotes not supported by the provided headlines or market data.${revisionResearch}\nReturn ONLY valid JSON with keys:\n{ "topic": string, "verifiedFacts": string[], "whyOddsMoved": string, "publicChatter": string, "sources": string[], "context": string }\n\nMarket Data:\n${marketData}\n\nLive News Headlines:\n${headlines}`
+        `Today's date is ${todayET}. Using the market data and live news headlines below, build a verified research dossier explaining why this prediction market is moving or attracting volume. Distinguish headline leads from evidence. Cite identifiable primary sources with their original links when supplied or clearly identified in the inputs. Never invent a source URL, quote, or causal explanation.${revisionResearch}\nReturn ONLY valid JSON with keys:\n{ "topic": string, "verifiedFacts": string[], "whyOddsMoved": string, "publicChatter": string, "sources": string[], "context": string }\n\nMarket Data:\n${marketData}\n\nLive News Headlines:\n${headlines}`
       );
       dossier = researchRes.data;
       const dossierData = JSON.stringify(dossier, null, 2);
@@ -315,7 +315,7 @@ async function prepareArticle({ todayET, storyCategory, cleanStory, liveHeadline
       console.log('[2/4] Article Writer drafting article...');
       const writerRes = await callGemini(
         prompts.writer,
-        `Today's date is ${todayET}. Write a medium-length, engaging WSJ/Morning Brew style article based on this market data and research dossier.${revisionWriting}\nInclude a "## Public Chatter" section if applicable, and end with a short paragraph referencing the prediction market responsibly.\nPut a standalone line "[CHART]" right after the opening paragraph where the interactive market chart should appear.\nReturn ONLY valid JSON with keys:\n{ "headline": string, "dek": string, "body": string, "category": "Politics"|"Culture"|"Finance"|"Tech"|"Sports", "tags": string[] }\n\nCategory Hint: ${storyCategory}\n\nMarket Data:\n${marketData}\n\nResearch Dossier:\n${dossierData}\n\nLive Chart Info:\n${chartData}`
+        `Today's date is ${todayET}. Write a medium-length, engaging WSJ/Morning Brew style article based on this market data and research dossier. Name the contract or exact outcome and describe the specific move early. Attribute odds to the scan snapshot time in Eastern time when provided, label changes in percentage points, and link claims to the sources identified in the dossier. Clearly qualify any proposed explanation that the evidence cannot establish.${revisionWriting}\nInclude a "## Public Chatter" section if applicable, and end with a short paragraph referencing the prediction market responsibly.\nPut a standalone line "[CHART]" right after the opening paragraph where the interactive market chart should appear.\nReturn ONLY valid JSON with keys:\n{ "headline": string, "dek": string, "body": string, "category": "Politics"|"Culture"|"Finance"|"Tech"|"Sports", "tags": string[] }\n\nCategory Hint: ${storyCategory}\n\nMarket Data:\n${marketData}\n\nResearch Dossier:\n${dossierData}\n\nLive Chart Info:\n${chartData}`
       );
       const draft = writerRes.data ?? {};
       article = draft;
@@ -325,7 +325,7 @@ async function prepareArticle({ todayET, storyCategory, cleanStory, liveHeadline
       console.log('[3/4] Fact-Checker auditing draft...');
       const checkRes = await callGemini(
         prompts.checker,
-        `Today's date is ${todayET}. Audit this draft against the market data and dossier. Fix minor factual, math, timestamp, or style issues directly in the returned headline/dek/body. Auto-approve if confident; use "NEEDS REVIEW" if there is a major unresolved error and give specific blocking issues in notes.${revisionChecking}\nKeep the standalone "[CHART]" line in the body so the live chart stays embedded.\nReturn ONLY valid JSON with keys:\n{ "verdict": "APPROVED"|"NEEDS REVIEW", "notes": string[], "headline": string, "dek": string, "body": string, "category": "Politics"|"Culture"|"Finance"|"Tech"|"Sports", "tags": string[] }\n\nMarket Data:\n${marketData}\n\nResearch Dossier:\n${dossierData}\n\nDraft Article:\n${JSON.stringify(draft, null, 2)}`
+        `Today's date is ${todayET}. Audit this draft against the market data and dossier. Verify the exact contract, observation time, percentage-point math, source links and treatment of uncertain causes. Fix minor factual, math, timestamp, or style issues directly in the returned headline/dek/body. Auto-approve if confident; use "NEEDS REVIEW" if there is a major unresolved error and give specific blocking issues in notes.${revisionChecking}\nKeep the standalone "[CHART]" line in the body so the live chart stays embedded.\nReturn ONLY valid JSON with keys:\n{ "verdict": "APPROVED"|"NEEDS REVIEW", "notes": string[], "headline": string, "dek": string, "body": string, "category": "Politics"|"Culture"|"Finance"|"Tech"|"Sports", "tags": string[] }\n\nMarket Data:\n${marketData}\n\nResearch Dossier:\n${dossierData}\n\nDraft Article:\n${JSON.stringify(draft, null, 2)}`
       ).catch((error) => {
         if (!(error instanceof SyntaxError)) throw error;
         return { data: null, model: activeModel };
@@ -395,7 +395,7 @@ async function main() {
 
   for (let i = 0; i < stories.length; i++) {
     const story = stories[i];
-    const cleanStory = summarizeStoryForPrompt(story);
+    const cleanStory = { ...summarizeStoryForPrompt(story), scanSnapshotAt: scannerData.generatedAtISO || null };
     const chart = matchChartForStory(story, i, graphData.charts);
     const chartEmbedUrl = chart?.urls?.embedUrl || '';
     const topicTitle = cleanStory.eventTitle || cleanStory.question || `Market Story ${i + 1}`;
@@ -439,6 +439,8 @@ async function main() {
         category: article.category || storyCategory,
         tags: article.tags || [],
         chartEmbedUrl,
+        marketSourceUrl: cleanStory.url,
+        marketPlatform: cleanStory.platform,
         chartTitle: chart?.eventTitle || topicTitle
       });
 

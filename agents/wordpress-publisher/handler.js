@@ -152,6 +152,18 @@ export function toGutenbergBlocks(article = {}) {
     blocks.push(chartBlock);
   }
 
+  const site = 'https://publicsentiment.news';
+  let marketLink = '';
+  try {
+    const marketUrl = new URL(article.marketSourceUrl);
+    if (marketUrl.protocol === 'https:' && ['polymarket.com', 'kalshi.com', 'www.kalshi.com', 'www.polymarket.com'].includes(marketUrl.hostname)) {
+      marketLink = `<a href="${escapeHtml(marketUrl.href)}">View the market on ${escapeHtml(article.marketPlatform || marketUrl.hostname)}</a> · `;
+    }
+  } catch {
+    // The guide links are still useful if the story has no exchange URL.
+  }
+  blocks.push(`<!-- wp:paragraph -->\n<p>${marketLink}<a href="${site}/why-it-works/">How prediction market odds work</a> · <a href="${site}/kalshi-vs-polymarket/">How to compare Kalshi and Polymarket</a></p>\n<!-- /wp:paragraph -->`);
+
   return blocks.join('\n\n');
 }
 
