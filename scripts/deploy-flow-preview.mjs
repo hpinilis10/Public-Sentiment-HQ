@@ -823,7 +823,7 @@ function buildHeaderHtml(activeKey, seed) {
 
         <nav aria-label="Primary sections" class="pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
           <ul class="flex flex-wrap items-center gap-gutter-md sm:gap-gutter-lg">
-            <li><a href="/" class="${linkCls('home')}">Front Page</a></li>
+            <li><a href="/" class="${linkCls('home')}">Home</a></li>
             <li><a href="/markets/" class="${linkCls('markets')}">Markets</a></li>
             <li class="relative" id="flow-categories-nav">
               <button id="flow-categories-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="flow-categories-menu" class="${linkCls('categories')} inline-flex items-center gap-1 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
@@ -883,7 +883,7 @@ function buildFooterHtml() {
           </div>
           <div class="col-span-6 md:col-span-2 flex flex-col gap-gutter-sm">
             <span class="font-label text-label-md uppercase text-light-on-primary-container">Sections</span>
-            <a href="/" class="font-body text-body-sm text-light-on-primary hover:underline">Front Page</a>
+            <a href="/" class="font-body text-body-sm text-light-on-primary hover:underline">Home</a>
             <a href="/markets/" class="font-body text-body-sm text-light-on-primary hover:underline">Markets</a>
             <a href="/sentiments/" class="font-body text-body-sm text-light-on-primary hover:underline">Dispatches</a>
             <a href="/analysis/" class="font-body text-body-sm text-light-on-primary hover:underline">Analysis</a>
@@ -1768,7 +1768,7 @@ function buildArticlePage(seed) {
         <div class="flex items-center gap-4">
           <a href="/" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:text-accent transition-colors">
             <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_back</span>
-            <span>Back to Front Page</span>
+            <span>Back to Home</span>
           </a>
           <a href="/sentiments/" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors">All Dispatches Archive</a>
         </div>
@@ -3033,7 +3033,7 @@ function buildMethodologyPage(seed, focusSection = 'standards') {
           <span class="font-mono text-mono-md text-accent tabular-nums">01 · DEPTH &amp; ACTIVITY</span>
           <h3 class="font-headline text-headline-sm text-light-on-surface">Liquidity &amp; Volume Baseline</h3>
           <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
-            Contracts are benchmarked against trailing Polymarket and Kalshi medians so anomalous thin-book spikes don’t dominate our front page.
+            Contracts are benchmarked against trailing Polymarket and Kalshi medians so anomalous thin-book spikes don’t dominate our homepage.
           </p>
         </div>
         <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-xl flex flex-col gap-gutter-sm">
@@ -3789,7 +3789,7 @@ const pageSeo = {
   'faq-1': ['Prediction Market FAQ | Public Sentiment', 'Find answers to common questions about prediction markets, implied probabilities, and how Public Sentiment reports on Polymarket and Kalshi.'],
   'new-page': ['Prediction Market Newsletter | Public Sentiment', 'Subscribe to The Morning Sentiment for news on overnight prediction market moves and what’s driving Polymarket and Kalshi odds.'],
   'search-results': ['Search Public Sentiment', 'Search Public Sentiment’s dispatch archive and tracked prediction markets.'],
-  'flow-home': ['Public Sentiment | Front Page', 'Read recent prediction market reporting from Public Sentiment.'],
+  'flow-home': ['Public Sentiment | Home', 'Read recent prediction market reporting from Public Sentiment.'],
   'flow-markets': ['Prediction Market Dashboard | Public Sentiment', 'Explore the Public Sentiment dashboard for Polymarket and Kalshi odds.'],
   'flow-article': ['Interactive Market Dispatch | Public Sentiment', 'Explore an interactive chart and market context for a Public Sentiment dispatch.']
 };
@@ -4033,7 +4033,7 @@ async function main() {
     { pageId: 43,  slug: 'faq-1',          title: 'FAQ',                                     file: 'flow-faq.html' },
     { pageId: 42,  slug: 'new-page',       title: 'Subscribe',                               file: 'flow-subscribe.html' },
     { pageId: null, slug: 'search-results', title: 'Search Results',                         file: 'flow-search.html' },
-    { pageId: 104, slug: 'flow-home',      title: 'Public Sentiment — Homepage',             file: 'flow-home.html' },
+    { pageId: 104, slug: 'flow-home',      title: 'Public Sentiment — Home',             file: 'flow-home.html' },
     { pageId: 105, slug: 'flow-markets',   title: 'Trending Topics & Live Markets',          file: 'flow-markets.html' },
     { pageId: 106, slug: 'flow-article',   title: 'Market Dispatch — Interactive Analysis',  file: 'flow-article.html' },
     { pageId: null, slug: 'kalshi-vs-polymarket', title: 'Kalshi vs. Polymarket', file: 'flow-exchange-guide.html' }
