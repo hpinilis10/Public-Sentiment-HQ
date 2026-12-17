@@ -9,7 +9,7 @@
 
 ## Photo Selection
 
-Start with a real Wikimedia Commons photo of the exact subject, venue, or person central to the finished story. Look for a wide view with a recognizable real setting and an identifiable subject. Try a second named subject from the article when it would make an equally relevant file photo. Select only sharp, landscape photos with supported reuse licenses and complete attribution. Label contextual photos as file photos. Prefer a real scene that gives the reader context at a glance, such as a wide venue view or a named person at a relevant event. If the match or rights information is weak, use the editorial illustration process below.
+Start with a real Wikimedia Commons photo of the exact subject, venue, or person central to the finished story. Look for a wide view with a recognizable real setting and an identifiable subject. Try a second named subject from the article when it would make an equally relevant file photo. Select only sharp, landscape photos with supported reuse licenses and complete attribution. For software coverage, use an authentic, licensed screenshot when it clearly shows the specific product or feature discussed. Credit and label screenshots as screenshots. Label contextual photos as file photos. Prefer a real scene that gives the reader context at a glance, such as a wide venue view or a named person at a relevant event. If the match or rights information is weak, use the editorial illustration process below.
 
 ## Plain-English Instructions
 

@@ -46,7 +46,8 @@ export function photoCreditHtml(credit) {
   const escape = text => String(text).replace(/[&<>"']/g, char =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
   const date = /^\d{4}-\d{2}-\d{2}$/.test(credit.date) ? ' (' + credit.date + ')' : '';
-  return 'Featured photo (file photo): <a href="' + escape(credit.sourceUrl) + '">' +
+  const label = credit.medium === 'screenshot' ? 'Featured image (product screenshot)' : 'Featured photo (file photo)';
+  return label + ': <a href="' + escape(credit.sourceUrl) + '">' +
     escape(credit.title) + '</a> by ' + escape(credit.author) + date +
     ', via Wikimedia Commons, <a href="' + escape(credit.licenseUrl) + '">' + escape(credit.license) + '</a>.';
 }

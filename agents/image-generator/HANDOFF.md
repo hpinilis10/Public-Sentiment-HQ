@@ -21,3 +21,4 @@
 - The cracked pitch implied a playing condition the article did not establish. The apparently floating black paperweight left readers guessing what it was and how it supported the coin. Reject unsupported conditions, invented causes, and unreadable props.
 - The revised round was closer to the user's desired style. Treat that as directional feedback. Compare new examples against these lessons as more editorial feedback comes in.
 - The morning JSON report records candidate decisions and reasons in `featuredImageReviews`. The sample artifact includes them in `reviews.json` and `failures.json`. Use those records to review patterns and update these notes when there is new editorial feedback.
+- For product stories, the user also prefers genuine screenshots of the feature itself. Check the source and reuse license and label the credit as a product screenshot.
