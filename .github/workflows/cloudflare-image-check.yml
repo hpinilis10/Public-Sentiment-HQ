@@ -65,6 +65,7 @@ jobs:
           await writeFile('image-samples/headlines.txt', samples.map(post => 'story-' + post.storyIndex + '.jpg — ' + post.headline).join('\n') + '\n');
           JS
       - name: Save sample images
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: cloudflare-editorial-samples
