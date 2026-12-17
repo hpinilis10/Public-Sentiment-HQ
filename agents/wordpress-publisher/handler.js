@@ -180,9 +180,10 @@ function sleep(ms) {
 }
 
 export async function runAgent(input = {}, tools = {}, agent = {}) {
-  const verdict = String(input.verdict || '').toUpperCase();
+  const verdict = typeof input.verdict === 'string' ? input.verdict.trim().toUpperCase() : '';
   const isApproved = verdict === 'APPROVED';
-  const wpStatus = isApproved ? 'publish' : 'pending';
+  const reviewStatus = input.saveAsDraft === true ? 'draft' : 'pending';
+  const wpStatus = isApproved ? 'publish' : reviewStatus;
 
   const category = matchCategory(input);
   const title = input.headline || 'Untitled Story';
@@ -256,23 +257,25 @@ export async function runAgent(input = {}, tools = {}, agent = {}) {
   }
 
   // 2. Check if a post with this exact slug OR today's same chart story already exists (prevents duplicates on re-runs)
-  let existingPostId = null;
+  const matchStatuses = isApproved ? 'publish,draft,pending' : 'draft,pending';
+  const canUpdate = (post) => post?.id && (isApproved || post.status === 'draft' || post.status === 'pending');
+  let existingPost = null;
   try {
-    const dupRes = await fetch(`${siteUrl}/wp-json/wp/v2/posts?slug=${encodeURIComponent(slug)}&status=publish,draft,pending`, {
+    const dupRes = await fetch(`${siteUrl}/wp-json/wp/v2/posts?slug=${encodeURIComponent(slug)}&status=${matchStatuses}`, {
       headers: { Authorization: authHeader },
       signal: AbortSignal.timeout(20000)
     });
     if (dupRes.ok) {
       const existing = await safeJson(dupRes);
-      if (Array.isArray(existing) && existing.length > 0 && existing[0]?.id) {
-        existingPostId = existing[0].id;
+      if (Array.isArray(existing)) {
+        existingPost = existing.find((post) => canUpdate(post) && post.status === 'publish') || existing.find(canUpdate);
       }
     }
 
-    if (!existingPostId && input.chartTitle) {
+    if (input.chartTitle && (!existingPost || (isApproved && existingPost.status !== 'publish'))) {
       const sinceIso = new Date(Date.now() - 20 * 60 * 60 * 1000).toISOString().replace(/\.\d+Z$/, '');
       const recentRes = await fetch(
-        `${siteUrl}/wp-json/wp/v2/posts?after=${encodeURIComponent(sinceIso)}&per_page=20&status=publish,draft,pending`,
+        `${siteUrl}/wp-json/wp/v2/posts?after=${encodeURIComponent(sinceIso)}&per_page=20&status=${matchStatuses}`,
         {
           headers: { Authorization: authHeader },
           signal: AbortSignal.timeout(20000)
@@ -282,13 +285,11 @@ export async function runAgent(input = {}, tools = {}, agent = {}) {
         const recentPosts = await safeJson(recentRes);
         const expectedTitleAttr = `title="${escapeHtml(input.chartTitle)}"`;
         if (Array.isArray(recentPosts)) {
-          const matchedRecent = recentPosts.find((p) => {
+          const matchingPosts = recentPosts.filter((p) => {
             const html = String(p?.content?.rendered || '');
-            return html.includes(expectedTitleAttr);
+            return canUpdate(p) && html.includes(expectedTitleAttr);
           });
-          if (matchedRecent?.id) {
-            existingPostId = matchedRecent.id;
-          }
+          existingPost = matchingPosts.find((post) => post.status === 'publish') || existingPost || matchingPosts[0];
         }
       }
     }
@@ -296,6 +297,7 @@ export async function runAgent(input = {}, tools = {}, agent = {}) {
     // Proceed with create
   }
 
+  const existingPostId = existingPost?.id;
   const endpoint = existingPostId
     ? `${siteUrl}/wp-json/wp/v2/posts/${existingPostId}`
     : `${siteUrl}/wp-json/wp/v2/posts`;

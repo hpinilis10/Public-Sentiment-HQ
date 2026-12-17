@@ -18,7 +18,7 @@ concurrency:
 jobs:
   scan-prediction-markets:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
       - name: Check if it is the active 6:00 AM Eastern Time schedule
         id: time_check
@@ -58,6 +58,8 @@ jobs:
 
       - name: Generate live Polymarket & Kalshi article charts (Graph Agent)
         if: steps.time_check.outputs.should_run == 'true'
+        env:
+          LIVE_ODDS_FEED_URL: ${{ vars.LIVE_ODDS_FEED_URL }}
         run: node agents/graph-agent/grapher.mjs
 
       - name: Save morning brief & live charts to GitHub (so live chart embeds deploy immediately)
@@ -84,6 +86,7 @@ jobs:
       - name: Update Public Sentiment WordPress pages with latest dispatches & market data
         if: (success() || failure()) && steps.time_check.outputs.should_run == 'true'
         env:
+          LIVE_ODDS_FEED_URL: ${{ vars.LIVE_ODDS_FEED_URL }}
           WP_SITE_URL: ${{ secrets.WP_SITE_URL }}
           WP_USERNAME: ${{ secrets.WP_USERNAME }}
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}

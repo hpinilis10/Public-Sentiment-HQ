@@ -29,6 +29,8 @@ jobs:
           node-version: '22'
 
       - name: Pull live Polymarket & Kalshi charts for top 5 markets
+        env:
+          LIVE_ODDS_FEED_URL: ${{ vars.LIVE_ODDS_FEED_URL }}
         run: node agents/graph-agent/grapher.mjs
 
       - name: Save live article charts to GitHub

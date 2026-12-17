@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How many Jensen Huang affairs will be reported by December 31? — Interactive Market Chart | Public Sentiment HQ</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: transparent;
+    color: #0F172A;
+    padding: 4px;
+  }
+  .pshq-card {
+    background: #FFFFFF;
+    border: 1.5px solid #E2E8F0;
+    border-top: 4px solid #2563EB;
+    border-radius: 14px;
+    padding: 18px 20px 14px;
+    max-width: 860px;
+    margin: 0 auto;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+  }
+  .pshq-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .pshq-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .pshq-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.35px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .pshq-pill-cat { background: #F1F5F9; color: #334155; text-transform: uppercase; }
+  .pshq-pill-driver { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+  .pshq-pill-poly { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+  .pshq-pill-kalshi { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+  .pshq-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .pshq-brand { font-size: 11px; font-weight: 700; letter-spacing: 0.8px; color: #94A3B8; }
+
+  .pshq-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .pshq-title { font-size: 20px; font-weight: 800; line-height: 1.25; color: #0F172A; }
+  .pshq-sub { font-size: 13px; color: #475569; margin-top: 3px; }
+  .pshq-kpis { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+  .pshq-kpi { text-align: right; min-width: 96px; }
+  .pshq-kpi-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: #64748B; }
+  .pshq-prob { font-size: 26px; font-weight: 800; line-height: 1.1; margin-top: 2px; }
+  .pshq-delta { font-size: 12px; font-weight: 700; margin-top: 2px; }
+  .pshq-delta.up { color: #059669; }
+  .pshq-delta.down { color: #DC2626; }
+  .pshq-delta.flat { color: #64748B; }
+
+  .pshq-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #F1F5F9;
+  }
+  .pshq-mode-tabs {
+    display: inline-flex;
+    background: #F1F5F9;
+    padding: 3px;
+    border-radius: 10px;
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+  .pshq-mode-btn {
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pshq-mode-btn:hover:not(.disabled) { color: #0F172A; }
+  .pshq-mode-btn.active { background: #FFFFFF; color: #0F172A; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12); }
+  .pshq-mode-btn.disabled { opacity: 0.5; }
+  .pshq-count {
+    font-size: 10.5px;
+    font-weight: 700;
+    background: #E2E8F0;
+    color: #475569;
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+  .pshq-mode-btn.active .pshq-count { background: #EFF6FF; color: #1D4ED8; }
+
+  .pshq-tf-tabs { display: inline-flex; background: #F1F5F9; padding: 3px; border-radius: 8px; gap: 2px; }
+  .pshq-tf-btn {
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .pshq-tf-btn.active { background: #FFFFFF; color: #0F172A; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1); }
+
+  .pshq-subbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: #475569;
+  }
+  .pshq-legend { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .pshq-legend-item { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: #1E293B; }
+
+  .pshq-chart-wrap { position: relative; width: 100%; min-height: 245px; }
+  .pshq-chart-wrap svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .pshq-empty {
+    background: #F8FAFC;
+    border: 1.5px dashed #CBD5E1;
+    border-radius: 12px;
+    padding: 46px 20px;
+    text-align: center;
+    color: #475569;
+  }
+  .pshq-empty h3 { font-size: 15px; color: #0F172A; margin-bottom: 6px; }
+  .pshq-empty p { font-size: 13px; margin-bottom: 14px; }
+  .pshq-switch-btn {
+    border: none;
+    background: #2563EB;
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .pshq-switch-btn:hover { background: #1D4ED8; }
+
+  .pshq-tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: rgba(15, 23, 42, 0.95);
+    color: #FFFFFF;
+    padding: 8px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.45;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+    display: none;
+    white-space: nowrap;
+    z-index: 20;
+  }
+  .pshq-tooltip-time { font-size: 11px; color: #CBD5E1; margin-bottom: 3px; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 3px; }
+
+  .pshq-options-panel {
+    margin-top: 12px;
+    border-top: 1px solid #E2E8F0;
+    padding-top: 10px;
+    display: none;
+  }
+  .pshq-options-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .pshq-options-title { font-size: 12px; font-weight: 700; color: #334155; }
+  .pshq-options-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .pshq-search {
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    padding: 4px 9px;
+    font-size: 12px;
+    color: #0F172A;
+    width: 150px;
+    outline: none;
+  }
+  .pshq-search:focus { border-color: #2563EB; }
+  .pshq-mini-btn {
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .pshq-mini-btn:hover { background: #F1F5F9; }
+  .pshq-mini-btn.active { background: #0F172A; color: #FFFFFF; border-color: #0F172A; }
+
+  .pshq-options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 6px;
+    max-height: 148px;
+    overflow-y: auto;
+    padding-right: 3px;
+  }
+  .pshq-opt-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    border: 1.2px solid #E2E8F0;
+    background: #F8FAFC;
+    cursor: pointer;
+    font-size: 12px;
+    text-align: left;
+    transition: all 0.12s ease;
+    width: 100%;
+  }
+  .pshq-opt-chip:hover { border-color: #94A3B8; background: #FFFFFF; }
+  .pshq-opt-chip.selected { background: #FFFFFF; border-color: #94A3B8; box-shadow: 0 1px 3px rgba(15,23,42,0.06); }
+  .pshq-opt-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .pshq-opt-swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 2px solid #CBD5E1;
+    background: transparent;
+  }
+  .pshq-opt-name {
+    font-weight: 600;
+    color: #1E293B;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pshq-opt-star { color: #D97706; font-size: 11px; margin-right: 2px; }
+  .pshq-opt-right { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; }
+  .pshq-opt-prob { font-weight: 800; color: #0F172A; font-size: 12px; line-height: 1.1; }
+  .pshq-opt-delta { font-size: 10px; font-weight: 700; line-height: 1.2; }
+  .pshq-opt-delta.up { color: #059669; }
+  .pshq-opt-delta.down { color: #DC2626; }
+  .pshq-opt-delta.flat { color: #94A3B8; }
+
+  .pshq-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    border-top: 1px solid #F1F5F9;
+    margin-top: 12px;
+    padding-top: 10px;
+    font-size: 11.5px;
+    color: #64748B;
+  }
+  .pshq-links { display: flex; gap: 12px; flex-wrap: wrap; }
+  .pshq-links a { color: #2563EB; text-decoration: none; font-weight: 700; }
+  .pshq-links a:hover { text-decoration: underline; }
+  .pshq-live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #059669;
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .pshq-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10B981;
+    animation: pshq-pulse 1.8s infinite;
+  }
+  @keyframes pshq-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  .pshq-refresh-btn {
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 6px;
+  }
+  .pshq-refresh-btn:hover { background: #F1F5F9; }
+  .pshq-calc {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+  }
+  .pshq-calc-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .pshq-calc-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0F172A;
+  }
+  .pshq-calc-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .pshq-bet-wrap {
+    display: inline-flex;
+    align-items: center;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    padding: 0 8px;
+    height: 32px;
+  }
+  .pshq-bet-wrap span {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #64748B;
+    margin-right: 3px;
+  }
+  .pshq-bet-input {
+    width: 68px;
+    border: none;
+    outline: none;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0F172A;
+    background: transparent;
+  }
+  .pshq-calc-select {
+    flex: 1 1 200px;
+    height: 32px;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    padding: 0 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0F172A;
+    background: #FFFFFF;
+  }
+  .pshq-side-toggle {
+    display: inline-flex;
+    background: #E2E8F0;
+    border-radius: 7px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .pshq-side-btn {
+    border: none;
+    background: transparent;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .pshq-side-btn.active[data-side="yes"] {
+    background: #059669;
+    color: #FFFFFF;
+  }
+  .pshq-side-btn.active[data-side="no"] {
+    background: #E11D48;
+    color: #FFFFFF;
+  }
+  .pshq-payout-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+  }
+  .pshq-payout-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 9px 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .pshq-payout-card.poly { border-left: 3px solid #2563EB; }
+  .pshq-payout-card.kalshi { border-left: 3px solid #059669; }
+  .pshq-payout-plat {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #475569;
+  }
+  .pshq-payout-odds {
+    font-size: 11.5px;
+    color: #64748B;
+    margin-top: 2px;
+  }
+  .pshq-payout-win {
+    text-align: right;
+  }
+  .pshq-payout-total {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0F172A;
+  }
+  .pshq-payout-profit {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #059669;
+  }
+  .pshq-payout-na {
+    font-size: 12px;
+    color: #94A3B8;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+<div class="pshq-card" id="pshq-widget">
+  <div class="pshq-eyebrow">
+    <div class="pshq-pills" id="pshq-pills"></div>
+    <div class="pshq-brand">PUBLIC SENTIMENT HQ</div>
+  </div>
+
+  <div class="pshq-header">
+    <div>
+      <div class="pshq-title" id="pshq-title"></div>
+      <div class="pshq-sub" id="pshq-sub"></div>
+    </div>
+    <div class="pshq-kpis" id="pshq-kpis"></div>
+  </div>
+
+  <div class="pshq-controls">
+    <div class="pshq-mode-tabs" id="pshq-mode-tabs">
+      <button class="pshq-mode-btn active" data-mode="compare" id="btn-mode-compare">Top Mover: Poly vs. Kalshi</button>
+      <button class="pshq-mode-btn" data-mode="polymarket" id="btn-mode-poly">Polymarket <span class="pshq-count" id="count-poly"></span></button>
+      <button class="pshq-mode-btn" data-mode="kalshi" id="btn-mode-kalshi">Kalshi <span class="pshq-count" id="count-kalshi"></span></button>
+    </div>
+    <div class="pshq-tf-tabs" id="pshq-tf-tabs">
+      <button class="pshq-tf-btn" data-tf="24h">24H</button>
+      <button class="pshq-tf-btn" data-tf="7d">7D</button>
+      <button class="pshq-tf-btn" data-tf="30d">30D</button>
+    </div>
+  </div>
+
+  <div class="pshq-subbar" id="pshq-subbar"></div>
+
+  <div class="pshq-chart-wrap" id="pshq-chart-wrap">
+    <svg id="pshq-svg" viewBox="0 0 800 265"></svg>
+    <div class="pshq-empty" id="pshq-empty" style="display:none"></div>
+    <div class="pshq-tooltip" id="pshq-tooltip"></div>
+  </div>
+
+  <div class="pshq-options-panel" id="pshq-options-panel">
+    <div class="pshq-options-head">
+      <div class="pshq-options-title" id="pshq-options-title"></div>
+      <div class="pshq-options-tools">
+        <input type="text" class="pshq-search" id="pshq-search" placeholder="Filter options..." style="display:none" />
+        <button class="pshq-mini-btn active" data-preset="top5">Top 5</button>
+        <button class="pshq-mini-btn" data-preset="driver">Top Mover Only</button>
+        <button class="pshq-mini-btn" data-preset="all">All</button>
+      </div>
+    </div>
+    <div class="pshq-options-grid" id="pshq-options-grid"></div>
+  </div>
+
+  <div class="pshq-calc" id="pshq-calc">
+    <div class="pshq-calc-head">
+      <div class="pshq-calc-title">Hypothetical Bet &amp; Payout Calculator</div>
+      <div style="display:flex;gap:4px;align-items:center;">
+        <button class="pshq-mini-btn pshq-bet-preset" data-amt="10">$10</button>
+        <button class="pshq-mini-btn pshq-bet-preset" data-amt="25">$25</button>
+        <button class="pshq-mini-btn pshq-bet-preset" data-amt="100">$100</button>
+      </div>
+    </div>
+    <div class="pshq-calc-controls">
+      <div class="pshq-bet-wrap">
+        <span>$</span>
+        <input type="number" id="pshq-bet-amt" class="pshq-bet-input" value="10" min="1" step="1" aria-label="Bet amount in dollars" />
+      </div>
+      <select id="pshq-bet-outcome" class="pshq-calc-select" aria-label="Select outcome"></select>
+      <div class="pshq-side-toggle">
+        <button type="button" class="pshq-side-btn active" data-side="yes" id="btn-side-yes">Yes</button>
+        <button type="button" class="pshq-side-btn" data-side="no" id="btn-side-no">No</button>
+      </div>
+    </div>
+    <div class="pshq-payout-grid" id="pshq-payout-grid"></div>
+  </div>
+
+  <div class="pshq-footer">
+    <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
+      <span class="pshq-live-pill" id="pshq-live-pill"><span class="pshq-live-dot"></span><span id="pshq-live-text" aria-live="polite">Snapshot</span></span>
+      <button type="button" class="pshq-refresh-btn" id="pshq-refresh-btn" title="Fetch latest live odds">↻ Refresh</button>
+      <span id="pshq-source"></span>
+    </div>
+    <div class="pshq-links" id="pshq-links"></div>
+  </div>
+</div>
+
+<script src="https://hpinilis10.github.io/Public-Sentiment-HQ/wordpress-flow/assets/live-odds.js"></script>
+<script src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/odds-config.js"></script>
+<script>
+(function() {
+  const DATA = {"storyIndex":1,"title":"How many Jensen Huang affairs will be reported by December 31?","driverLabel":"4","category":"Culture","primaryPlatform":"Polymarket","signalType":"Breakout (Heavy Money + Sharp Swing)","defaultTimeframe":"7d","updatedET":"Dec 16, 2026, 7:18 PM EST","polymarket":{"eventId":"1375151","eventTitle":"How many Jensen Huang affairs will be reported by December 31?","url":"https://polymarket.com/event/how-many-jensen-huang-affairs-will-be-reported-by-december-31","volumeLabel":"$246.1K","driverOutcomeId":"6999516","driverLabel":"4","outcomes":[{"id":"6999516","label":"4","isDriver":true,"currentProb":0.37,"delta24hPts":-34.5,"volume24h":252482.020804,"timeframes":{"24h":[{"t":1797380160,"p":0.715},{"t":1797380220,"p":0.58},{"t":1797380700,"p":0.185},{"t":1797381900,"p":0.325},{"t":1797382320,"p":0.495},{"t":1797383820,"p":0.365},{"t":1797384720,"p":0.48},{"t":1797385680,"p":0.45},{"t":1797386880,"p":0.41},{"t":1797388440,"p":0.42},{"t":1797388980,"p":0.385},{"t":1797389640,"p":0.415},{"t":1797391080,"p":0.315},{"t":1797391620,"p":0.3},{"t":1797392820,"p":0.4},{"t":1797393420,"p":0.435},{"t":1797394800,"p":0.28},{"t":1797395220,"p":0.315},{"t":1797395700,"p":0.245},{"t":1797397200,"p":0.255},{"t":1797397320,"p":0.305},{"t":1797399360,"p":0.295},{"t":1797400020,"p":0.34},{"t":1797401340,"p":0.34},{"t":1797402660,"p":0.3},{"t":1797404040,"p":0.3},{"t":1797404880,"p":0.325},{"t":1797405360,"p":0.31},{"t":1797406140,"p":0.325},{"t":1797407940,"p":0.32},{"t":1797408960,"p":0.335},{"t":1797409260,"p":0.33},{"t":1797410760,"p":0.32},{"t":1797411060,"p":0.325},{"t":1797411180,"p":0.31},{"t":1797412980,"p":0.325},{"t":1797415260,"p":0.33},{"t":1797415560,"p":0.295},{"t":1797416580,"p":0.31},{"t":1797417780,"p":0.3},{"t":1797418260,"p":0.3},{"t":1797419400,"p":0.28},{"t":1797420240,"p":0.29},{"t":1797421320,"p":0.285},{"t":1797422460,"p":0.295},{"t":1797423240,"p":0.275},{"t":1797423720,"p":0.285},{"t":1797425460,"p":0.285},{"t":1797426420,"p":0.295},{"t":1797427200,"p":0.29},{"t":1797428100,"p":0.295},{"t":1797428940,"p":0.295},{"t":1797430680,"p":0.295},{"t":1797431760,"p":0.305},{"t":1797432540,"p":0.305},{"t":1797434040,"p":0.31},{"t":1797434220,"p":0.31},{"t":1797434640,"p":0.305},{"t":1797436140,"p":0.305},{"t":1797437820,"p":0.305},{"t":1797438900,"p":0.325},{"t":1797439620,"p":0.325},{"t":1797441360,"p":0.325},{"t":1797442620,"p":0.34},{"t":1797443100,"p":0.34},{"t":1797444780,"p":0.34},{"t":1797444900,"p":0.335},{"t":1797446580,"p":0.335},{"t":1797446820,"p":0.355},{"t":1797448320,"p":0.355},{"t":1797450000,"p":0.355},{"t":1797451740,"p":0.355},{"t":1797453240,"p":0.325},{"t":1797453600,"p":0.325},{"t":1797454800,"p":0.345},{"t":1797455460,"p":0.335},{"t":1797455820,"p":0.345},{"t":1797457500,"p":0.345},{"t":1797459180,"p":0.345},{"t":1797459840,"p":0.35},{"t":1797460860,"p":0.35},{"t":1797461280,"p":0.355},{"t":1797462720,"p":0.355},{"t":1797464160,"p":0.37},{"t":1797464580,"p":0.365},{"t":1797464760,"p":0.37},{"t":1797466510,"p":0.37}],"7d":[{"t":1796862000,"p":0.88},{"t":1796862300,"p":0.88},{"t":1796874900,"p":0.88},{"t":1796879400,"p":0.875},{"t":1796887800,"p":0.875},{"t":1796899200,"p":0.895},{"t":1796900700,"p":0.895},{"t":1796902500,"p":0.9},{"t":1796913600,"p":0.9},{"t":1796916900,"p":0.905},{"t":1796926500,"p":0.905},{"t":1796928900,"p":0.895},{"t":1796939100,"p":0.9},{"t":1796951100,"p":0.895},{"t":1796952000,"p":0.895},{"t":1796964000,"p":0.905},{"t":1796964900,"p":0.905},{"t":1796973600,"p":0.91},{"t":1796977800,"p":0.91},{"t":1796990700,"p":0.905},{"t":1796997300,"p":0.91},{"t":1797003600,"p":0.91},{"t":1797016200,"p":0.91},{"t":1797019500,"p":0.92},{"t":1797029100,"p":0.92},{"t":1797042000,"p":0.92},{"t":1797048000,"p":0.905},{"t":1797054900,"p":0.905},{"t":1797067800,"p":0.905},{"t":1797078600,"p":0.92},{"t":1797080700,"p":0.92},{"t":1797093300,"p":0.92},{"t":1797100500,"p":0.915},{"t":1797106200,"p":0.915},{"t":1797119100,"p":0.915},{"t":1797126000,"p":0.925},{"t":1797132000,"p":0.925},{"t":1797134400,"p":0.915},{"t":1797144900,"p":0.915},{"t":1797145500,"p":0.925},{"t":1797157800,"p":0.925},{"t":1797170400,"p":0.94},{"t":1797180600,"p":0.945},{"t":1797183300,"p":0.945},{"t":1797196200,"p":0.945},{"t":1797201900,"p":0.935},{"t":1797209100,"p":0.935},{"t":1797222000,"p":0.935},{"t":1797234900,"p":0.935},{"t":1797247500,"p":0.935},{"t":1797260400,"p":0.935},{"t":1797264000,"p":0.94},{"t":1797273300,"p":0.94},{"t":1797273600,"p":0.935},{"t":1797286200,"p":0.94},{"t":1797294900,"p":0.945},{"t":1797299100,"p":0.945},{"t":1797310800,"p":0.94},{"t":1797312000,"p":0.94},{"t":1797324600,"p":0.94},{"t":1797337500,"p":0.94},{"t":1797337800,"p":0.945},{"t":1797350400,"p":0.94},{"t":1797363300,"p":0.94},{"t":1797379200,"p":0.945},{"t":1797380700,"p":0.185},{"t":1797394200,"p":0.43},{"t":1797395700,"p":0.245},{"t":1797403200,"p":0.3},{"t":1797408900,"p":0.335},{"t":1797415200,"p":0.33},{"t":1797419400,"p":0.28},{"t":1797427500,"p":0.29},{"t":1797438900,"p":0.325},{"t":1797440400,"p":0.325},{"t":1797447000,"p":0.355},{"t":1797453300,"p":0.325},{"t":1797464100,"p":0.37},{"t":1797466510,"p":0.37}],"30d":[{"t":1794875400,"p":0.255},{"t":1794877200,"p":0.29},{"t":1794891600,"p":0.225},{"t":1794931200,"p":0.245},{"t":1794981600,"p":0.155},{"t":1794988800,"p":0.145},{"t":1795039200,"p":0.2},{"t":1795041000,"p":0.195},{"t":1795042800,"p":0.15},{"t":1795096800,"p":0.155},{"t":1795145400,"p":0.11},{"t":1795150800,"p":0.11},{"t":1795199400,"p":0.135},{"t":1795206600,"p":0.125},{"t":1795208400,"p":0.115},{"t":1795262400,"p":0.115},{"t":1795275000,"p":0.09},{"t":1795316400,"p":0.1},{"t":1795345200,"p":0.125},{"t":1795372200,"p":0.125},{"t":1795383000,"p":0.095},{"t":1795426200,"p":0.095},{"t":1795449600,"p":0.145},{"t":1795482000,"p":0.13},{"t":1795523400,"p":0.58},{"t":1795559400,"p":0.43},{"t":1795566600,"p":0.665},{"t":1795591800,"p":0.65},{"t":1795618800,"p":0.46},{"t":1795654800,"p":0.54},{"t":1795656600,"p":0.605},{"t":1795701600,"p":0.605},{"t":1795753800,"p":0.705},{"t":1795757400,"p":0.7},{"t":1795809600,"p":0.66},{"t":1795811400,"p":0.66},{"t":1795834800,"p":0.685},{"t":1795867200,"p":0.675},{"t":1795885200,"p":0.715},{"t":1795921200,"p":0.715},{"t":1795977000,"p":0.715},{"t":1796032800,"p":0.715},{"t":1796086800,"p":0.715},{"t":1796142600,"p":0.715},{"t":1796194800,"p":0.58},{"t":1796196600,"p":0.46},{"t":1796223600,"p":0.685},{"t":1796283000,"p":0.61},{"t":1796286600,"p":0.715},{"t":1796308200,"p":0.63},{"t":1796328000,"p":0.815},{"t":1796387400,"p":0.725},{"t":1796407200,"p":0.65},{"t":1796437800,"p":0.755},{"t":1796468400,"p":0.67},{"t":1796472000,"p":0.67},{"t":1796526000,"p":0.775},{"t":1796527800,"p":0.775},{"t":1796554800,"p":0.9},{"t":1796583600,"p":0.855},{"t":1796634000,"p":0.825},{"t":1796637600,"p":0.83},{"t":1796641200,"p":0.835},{"t":1796691600,"p":0.835},{"t":1796715000,"p":0.86},{"t":1796747400,"p":0.855},{"t":1796833800,"p":0.905},{"t":1796835600,"p":0.835},{"t":1796880600,"p":0.875},{"t":1796904000,"p":0.9},{"t":1796918400,"p":0.905},{"t":1796929200,"p":0.895},{"t":1796967000,"p":0.905},{"t":1797021000,"p":0.92},{"t":1797022800,"p":0.92},{"t":1797048000,"p":0.905},{"t":1797076800,"p":0.915},{"t":1797127200,"p":0.925},{"t":1797134400,"p":0.915},{"t":1797181200,"p":0.945},{"t":1797188400,"p":0.945},{"t":1797206400,"p":0.935},{"t":1797242400,"p":0.935},{"t":1797296400,"p":0.945},{"t":1797298200,"p":0.945},{"t":1797310800,"p":0.94},{"t":1797379200,"p":0.945},{"t":1797397200,"p":0.255},{"t":1797424200,"p":0.285},{"t":1797447600,"p":0.355},{"t":1797466510,"p":0.37}]}},{"id":"6999517","label":"5","isDriver":false,"currentProb":0.3575,"delta24hPts":19.1,"volume24h":40687.350085,"timeframes":{"24h":[{"t":1797380160,"p":0.166},{"t":1797380340,"p":0.154},{"t":1797381420,"p":0.336},{"t":1797382260,"p":0.26},{"t":1797383340,"p":0.3615},{"t":1797383760,"p":0.375},{"t":1797384720,"p":0.331},{"t":1797385620,"p":0.33},{"t":1797385800,"p":0.345},{"t":1797387300,"p":0.3375},{"t":1797388560,"p":0.331},{"t":1797388980,"p":0.33},{"t":1797390660,"p":0.383},{"t":1797390720,"p":0.359},{"t":1797391740,"p":0.389},{"t":1797392580,"p":0.382},{"t":1797394080,"p":0.373},{"t":1797394320,"p":0.373},{"t":1797395940,"p":0.4925},{"t":1797396120,"p":0.473},{"t":1797396840,"p":0.5035},{"t":1797397800,"p":0.4875},{"t":1797399600,"p":0.4675},{"t":1797399660,"p":0.47},{"t":1797401160,"p":0.459},{"t":1797401460,"p":0.4595},{"t":1797402240,"p":0.402},{"t":1797403320,"p":0.4095},{"t":1797405300,"p":0.4235},{"t":1797405420,"p":0.4235},{"t":1797406740,"p":0.4275},{"t":1797407220,"p":0.426},{"t":1797408360,"p":0.413},{"t":1797409140,"p":0.413},{"t":1797410460,"p":0.401},{"t":1797412140,"p":0.393},{"t":1797412620,"p":0.404},{"t":1797413520,"p":0.401},{"t":1797413760,"p":0.4055},{"t":1797414900,"p":0.402},{"t":1797415620,"p":0.4265},{"t":1797416880,"p":0.4285},{"t":1797417960,"p":0.4575},{"t":1797418740,"p":0.457},{"t":1797419460,"p":0.5245},{"t":1797420900,"p":0.475},{"t":1797421440,"p":0.5095},{"t":1797422640,"p":0.4955},{"t":1797423540,"p":0.507},{"t":1797424200,"p":0.5065},{"t":1797425820,"p":0.5},{"t":1797426480,"p":0.499},{"t":1797426900,"p":0.519},{"t":1797427860,"p":0.513},{"t":1797427980,"p":0.5205},{"t":1797430500,"p":0.513},{"t":1797431220,"p":0.5215},{"t":1797431400,"p":0.5215},{"t":1797431820,"p":0.487},{"t":1797433200,"p":0.49},{"t":1797434640,"p":0.4905},{"t":1797435000,"p":0.49},{"t":1797435720,"p":0.4905},{"t":1797436860,"p":0.49},{"t":1797438120,"p":0.4875},{"t":1797438720,"p":0.4885},{"t":1797439320,"p":0.483},{"t":1797440580,"p":0.4875},{"t":1797442080,"p":0.4635},{"t":1797442320,"p":0.467},{"t":1797443880,"p":0.457},{"t":1797445380,"p":0.463},{"t":1797446100,"p":0.428},{"t":1797446280,"p":0.4415},{"t":1797447960,"p":0.3925},{"t":1797448020,"p":0.3985},{"t":1797449580,"p":0.384},{"t":1797450300,"p":0.3835},{"t":1797450720,"p":0.405},{"t":1797451920,"p":0.4015},{"t":1797452580,"p":0.4345},{"t":1797455040,"p":0.415},{"t":1797455220,"p":0.4075},{"t":1797455280,"p":0.4075},{"t":1797456060,"p":0.2575},{"t":1797457320,"p":0.3385},{"t":1797457440,"p":0.3335},{"t":1797459000,"p":0.3355},{"t":1797460860,"p":0.358},{"t":1797461160,"p":0.3465},{"t":1797461520,"p":0.3645},{"t":1797462780,"p":0.3585},{"t":1797464100,"p":0.374},{"t":1797464640,"p":0.3595},{"t":1797466510,"p":0.3575}],"7d":[{"t":1796862000,"p":0.09},{"t":1796862300,"p":0.09},{"t":1796862600,"p":0.095},{"t":1796880000,"p":0.095},{"t":1796886000,"p":0.085},{"t":1796893200,"p":0.09},{"t":1796898900,"p":0.08},{"t":1796900700,"p":0.08},{"t":1796903700,"p":0.07},{"t":1796913600,"p":0.07},{"t":1796926500,"p":0.07},{"t":1796939100,"p":0.07},{"t":1796952000,"p":0.07},{"t":1796964900,"p":0.07},{"t":1796977200,"p":0.06},{"t":1796977800,"p":0.06},{"t":1796990700,"p":0.06},{"t":1797003600,"p":0.06},{"t":1797016200,"p":0.065},{"t":1797017100,"p":0.06},{"t":1797029100,"p":0.06},{"t":1797030000,"p":0.065},{"t":1797042000,"p":0.065},{"t":1797048000,"p":0.045},{"t":1797054900,"p":0.045},{"t":1797067800,"p":0.045},{"t":1797080700,"p":0.045},{"t":1797093300,"p":0.045},{"t":1797106200,"p":0.045},{"t":1797109800,"p":0.035},{"t":1797123600,"p":0.0425},{"t":1797130500,"p":0.04},{"t":1797139800,"p":0.042},{"t":1797143700,"p":0.0355},{"t":1797144900,"p":0.0345},{"t":1797150000,"p":0.022},{"t":1797157800,"p":0.022},{"t":1797159600,"p":0.0225},{"t":1797170400,"p":0.022},{"t":1797183300,"p":0.022},{"t":1797196200,"p":0.022},{"t":1797209100,"p":0.022},{"t":1797222000,"p":0.022},{"t":1797234900,"p":0.022},{"t":1797247500,"p":0.022},{"t":1797260400,"p":0.022},{"t":1797273000,"p":0.0265},{"t":1797273300,"p":0.0275},{"t":1797285900,"p":0.035},{"t":1797287100,"p":0.0345},{"t":1797297000,"p":0.0355},{"t":1797299100,"p":0.0355},{"t":1797302100,"p":0.036},{"t":1797317700,"p":0.0345},{"t":1797323100,"p":0.0385},{"t":1797328800,"p":0.0365},{"t":1797332700,"p":0.0395},{"t":1797337500,"p":0.0395},{"t":1797339900,"p":0.0355},{"t":1797350400,"p":0.0395},{"t":1797358200,"p":0.042},{"t":1797363300,"p":0.042},{"t":1797378000,"p":0.0415},{"t":1797383400,"p":0.3595},{"t":1797389400,"p":0.332},{"t":1797397200,"p":0.5025},{"t":1797401700,"p":0.4585},{"t":1797410400,"p":0.401},{"t":1797414600,"p":0.402},{"t":1797426900,"p":0.519},{"t":1797431400,"p":0.5215},{"t":1797439500,"p":0.483},{"t":1797440400,"p":0.4875},{"t":1797450300,"p":0.3835},{"t":1797455100,"p":0.415},{"t":1797457500,"p":0.3335},{"t":1797466510,"p":0.3575}],"30d":[{"t":1794875400,"p":0.105},{"t":1794877200,"p":0.105},{"t":1794927600,"p":0.07},{"t":1794931200,"p":0.07},{"t":1794940200,"p":0.065},{"t":1794987000,"p":0.075},{"t":1794992400,"p":0.065},{"t":1795041000,"p":0.065},{"t":1795096800,"p":0.065},{"t":1795150800,"p":0.065},{"t":1795206600,"p":0.065},{"t":1795224600,"p":0.07},{"t":1795262400,"p":0.07},{"t":1795267800,"p":0.065},{"t":1795316400,"p":0.065},{"t":1795323600,"p":0.07},{"t":1795372200,"p":0.065},{"t":1795381200,"p":0.075},{"t":1795435200,"p":0.08},{"t":1795451400,"p":0.06},{"t":1795482000,"p":0.06},{"t":1795491000,"p":0.3},{"t":1795561200,"p":0.27},{"t":1795588200,"p":0.13},{"t":1795599000,"p":0.145},{"t":1795618800,"p":0.09},{"t":1795669200,"p":0.105},{"t":1795699800,"p":0.13},{"t":1795703400,"p":0.135},{"t":1795735800,"p":0.12},{"t":1795757400,"p":0.125},{"t":1795807800,"p":0.155},{"t":1795811400,"p":0.155},{"t":1795834800,"p":0.105},{"t":1795869000,"p":0.12},{"t":1795890600,"p":0.105},{"t":1795921200,"p":0.105},{"t":1795968000,"p":0.135},{"t":1795977000,"p":0.135},{"t":1796007600,"p":0.115},{"t":1796032800,"p":0.115},{"t":1796086800,"p":0.115},{"t":1796142600,"p":0.115},{"t":1796193000,"p":0.21},{"t":1796196600,"p":0.34},{"t":1796234400,"p":0.135},{"t":1796252400,"p":0.155},{"t":1796274000,"p":0.265},{"t":1796308200,"p":0.205},{"t":1796328000,"p":0.115},{"t":1796400000,"p":0.1},{"t":1796407200,"p":0.23},{"t":1796437800,"p":0.15},{"t":1796468400,"p":0.215},{"t":1796495400,"p":0.23},{"t":1796526000,"p":0.14},{"t":1796527800,"p":0.14},{"t":1796554800,"p":0.07},{"t":1796581800,"p":0.095},{"t":1796596200,"p":0.1},{"t":1796637600,"p":0.095},{"t":1796691600,"p":0.095},{"t":1796756400,"p":0.105},{"t":1796767200,"p":0.09},{"t":1796833800,"p":0.075},{"t":1796837400,"p":0.11},{"t":1796862600,"p":0.095},{"t":1796905800,"p":0.07},{"t":1796913000,"p":0.07},{"t":1796967000,"p":0.07},{"t":1796977800,"p":0.06},{"t":1797030000,"p":0.065},{"t":1797048000,"p":0.045},{"t":1797076800,"p":0.045},{"t":1797118200,"p":0.0405},{"t":1797139800,"p":0.042},{"t":1797150600,"p":0.022},{"t":1797188400,"p":0.022},{"t":1797242400,"p":0.022},{"t":1797287400,"p":0.035},{"t":1797298200,"p":0.0355},{"t":1797334200,"p":0.0395},{"t":1797352200,"p":0.0395},{"t":1797397200,"p":0.5025},{"t":1797431400,"p":0.5215},{"t":1797458400,"p":0.3355},{"t":1797466510,"p":0.3575}]}},{"id":"6999519","label":"7+","isDriver":false,"currentProb":0.1335,"delta24hPts":7.6,"volume24h":117117.792296,"timeframes":{"24h":[{"t":1797380160,"p":0.0575},{"t":1797381060,"p":0.166},{"t":1797382020,"p":0.0975},{"t":1797382260,"p":0.066},{"t":1797382620,"p":0.0965},{"t":1797384000,"p":0.1175},{"t":1797385500,"p":0.0715},{"t":1797385620,"p":0.0735},{"t":1797386940,"p":0.1145},{"t":1797388320,"p":0.118},{"t":1797388680,"p":0.1},{"t":1797389940,"p":0.09},{"t":1797390240,"p":0.104},{"t":1797391620,"p":0.109},{"t":1797393060,"p":0.0975},{"t":1797394080,"p":0.0955},{"t":1797395100,"p":0.1045},{"t":1797395820,"p":0.1015},{"t":1797397080,"p":0.1255},{"t":1797397560,"p":0.097},{"t":1797397980,"p":0.1355},{"t":1797399600,"p":0.115},{"t":1797400680,"p":0.0945},{"t":1797401220,"p":0.0945},{"t":1797402960,"p":0.136},{"t":1797403020,"p":0.1375},{"t":1797404760,"p":0.1335},{"t":1797404820,"p":0.136},{"t":1797406140,"p":0.1095},{"t":1797406740,"p":0.1105},{"t":1797407820,"p":0.108},{"t":1797408540,"p":0.1105},{"t":1797409560,"p":0.1195},{"t":1797410520,"p":0.1105},{"t":1797412440,"p":0.129},{"t":1797413580,"p":0.125},{"t":1797413880,"p":0.1325},{"t":1797414300,"p":0.1325},{"t":1797415560,"p":0.1135},{"t":1797416100,"p":0.1135},{"t":1797417720,"p":0.113},{"t":1797417780,"p":0.1135},{"t":1797419460,"p":0.103},{"t":1797419520,"p":0.103},{"t":1797420120,"p":0.123},{"t":1797421500,"p":0.113},{"t":1797423300,"p":0.1115},{"t":1797423480,"p":0.102},{"t":1797423600,"p":0.1005},{"t":1797425580,"p":0.0995},{"t":1797426720,"p":0.1045},{"t":1797427080,"p":0.1055},{"t":1797427920,"p":0.104},{"t":1797428940,"p":0.105},{"t":1797430080,"p":0.103},{"t":1797430980,"p":0.1015},{"t":1797431880,"p":0.1035},{"t":1797432540,"p":0.1035},{"t":1797434220,"p":0.1035},{"t":1797434700,"p":0.1055},{"t":1797436200,"p":0.105},{"t":1797436920,"p":0.106},{"t":1797437880,"p":0.106},{"t":1797438660,"p":0.1055},{"t":1797439740,"p":0.106},{"t":1797441480,"p":0.106},{"t":1797442020,"p":0.1055},{"t":1797443280,"p":0.106},{"t":1797444300,"p":0.105},{"t":1797446160,"p":0.1055},{"t":1797446880,"p":0.1325},{"t":1797447240,"p":0.1305},{"t":1797448440,"p":0.1495},{"t":1797449280,"p":0.135},{"t":1797450300,"p":0.1475},{"t":1797450480,"p":0.148},{"t":1797451020,"p":0.1445},{"t":1797452280,"p":0.145},{"t":1797453900,"p":0.1455},{"t":1797455160,"p":0.1255},{"t":1797455640,"p":0.135},{"t":1797456060,"p":0.127},{"t":1797456720,"p":0.1455},{"t":1797457500,"p":0.1455},{"t":1797459060,"p":0.1425},{"t":1797459600,"p":0.144},{"t":1797460020,"p":0.1365},{"t":1797460980,"p":0.143},{"t":1797461700,"p":0.141},{"t":1797462960,"p":0.1425},{"t":1797464040,"p":0.1385},{"t":1797464400,"p":0.1415},{"t":1797466320,"p":0.137},{"t":1797466550,"p":0.1335}],"7d":[{"t":1796862000,"p":0.017},{"t":1796862300,"p":0.017},{"t":1796869200,"p":0.0175},{"t":1796874900,"p":0.017},{"t":1796885100,"p":0.0175},{"t":1796887800,"p":0.0175},{"t":1796890800,"p":0.013},{"t":1796900700,"p":0.013},{"t":1796911200,"p":0.017},{"t":1796913600,"p":0.017},{"t":1796926500,"p":0.017},{"t":1796945400,"p":0.0125},{"t":1796950500,"p":0.0185},{"t":1796952000,"p":0.0185},{"t":1796960100,"p":0.018},{"t":1796964900,"p":0.018},{"t":1796975100,"p":0.0185},{"t":1796977800,"p":0.018},{"t":1796992500,"p":0.0185},{"t":1796994600,"p":0.0175},{"t":1797003600,"p":0.0175},{"t":1797015900,"p":0.017},{"t":1797016200,"p":0.017},{"t":1797028500,"p":0.015},{"t":1797029100,"p":0.015},{"t":1797042000,"p":0.015},{"t":1797054900,"p":0.015},{"t":1797062100,"p":0.0135},{"t":1797067800,"p":0.0135},{"t":1797080700,"p":0.0135},{"t":1797084600,"p":0.0175},{"t":1797093300,"p":0.0175},{"t":1797106200,"p":0.0175},{"t":1797119100,"p":0.0175},{"t":1797119400,"p":0.017},{"t":1797132000,"p":0.017},{"t":1797144900,"p":0.017},{"t":1797146100,"p":0.0175},{"t":1797157800,"p":0.0175},{"t":1797170400,"p":0.01},{"t":1797180300,"p":0.011},{"t":1797183300,"p":0.011},{"t":1797192000,"p":0.0105},{"t":1797196200,"p":0.0105},{"t":1797209100,"p":0.0105},{"t":1797222000,"p":0.0105},{"t":1797225900,"p":0.009},{"t":1797234900,"p":0.009},{"t":1797235200,"p":0.01},{"t":1797247500,"p":0.009},{"t":1797260400,"p":0.0085},{"t":1797279300,"p":0.008},{"t":1797281400,"p":0.0105},{"t":1797286200,"p":0.01},{"t":1797298500,"p":0.011},{"t":1797299100,"p":0.011},{"t":1797299400,"p":0.01},{"t":1797312000,"p":0.01},{"t":1797324600,"p":0.01},{"t":1797325500,"p":0.0095},{"t":1797337500,"p":0.01},{"t":1797348600,"p":0.0095},{"t":1797350400,"p":0.0095},{"t":1797350700,"p":0.01},{"t":1797363300,"p":0.01},{"t":1797364500,"p":0.0095},{"t":1797377100,"p":0.0095},{"t":1797381000,"p":0.165},{"t":1797390000,"p":0.0905},{"t":1797398100,"p":0.1355},{"t":1797401700,"p":0.0945},{"t":1797403500,"p":0.137},{"t":1797414600,"p":0.1325},{"t":1797425700,"p":0.0995},{"t":1797431100,"p":0.1015},{"t":1797437700,"p":0.106},{"t":1797444300,"p":0.105},{"t":1797450900,"p":0.148},{"t":1797453900,"p":0.1455},{"t":1797454200,"p":0.1265},{"t":1797466550,"p":0.1335}],"30d":[{"t":1794875400,"p":0.0455},{"t":1794877200,"p":0.0455},{"t":1794888000,"p":0.0415},{"t":1794945600,"p":0.0385},{"t":1794965400,"p":0.0455},{"t":1794987000,"p":0.045},{"t":1795041000,"p":0.045},{"t":1795073400,"p":0.038},{"t":1795096800,"p":0.0395},{"t":1795143600,"p":0.041},{"t":1795176000,"p":0.0415},{"t":1795188600,"p":0.035},{"t":1795206600,"p":0.035},{"t":1795219200,"p":0.0285},{"t":1795262400,"p":0.03},{"t":1795267800,"p":0.0265},{"t":1795338000,"p":0.0285},{"t":1795357800,"p":0.025},{"t":1795372200,"p":0.025},{"t":1795379400,"p":0.0235},{"t":1795426200,"p":0.025},{"t":1795446000,"p":0.037},{"t":1795482000,"p":0.0335},{"t":1795491000,"p":0.1935},{"t":1795554000,"p":0.122},{"t":1795563000,"p":0.084},{"t":1795591800,"p":0.1085},{"t":1795609800,"p":0.354},{"t":1795647600,"p":0.1945},{"t":1795699800,"p":0.144},{"t":1795721400,"p":0.1345},{"t":1795750200,"p":0.0765},{"t":1795775400,"p":0.0785},{"t":1795789800,"p":0.0885},{"t":1795811400,"p":0.084},{"t":1795863600,"p":0.0985},{"t":1795867200,"p":0.0985},{"t":1795919400,"p":0.0855},{"t":1795939200,"p":0.0915},{"t":1795971600,"p":0.0805},{"t":1795996800,"p":0.077},{"t":1796005800,"p":0.0905},{"t":1796032800,"p":0.084},{"t":1796061600,"p":0.0775},{"t":1796086800,"p":0.078},{"t":1796122800,"p":0.0755},{"t":1796142600,"p":0.0755},{"t":1796194800,"p":0.089},{"t":1796205600,"p":0.1325},{"t":1796250600,"p":0.1105},{"t":1796256000,"p":0.1075},{"t":1796275800,"p":0.0345},{"t":1796328000,"p":0.0245},{"t":1796347800,"p":0.0565},{"t":1796382000,"p":0.0425},{"t":1796400000,"p":0.0635},{"t":1796437800,"p":0.043},{"t":1796468400,"p":0.047},{"t":1796479200,"p":0.0465},{"t":1796500800,"p":0.0645},{"t":1796527800,"p":0.054},{"t":1796572800,"p":0.019},{"t":1796596200,"p":0.022},{"t":1796608800,"p":0.0195},{"t":1796668200,"p":0.0205},{"t":1796679000,"p":0.0195},{"t":1796691600,"p":0.019},{"t":1796727600,"p":0.0185},{"t":1796747400,"p":0.019},{"t":1796788800,"p":0.02},{"t":1796803200,"p":0.02},{"t":1796812200,"p":0.012},{"t":1796869800,"p":0.0175},{"t":1796891400,"p":0.013},{"t":1796945400,"p":0.0125},{"t":1796950800,"p":0.0185},{"t":1796967000,"p":0.018},{"t":1797021000,"p":0.016},{"t":1797022800,"p":0.016},{"t":1797062400,"p":0.0135},{"t":1797076800,"p":0.0135},{"t":1797085800,"p":0.0175},{"t":1797147000,"p":0.0175},{"t":1797170400,"p":0.01},{"t":1797188400,"p":0.011},{"t":1797226200,"p":0.009},{"t":1797260400,"p":0.0085},{"t":1797282000,"p":0.0105},{"t":1797298200,"p":0.0105},{"t":1797348600,"p":0.0095},{"t":1797352200,"p":0.01},{"t":1797381000,"p":0.165},{"t":1797426000,"p":0.0995},{"t":1797453000,"p":0.145},{"t":1797466550,"p":0.1335}]}},{"id":"6999518","label":"6","isDriver":false,"currentProb":0.1325,"delta24hPts":3.1,"volume24h":33778.926898,"timeframes":{"24h":[{"t":1797380160,"p":0.101},{"t":1797380220,"p":0.103},{"t":1797380700,"p":0.399},{"t":1797381900,"p":0.255},{"t":1797383160,"p":0.079},{"t":1797383880,"p":0.12},{"t":1797384780,"p":0.0955},{"t":1797386040,"p":0.0995},{"t":1797386640,"p":0.127},{"t":1797388980,"p":0.1205},{"t":1797389100,"p":0.1085},{"t":1797389760,"p":0.107},{"t":1797391260,"p":0.1455},{"t":1797391800,"p":0.1465},{"t":1797392160,"p":0.119},{"t":1797393780,"p":0.141},{"t":1797394140,"p":0.1215},{"t":1797395580,"p":0.1155},{"t":1797397080,"p":0.1345},{"t":1797397140,"p":0.1345},{"t":1797398820,"p":0.1345},{"t":1797400140,"p":0.1255},{"t":1797400800,"p":0.122},{"t":1797401460,"p":0.125},{"t":1797402360,"p":0.1245},{"t":1797403920,"p":0.1355},{"t":1797404640,"p":0.1605},{"t":1797405120,"p":0.127},{"t":1797406200,"p":0.1335},{"t":1797406800,"p":0.1595},{"t":1797408240,"p":0.139},{"t":1797409740,"p":0.144},{"t":1797409980,"p":0.144},{"t":1797411300,"p":0.147},{"t":1797411720,"p":0.147},{"t":1797413580,"p":0.126},{"t":1797413700,"p":0.126},{"t":1797413880,"p":0.138},{"t":1797415680,"p":0.1395},{"t":1797416340,"p":0.1305},{"t":1797417720,"p":0.136},{"t":1797417780,"p":0.125},{"t":1797418980,"p":0.1345},{"t":1797419520,"p":0.1095},{"t":1797420780,"p":0.111},{"t":1797421440,"p":0.1085},{"t":1797422640,"p":0.111},{"t":1797423300,"p":0.1085},{"t":1797424380,"p":0.109},{"t":1797426060,"p":0.109},{"t":1797427980,"p":0.0935},{"t":1797428100,"p":0.093},{"t":1797429420,"p":0.091},{"t":1797429960,"p":0.091},{"t":1797430980,"p":0.083},{"t":1797431700,"p":0.083},{"t":1797432780,"p":0.1015},{"t":1797433800,"p":0.096},{"t":1797434880,"p":0.107},{"t":1797436020,"p":0.1},{"t":1797438000,"p":0.105},{"t":1797439140,"p":0.094},{"t":1797439380,"p":0.0945},{"t":1797440940,"p":0.095},{"t":1797441660,"p":0.0915},{"t":1797441960,"p":0.1075},{"t":1797443040,"p":0.099},{"t":1797444120,"p":0.1055},{"t":1797444840,"p":0.1},{"t":1797445380,"p":0.106},{"t":1797446580,"p":0.1005},{"t":1797447420,"p":0.132},{"t":1797448380,"p":0.1265},{"t":1797449400,"p":0.1325},{"t":1797450600,"p":0.132},{"t":1797452220,"p":0.1255},{"t":1797452280,"p":0.1255},{"t":1797453240,"p":0.148},{"t":1797453900,"p":0.14},{"t":1797455520,"p":0.1535},{"t":1797456300,"p":0.2145},{"t":1797457080,"p":0.1455},{"t":1797457320,"p":0.1845},{"t":1797458940,"p":0.1455},{"t":1797459060,"p":0.1455},{"t":1797459840,"p":0.1325},{"t":1797460980,"p":0.143},{"t":1797461880,"p":0.137},{"t":1797462780,"p":0.137},{"t":1797463980,"p":0.1335},{"t":1797464580,"p":0.1335},{"t":1797465780,"p":0.1325},{"t":1797466510,"p":0.1325}],"7d":[{"t":1796862000,"p":0.0165},{"t":1796864400,"p":0.016},{"t":1796864700,"p":0.0175},{"t":1796876400,"p":0.0175},{"t":1796877900,"p":0.0165},{"t":1796897100,"p":0.0175},{"t":1796899200,"p":0.0155},{"t":1796902800,"p":0.0165},{"t":1796904900,"p":0.015},{"t":1796919000,"p":0.0165},{"t":1796922600,"p":0.0095},{"t":1796926500,"p":0.0095},{"t":1796929500,"p":0.01},{"t":1796939100,"p":0.0095},{"t":1796948700,"p":0.01},{"t":1796952000,"p":0.01},{"t":1796955000,"p":0.0095},{"t":1796964900,"p":0.0095},{"t":1796977800,"p":0.0095},{"t":1796990700,"p":0.0095},{"t":1797003600,"p":0.0095},{"t":1797016200,"p":0.0095},{"t":1797029100,"p":0.0095},{"t":1797042000,"p":0.0095},{"t":1797048000,"p":0.021},{"t":1797055500,"p":0.0175},{"t":1797060600,"p":0.026},{"t":1797067800,"p":0.019},{"t":1797071400,"p":0.026},{"t":1797083100,"p":0.0185},{"t":1797087000,"p":0.0265},{"t":1797095100,"p":0.019},{"t":1797099300,"p":0.0275},{"t":1797106200,"p":0.026},{"t":1797110400,"p":0.019},{"t":1797119100,"p":0.019},{"t":1797121200,"p":0.025},{"t":1797135000,"p":0.019},{"t":1797141300,"p":0.0245},{"t":1797145200,"p":0.019},{"t":1797147900,"p":0.03},{"t":1797157800,"p":0.0205},{"t":1797170400,"p":0.0205},{"t":1797182700,"p":0.019},{"t":1797183300,"p":0.019},{"t":1797185100,"p":0.023},{"t":1797196200,"p":0.0215},{"t":1797198000,"p":0.0205},{"t":1797209100,"p":0.021},{"t":1797218400,"p":0.019},{"t":1797222000,"p":0.02},{"t":1797234900,"p":0.02},{"t":1797237900,"p":0.0195},{"t":1797252900,"p":0.025},{"t":1797260100,"p":0.0185},{"t":1797261900,"p":0.024},{"t":1797272700,"p":0.0185},{"t":1797273300,"p":0.02},{"t":1797273600,"p":0.0235},{"t":1797286200,"p":0.02},{"t":1797298500,"p":0.0135},{"t":1797299100,"p":0.0135},{"t":1797310800,"p":0.02},{"t":1797312000,"p":0.02},{"t":1797323100,"p":0.0175},{"t":1797328800,"p":0.02},{"t":1797336900,"p":0.0165},{"t":1797337800,"p":0.011},{"t":1797349200,"p":0.02},{"t":1797350400,"p":0.02},{"t":1797357900,"p":0.016},{"t":1797368400,"p":0.016},{"t":1797375000,"p":0.0205},{"t":1797379200,"p":0.013},{"t":1797380700,"p":0.399},{"t":1797389700,"p":0.1075},{"t":1797391800,"p":0.1465},{"t":1797402300,"p":0.1245},{"t":1797404700,"p":0.1605},{"t":1797415800,"p":0.1395},{"t":1797427200,"p":0.0955},{"t":1797431100,"p":0.083},{"t":1797435000,"p":0.107},{"t":1797441600,"p":0.0925},{"t":1797453000,"p":0.146},{"t":1797456300,"p":0.2145},{"t":1797465900,"p":0.1325},{"t":1797466510,"p":0.1325}],"30d":[{"t":1794875400,"p":0.059},{"t":1794882600,"p":0.0585},{"t":1794915000,"p":0.0895},{"t":1794949200,"p":0.0875},{"t":1794985200,"p":0.064},{"t":1794990600,"p":0.0535},{"t":1795032000,"p":0.036},{"t":1795041000,"p":0.0415},{"t":1795075200,"p":0.0485},{"t":1795107600,"p":0.042},{"t":1795143600,"p":0.0575},{"t":1795150800,"p":0.047},{"t":1795185000,"p":0.0395},{"t":1795212000,"p":0.0395},{"t":1795230000,"p":0.049},{"t":1795262400,"p":0.045},{"t":1795278600,"p":0.0285},{"t":1795316400,"p":0.029},{"t":1795354200,"p":0.027},{"t":1795372200,"p":0.027},{"t":1795395600,"p":0.0155},{"t":1795426200,"p":0.0155},{"t":1795442400,"p":0.0335},{"t":1795482000,"p":0.026},{"t":1795494600,"p":0.149},{"t":1795555800,"p":0.0715},{"t":1795561200,"p":0.112},{"t":1795611600,"p":0.0755},{"t":1795640400,"p":0.111},{"t":1795654800,"p":0.132},{"t":1795678200,"p":0.092},{"t":1795701600,"p":0.093},{"t":1795752000,"p":0.0905},{"t":1795789800,"p":0.1045},{"t":1795804200,"p":0.0755},{"t":1795849200,"p":0.0765},{"t":1795865400,"p":0.096},{"t":1795867200,"p":0.076},{"t":1795870800,"p":0.091},{"t":1795921200,"p":0.083},{"t":1795975200,"p":0.058},{"t":1795987800,"p":0.0555},{"t":1796009400,"p":0.07},{"t":1796077800,"p":0.072},{"t":1796083200,"p":0.0675},{"t":1796101200,"p":0.0655},{"t":1796124600,"p":0.07},{"t":1796142600,"p":0.0685},{"t":1796180400,"p":0.0945},{"t":1796198400,"p":0.0625},{"t":1796205600,"p":0.093},{"t":1796283000,"p":0.096},{"t":1796286600,"p":0.035},{"t":1796328000,"p":0.0345},{"t":1796331600,"p":0.0825},{"t":1796362200,"p":0.082},{"t":1796410800,"p":0.0695},{"t":1796430600,"p":0.0725},{"t":1796463000,"p":0.0435},{"t":1796488200,"p":0.031},{"t":1796524200,"p":0.0625},{"t":1796536800,"p":0.0445},{"t":1796554800,"p":0.009},{"t":1796583600,"p":0.017},{"t":1796625000,"p":0.029},{"t":1796641200,"p":0.033},{"t":1796661000,"p":0.0245},{"t":1796691600,"p":0.0255},{"t":1796707800,"p":0.03},{"t":1796765400,"p":0.0295},{"t":1796790600,"p":0.0305},{"t":1796803200,"p":0.0305},{"t":1796833800,"p":0.0145},{"t":1796866200,"p":0.017},{"t":1796905800,"p":0.015},{"t":1796913000,"p":0.016},{"t":1796923800,"p":0.0095},{"t":1796967000,"p":0.0095},{"t":1797022800,"p":0.0095},{"t":1797060600,"p":0.026},{"t":1797082200,"p":0.019},{"t":1797102000,"p":0.026},{"t":1797136200,"p":0.019},{"t":1797148800,"p":0.03},{"t":1797188400,"p":0.022},{"t":1797238800,"p":0.0195},{"t":1797253200,"p":0.025},{"t":1797296400,"p":0.016},{"t":1797310800,"p":0.02},{"t":1797337800,"p":0.011},{"t":1797379200,"p":0.013},{"t":1797381000,"p":0.2415},{"t":1797431400,"p":0.083},{"t":1797456600,"p":0.173},{"t":1797466510,"p":0.1325}]}}]},"kalshi":null};
+  const POLY_COLOR = '#2563EB';
+  const KALSHI_COLOR = '#059669';
+  const PALETTE = [
+    '#2563EB', '#059669', '#D97706', '#7C3AED', '#E11D48',
+    '#0891B2', '#EA580C', '#4F46E5', '#0D9488', '#DB2777',
+    '#65A30D', '#B45309', '#6366F1', '#0284C7', '#BE123C'
+  ];
+
+  const svg = document.getElementById('pshq-svg');
+  const emptyEl = document.getElementById('pshq-empty');
+  const tooltip = document.getElementById('pshq-tooltip');
+  const wrap = document.getElementById('pshq-chart-wrap');
+  const optionsPanel = document.getElementById('pshq-options-panel');
+  const optionsGrid = document.getElementById('pshq-options-grid');
+  const optionsTitle = document.getElementById('pshq-options-title');
+  const searchInput = document.getElementById('pshq-search');
+
+  const state = {
+    mode: 'compare',
+    tf: DATA.defaultTimeframe || '7d',
+    selectedIds: {
+      polymarket: new Set(),
+      kalshi: new Set()
+    },
+    preset: {
+      polymarket: 'top5',
+      kalshi: 'top5'
+    },
+    searchQuery: ''
+  };
+
+  function initSelection(platformKey) {
+    const plat = DATA[platformKey];
+    if (!plat || !plat.outcomes.length) return;
+    const set = state.selectedIds[platformKey];
+    set.clear();
+    const driver = plat.outcomes.find(o => o.isDriver) || plat.outcomes[0];
+    if (driver) set.add(driver.id);
+    for (const o of plat.outcomes) {
+      if (set.size >= 5) break;
+      set.add(o.id);
+    }
+  }
+  initSelection('polymarket');
+  initSelection('kalshi');
+
+  function getOptionColor(platformKey, idx, isDriver) {
+    if (isDriver) return platformKey === 'kalshi' ? KALSHI_COLOR : POLY_COLOR;
+    const basePalette = platformKey === 'kalshi'
+      ? ['#059669', '#2563EB', '#D97706', '#7C3AED', '#E11D48', '#0891B2', '#EA580C', '#4F46E5', '#0D9488', '#DB2777', '#65A30D']
+      : PALETTE;
+    return basePalette[(idx + 1) % basePalette.length];
+  }
+
+  function fmtPct(p) {
+    return Number.isFinite(p) ? (p * 100).toFixed(1) + '%' : 'N/A';
+  }
+
+  function fmtDelta(d) {
+    if (d === null || d === undefined || !Number.isFinite(d)) return '';
+    if (Math.abs(d) < 0.05) return '0.0 pts';
+    return (d > 0 ? '+' : '') + d.toFixed(1) + ' pts';
+  }
+
+  function fmtTick(ts, span) {
+    const d = new Date(ts * 1000);
+    if (span <= 36 * 3600) {
+      return d.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
+    }
+    return d.toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric' });
+  }
+
+  function fmtFull(ts) {
+    return new Date(ts * 1000).toLocaleString('en-US', {
+      timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
+    });
+  }
+
+  function getPts(outcome, tf) {
+    if (!outcome || !outcome.timeframes) return [];
+    const history = [tf, '7d', '30d'].map(key => outcome.timeframes[key]).find(points => points?.length >= 2)
+      || outcome.timeframes['24h'] || [];
+    const lastHistoryTime = history.at(-1)?.t || 0;
+    const livePoints = (outcome.livePoints || []).filter(point => point.t > lastHistoryTime);
+    return history.concat(livePoints);
+  }
+
+  // Static header elements
+  document.getElementById('pshq-title').textContent = DATA.title;
+  const pillsEl = document.getElementById('pshq-pills');
+  pillsEl.innerHTML =
+    '<span class="pshq-pill pshq-pill-cat">' + DATA.category + '</span>' +
+    '<span class="pshq-pill pshq-pill-driver">★ Top Mover: ' + DATA.driverLabel + '</span>' +
+    (DATA.polymarket ? '<span class="pshq-pill pshq-pill-poly"><span class="pshq-dot" style="background:' + POLY_COLOR + '"></span>Polymarket</span>' : '') +
+    (DATA.kalshi ? '<span class="pshq-pill pshq-pill-kalshi"><span class="pshq-dot" style="background:' + KALSHI_COLOR + '"></span>Kalshi</span>' : '');
+
+  document.getElementById('count-poly').textContent = DATA.polymarket ? DATA.polymarket.outcomes.length : 'N/A';
+  document.getElementById('count-kalshi').textContent = DATA.kalshi ? DATA.kalshi.outcomes.length : 'N/A';
+  if (!DATA.polymarket) document.getElementById('btn-mode-poly').classList.add('disabled');
+  if (!DATA.kalshi) document.getElementById('btn-mode-kalshi').classList.add('disabled');
+
+  const linksEl = document.getElementById('pshq-links');
+  if (DATA.polymarket) {
+    const a = document.createElement('a');
+    a.href = DATA.polymarket.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = 'View on Polymarket ↗';
+    linksEl.appendChild(a);
+  }
+  if (DATA.kalshi) {
+    const a = document.createElement('a');
+    a.href = DATA.kalshi.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.style.color = '#047857';
+    a.textContent = 'View on Kalshi ↗';
+    linksEl.appendChild(a);
+  }
+
+  function renderKpis() {
+    const kpisEl = document.getElementById('pshq-kpis');
+    const polyDriver = DATA.polymarket?.outcomes.find(o => o.isDriver) || DATA.polymarket?.outcomes[0];
+    const kalshiDriver = DATA.kalshi?.outcomes.find(o => o.isDriver) || DATA.kalshi?.outcomes[0];
+    const items = [];
+
+    if (state.mode === 'compare' || state.mode === 'polymarket') {
+      if (polyDriver) {
+        const d = polyDriver.delta24hPts;
+        const cls = d > 0.05 ? 'up' : (d < -0.05 ? 'down' : 'flat');
+        items.push(
+          '<div class="pshq-kpi">' +
+            '<div class="pshq-kpi-label" style="color:' + POLY_COLOR + '">Polymarket · ' + polyDriver.label + '</div>' +
+            '<div class="pshq-prob" style="color:' + POLY_COLOR + '">' + fmtPct(polyDriver.currentProb) + '</div>' +
+            (d !== null && d !== undefined ? '<div class="pshq-delta ' + cls + '">' + (d > 0.05 ? '▲ ' : (d < -0.05 ? '▼ ' : '• ')) + fmtDelta(d) + ' (24h)</div>' : '') +
+          '</div>'
+        );
+      }
+    }
+    if (state.mode === 'compare' || state.mode === 'kalshi') {
+      if (kalshiDriver) {
+        const d = kalshiDriver.delta24hPts;
+        const cls = d > 0.05 ? 'up' : (d < -0.05 ? 'down' : 'flat');
+        items.push(
+          '<div class="pshq-kpi">' +
+            '<div class="pshq-kpi-label" style="color:' + KALSHI_COLOR + '">Kalshi · ' + kalshiDriver.label + '</div>' +
+            '<div class="pshq-prob" style="color:' + KALSHI_COLOR + '">' + fmtPct(kalshiDriver.currentProb) + '</div>' +
+            (d !== null && d !== undefined ? '<div class="pshq-delta ' + cls + '">' + (d > 0.05 ? '▲ ' : (d < -0.05 ? '▼ ' : '• ')) + fmtDelta(d) + ' (24h)</div>' : '') +
+          '</div>'
+        );
+      }
+    }
+    kpisEl.innerHTML = items.join('');
+  }
+
+  function renderOptionsPanel(platformKey) {
+    const plat = DATA[platformKey];
+    if (!plat) {
+      optionsPanel.style.display = 'none';
+      return;
+    }
+    optionsPanel.style.display = 'block';
+    const platName = platformKey === 'polymarket' ? 'Polymarket' : 'Kalshi';
+    const selectedSet = state.selectedIds[platformKey];
+    optionsTitle.textContent = platName + ' — All ' + plat.outcomes.length + ' Live Options (click any option to plot/hide)';
+    searchInput.style.display = plat.outcomes.length > 8 ? 'inline-block' : 'none';
+
+    document.querySelectorAll('.pshq-mini-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.preset === state.preset[platformKey]);
+    });
+
+    const q = state.searchQuery.trim().toLowerCase();
+    const filtered = plat.outcomes
+      .map((o, idx) => ({ o, idx }))
+      .filter(({ o }) => !q || o.label.toLowerCase().includes(q));
+
+    optionsGrid.innerHTML = '';
+    filtered.forEach(({ o, idx }) => {
+      const isSelected = selectedSet.has(o.id);
+      const color = getOptionColor(platformKey, idx, o.isDriver);
+      const d = o.delta24hPts;
+      const dCls = d > 0.05 ? 'up' : (d < -0.05 ? 'down' : 'flat');
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pshq-opt-chip' + (isSelected ? ' selected' : '');
+      btn.innerHTML =
+        '<span class="pshq-opt-left">' +
+          '<span class="pshq-opt-swatch" style="' + (isSelected ? 'background:' + color + ';border-color:' + color : 'border-color:' + color) + '"></span>' +
+          '<span class="pshq-opt-name" title="' + o.label.replace(/"/g, '&quot;') + '">' +
+            (o.isDriver ? '<span class="pshq-opt-star">★</span>' : '') + o.label +
+          '</span>' +
+        '</span>' +
+        '<span class="pshq-opt-right">' +
+          '<span class="pshq-opt-prob">' + fmtPct(o.currentProb) + '</span>' +
+          (d !== null && d !== undefined ? '<span class="pshq-opt-delta ' + dCls + '">' + fmtDelta(d) + '</span>' : '') +
+        '</span>';
+
+      btn.addEventListener('click', () => {
+        if (selectedSet.has(o.id)) {
+          if (selectedSet.size > 1) selectedSet.delete(o.id);
+        } else {
+          selectedSet.add(o.id);
+        }
+        state.preset[platformKey] = 'custom';
+        render();
+      });
+      optionsGrid.appendChild(btn);
+    });
+  }
+
+  function drawChart(seriesList) {
+    const active = seriesList.filter(s => s.pts && s.pts.length >= 1);
+    if (!active.length) {
+      svg.style.display = 'none';
+      emptyEl.style.display = 'block';
+      emptyEl.innerHTML = '<h3>No historical chart points available for this window</h3><p>Try switching to another timeframe (24H / 7D / 30D).</p>';
+      return;
+    }
+
+    svg.style.display = 'block';
+    emptyEl.style.display = 'none';
+
+    const allPts = active.flatMap(s => s.pts);
+    const W = 800, H = 265;
+    const pad = { left: 48, right: 64, top: 14, bottom: 30 };
+    const pw = W - pad.left - pad.right;
+    const ph = H - pad.top - pad.bottom;
+
+    const minV = Math.min(...allPts.map(p => p.p));
+    const maxV = Math.max(...allPts.map(p => p.p));
+    const pPad = Math.max(0.03, (maxV - minV) * 0.14);
+    const rawMin = Math.max(0, minV - pPad);
+    const rawMax = Math.min(1, maxV + pPad);
+    const rawSpan = Math.max(0.12, rawMax - rawMin);
+    const step = [0.05, 0.10, 0.15, 0.20, 0.25].find(s => s * 4 >= rawSpan) || 0.25;
+    const spanY = step * 4;
+    let minY = Math.floor(rawMin / step) * step;
+    if (minY <= step * 0.6) minY = 0;
+    let maxY = minY + spanY;
+    if (maxY < rawMax) {
+      minY = Math.min(1 - spanY, Math.ceil((rawMax - spanY) / step) * step);
+      maxY = minY + spanY;
+    }
+    if (maxY > 1) {
+      maxY = 1;
+      minY = Math.max(0, Number((1 - spanY).toFixed(4)));
+    }
+
+    const minT = Math.min(...allPts.map(p => p.t));
+    const maxT = Math.max(...allPts.map(p => p.t));
+    const spanT = Math.max(60, maxT - minT);
+
+    const xOf = t => pad.left + ((t - minT) / spanT) * pw;
+    const yOf = p => pad.top + ph - ((p - minY) / Math.max(0.001, maxY - minY)) * ph;
+
+    let html = '<defs><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="' + active[0].color + '" stop-opacity="0.16"/>' +
+      '<stop offset="100%" stop-color="' + active[0].color + '" stop-opacity="0.01"/>' +
+      '</linearGradient></defs>';
+
+    for (let i = 0; i <= 4; i++) {
+      const val = minY + step * i;
+      const y = yOf(val).toFixed(1);
+      html += '<line x1="' + pad.left + '" y1="' + y + '" x2="' + (W - pad.right) + '" y2="' + y + '" stroke="#E2E8F0" stroke-dasharray="3,4"/>';
+      html += '<text x="' + (pad.left - 8) + '" y="' + (Number(y) + 4) + '" text-anchor="end" font-size="11" fill="#64748B">' + Math.round(val * 100) + '%</text>';
+    }
+
+    html += '<line x1="' + pad.left + '" y1="' + (pad.top + ph) + '" x2="' + (W - pad.right) + '" y2="' + (pad.top + ph) + '" stroke="#CBD5E1"/>';
+    for (let i = 0; i <= 4; i++) {
+      const ts = Math.round(minT + (spanT * i) / 4);
+      const x = xOf(ts).toFixed(1);
+      const anc = i === 0 ? 'start' : (i === 4 ? 'end' : 'middle');
+      html += '<text x="' + x + '" y="' + (H - 8) + '" text-anchor="' + anc + '" font-size="11" fill="#64748B">' + fmtTick(ts, spanT) + '</text>';
+    }
+
+    // Compute right-edge pills for up to top 6 plotted series so labels never collide
+    const pillTargets = active.slice(0, 6).map((s, idx) => {
+      const last = s.pts[s.pts.length - 1];
+      return { idx, color: s.color, prob: last.p, y: Math.max(pad.top + 10, Math.min(pad.top + ph - 10, yOf(last.p))) };
+    });
+    pillTargets.sort((a, b) => a.y - b.y);
+    const minGap = 21;
+    for (let i = 1; i < pillTargets.length; i++) {
+      if (pillTargets[i].y - pillTargets[i - 1].y < minGap) {
+        pillTargets[i].y = pillTargets[i - 1].y + minGap;
+      }
+    }
+    const maxAllowedY = pad.top + ph - 9;
+    if (pillTargets.length && pillTargets[pillTargets.length - 1].y > maxAllowedY) {
+      const overflow = pillTargets[pillTargets.length - 1].y - maxAllowedY;
+      for (let i = pillTargets.length - 1; i >= 0; i--) {
+        pillTargets[i].y = Math.max(pad.top + 9, pillTargets[i].y - overflow);
+        if (i < pillTargets.length - 1 && pillTargets[i + 1].y - pillTargets[i].y < minGap) {
+          pillTargets[i].y = Math.max(pad.top + 9, pillTargets[i + 1].y - minGap);
+        }
+      }
+    }
+    const pillByIdx = new Map(pillTargets.map(p => [p.idx, p]));
+
+    active.forEach((s, idx) => {
+      const coords = s.pts.map(pt => xOf(pt.t).toFixed(1) + ',' + yOf(pt.p).toFixed(1));
+      const d = coords.length === 1
+        ? 'M ' + pad.left + ',' + yOf(s.pts[0].p).toFixed(1) + ' L ' + (W - pad.right) + ',' + yOf(s.pts[0].p).toFixed(1)
+        : coords.map((point, i) => (i === 0 || s.pts[i].gap ? 'M ' : 'L ') + point).join(' ');
+
+      if (idx === 0 && active.length === 1 && coords.length > 1 && !s.pts.some(point => point.gap)) {
+        html += '<path d="' + d + ' L ' + xOf(s.pts[s.pts.length - 1].t).toFixed(1) + ',' + (pad.top + ph) + ' L ' + xOf(s.pts[0].t).toFixed(1) + ',' + (pad.top + ph) + ' Z" fill="url(#gArea)"/>';
+      }
+
+      const strokeW = s.isDriver ? 3 : (active.length > 8 ? 1.5 : 2.1);
+      const opacity = (!s.isDriver && active.length > 8) ? 0.72 : 1;
+      html += '<path d="' + d + '" fill="none" stroke="' + s.color + '" stroke-width="' + strokeW + '" stroke-opacity="' + opacity + '" stroke-linejoin="round" stroke-linecap="round"' + (s.dashed ? ' stroke-dasharray="6,4"' : '') + '/>';
+
+      const last = s.pts[s.pts.length - 1];
+      const lx = xOf(last.t), ly = yOf(last.p);
+      html += '<circle cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="' + (s.isDriver ? 4.5 : 3.2) + '" fill="' + s.color + '" stroke="#fff" stroke-width="1.6"/>';
+
+      const pill = pillByIdx.get(idx);
+      if (pill) {
+        const pctTxt = (last.p * 100) < 10 ? (last.p * 100).toFixed(1) + '%' : Math.round(last.p * 100) + '%';
+        html += '<rect x="' + (W - pad.right + 7) + '" y="' + (pill.y - 9.5).toFixed(1) + '" width="50" height="19" rx="5" fill="' + s.color + '"/>';
+        html += '<text x="' + (W - pad.right + 32) + '" y="' + (pill.y + 3.5).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">' + pctTxt + '</text>';
+      }
+    });
+
+    html += '<line id="pshq-crosshair" x1="0" y1="' + pad.top + '" x2="0" y2="' + (pad.top + ph) + '" stroke="#94A3B8" stroke-dasharray="3,3" style="display:none"/>';
+    html += '<g id="pshq-hover-dots"></g>';
+    html += '<rect id="pshq-hit" x="' + pad.left + '" y="' + pad.top + '" width="' + pw + '" height="' + ph + '" fill="transparent" style="cursor:crosshair"/>';
+
+    svg.innerHTML = html;
+
+    const hit = document.getElementById('pshq-hit');
+    const cross = document.getElementById('pshq-crosshair');
+    const dotsG = document.getElementById('pshq-hover-dots');
+
+    function nearestPoint(pts, targetT) {
+      let lo = 0, hi = pts.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (pts[mid].t < targetT) lo = mid + 1;
+        else hi = mid;
+      }
+      if (lo > 0 && Math.abs(pts[lo - 1].t - targetT) < Math.abs(pts[lo].t - targetT)) return pts[lo - 1];
+      return pts[lo];
+    }
+
+    hit.addEventListener('mousemove', e => {
+      const rect = svg.getBoundingClientRect();
+      const svgX = ((e.clientX - rect.left) / rect.width) * W;
+      const clampedX = Math.max(pad.left, Math.min(W - pad.right, svgX));
+      const hoverT = minT + ((clampedX - pad.left) / pw) * spanT;
+
+      const matches = active
+        .map(s => ({ s, pt: nearestPoint(s.pts, hoverT) }))
+        .filter(m => m.pt)
+        .sort((a, b) => b.pt.p - a.pt.p);
+
+      if (!matches.length) return;
+      const snapX = xOf(matches[0].pt.t);
+      cross.setAttribute('x1', snapX.toFixed(1));
+      cross.setAttribute('x2', snapX.toFixed(1));
+      cross.style.display = 'block';
+
+      dotsG.innerHTML = matches.slice(0, 10).map(m =>
+        '<circle cx="' + xOf(m.pt.t).toFixed(1) + '" cy="' + yOf(m.pt.p).toFixed(1) + '" r="4.5" fill="' + m.s.color + '" stroke="#fff" stroke-width="1.8"/>'
+      ).join('');
+
+      const rows = matches.slice(0, 8).map(m =>
+        '<div><span style="color:' + m.s.color + '">●</span> ' +
+        (m.s.isDriver ? '★ ' : '') + m.s.name + ': <strong>' + (m.pt.p * 100).toFixed(1) + '%</strong></div>'
+      );
+      if (matches.length > 8) {
+        rows.push('<div style="color:#94A3B8;font-size:11px">+ ' + (matches.length - 8) + ' more plotted</div>');
+      }
+
+      tooltip.innerHTML = '<div class="pshq-tooltip-time">' + fmtFull(matches[0].pt.t) + '</div>' + rows.join('');
+      tooltip.style.display = 'block';
+
+      const wrapRect = wrap.getBoundingClientRect();
+      const leftPx = (snapX / W) * wrapRect.width;
+      const tipW = tooltip.offsetWidth || 180;
+      const posX = leftPx + tipW + 18 > wrapRect.width ? Math.max(4, leftPx - tipW - 14) : leftPx + 14;
+      tooltip.style.left = posX + 'px';
+      tooltip.style.top = '12px';
+    });
+
+    hit.addEventListener('mouseleave', () => {
+      cross.style.display = 'none';
+      dotsG.innerHTML = '';
+      tooltip.style.display = 'none';
+    });
+  }
+
+  function render() {
+    document.querySelectorAll('.pshq-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
+    document.querySelectorAll('.pshq-tf-btn').forEach(b => b.classList.toggle('active', b.dataset.tf === state.tf));
+
+    renderKpis();
+
+    const subEl = document.getElementById('pshq-sub');
+    const subbarEl = document.getElementById('pshq-subbar');
+    const sourceEl = document.getElementById('pshq-source');
+
+    if (state.mode === 'compare') {
+      optionsPanel.style.display = 'none';
+      const polyDriver = DATA.polymarket?.outcomes.find(o => o.isDriver) || DATA.polymarket?.outcomes[0];
+      const kalshiDriver = DATA.kalshi?.outcomes.find(o => o.isDriver) || DATA.kalshi?.outcomes[0];
+      const both = Boolean(polyDriver && kalshiDriver);
+
+      subEl.textContent = both
+        ? 'Main market driver: ' + DATA.driverLabel + ' · Comparing live Polymarket vs. Kalshi odds'
+        : 'Main market driver: ' + DATA.driverLabel + ' · Listed on ' + (DATA.polymarket ? 'Polymarket' : 'Kalshi') + ' today';
+
+      const series = [];
+      if (polyDriver) {
+        series.push({
+          name: 'Polymarket (' + polyDriver.label + ')',
+          color: POLY_COLOR,
+          isDriver: true,
+          dashed: false,
+          pts: getPts(polyDriver, state.tf)
+        });
+      }
+      if (kalshiDriver) {
+        series.push({
+          name: 'Kalshi (' + kalshiDriver.label + ')',
+          color: KALSHI_COLOR,
+          isDriver: true,
+          dashed: Boolean(polyDriver),
+          pts: getPts(kalshiDriver, state.tf)
+        });
+      }
+
+      if (both) {
+        const spread = Math.abs((polyDriver.currentProb - kalshiDriver.currentProb) * 100).toFixed(1);
+        subbarEl.innerHTML =
+          '<div class="pshq-legend">' +
+            '<span class="pshq-legend-item"><span class="pshq-dot" style="background:' + POLY_COLOR + '"></span>Polymarket: ' + fmtPct(polyDriver.currentProb) + '</span>' +
+            '<span class="pshq-legend-item"><span class="pshq-dot" style="background:' + KALSHI_COLOR + '"></span>Kalshi: ' + fmtPct(kalshiDriver.currentProb) + '</span>' +
+            '<span style="color:#64748B;font-weight:600">Live Spread: ' + spread + ' pts</span>' +
+          '</div>' +
+          '<div style="font-size:11.5px;color:#64748B">Switch tabs above to explore all options</div>';
+      } else {
+        const onlyPlat = DATA.polymarket ? DATA.polymarket : DATA.kalshi;
+        const onlyName = DATA.polymarket ? 'Polymarket' : 'Kalshi';
+        subbarEl.innerHTML =
+          '<div class="pshq-legend"><span style="font-weight:600;color:#475569">24h Activity: ' + onlyPlat.volumeLabel + ' · ' + onlyPlat.outcomes.length + ' total options on ' + onlyName + '</span></div>' +
+          '<div style="font-size:11.5px;color:#64748B">Click "' + onlyName + '" tab above to view all options</div>';
+      }
+
+      sourceEl.textContent = 'Source: ' + [DATA.polymarket ? 'Polymarket' : null, DATA.kalshi ? 'Kalshi' : null].filter(Boolean).join(' & ') + ' live data · Updated ' + DATA.updatedET;
+      drawChart(series);
+      return;
+    }
+
+    // Platform All-Options Mode (Polymarket or Kalshi)
+    const platKey = state.mode;
+    const plat = DATA[platKey];
+    const platName = platKey === 'polymarket' ? 'Polymarket' : 'Kalshi';
+    const otherKey = platKey === 'polymarket' ? 'kalshi' : 'polymarket';
+    const otherName = platKey === 'polymarket' ? 'Kalshi' : 'Polymarket';
+
+    if (!plat) {
+      subEl.textContent = 'No direct ' + platName + ' equivalent found for this market today.';
+      subbarEl.innerHTML = '';
+      optionsPanel.style.display = 'none';
+      svg.style.display = 'none';
+      emptyEl.style.display = 'block';
+      emptyEl.innerHTML =
+        '<h3>Not currently listed on ' + platName + '</h3>' +
+        '<p>Today&#39;s Market Scanner found this story on ' + otherName + ' with no direct match on ' + platName + '.</p>' +
+        (DATA[otherKey] ? '<button class="pshq-switch-btn" id="pshq-jump-other">View All ' + DATA[otherKey].outcomes.length + ' Options on ' + otherName + '</button>' : '');
+      const jumpBtn = document.getElementById('pshq-jump-other');
+      if (jumpBtn) jumpBtn.addEventListener('click', () => { state.mode = otherKey; render(); });
+      sourceEl.textContent = 'Updated ' + DATA.updatedET;
+      return;
+    }
+
+    subEl.textContent = platName + ' live odds across all ' + plat.outcomes.length + ' options · ★ Top Mover: ' + plat.driverLabel;
+
+    const selectedSet = state.selectedIds[platKey];
+    const series = [];
+    plat.outcomes.forEach((o, idx) => {
+      if (!selectedSet.has(o.id)) return;
+      series.push({
+        name: o.label,
+        color: getOptionColor(platKey, idx, o.isDriver),
+        isDriver: o.isDriver,
+        dashed: false,
+        pts: getPts(o, state.tf)
+      });
+    });
+
+    // Keep driver drawn last (on top) or first? Draw driver last in SVG so it pops above secondary lines,
+    // while keeping legend sorted by highest current probability.
+    const legendItems = plat.outcomes
+      .map((o, idx) => ({ o, idx }))
+      .filter(({ o }) => selectedSet.has(o.id))
+      .slice(0, 5)
+      .map(({ o, idx }) =>
+        '<span class="pshq-legend-item"><span class="pshq-dot" style="background:' + getOptionColor(platKey, idx, o.isDriver) + '"></span>' +
+        (o.isDriver ? '★ ' : '') + o.label + ': ' + fmtPct(o.currentProb) + '</span>'
+      );
+    if (selectedSet.size > 5) {
+      legendItems.push('<span style="color:#64748B;font-weight:600">+' + (selectedSet.size - 5) + ' more</span>');
+    }
+
+    subbarEl.innerHTML =
+      '<div class="pshq-legend">' + legendItems.join('') + '</div>' +
+      '<div style="font-size:11.5px;color:#64748B">24h Activity: ' + plat.volumeLabel + '</div>';
+
+    sourceEl.textContent = 'Source: ' + platName + ' live multi-outcome market data · Updated ' + DATA.updatedET;
+    drawChart(series);
+    renderOptionsPanel(platKey);
+  }
+
+  // Bind controls
+  document.querySelectorAll('.pshq-mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.mode = btn.dataset.mode;
+      state.searchQuery = '';
+      searchInput.value = '';
+      render();
+    });
+  });
+
+  document.querySelectorAll('.pshq-tf-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.tf = btn.dataset.tf;
+      render();
+    });
+  });
+
+  document.querySelectorAll('.pshq-mini-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const platKey = state.mode;
+      const plat = DATA[platKey];
+      if (!plat) return;
+      const set = state.selectedIds[platKey];
+      set.clear();
+      const preset = btn.dataset.preset;
+      state.preset[platKey] = preset;
+      const driver = plat.outcomes.find(o => o.isDriver) || plat.outcomes[0];
+
+      if (preset === 'driver') {
+        if (driver) set.add(driver.id);
+      } else if (preset === 'all') {
+        plat.outcomes.forEach(o => set.add(o.id));
+      } else {
+        if (driver) set.add(driver.id);
+        for (const o of plat.outcomes) {
+          if (set.size >= 5) break;
+          set.add(o.id);
+        }
+      }
+      render();
+    });
+  });
+
+  searchInput.addEventListener('input', e => {
+    state.searchQuery = e.target.value || '';
+    renderOptionsPanel(state.mode);
+  });
+
+  const betAmtInput = document.getElementById('pshq-bet-amt');
+  const betOutcomeSelect = document.getElementById('pshq-bet-outcome');
+  const payoutGrid = document.getElementById('pshq-payout-grid');
+  const liveTextEl = document.getElementById('pshq-live-text');
+  const refreshBtn = document.getElementById('pshq-refresh-btn');
+  let betSide = 'yes';
+
+  function normLabel(s) {
+    return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  function findMatchingEntry(entries, key, isDriver) {
+    if (isDriver) {
+      const drv = entries.find(e => e.isDriver);
+      if (drv) return drv;
+    }
+    const exact = entries.find(e => e.key === key);
+    if (exact) return exact;
+    const words = key.split(' ').filter(Boolean);
+    if (!words.length) return null;
+    return entries.find(e => {
+      const eWords = e.key.split(' ').filter(Boolean);
+      if (!eWords.length) return false;
+      const shorter = words.length <= eWords.length ? words : eWords;
+      const longer = words.length <= eWords.length ? eWords : words;
+      return shorter.every((w, i) => i === shorter.length - 1 ? longer[i].startsWith(w) : longer[i] === w) ||
+        (shorter.length === 1 && shorter[0].length >= 4 && longer.includes(shorter[0]));
+    }) || null;
+  }
+
+  function getMergedOutcomes() {
+    const entries = [];
+    const addList = (platKey, list) => {
+      for (const o of (list || [])) {
+        const key = normLabel(o.label);
+        let entry = findMatchingEntry(entries, key, !!o.isDriver);
+        if (!entry) {
+          entry = {
+            key,
+            label: o.label,
+            isDriver: !!o.isDriver,
+            polyProb: null,
+            kalshiProb: null
+          };
+          entries.push(entry);
+        } else if (o.label && o.label.length > entry.label.length && !o.isDriver) {
+          entry.label = o.label;
+        }
+        if (o.isDriver) entry.isDriver = true;
+        if (platKey === 'polymarket' && Number.isFinite(o.currentProb)) entry.polyProb = o.currentProb;
+        if (platKey === 'kalshi' && Number.isFinite(o.currentProb)) entry.kalshiProb = o.currentProb;
+      }
+    };
+    addList('polymarket', DATA.polymarket?.outcomes);
+    addList('kalshi', DATA.kalshi?.outcomes);
+    return entries.sort((a, b) => {
+      if (a.isDriver !== b.isDriver) return a.isDriver ? -1 : 1;
+      const maxA = Math.max(a.polyProb ?? 0, a.kalshiProb ?? 0);
+      const maxB = Math.max(b.polyProb ?? 0, b.kalshiProb ?? 0);
+      return maxB - maxA;
+    });
+  }
+
+  function populateBetOutcomes() {
+    const prev = betOutcomeSelect.value;
+    const items = getMergedOutcomes();
+    betOutcomeSelect.innerHTML = '';
+    items.forEach((item, idx) => {
+      const opt = document.createElement('option');
+      opt.value = item.key;
+      opt.textContent = (item.isDriver ? '★ ' : '') + item.label + (item.isDriver ? ' (Top Mover)' : '');
+      if (prev ? item.key === prev : idx === 0) opt.selected = true;
+      betOutcomeSelect.appendChild(opt);
+    });
+  }
+
+  function formatUsd(n) {
+    return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function renderPayoutCard(platName, cssClass, yesProb, betAmt, unitName) {
+    if (!Number.isFinite(yesProb)) {
+      return '<div class="pshq-payout-card ' + cssClass + '">' +
+        '<div><div class="pshq-payout-plat">' + platName + '</div>' +
+        '<div class="pshq-payout-na">Not listed on ' + platName + '</div></div>' +
+        '</div>';
+    }
+    const price = betSide === 'yes' ? yesProb : (1 - yesProb);
+    const clamped = Math.max(0.005, Math.min(0.995, price));
+    const shares = betAmt / clamped;
+    const payout = shares;
+    const profit = payout - betAmt;
+    const roi = betAmt > 0 ? (profit / betAmt) * 100 : 0;
+    const cents = (clamped * 100).toFixed(1) + '¢';
+    return '<div class="pshq-payout-card ' + cssClass + '">' +
+      '<div>' +
+        '<div class="pshq-payout-plat">' + platName + ' · ' + betSide.toUpperCase() + '</div>' +
+        '<div class="pshq-payout-odds">' + cents + ' (' + (clamped * 100).toFixed(1) + '%) · ' + shares.toFixed(2) + ' ' + unitName + '</div>' +
+      '</div>' +
+      '<div class="pshq-payout-win">' +
+        '<div class="pshq-payout-total">' + formatUsd(payout) + '</div>' +
+        '<div class="pshq-payout-profit">+' + formatUsd(profit) + ' (+' + roi.toFixed(0) + '%)</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderPayout() {
+    const betAmt = Math.max(0, parseFloat(betAmtInput.value) || 0);
+    const items = getMergedOutcomes();
+    const selected = items.find(i => i.key === betOutcomeSelect.value) || items[0];
+    if (!selected) {
+      payoutGrid.innerHTML = '';
+      return;
+    }
+    payoutGrid.innerHTML =
+      renderPayoutCard('Polymarket', 'poly', selected.polyProb, betAmt, 'shares') +
+      renderPayoutCard('Kalshi', 'kalshi', selected.kalshiProb, betAmt, 'contracts');
+  }
+
+  betAmtInput.addEventListener('input', renderPayout);
+  betOutcomeSelect.addEventListener('change', renderPayout);
+  document.querySelectorAll('.pshq-bet-preset').forEach(btn => {
+    btn.addEventListener('click', () => {
+      betAmtInput.value = btn.dataset.amt;
+      renderPayout();
+    });
+  });
+  document.querySelectorAll('.pshq-side-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      betSide = btn.dataset.side;
+      document.querySelectorAll('.pshq-side-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderPayout();
+    });
+  });
+
+  const odds = window.PublicSentimentOdds;
+  const oddsClient = odds?.createClient(window.PublicSentimentOddsFeedUrl || '');
+  const chartMarkets = [
+    { platform: 'Polymarket', data: DATA.polymarket },
+    { platform: 'Kalshi', data: DATA.kalshi }
+  ].filter(market => market.data?.eventId);
+  let refreshing = false;
+  const historyChecks = new Map();
+
+  function recordLivePoint(outcome, time, price) {
+    outcome.currentProb = price;
+    outcome.livePoints ??= [];
+    const previous = outcome.livePoints.at(-1);
+    if (previous && previous.t >= time) return;
+    outcome.livePoints.push({ t: time, p: price, gap: !previous || time - previous.t > 120 });
+    if (outcome.livePoints.length > 96) outcome.livePoints.shift();
+  }
+
+  async function refreshPolymarketHistory() {
+    const timeframe = state.tf;
+    const interval = { '24h': '1d', '7d': '1w', '30d': '1m' }[timeframe];
+    const outcomes = (DATA.polymarket?.outcomes || [])
+      .filter(outcome => outcome.tokenId && (outcome.isDriver || state.selectedIds.polymarket.has(outcome.id)))
+      .slice(0, 6);
+    const changed = await Promise.all(outcomes.map(async outcome => {
+      const key = outcome.tokenId + ':' + timeframe;
+      if (Date.now() - (historyChecks.get(key) || 0) < 300000) return false;
+      historyChecks.set(key, Date.now());
+      try {
+        const url = 'https://data-api.polymarket.com/v2/prices-history?tokenId=' + encodeURIComponent(outcome.tokenId) + '&interval=' + interval;
+        const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
+        if (!response.ok) return false;
+        const result = await response.json();
+        const points = (Array.isArray(result.data) ? result.data : [])
+          .map(point => ({ t: Number(point.timestamp), p: Number(point.price) }))
+          .filter(point => Number.isFinite(point.t) && Number.isFinite(point.p) && point.p >= 0 && point.p <= 1)
+          .sort((a, b) => a.t - b.t);
+        if (points.length < 2) return false;
+        outcome.timeframes[timeframe] = points;
+        return true;
+      } catch {
+        return false;
+      }
+    }));
+    if (changed.some(Boolean) && state.tf === timeframe) render();
+  }
+
+  async function refreshLiveOdds(force = false) {
+    if (!oddsClient || refreshing || document.hidden) return;
+    refreshing = true;
+    try {
+      const results = await Promise.all(chartMarkets.map(async ({ platform, data }) => {
+        const { checkedAt, quotes, stale } = await oddsClient.getEvent(platform, data.eventId, force);
+        let active = 0;
+        let closed = 0;
+        for (const outcome of data.outcomes) {
+          const id = String(outcome.id);
+          const direct = quotes.get(id);
+          const inverse = !direct && id.endsWith('-no') ? quotes.get(id.slice(0, -3)) : null;
+          const quote = direct || inverse;
+          if (!quote || stale) continue;
+          const price = inverse ? 1 - quote.price : quote.price;
+          if (quote.closed) {
+            closed++;
+            if (!outcome.closed || outcome.currentProb !== price) recordLivePoint(outcome, Math.floor(checkedAt / 1000), price);
+            outcome.closed = true;
+            continue;
+          }
+          active++;
+          outcome.closed = false;
+          recordLivePoint(outcome, Math.floor(checkedAt / 1000), price);
+        }
+        return { checkedAt, active, closed };
+      }));
+
+      const fresh = results.filter(result => result.active > 0);
+      const checkedAt = Math.max(0, ...fresh.map(result => result.checkedAt));
+      const allClosed = results.length && results.every(result => result.closed > 0 && !result.active);
+      if (liveTextEl) {
+        liveTextEl.textContent = checkedAt
+          ? (results.every(result => result.active || result.closed) ? 'Live' : 'Partial live data') + ' · ' + odds.formatTime(checkedAt)
+          : allClosed ? 'Market closed' : 'Snapshot / last available odds';
+      }
+      if (results.some(result => result.active || result.closed)) {
+        const selected = betOutcomeSelect.value;
+        populateBetOutcomes();
+        if (Array.from(betOutcomeSelect.options).some(option => option.value === selected)) betOutcomeSelect.value = selected;
+        render();
+        renderPayout();
+      }
+      void refreshPolymarketHistory();
+    } finally {
+      refreshing = false;
+    }
+  }
+
+  if (refreshBtn) refreshBtn.addEventListener('click', () => refreshLiveOdds(true));
+
+  populateBetOutcomes();
+  render();
+  renderPayout();
+  if (oddsClient) {
+    refreshLiveOdds();
+    setInterval(refreshLiveOdds, odds.interval);
+    document.addEventListener('visibilitychange', () => refreshLiveOdds());
+  }
+})();
+</script>
+</body>
+</html>
