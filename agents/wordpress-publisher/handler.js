@@ -83,22 +83,7 @@ function formatInlineMarkdown(text = '') {
     .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
 }
 
-function buildTerminalBannerBlock(postSlug = '') {
-  const href = postSlug
-    ? `https://publicsentiment.news/flow-article/?post=${encodeURIComponent(postSlug)}`
-    : 'https://publicsentiment.news/flow-article/';
-  return [
-    '<!-- wp:html -->',
-    `<div class="pshq-terminal-link" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;margin:0 0 22px 0;background:#F7F6F0;border:1px solid #A9AAA3;border-radius:4px;font-family:sans-serif;">`,
-    `  <span style="font-size:13px;font-weight:700;color:#202D40;letter-spacing:0.03em;text-transform:uppercase;">Live Prediction Market Telemetry &amp; Catalyst Sidebar</span>`,
-    `  <a href="${escapeHtml(href)}" style="display:inline-block;padding:8px 14px;background:#202D40;color:#FFFFFF;font-size:13px;font-weight:700;text-decoration:none;border-radius:2px;">Open in Interactive Market Terminal →</a>`,
-    '</div>',
-    '<!-- /wp:html -->'
-  ].join('\n');
-}
-
 export function toGutenbergBlocks(article = {}) {
-  const postSlug = article.slug || buildSlug(article.headline || '');
   const chunks = String(article.body || '')
     .split(/\n{2,}/)
     .map((p) => p.trim())
@@ -106,7 +91,7 @@ export function toGutenbergBlocks(article = {}) {
 
   const chartBlock = buildChartBlock(article);
   let chartInserted = false;
-  const blocks = [buildTerminalBannerBlock(postSlug)];
+  const blocks = [];
 
   for (let i = 0; i < chunks.length; i++) {
     const chunk = chunks[i];
