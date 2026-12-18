@@ -256,7 +256,10 @@ function getCoverForCategory(catLabel = '') {
 function pickDistinctPostImage(post, usedSet = null) {
   const title = `${post?.title || ''} ${post?.slug || ''} ${post?.category || ''}`.toLowerCase();
   const candidates = [];
-  if (post?.featuredImage) candidates.push(post.featuredImage);
+  if (post?.featuredImage) {
+    if (usedSet) usedSet.add(post.featuredImage);
+    return post.featuredImage;
+  }
 
   if (title.includes('bitcoin') || title.includes('crypto') || title.includes('token') || title.includes('variational')) {
     candidates.push(MEDIA_IMAGES.financialGears, MEDIA_IMAGES.macroFed, MEDIA_IMAGES.spheres, MEDIA_IMAGES.newspapers);
@@ -309,12 +312,15 @@ async function fetchLiveWpPosts() {
     const res = await fetch(`${WP_SITE_URL}/wp-json/wp/v2/posts?per_page=30&_embed=1`, {
       signal: AbortSignal.timeout(15000)
     });
-    if (!res.ok) return [];
+    if (!res.ok) {
+      console.warn('WordPress post request returned HTTP', res.status);
+      return [];
+    }
     const posts = await res.json();
     return posts.map((p) => {
       const terms = p._embedded?.['wp:term']?.[0] || [];
       const cat = terms[0]?.name || 'Markets';
-      const featuredMedia = p._embedded?.['wp:featuredmedia']?.[0]?.source_url || '';
+      const featuredMedia = p._embedded?.['wp:featuredmedia']?.[0];
       return {
         id: p.id,
         slug: p.slug,
@@ -324,7 +330,8 @@ async function fetchLiveWpPosts() {
         excerpt: stripTags(p.excerpt?.rendered || ''),
         content: p.content?.rendered || '',
         category: cat,
-        featuredImage: featuredMedia,
+        featuredImage: featuredMedia?.source_url || '',
+        featuredImageAlt: featuredMedia?.alt_text || '',
         readTime: calcReadTime(p.content?.rendered || ''),
         author: 'Public Sentiment Desk'
       };
@@ -1645,7 +1652,7 @@ function buildHomepage(seed) {
     });
 
     // Dynamic live refresh of WordPress posts so morning automation appears immediately
-    fetch('/wp-json/wp/v2/posts?per_page=10&_embed=1')
+    fetch('/wp-json/wp/v2/posts?per_page=10&_embed=1', { cache: 'no-store' })
       .then(function(r){ return r.ok ? r.json() : null; })
       .then(function(livePosts){
         if (!Array.isArray(livePosts) || !livePosts.length) return;
@@ -1654,7 +1661,7 @@ function buildHomepage(seed) {
         var usedImgs = {};
         usedImgs[U.COVERS.hero] = true;
         function pickImg(cat, feat, idx){
-          if (feat && !usedImgs[feat]) { usedImgs[feat] = true; return feat; }
+          if (feat) { usedImgs[feat] = true; return feat; }
           var bs = U.beatSlug(cat);
           var first = U.COVERS[bs] || U.COVERS.finance;
           if (!usedImgs[first]) { usedImgs[first] = true; return first; }
@@ -2776,7 +2783,7 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
     return `
       <a href="${escapeHtml(p.link || '/sentiments/')}" data-beat="${bs}" class="archive-card h-full group flex flex-col justify-between bg-light-surface-container-low border border-light-outline-variant rounded-sm overflow-hidden hover:bg-light-surface-container-lowest hover:border-light-outline transition-colors">
         <div class="aspect-video w-full bg-light-surface-container border-b border-light-outline-variant overflow-hidden">
-          <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200">
+          <img data-featured-post="${Number(p.id) || 0}" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(p.featuredImageAlt || p.title)}" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200">
         </div>
         <div class="p-gutter-lg flex flex-col justify-between flex-1 gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
@@ -2881,7 +2888,7 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
           <!-- Featured Lead Dispatch -->
           <article id="cat-featured-card" data-beat="${getBeatSlug(leadPost.category)}" class="grid grid-cols-1 md:grid-cols-12 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden">
             <div class="md:col-span-6 aspect-video md:aspect-auto bg-light-surface-container border-b md:border-b-0 md:border-r border-light-outline-variant overflow-hidden">
-              <img src="${escapeHtml(leadImg)}" alt="${escapeHtml(leadPost.title || 'Lead Dispatch')}" class="w-full h-full object-cover">
+              <img data-featured-post="${Number(leadPost.id) || 0}" src="${escapeHtml(leadImg)}" alt="${escapeHtml(leadPost.featuredImageAlt || leadPost.title || 'Lead Dispatch')}" class="w-full h-full object-cover">
             </div>
             <div class="md:col-span-6 p-gutter-xl flex flex-col justify-between gap-gutter-md">
               <div class="flex flex-col gap-gutter-sm">
@@ -2977,6 +2984,36 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
     });
 
     applyBeat(active);
+
+    // Refresh the cards from WordPress without replacing the archive layout.
+    var thumbnails = new Map();
+    document.querySelectorAll('img[data-featured-post]').forEach(function (image) {
+      var id = Number(image.dataset.featuredPost);
+      if (!Number.isInteger(id) || id <= 0) return;
+      if (!thumbnails.has(id)) thumbnails.set(id, []);
+      thumbnails.get(id).push(image);
+    });
+    if (!thumbnails.size) return;
+    var params = new URLSearchParams({
+      include: Array.from(thumbnails.keys()).join(','),
+      per_page: String(thumbnails.size),
+      _embed: 'wp:featuredmedia'
+    });
+    fetch('/wp-json/wp/v2/posts?' + params, { cache: 'no-store' })
+      .then(function (response) { return response.ok ? response.json() : []; })
+      .then(function (posts) {
+        posts.forEach(function (post) {
+          var media = post._embedded && post._embedded['wp:featuredmedia'] && post._embedded['wp:featuredmedia'][0];
+          if (!media || !media.source_url || !thumbnails.has(post.id)) return;
+          var url = new URL(media.source_url, window.location.origin);
+          if (url.protocol !== 'https:' && url.origin !== window.location.origin) return;
+          thumbnails.get(post.id).forEach(function (image) {
+            image.src = url.href;
+            if (media.alt_text) image.alt = media.alt_text;
+          });
+        });
+      })
+      .catch(function () {});
   })();
   <\/script>
 </div>
