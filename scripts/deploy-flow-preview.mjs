@@ -739,7 +739,35 @@ globalThis.tailwind.config = {
     overflow: hidden;
     background: #ECECE6;
   }
-  @media (max-width: 640px) {
+  .flow-mobile-menu, .flow-mobile-subscribe { display: none; }
+  @media (max-width: 639px) {
+    .flow-preview-root .px-page-margin { padding-inline: 16px; }
+    .flow-preview-root .py-section { padding-block: 24px; }
+    .flow-preview-root .pb-section { padding-bottom: 24px; }
+    .flow-preview-root .grid > *, .flow-preview-root .flex > * { min-width: 0; }
+    .flow-preview-root .flow-masthead { display: flex; justify-content: space-between; gap: 8px; padding-bottom: 0; border: 0; }
+    .flow-masthead .flow-brand { font-size: clamp(17px, 5.4vw, 21px); line-height: 1.15; white-space: nowrap; }
+    .flow-masthead .flow-brand img { width: 28px; height: 28px; }
+    .flow-masthead-actions { flex-shrink: 0; }
+    .flow-preview-root .flow-desktop-subscribe, #flow-ticker-date, #flow-odds-status, #flow-active-count { display: none; }
+    .flow-mobile-menu, .flow-mobile-subscribe { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+    #flow-open-search-btn, .flow-mobile-menu { min-width: 44px; min-height: 44px; }
+    #flow-primary-nav:not([data-open]) { display: none; }
+    #flow-primary-nav ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 0 16px; }
+    #flow-primary-nav li > a, #flow-categories-btn { display: flex; align-items: center; min-height: 44px; }
+    #flow-categories-menu { position: static; width: 100%; box-shadow: none; }
+    .flow-preview-root .ticker-wrap { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+    .flow-preview-root .ticker-track { animation: none; }
+    .ticker-track [aria-hidden="true"] { display: none; }
+    .flow-dispatch-switcher { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+    .flow-dispatch-switcher > * { flex: 0 0 auto; }
+    .flow-dispatch-switcher button { min-height: 44px; }
+    .cat-filter-btn, .market-filter-btn { min-height: 44px; }
+    #flow-global-search-input { min-width: 0; }
+    #hero-card .p-gutter-xl, #cat-featured-card .p-gutter-xl { padding: 18px; }
+    .flow-article-prose { overflow-wrap: anywhere; }
+    .flow-article-prose p, .flow-article-prose ul, .flow-article-prose ol { font-size: 16px; line-height: 26px; }
+    .flow-article-prose iframe { max-width: 100%; }
     .flow-hero-title { font-size: 32px !important; line-height: 38px !important; }
     .flow-dash-title { font-size: 28px !important; line-height: 34px !important; }
   }
@@ -808,27 +836,28 @@ function buildHeaderHtml(activeKey, seed) {
     <!-- Masthead & Navigation -->
     <header class="bg-light-surface border-b border-light-outline-variant">
       <div class="max-w-7xl mx-auto px-page-margin pt-gutter-lg pb-gutter-md">
-        <div class="grid grid-cols-12 items-center gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+        <div class="flow-masthead grid grid-cols-12 items-center gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
           <div class="hidden sm:flex col-span-4 items-center gap-gutter-sm">
             <span class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">Prediction Market Journalism</span>
           </div>
           <div class="col-span-6 sm:col-span-4 flex sm:justify-center">
-            <a href="/" class="inline-flex items-center gap-2.5 font-display text-display-md-mobile sm:text-display-md text-light-on-surface tracking-tight sm:text-center">
+            <a href="/" class="flow-brand inline-flex items-center gap-2.5 font-display text-display-md-mobile sm:text-display-md text-light-on-surface tracking-tight sm:text-center">
               <img src="${EMBLEM_URL}" alt="Public Sentiment emblem" class="w-8 h-8 sm:w-9 sm:h-9 rounded-sm object-contain shrink-0">
               <span>Public Sentiment</span>
             </a>
           </div>
-          <div class="col-span-6 sm:col-span-4 flex items-center justify-end gap-gutter-sm">
+          <div class="flow-masthead-actions col-span-6 sm:col-span-4 flex items-center justify-end gap-gutter-sm">
             <button id="flow-open-search-btn" type="button" aria-label="Search dispatches and markets" class="inline-flex items-center justify-center w-10 h-10 bg-light-surface-container-lowest text-light-on-surface rounded-sm border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
               <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
             </button>
-            <a href="${nlTarget}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary whitespace-nowrap">
+            <a href="${nlTarget}" class="flow-desktop-subscribe inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary whitespace-nowrap">
               <span class="font-label text-label-lg">Subscribe Free</span>
             </a>
+            <button id="flow-mobile-menu" class="flow-mobile-menu rounded-sm border border-light-outline-variant" type="button" aria-label="Site menu" aria-controls="flow-primary-nav" aria-expanded="false"><span class="material-symbols-outlined" aria-hidden="true">menu</span></button>
           </div>
         </div>
 
-        <nav aria-label="Primary sections" class="pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <nav id="flow-primary-nav" aria-label="Primary sections" class="pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
           <ul class="flex flex-wrap items-center gap-gutter-md sm:gap-gutter-lg">
             <li><a href="/" class="${linkCls('home')}">Home</a></li>
             <li><a href="/markets/" class="${linkCls('markets')}">Markets</a></li>
@@ -850,6 +879,7 @@ function buildHeaderHtml(activeKey, seed) {
             <li><a href="/why-it-works/" class="${linkCls('why-it-works')}">Why It Works</a></li>
             <li><a href="/about/" class="${linkCls('about')}">About</a></li>
           </ul>
+          <a href="${nlTarget}" class="flow-mobile-subscribe bg-light-primary text-light-on-primary px-4 rounded-sm font-label text-label-lg">Subscribe Free</a>
           <a href="/markets/" id="flow-active-count" class="font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary tabular-nums">${seed.activeTrackedCount.toLocaleString()} Active Markets Tracked</a>
         </nav>
       </div>
@@ -1063,6 +1093,23 @@ function buildSharedBootScript(pageType, seed) {
     });
   }
   // Top-Nav Categories Dropdown (Politics, Culture, Finance, Tech, Sports)
+  var menuButton = document.getElementById('flow-mobile-menu');
+  var primaryNav = document.getElementById('flow-primary-nav');
+  if (menuButton && primaryNav) {
+    function setMenu(open) {
+      primaryNav.toggleAttribute('data-open', open);
+      menuButton.setAttribute('aria-expanded', String(open));
+    }
+    menuButton.addEventListener('click', function () {
+      setMenu(menuButton.getAttribute('aria-expanded') !== 'true');
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && primaryNav.hasAttribute('data-open')) {
+        setMenu(false);
+        menuButton.focus();
+      }
+    });
+  }
   var catNav = document.getElementById('flow-categories-nav');
   var catBtn = document.getElementById('flow-categories-btn');
   var catMenu = document.getElementById('flow-categories-menu');
@@ -1763,7 +1810,7 @@ function buildArticlePage(seed) {
   <main class="flex-1">
     <!-- Quick Dispatch Switcher to browse all live published stories -->
     <div class="bg-light-surface-container-low border-b border-light-outline-variant">
-      <div class="max-w-7xl mx-auto px-page-margin py-gutter-sm flex flex-wrap items-center gap-gutter-sm">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-sm flow-dispatch-switcher flex flex-wrap items-center gap-gutter-sm">
         <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant mr-1">Switch Live Dispatch:</span>
         ${switcherPills}
       </div>
