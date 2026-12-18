@@ -25,6 +25,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { chartResizeScript, CHART_FALLBACK_HEIGHT } from '../agents/graph-agent/resize-embed.js';
 
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, 'wordpress-flow');
@@ -310,7 +311,7 @@ function calcReadTime(html = '') {
 async function fetchLiveWpPosts() {
   try {
     const res = await fetch(`${WP_SITE_URL}/wp-json/wp/v2/posts?per_page=30&_embed=1`, {
-      signal: AbortSignal.timeout(15000)
+      cache: 'no-store', signal: AbortSignal.timeout(15000)
     });
     if (!res.ok) {
       console.warn('WordPress post request returned HTTP', res.status);
@@ -673,7 +674,7 @@ globalThis.tailwind.config = {
     width: max-content;
     animation: ticker-scroll 38s linear infinite;
   }
-  .ticker-wrap:hover .ticker-track {
+  .ticker-wrap:hover .ticker-track, .ticker-wrap:focus-within .ticker-track {
     animation-play-state: paused;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -739,7 +740,35 @@ globalThis.tailwind.config = {
     overflow: hidden;
     background: #ECECE6;
   }
-  @media (max-width: 640px) {
+  .flow-mobile-menu, .flow-mobile-subscribe { display: none; }
+  @media (max-width: 639px) {
+    .flow-preview-root .px-page-margin { padding-inline: 16px; }
+    .flow-preview-root .py-section { padding-block: 24px; }
+    .flow-preview-root .pb-section { padding-bottom: 24px; }
+    .flow-preview-root .grid > *, .flow-preview-root .flex > * { min-width: 0; }
+    .flow-preview-root .flow-masthead { display: flex; justify-content: space-between; gap: 8px; padding-bottom: 0; border: 0; }
+    .flow-masthead .flow-brand { font-size: clamp(17px, 5.4vw, 21px); line-height: 1.15; white-space: nowrap; }
+    .flow-masthead .flow-brand img { width: 28px; height: 28px; }
+    .flow-masthead-actions { flex-shrink: 0; }
+    .flow-preview-root .flow-desktop-subscribe, #flow-ticker-date, #flow-odds-status, #flow-active-count { display: none; }
+    .flow-mobile-menu, .flow-mobile-subscribe { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+    #flow-open-search-btn, .flow-mobile-menu { min-width: 44px; min-height: 44px; }
+    #flow-primary-nav:not([data-open]) { display: none; }
+    #flow-primary-nav ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 0 16px; }
+    #flow-primary-nav li > a, #flow-nav-all-categories, #flow-categories-btn { display: flex; align-items: center; min-height: 44px; }
+    #flow-categories-menu { position: static; width: 100%; box-shadow: none; }
+    .flow-preview-root .ticker-wrap { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+    .flow-preview-root .ticker-track { animation: none; }
+    .ticker-track [aria-hidden="true"] { display: none; }
+    .flow-dispatch-switcher { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+    .flow-dispatch-switcher > * { flex: 0 0 auto; }
+    .flow-dispatch-switcher button { min-height: 44px; }
+    .cat-filter-btn, .market-filter-btn { min-height: 44px; }
+    #flow-global-search-input { min-width: 0; }
+    #hero-card .p-gutter-xl, #cat-featured-card .p-gutter-xl { padding: 18px; }
+    .flow-article-prose { overflow-wrap: anywhere; }
+    .flow-article-prose p, .flow-article-prose ul, .flow-article-prose ol { font-size: 16px; line-height: 26px; }
+    .flow-article-prose iframe { max-width: 100%; }
     .flow-hero-title { font-size: 32px !important; line-height: 38px !important; }
     .flow-dash-title { font-size: 28px !important; line-height: 34px !important; }
   }
@@ -755,27 +784,40 @@ function liveOddsText(market, percent) {
   return `<span${liveOddsAttributes(market)} data-odds-state="snapshot">${percent}%</span>`;
 }
 
+function matchingPublishedStory(scanner, newsroom, story, index) {
+  if (!scanner.dateET || scanner.dateET !== newsroom?.dateET) return null;
+  const result = newsroom.results?.find(item => item.storyIndex === index + 1 && item.topic === story.eventTitle);
+  return result?.wpStatus === 'publish' && result.postUrl ? result : null;
+}
+
+function tickerArticlePath(link) {
+  try {
+    const url = new URL(link);
+    if (url.origin === 'https://publicsentiment.news' && url.pathname !== '/') return url.pathname;
+  } catch {
+    // A market with no published article does not go in the ribbon.
+  }
+  return '';
+}
+
 function buildTickerItemsMarkup(markets = [], hiddenClone = false) {
   return markets
     .slice(0, 6)
     .map((m) => {
-      const pct = Math.round((m.yesProb || 0.5) * 100);
-      const d = Number(m.delta24hPts || 0);
-      const dSign = d >= 0 ? `+${Math.round(d)}` : `${Math.round(d)}`;
-      const colorCls = d >= 0 ? 'text-ticker-up' : 'text-dark-secondary';
-      const label = escapeHtml(m.shortTicker || m.eventTitle || 'Market').slice(0, 26);
-      const href = m.postSlug ? `/flow-article/?post=${encodeURIComponent(m.postSlug)}` : '/markets/';
+      const pct = Math.round((m.yesProb ?? 0.5) * 100);
+      const label = escapeHtml(String(m.shortTicker || m.eventTitle || 'Market').slice(0, 42));
+      const href = tickerArticlePath(m.postUrl);
       const cloneAttrs = hiddenClone ? ' aria-hidden="true" tabindex="-1"' : '';
-      return `<a href="${href}"${cloneAttrs} class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity shrink-0">
+      return `<a href="${escapeHtml(href)}" title="${escapeHtml(m.postTitle || m.eventTitle)}"${cloneAttrs} class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity shrink-0">
         <span class="font-label text-label-md text-light-on-primary uppercase">${label}</span>
-        <span class="font-mono text-mono-sm ${colorCls} tabular-nums">${liveOddsText(m, pct)} (${dSign})</span>
+        <span class="font-mono text-mono-sm text-ticker-up tabular-nums">${liveOddsText(m, pct)}</span>
       </a>`;
     })
     .join('\n');
 }
 
 function buildTickerHtml(seed) {
-  const tickerList = [...(seed.markets || []), ...(seed.historicalMarkets || [])].slice(0, 6);
+  const tickerList = (seed.markets || []).filter(m => tickerArticlePath(m.postUrl)).slice(0, 6);
   const trackHtml =
     buildTickerItemsMarkup(tickerList, false) +
     '\n' +
@@ -789,7 +831,7 @@ function buildTickerHtml(seed) {
         <span id="flow-odds-status" class="font-mono text-mono-sm text-light-on-primary-container shrink-0"></span>
         <div class="ticker-wrap flex-1 overflow-hidden">
           <div id="flow-ticker-items" class="ticker-track items-center gap-gutter-xl">
-            ${trackHtml}
+            ${trackHtml || '<a href="/sentiments/">Browse the latest articles →</a>'}
           </div>
         </div>
       </div>
@@ -808,36 +850,40 @@ function buildHeaderHtml(activeKey, seed) {
     <!-- Masthead & Navigation -->
     <header class="bg-light-surface border-b border-light-outline-variant">
       <div class="max-w-7xl mx-auto px-page-margin pt-gutter-lg pb-gutter-md">
-        <div class="grid grid-cols-12 items-center gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+        <div class="flow-masthead grid grid-cols-12 items-center gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
           <div class="hidden sm:flex col-span-4 items-center gap-gutter-sm">
             <span class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">Prediction Market Journalism</span>
           </div>
           <div class="col-span-6 sm:col-span-4 flex sm:justify-center">
-            <a href="/" class="inline-flex items-center gap-2.5 font-display text-display-md-mobile sm:text-display-md text-light-on-surface tracking-tight sm:text-center">
+            <a href="/" class="flow-brand inline-flex items-center gap-2.5 font-display text-display-md-mobile sm:text-display-md text-light-on-surface tracking-tight sm:text-center">
               <img src="${EMBLEM_URL}" alt="Public Sentiment emblem" class="w-8 h-8 sm:w-9 sm:h-9 rounded-sm object-contain shrink-0">
               <span>Public Sentiment</span>
             </a>
           </div>
-          <div class="col-span-6 sm:col-span-4 flex items-center justify-end gap-gutter-sm">
+          <div class="flow-masthead-actions col-span-6 sm:col-span-4 flex items-center justify-end gap-gutter-sm">
             <button id="flow-open-search-btn" type="button" aria-label="Search dispatches and markets" class="inline-flex items-center justify-center w-10 h-10 bg-light-surface-container-lowest text-light-on-surface rounded-sm border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
               <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
             </button>
-            <a href="${nlTarget}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary whitespace-nowrap">
-              <span class="font-label text-label-lg">Subscribe Free</span>
+            <a href="${nlTarget}" class="flow-desktop-subscribe inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary whitespace-nowrap">
+              <span class="font-label text-label-lg">Subscribe</span>
             </a>
+            <button id="flow-mobile-menu" class="flow-mobile-menu rounded-sm border border-light-outline-variant" type="button" aria-label="Site menu" aria-controls="flow-primary-nav" aria-expanded="false"><span class="material-symbols-outlined" aria-hidden="true">menu</span></button>
           </div>
         </div>
 
-        <nav aria-label="Primary sections" class="pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <nav id="flow-primary-nav" aria-label="Primary sections" class="pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
           <ul class="flex flex-wrap items-center gap-gutter-md sm:gap-gutter-lg">
             <li><a href="/" class="${linkCls('home')}">Home</a></li>
             <li><a href="/markets/" class="${linkCls('markets')}">Markets</a></li>
             <li class="relative" id="flow-categories-nav">
-              <button id="flow-categories-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="flow-categories-menu" class="${linkCls('categories')} inline-flex items-center gap-1 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
-                <span>Categories</span>
+              <div class="flex items-center gap-1">
+                <a id="flow-nav-all-categories" href="/sentiments/" class="${linkCls('dispatches')} whitespace-nowrap">All Categories</a>
+              <button id="flow-categories-btn" type="button" aria-label="Open category menu" aria-haspopup="true" aria-expanded="false" aria-controls="flow-categories-menu" class="inline-flex items-center justify-center w-10 h-10 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
                 <span id="flow-categories-chevron" class="material-symbols-outlined text-title-sm transition-transform duration-state-change" aria-hidden="true">expand_more</span>
               </button>
+              </div>
               <div id="flow-categories-menu" role="menu" aria-label="Categories" hidden class="absolute left-0 top-full mt-2 w-44 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm shadow-lg py-1 z-40">
+                <a role="menuitem" data-nav-beat="all" href="/sentiments/" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">All Categories</a>
                 <a role="menuitem" data-nav-beat="politics" href="/sentiments/?beat=politics" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Politics</a>
                 <a role="menuitem" data-nav-beat="culture" href="/sentiments/?beat=culture" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Culture</a>
                 <a role="menuitem" data-nav-beat="finance" href="/sentiments/?beat=finance" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Finance</a>
@@ -845,11 +891,11 @@ function buildHeaderHtml(activeKey, seed) {
                 <a role="menuitem" data-nav-beat="sports" href="/sentiments/?beat=sports" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Sports</a>
               </div>
             </li>
-            <li><a id="flow-nav-dispatches" href="/sentiments/" class="${linkCls('dispatches')}">Dispatches</a></li>
             <li><a href="/analysis/" class="${linkCls('analysis')}">Analysis</a></li>
             <li><a href="/why-it-works/" class="${linkCls('why-it-works')}">Why It Works</a></li>
             <li><a href="/about/" class="${linkCls('about')}">About</a></li>
           </ul>
+          <a href="${nlTarget}" class="flow-mobile-subscribe bg-light-primary text-light-on-primary px-4 rounded-sm font-label text-label-lg">Subscribe</a>
           <a href="/markets/" id="flow-active-count" class="font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary tabular-nums">${seed.activeTrackedCount.toLocaleString()} Active Markets Tracked</a>
         </nav>
       </div>
@@ -892,7 +938,7 @@ function buildFooterHtml() {
             <span class="font-label text-label-md uppercase text-light-on-primary-container">Sections</span>
             <a href="/" class="font-body text-body-sm text-light-on-primary hover:underline">Home</a>
             <a href="/markets/" class="font-body text-body-sm text-light-on-primary hover:underline">Markets</a>
-            <a href="/sentiments/" class="font-body text-body-sm text-light-on-primary hover:underline">Dispatches</a>
+            <a href="/sentiments/" class="font-body text-body-sm text-light-on-primary hover:underline">All Categories</a>
             <a href="/analysis/" class="font-body text-body-sm text-light-on-primary hover:underline">Analysis</a>
             <a href="/search-results/" class="font-body text-body-sm text-light-on-primary hover:underline">Search Archive</a>
           </div>
@@ -1063,6 +1109,23 @@ function buildSharedBootScript(pageType, seed) {
     });
   }
   // Top-Nav Categories Dropdown (Politics, Culture, Finance, Tech, Sports)
+  var menuButton = document.getElementById('flow-mobile-menu');
+  var primaryNav = document.getElementById('flow-primary-nav');
+  if (menuButton && primaryNav) {
+    function setMenu(open) {
+      primaryNav.toggleAttribute('data-open', open);
+      menuButton.setAttribute('aria-expanded', String(open));
+    }
+    menuButton.addEventListener('click', function () {
+      setMenu(menuButton.getAttribute('aria-expanded') !== 'true');
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && primaryNav.hasAttribute('data-open')) {
+        setMenu(false);
+        menuButton.focus();
+      }
+    });
+  }
   var catNav = document.getElementById('flow-categories-nav');
   var catBtn = document.getElementById('flow-categories-btn');
   var catMenu = document.getElementById('flow-categories-menu');
@@ -1139,13 +1202,7 @@ function buildSharedBootScript(pageType, seed) {
       if (activeNavItem) {
         activeNavItem.classList.add('bg-light-surface-container-low', 'text-light-primary');
       }
-      if (PAGE_TYPE === 'dispatches') {
-        catBtn.className = 'font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-gutter-xs inline-flex items-center gap-1 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
-        var dispNav = document.getElementById('flow-nav-dispatches');
-        if (dispNav) {
-          dispNav.className = 'font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
-        }
-      }
+
     }
   }
 
@@ -1205,76 +1262,90 @@ function buildSharedBootScript(pageType, seed) {
   }
 
   // Refresh live Polymarket & Kalshi ticker + stories from GitHub Pages reports whenever new agent runs finish
-  Promise.all([
-    fetch('${REPORTS_BASE}/market-scanner/latest.json', { signal: AbortSignal.timeout(8000) }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
-    fetch('${REPORTS_BASE}/newsroom/latest.json', { signal: AbortSignal.timeout(8000) }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
-  ]).then(function(res){
-    var scanner = res[0];
-    var newsroom = res[1];
-    if (!scanner || !Array.isArray(scanner.topStories) || !scanner.topStories.length) { refreshOdds(); return; }
-    var nrResults = (newsroom && Array.isArray(newsroom.results)) ? newsroom.results : [];
-    SEED.markets = scanner.topStories.map(function(st, idx){
-      var nr = nrResults[idx] || nrResults.find(function(x){ return x.topic === st.eventTitle; }) || {};
-      var publicPost = !nr.wpStatus || nr.wpStatus === 'publish';
-      var slug = '';
-      if (publicPost && nr.postUrl) {
-        var mSlug = nr.postUrl.replace(/\\/+$/, '').split('/').pop();
-        if (mSlug) slug = mSlug;
-      }
-      return {
-        storyIndex: idx + 1,
-        eventId: st.eventId,
-        marketId: st.marketId,
-        eventTitle: st.eventTitle,
-        outcomeLabel: st.outcomeLabel || '',
-        shortTicker: String(st.eventTitle || '').replace(/\\b(will|the|announce[sd]?|a|in|by)\\b/gi, '').replace(/\\s+/g, ' ').trim(),
-        platform: st.platform || 'Polymarket',
-        category: (st.category && st.category.label) || st.category || 'Finance',
-        yesProb: st.yesProb !== undefined ? st.yesProb : 0.5,
-        delta24hPts: st.delta24hPts !== undefined ? st.delta24hPts : 0,
-        delta1hPts: st.delta1hPts !== undefined ? st.delta1hPts : null,
-        volume24h: st.volume24h || 0,
-        volume24hUnit: st.volume24hUnit || 'usd',
-        url: st.url || '',
-        reasons: st.reasons || [],
-        postId: publicPost ? nr.postId || null : null,
-        postSlug: slug,
-        postTitle: (publicPost && nr.headline) || st.eventTitle,
-        chartEmbedUrl: nr.chartEmbedUrl || ''
-      };
-    });
-    SEED.allMarkets = SEED.markets.concat(SEED.historicalMarkets || []);
+  var matchingPublishedStory = ${matchingPublishedStory.toString()};
+  var tickerArticlePath = ${tickerArticlePath.toString()};
+  var tickerVersion = '';
+  var loadingReports = false;
+  async function refreshMarketReports() {
+    if (document.hidden || loadingReports) return;
+    loadingReports = true;
+    try {
+      await Promise.all([
+        fetch('${REPORTS_BASE}/market-scanner/latest.json', { cache: 'no-store', signal: AbortSignal.timeout(8000) }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
+        fetch('${REPORTS_BASE}/newsroom/latest.json', { cache: 'no-store', signal: AbortSignal.timeout(8000) }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
+      ]).then(function(res){
+        var scanner = res[0];
+        var newsroom = res[1];
+        if (!scanner || !Array.isArray(scanner.topStories) || !scanner.topStories.length) { refreshOdds(); return; }
+        SEED.markets = scanner.topStories.map(function(st, idx){
+          var nr = matchingPublishedStory(scanner, newsroom, st, idx) || {};
+          var publicPost = Boolean(tickerArticlePath(nr.postUrl));
+          var slug = '';
+          if (publicPost && nr.postUrl) {
+            var mSlug = nr.postUrl.replace(/\\/+$/, '').split('/').pop();
+            if (mSlug) slug = mSlug;
+          }
+          return {
+            storyIndex: idx + 1,
+            eventId: st.eventId,
+            marketId: st.marketId,
+            eventTitle: st.eventTitle,
+            outcomeLabel: st.outcomeLabel || '',
+            shortTicker: String(st.eventTitle || '').replace(/\\b(will|the|announce[sd]?|a|in|by)\\b/gi, '').replace(/\\s+/g, ' ').trim(),
+            platform: st.platform || 'Polymarket',
+            category: (st.category && st.category.label) || st.category || 'Finance',
+            yesProb: st.yesProb !== undefined ? st.yesProb : 0.5,
+            delta24hPts: st.delta24hPts !== undefined ? st.delta24hPts : 0,
+            delta1hPts: st.delta1hPts !== undefined ? st.delta1hPts : null,
+            volume24h: st.volume24h || 0,
+            volume24hUnit: st.volume24hUnit || 'usd',
+            url: st.url || '',
+            reasons: st.reasons || [],
+            postId: publicPost ? nr.postId || null : null,
+            postSlug: slug,
+            postUrl: publicPost ? nr.postUrl : '',
+            postTitle: (publicPost && nr.headline) || st.eventTitle,
+            chartEmbedUrl: nr.chartEmbedUrl || ''
+          };
+        });
+        SEED.allMarkets = SEED.markets.concat(SEED.historicalMarkets || []);
 
-    var activeCount = Number((scanner.baselines && scanner.baselines.polymarket && scanner.baselines.polymarket.activeMarketsWithVolume) || 0) +
-      Number((scanner.baselines && scanner.baselines.kalshi && scanner.baselines.kalshi.activeMarketsWithVolume) || 0);
-    if (activeCount > 0) {
-      var acEl = document.getElementById('flow-active-count');
-      if (acEl) acEl.textContent = activeCount.toLocaleString() + ' Active Markets Tracked';
+        var activeCount = Number((scanner.baselines && scanner.baselines.polymarket && scanner.baselines.polymarket.activeMarketsWithVolume) || 0) +
+          Number((scanner.baselines && scanner.baselines.kalshi && scanner.baselines.kalshi.activeMarketsWithVolume) || 0);
+        if (activeCount > 0) {
+          var acEl = document.getElementById('flow-active-count');
+          if (acEl) acEl.textContent = activeCount.toLocaleString() + ' Active Markets Tracked';
+        }
+        var tickList = SEED.markets.filter(function (market) { return tickerArticlePath(market.postUrl); }).slice(0, 6);
+        if (tickList.length && scanner.dateET) {
+          var dObj = new Date(scanner.dateET + 'T12:00:00Z');
+          var dEl = document.getElementById('flow-ticker-date');
+          if (dEl) dEl.textContent = dObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' · Morning report';
+        }
+        var tickEl = document.getElementById('flow-ticker-items');
+        var version = JSON.stringify(tickList.map(function (market) { return [market.postUrl, market.eventId, market.marketId]; }));
+        if (tickEl && tickList.length && version !== tickerVersion) {
+          tickerVersion = version;
+          function renderTrack(isClone){
+            return tickList.map(function(m){
+              var pct = Math.round((m.yesProb ?? 0.5) * 100);
+              var label = esc(String(m.shortTicker || m.eventTitle).slice(0, 42));
+              var href = tickerArticlePath(m.postUrl);
+              return '<a href="' + esc(href) + '" title="' + esc(m.postTitle || m.eventTitle) + '"' + (isClone ? ' aria-hidden="true" tabindex="-1"' : '') + ' class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity shrink-0"><span class="font-label text-label-md text-light-on-primary uppercase">' + label + '</span><span class="font-mono text-mono-sm text-ticker-up tabular-nums">' + browserOddsText(m, pct) + '</span></a>';
+            }).join('');
+          }
+          tickEl.innerHTML = renderTrack(false) + renderTrack(true);
+        }
+        document.dispatchEvent(new CustomEvent('flow:markets-updated', { detail: SEED }));
+        refreshOdds();
+      });
+    } finally {
+      loadingReports = false;
     }
-    if (scanner.dateET) {
-      var dObj = new Date(scanner.dateET + 'T12:00:00Z');
-      var dEl = document.getElementById('flow-ticker-date');
-      if (dEl) dEl.textContent = dObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' · Morning report';
-    }
-    var tickEl = document.getElementById('flow-ticker-items');
-    if (tickEl) {
-      var tickList = SEED.allMarkets.slice(0, 6);
-      function renderTrack(isClone){
-        return tickList.map(function(m){
-          var pct = Math.round((m.yesProb || 0.5) * 100);
-          var d = Number(m.delta24hPts || 0);
-          var dSign = d >= 0 ? ('+' + Math.round(d)) : String(Math.round(d));
-          var cls = d >= 0 ? 'text-ticker-up' : 'text-dark-secondary';
-          var label = esc(String(m.shortTicker || m.eventTitle).slice(0, 26));
-          var href = m.postSlug ? '/flow-article/?post=' + encodeURIComponent(m.postSlug) : '/markets/';
-          return '<a href="' + href + '"' + (isClone ? ' aria-hidden="true" tabindex="-1"' : '') + ' class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity shrink-0"><span class="font-label text-label-md text-light-on-primary uppercase">' + label + '</span><span class="font-mono text-mono-sm ' + cls + ' tabular-nums">' + browserOddsText(m, pct) + ' (' + dSign + ')</span></a>';
-        }).join('');
-      }
-      tickEl.innerHTML = renderTrack(false) + renderTrack(true);
-    }
-    document.dispatchEvent(new CustomEvent('flow:markets-updated', { detail: SEED }));
-    refreshOdds();
-  });
+  }
+  refreshMarketReports();
+  setInterval(refreshMarketReports, 60000);
+  document.addEventListener('visibilitychange', refreshMarketReports);
 })();
 <\/script>`;
 }
@@ -1417,10 +1488,10 @@ function buildHomepage(seed) {
               </p>
               <a id="flow-hero-spotlight" href="${escapeHtml(leadPost.link || '/sentiments/')}" class="block bg-dark-surface-container border border-dark-outline-variant rounded-sm p-gutter-md hover:border-dark-tertiary transition-colors">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                  <span class="font-label text-label-md uppercase text-dark-tertiary">Today's #1 Lead Dispatch · ${escapeHtml(getBeatDisplay(leadPost.category || 'Markets'))}</span>
-                  <span class="font-mono text-mono-sm ${Number(leadMarket.delta24hPts || 0) >= 0 ? 'text-ticker-up' : 'text-dark-secondary'} tabular-nums">${leadPct} (${escapeHtml(leadDelta)})</span>
+                  <span class="font-label text-label-md uppercase text-dark-tertiary" id="flow-hero-lead-category">Today's #1 Lead Dispatch · ${escapeHtml(getBeatDisplay(leadPost.category || 'Markets'))}</span>
+                  <span class="font-mono text-mono-sm ${Number(leadMarket.delta24hPts || 0) >= 0 ? 'text-ticker-up' : 'text-dark-secondary'} tabular-nums" id="flow-hero-lead-odds">${leadPct} (${escapeHtml(leadDelta)})</span>
                 </div>
-                <div class="font-headline text-headline-sm text-dark-on-surface">${escapeHtml(leadPost.title || "Read today's top moving market story")}</div>
+                <div id="flow-hero-lead-title" class="font-headline text-headline-sm text-dark-on-surface">${escapeHtml(leadPost.title || "Read today's top moving market story")}</div>
               </a>
             </div>
             <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-md border-t border-dark-outline-variant">
@@ -1483,7 +1554,7 @@ function buildHomepage(seed) {
           <h2 class="font-headline text-headline-lg text-light-on-surface">Latest Dispatches</h2>
           <span class="font-body text-body-sm text-light-on-surface-variant">Live published reporting anchored to Polymarket &amp; Kalshi liquidity</span>
         </div>
-        <a href="/sentiments/" class="font-label text-label-lg text-light-primary hover:underline">All Dispatches Archive →</a>
+        <a href="/sentiments/" class="font-label text-label-lg text-light-primary hover:underline">All Categories →</a>
       </div>
 
       <div id="flow-dispatches-grid" class="grid grid-cols-1 md:grid-cols-3 items-stretch gap-gutter-lg">
@@ -1658,6 +1729,25 @@ function buildHomepage(seed) {
         if (!Array.isArray(livePosts) || !livePosts.length) return;
         var grid = document.getElementById('flow-dispatches-grid');
         var U = window.__FLOW_UTILS__;
+        var lead = livePosts[0];
+        function refreshLead() {
+          var terms = lead._embedded?.['wp:term']?.[0] || [];
+          var category = terms[0]?.name || 'Markets';
+          var market = (U.SEED.allMarkets || []).find(function (item) {
+            return item.postId === lead.id || item.postSlug === lead.slug;
+          });
+          document.getElementById('flow-hero-spotlight').href = lead.link || '/sentiments/';
+          document.getElementById('flow-hero-cta').href = lead.link || '/sentiments/';
+          document.getElementById('flow-hero-lead-title').textContent = U.stripHtml(lead.title?.rendered);
+          document.getElementById('flow-hero-lead-category').textContent = "Today's #1 Lead Dispatch · " + U.beatLabel(category);
+          var badge = document.getElementById('flow-hero-lead-odds');
+          badge.innerHTML = Number.isFinite(market?.yesProb)
+            ? U.oddsText(market, Math.round(market.yesProb * 100)) + ' YES'
+            : '';
+          badge.hidden = !badge.textContent;
+        }
+        refreshLead();
+        document.addEventListener('flow:markets-updated', refreshLead);
         var usedImgs = {};
         usedImgs[U.COVERS.hero] = true;
         function pickImg(cat, feat, idx){
@@ -1758,12 +1848,13 @@ function buildArticlePage(seed) {
 <!-- wp:html -->
 <div class="flow-preview-root alignfull bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
   ${buildSharedHead('Market Dispatch — Public Sentiment')}
+  ${chartResizeScript()}
   ${buildHeaderHtml('dispatches', seed)}
 
   <main class="flex-1">
     <!-- Quick Dispatch Switcher to browse all live published stories -->
     <div class="bg-light-surface-container-low border-b border-light-outline-variant">
-      <div class="max-w-7xl mx-auto px-page-margin py-gutter-sm flex flex-wrap items-center gap-gutter-sm">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-sm flow-dispatch-switcher flex flex-wrap items-center gap-gutter-sm">
         <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant mr-1">Switch Live Dispatch:</span>
         ${switcherPills}
       </div>
@@ -1777,7 +1868,7 @@ function buildArticlePage(seed) {
             <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_back</span>
             <span>Back to Home</span>
           </a>
-          <a href="/sentiments/" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors">All Dispatches Archive</a>
+          <a href="/sentiments/" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors">All Categories</a>
         </div>
         <div class="flex items-center gap-gutter-sm">
           <a id="fa-orig-link" href="${escapeHtml(p.link || '/')}" target="_blank" rel="noopener" class="font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary">
@@ -1856,7 +1947,7 @@ function buildArticlePage(seed) {
                 <input name="email" type="email" required placeholder="you@domain.com" inputmode="email" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant border border-light-outline-variant rounded-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
               </label>
               <button type="submit" name="jetpack_subscriptions_widget" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-light-primary-container transition-colors shrink-0">
-                <span class="font-label text-label-lg">Subscribe Free</span>
+                <span class="font-label text-label-lg">Subscribe</span>
               </button>
             </form>
           </section>
@@ -2007,7 +2098,7 @@ function buildArticlePage(seed) {
       }
       if (fb) {
         if ((p.content || '').indexOf('<iframe') === -1 && m.chartEmbedUrl) {
-          fb.innerHTML = '<iframe src="' + U.esc(m.chartEmbedUrl) + '" style="width:100%;height:520px;border:0;" loading="lazy"></iframe>';
+          fb.innerHTML = '<iframe src="' + U.esc(m.chartEmbedUrl) + '" style="width:100%;height:${CHART_FALLBACK_HEIGHT}px;border:0;" loading="lazy"></iframe>';
           fb.hidden = false;
         } else {
           fb.hidden = true;
@@ -2129,7 +2220,7 @@ function buildArticlePage(seed) {
 <div id="flow-jp-source" style="display:none" aria-hidden="true">
 <!-- /wp:html -->
 
-<!-- wp:jetpack/subscriptions {"submitButtonText":"Subscribe Free","subscribePlaceholder":"you@domain.com","showSubscribersTotal":false} /-->
+<!-- wp:jetpack/subscriptions {"submitButtonText":"Subscribe","subscribePlaceholder":"you@domain.com","showSubscribersTotal":false} /-->
 
 <!-- wp:html -->
 </div>
@@ -2772,7 +2863,7 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
   const leadImg = pickDistinctPostImage(leadPost, usedArchiveImgs);
   const leadDate = leadPost.date ? new Date(leadPost.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : seed.dateLabel;
 
-  const archiveCardsHtml = posts.map((p) => {
+  function renderArchiveCard(p) {
     const m = allMarkets.find((x) => x.postId === p.id || x.postSlug === p.slug) || {};
     const bs = getBeatSlug(p.category);
     const pct = m.yesProb !== undefined ? `${liveOddsText(m, Math.round(m.yesProb * 100))} (${formatDeltaPts(m.delta24hPts)})` : escapeHtml(p.category);
@@ -2781,7 +2872,7 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
     const imgUrl = pickDistinctPostImage(p, usedArchiveImgs);
 
     return `
-      <a href="${escapeHtml(p.link || '/sentiments/')}" data-beat="${bs}" data-is-lead="${Boolean(leadPost.id && p.id === leadPost.id)}" class="archive-card h-full group flex flex-col justify-between bg-light-surface-container-low border border-light-outline-variant rounded-sm overflow-hidden hover:bg-light-surface-container-lowest hover:border-light-outline transition-colors">
+      <a href="${escapeHtml(p.link || '/sentiments/')}" data-post-id="${Number(p.id) || 0}" data-beat="${bs}" data-is-lead="${Boolean(leadPost.id && p.id === leadPost.id)}" class="archive-card h-full group flex flex-col justify-between bg-light-surface-container-low border border-light-outline-variant rounded-sm overflow-hidden hover:bg-light-surface-container-lowest hover:border-light-outline transition-colors">
         <div class="aspect-video w-full bg-light-surface-container border-b border-light-outline-variant overflow-hidden">
           <img data-featured-post="${Number(p.id) || 0}" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(p.featuredImageAlt || p.title)}" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200">
         </div>
@@ -2794,10 +2885,11 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
             <h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-light-primary transition-colors text-balance">${escapeHtml(p.title)}</h3>
             <p class="font-body text-body-md text-light-on-surface-variant text-pretty">${escapeHtml(p.excerpt)}</p>
           </div>
-          <span class="font-body text-body-sm text-light-on-surface-variant pt-gutter-sm border-t border-light-outline-variant">By Public Sentiment Desk · ${escapeHtml(dStr)} · ${escapeHtml(p.readTime || '4 min read')}</span>
+          <span data-dispatch-byline class="font-body text-body-sm text-light-on-surface-variant pt-gutter-sm border-t border-light-outline-variant">By Public Sentiment Desk · ${escapeHtml(dStr)} · ${escapeHtml(p.readTime || '4 min read')}</span>
         </div>
       </a>`;
-  }).join('\n');
+  }
+  const archiveCardsHtml = posts.map(renderArchiveCard).join('\n');
 
   const sidebarContractsHtml = allMarkets.slice(0, 6).map((m) => {
     const pct = Math.max(1, Math.min(99, Math.round((m.yesProb ?? 0.5) * 100)));
@@ -2827,7 +2919,7 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
   }).join('\n');
 
   const isAnalysis = pageVariant === 'analysis';
-  const headingTitle = isAnalysis ? 'Analysis &amp; Crowd Signals' : 'Dispatches &amp; Category Archive';
+  const headingTitle = isAnalysis ? 'Analysis &amp; Crowd Signals' : 'All Categories';
   const headingEyebrow = isAnalysis ? 'Original Research &amp; Reporting' : 'Track The Crowd';
   const headingCopy = isAnalysis
     ? 'The signal is only the beginning. A market can tell us where collective expectations stand; understanding why — and how much weight to give them — takes deeper reporting.'
@@ -2836,7 +2928,7 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
   const html = `
 <!-- wp:html -->
 <div class="flow-preview-root alignfull bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
-  ${buildSharedHead(isAnalysis ? 'Analysis &amp; Crowd Signals — Public Sentiment' : 'Dispatches &amp; Category Archive — Public Sentiment')}
+  ${buildSharedHead(isAnalysis ? 'Analysis &amp; Crowd Signals — Public Sentiment' : 'All Categories — Public Sentiment')}
   ${buildHeaderHtml(isAnalysis ? 'analysis' : 'dispatches', seed)}
 
   <main id="archive-top" class="flex-1">
@@ -2910,6 +3002,7 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
           <div id="archive-grid" class="grid grid-cols-1 md:grid-cols-2 items-stretch gap-gutter-lg">
             ${archiveCardsHtml}
           </div>
+          <template id="archive-card-template">${renderArchiveCard({ id: 0, title: '', category: 'Markets' })}</template>
           <div id="archive-empty" hidden class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-xl text-center">
             <p class="font-title text-title-md text-light-on-surface">No dispatches in this category yet</p>
             <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Select All Categories above to read all live stories, or explore the Markets dashboard.</p>
@@ -2935,7 +3028,7 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
   <script>
   (function () {
     var btns = document.querySelectorAll('.cat-filter-btn');
-    var cards = document.querySelectorAll('.archive-card');
+    var grid = document.getElementById('archive-grid');
     var contracts = document.querySelectorAll('.archive-contract');
     var featuredCard = document.getElementById('cat-featured-card');
     var headingEl = document.getElementById('cat-heading');
@@ -2967,7 +3060,7 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
         featuredCard.style.display = showLead ? '' : 'none';
       }
       var count = 0;
-      cards.forEach(function (c) {
+      grid.querySelectorAll('.archive-card').forEach(function (c) {
         var match = active === 'all' ? c.dataset.isLead !== 'true' || !showLead : c.dataset.beat === active;
         c.hidden = !match;
         c.style.display = match ? '' : 'none';
@@ -2988,35 +3081,80 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
 
     applyBeat(active);
 
-    // Refresh the cards from WordPress without replacing the archive layout.
-    var thumbnails = new Map();
-    document.querySelectorAll('img[data-featured-post]').forEach(function (image) {
-      var id = Number(image.dataset.featuredPost);
-      if (!Number.isInteger(id) || id <= 0) return;
-      if (!thumbnails.has(id)) thumbnails.set(id, []);
-      thumbnails.get(id).push(image);
-    });
-    if (!thumbnails.size) return;
-    var params = new URLSearchParams({
-      include: Array.from(thumbnails.keys()).join(','),
-      per_page: String(thumbnails.size),
-      _embed: 'wp:featuredmedia'
-    });
-    fetch('/wp-json/wp/v2/posts?' + params, { cache: 'no-store' })
+    // Published posts are the source of truth even if the generated page is older.
+    var U = window.__FLOW_UTILS__;
+    var cardTemplate = document.getElementById('archive-card-template')?.content.firstElementChild;
+    fetch('/wp-json/wp/v2/posts?per_page=30&_embed=1', { cache: 'no-store', signal: AbortSignal.timeout(15000) })
       .then(function (response) { return response.ok ? response.json() : []; })
       .then(function (posts) {
-        posts.forEach(function (post) {
-          var media = post._embedded && post._embedded['wp:featuredmedia'] && post._embedded['wp:featuredmedia'][0];
-          if (!media || !media.source_url || !thumbnails.has(post.id)) return;
-          var url = new URL(media.source_url, window.location.origin);
-          if (url.protocol !== 'https:' && url.origin !== window.location.origin) return;
-          thumbnails.get(post.id).forEach(function (image) {
-            image.src = url.href;
-            if (media.alt_text) image.alt = media.alt_text;
-          });
+        if (!cardTemplate || !Array.isArray(posts) || !posts.length) return;
+        var existing = new Map(Array.from(grid.querySelectorAll('.archive-card')).map(function (card) {
+          return [Number(card.dataset.postId), card];
+        }));
+        function updateImage(image, post, beat, title) {
+          if (!image) return;
+          var media = post._embedded?.['wp:featuredmedia']?.[0];
+          image.src = media?.source_url || U.COVERS[beat];
+          image.alt = media?.alt_text || title;
+          image.dataset.featuredPost = post.id;
+        }
+        function postCategory(post) {
+          return post._embedded?.['wp:term']?.[0]?.[0]?.name || 'Markets';
+        }
+        function postDate(post) {
+          return new Date(post.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+        var cards = posts.map(function (post, index) {
+          var category = postCategory(post);
+          var beat = U.beatSlug(category);
+          var title = U.stripHtml(post.title?.rendered);
+          var previous = existing.get(post.id);
+          var card = previous || cardTemplate.cloneNode(true);
+          card.href = post.link;
+          card.dataset.postId = post.id;
+          card.dataset.beat = beat;
+          card.dataset.isLead = String(index === 0);
+          card.querySelector('h3').textContent = title;
+          card.querySelector('p').textContent = U.stripHtml(post.excerpt?.rendered);
+          updateImage(card.querySelector('img'), post, beat, title);
+          if (!previous) {
+            var meta = card.querySelectorAll('div.items-center.justify-between > span');
+            meta[0].textContent = U.beatLabel(category);
+            meta[1].replaceChildren();
+            meta[1].hidden = true;
+            card.querySelector('[data-dispatch-byline]').textContent = 'By Public Sentiment Desk · ' + postDate(post);
+          }
+          return card;
         });
+        var lead = posts[0];
+        if (featuredCard) {
+          var leadTitle = U.stripHtml(lead.title?.rendered);
+          var leadCategory = postCategory(lead);
+          var leadImage = featuredCard.querySelector('img');
+          var changed = Number(leadImage?.dataset.featuredPost) !== lead.id;
+          featuredCard.dataset.beat = U.beatSlug(leadCategory);
+          featuredCard.querySelectorAll('a[href]').forEach(function (link) {
+            link.href = lead.link;
+            link.setAttribute('aria-label', 'Read article: ' + leadTitle);
+          });
+          featuredCard.querySelector('h2').textContent = leadTitle;
+          featuredCard.querySelector('p').textContent = U.stripHtml(lead.excerpt?.rendered);
+          updateImage(leadImage, lead, featuredCard.dataset.beat, leadTitle);
+          if (changed) {
+            var leadMeta = featuredCard.querySelectorAll('div.items-center.justify-between > span');
+            leadMeta[0].textContent = 'Lead Dispatch · ' + U.beatLabel(leadCategory);
+            leadMeta[1].replaceChildren();
+            leadMeta[1].hidden = true;
+            leadMeta[2].textContent = postDate(lead);
+          }
+        }
+        grid.replaceChildren.apply(grid, cards);
+        var stats = document.getElementById('cat-stats');
+        if (stats) stats.textContent = posts.length + ' Dispatches · ' + ${JSON.stringify(allMarkets.length)} + ' Linked Contracts';
+        applyBeat(active);
       })
       .catch(function () {});
+
   })();
   <\/script>
 </div>
@@ -3546,7 +3684,7 @@ function buildSubscribePage(seed) {
             </fieldset>
 
             <button type="submit" name="jetpack_subscriptions_widget" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-light-primary-container transition-colors">
-              <span class="font-label text-label-lg">See The Future — Subscribe Free</span>
+              <span class="font-label text-label-lg">Subscribe</span>
             </button>
 
             <p id="subscribe-status" hidden class="font-body text-body-sm text-market-up">Submitting your subscription to The Morning Sentiment...</p>
@@ -3889,17 +4027,16 @@ async function main() {
   const wpPosts = await fetchLiveWpPosts();
 
   const stories = scanner.topStories || [];
-  const nrResults = newsroom.results || [];
   const charts = graphData.charts || [];
 
   const markets = stories.map((st, idx) => {
-    const nr = nrResults[idx] || nrResults.find((r) => r.topic === st.eventTitle) || {};
+    const nr = matchingPublishedStory(scanner, newsroom, st, idx) || {};
     const ch = charts.find((c) => c.storyIndex === idx + 1) || charts[idx] || {};
     const polySummary = ch.polymarketSummary || ch.poly || {};
     const kalshiSummary = ch.kalshiSummary || ch.kalshi || {};
-    const publicPost = !nr.wpStatus || nr.wpStatus === 'publish';
+    const publicPost = Boolean(tickerArticlePath(nr.postUrl));
     const matchedPost = publicPost
-      ? wpPosts.find((p) => p.id === nr.postId || (nr.postUrl && p.link === nr.postUrl)) || wpPosts[idx] || {}
+      ? wpPosts.find((p) => p.id === nr.postId || (nr.postUrl && p.link === nr.postUrl)) || {}
       : {};
     return {
       storyIndex: idx + 1,
@@ -3918,7 +4055,8 @@ async function main() {
       url: st.url || polySummary.url || kalshiSummary.url || '',
       reasons: st.reasons || [],
       postId: matchedPost.id || (publicPost && nr.postId) || null,
-      postSlug: matchedPost.slug || '',
+      postSlug: matchedPost.slug || (publicPost ? tickerArticlePath(nr.postUrl).split('/').filter(Boolean).at(-1) : ''),
+      postUrl: publicPost ? nr.postUrl : '',
       postTitle: matchedPost.title || (publicPost && nr.headline) || st.eventTitle,
       chartEmbedUrl: ch.eventTitle === st.eventTitle ? ch.urls?.embedUrl || nr.chartEmbedUrl || '' : nr.chartEmbedUrl || ''
     };
@@ -4065,7 +4203,7 @@ async function main() {
   const pageTargets = [
     { pageId: 5,   slug: 'home',           title: 'Home',                                    file: 'flow-home.html' },
     { pageId: 6,   slug: 'markets',        title: 'Markets',                                 file: 'flow-markets.html' },
-    { pageId: 47,  slug: 'sentiments',     title: 'Track The Crowd',                         file: 'flow-archive.html' },
+    { pageId: 47,  slug: 'sentiments',     title: 'All Categories',                         file: 'flow-archive.html' },
     { pageId: 7,   slug: 'analysis',       title: 'Analysis',                                file: 'flow-analysis.html' },
     { pageId: 45,  slug: 'why-it-works',   title: 'Why It Works',                            file: 'flow-methodology.html' },
     { pageId: 44,  slug: 'future',         title: 'Learn More',                              file: 'flow-future.html' },

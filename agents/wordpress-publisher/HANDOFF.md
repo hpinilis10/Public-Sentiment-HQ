@@ -8,7 +8,7 @@ Read **only** `agents/wordpress-publisher/HANDOFF.md`, `agents/wordpress-publish
 
 ## What Is Already Built & Working
 - CMS packaging specification in `agents/wordpress-publisher/agent.md` with 4 of 5 tools active (`WordPress REST API`, `Yoast SEO & JSON-LD`, `Media Library & Alt-Text`, `Slack Editorial Webhook`; `X / Newsletter Auto-Post` is toggled OFF).
-- **Code status:** `agents/wordpress-publisher/handler.js` is currently a `null` stub — live Gutenberg formatting and WordPress REST API posting are not implemented yet.
+- The handler formats Gutenberg blocks, attaches featured media, and submits drafts or approved posts through the WordPress REST API. File photos receive linked credits. Generated illustrations receive an AI disclosure.
 
 ## Key Files & Upstream / Downstream Links
 - **Agent files:** `agents/wordpress-publisher/agent.md`, `agents/wordpress-publisher/handler.js`
@@ -18,8 +18,6 @@ Read **only** `agents/wordpress-publisher/HANDOFF.md`, `agents/wordpress-publish
 ## Key Decisions & Guardrails
 - Never publish articles without a `Fact-Checker` `APPROVED` verdict — hold flagged drafts as **Pending Review**.
 - Package verified copy into WordPress Gutenberg blocks with URL slug, SEO meta title (≤60 chars), meta description (≤155 chars), `NewsArticle` JSON-LD schema, and ticker/topic tags.
-
-## Recommended Next Steps
-1. Implement Gutenberg block + `NewsArticle` JSON-LD packager (e.g., `agents/wordpress-publisher/publisher.mjs` wired into `handler.js`) that embeds `reports/graph-agent/latest.json` chart iframes cleanly.
-2. Wire WordPress REST API draft/publish calls using repository secrets (`WP_SITE_URL`, `WP_USERNAME`, `WP_APP_PASSWORD`) and update `agents.config.json`, `agent.md`, and this `HANDOFF.md` before pushing.
 - Articles open directly with story text. The previous Interactive Market Terminal banner and telemetry heading are no longer inserted.
+
+New chart embeds use a taller initial height and accept resize messages from the project chart host only. Existing native WordPress articles need the updated chart block to resize automatically.

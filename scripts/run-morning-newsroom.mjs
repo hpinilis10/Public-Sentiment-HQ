@@ -9,11 +9,13 @@
  *   4. Article Writer (Gemini) -> writes WSJ/Morning Brew style article + embeds live Graph Agent chart
  *   5. Fact-Checker (Gemini) -> audits & auto-fixes minor issues, sets APPROVED or NEEDS REVIEW
  *   6. Researcher and writer revise flagged articles for up to three more fact-checks
- *   7. WordPress Publisher -> publishes approved articles and saves the rest as drafts
+ *   7. Image Generator -> sources or creates and uploads a featured image
+ *   8. WordPress Publisher -> publishes approved articles and saves the rest as drafts
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { runAgent as createFeaturedImage } from '../agents/image-generator/handler.js';
 import { runAgent as publishToWordPress } from '../agents/wordpress-publisher/handler.js';
 
 const ROOT = process.cwd();
@@ -428,11 +430,24 @@ async function main() {
         prompts
       });
 
+      let image = { status: 'fallback' };
+      const imageReviews = [];
+      try {
+        image = await createFeaturedImage({ story, article, date: todayET, reviews: imageReviews });
+        console.log(`      Featured image: ${image.status} (WordPress media ${image.mediaId})`);
+      } catch (error) {
+        imageReviews.push({ kind: 'category', outcome: 'fallback', reason: error.message });
+        console.warn(`      Featured image unavailable, using category art: ${error.message}`);
+      }
+
       // 4. WordPress Publisher
       console.log(`[4/4] WordPress Publisher (${verdict === 'APPROVED' ? 'APPROVED' : 'save draft'})...`);
       const wpResult = await publishToWordPress({
         verdict,
         saveAsDraft: true,
+        featuredMediaId: image.mediaId,
+        generatedFeaturedImage: image.kind === 'illustration',
+        featuredPhotoCredit: image.credit,
         headline: article.headline || topicTitle,
         dek: article.dek || '',
         body: article.body || '',
@@ -464,6 +479,11 @@ async function main() {
         revisionRounds,
         modelUsed: activeModel,
         wpStatus: wpResult.status,
+        featuredImageStatus: image.status,
+        featuredImageKind: image.kind || 'category',
+        featuredImageSource: image.credit?.sourceUrl || null,
+        featuredImageReviews: imageReviews,
+        featuredMediaId: image.mediaId || null,
         postId: isPublished ? wpResult.postId || null : null,
         postUrl,
         chartEmbedUrl: chartEmbedUrl || null,
