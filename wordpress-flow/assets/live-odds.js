@@ -28,9 +28,14 @@
         try {
           const prices = typeof market.outcomePrices === 'string' ? JSON.parse(market.outcomePrices) : market.outcomePrices;
           const price = prices?.[0];
-          return price === undefined || price === null || price === ''
-            ? []
-            : [{ id: String(market.id), price: Number(price), closed: market.closed === true }];
+          if (price === undefined || price === null || price === '') return [];
+          let tokenIds;
+          try {
+            tokenIds = typeof market.clobTokenIds === 'string' ? JSON.parse(market.clobTokenIds) : market.clobTokenIds;
+          } catch {
+            tokenIds = undefined;
+          }
+          return [{ id: String(market.id), price: Number(price), closed: market.closed === true, tokenIds }];
         } catch {
           return [];
         }

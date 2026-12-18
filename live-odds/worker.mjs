@@ -72,7 +72,15 @@ async function getQuotes(platform, event) {
     const price = isPoly ? polymarketPrice(market) : kalshiPrice(market);
     if (!id || price === null) continue;
     const closed = isPoly ? market.closed === true : ['closed', 'determined', 'finalized', 'settled'].includes(market.status);
-    quotes.push({ id: String(id), price, closed });
+    let tokenIds;
+    if (isPoly) {
+      try {
+        tokenIds = typeof market.clobTokenIds === 'string' ? JSON.parse(market.clobTokenIds) : market.clobTokenIds;
+      } catch {
+        tokenIds = undefined;
+      }
+    }
+    quotes.push({ id: String(id), price, closed, ...(Array.isArray(tokenIds) ? { tokenIds } : {}) });
   }
   return { checkedAt: Date.now(), quotes };
 }

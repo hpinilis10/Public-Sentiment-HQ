@@ -24,3 +24,5 @@ Read **only** `agents/graph-agent/HANDOFF.md`, `agents/graph-agent/agent.md`, `a
 ## Recommended Next Steps
 1. Adjust chart styling, WordPress `<iframe>` sizing/responsiveness, or outcome-matching edge cases in targeted sections of `grapher.mjs` as needed.
 2. Wire `lead-journalist` and `wordpress-publisher` to consume `reports/graph-agent/latest.json` embed snippets automatically, and update this `HANDOFF.md` before pushing.
+
+Existing numbered chart URLs keep their contract IDs and stored points. The shared chart player shows live, closed, or snapshot status per venue and reports its height to the parent article.

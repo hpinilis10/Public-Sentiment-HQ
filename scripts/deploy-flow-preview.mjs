@@ -25,6 +25,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { chartResizeScript } from '../agents/graph-agent/resize-embed.js';
 
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, 'wordpress-flow');
@@ -310,7 +311,7 @@ function calcReadTime(html = '') {
 async function fetchLiveWpPosts() {
   try {
     const res = await fetch(`${WP_SITE_URL}/wp-json/wp/v2/posts?per_page=30&_embed=1`, {
-      signal: AbortSignal.timeout(15000)
+      cache: 'no-store', signal: AbortSignal.timeout(15000)
     });
     if (!res.ok) {
       console.warn('WordPress post request returned HTTP', res.status);
@@ -1487,10 +1488,10 @@ function buildHomepage(seed) {
               </p>
               <a id="flow-hero-spotlight" href="${escapeHtml(leadPost.link || '/sentiments/')}" class="block bg-dark-surface-container border border-dark-outline-variant rounded-sm p-gutter-md hover:border-dark-tertiary transition-colors">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                  <span class="font-label text-label-md uppercase text-dark-tertiary">Today's #1 Lead Dispatch · ${escapeHtml(getBeatDisplay(leadPost.category || 'Markets'))}</span>
-                  <span class="font-mono text-mono-sm ${Number(leadMarket.delta24hPts || 0) >= 0 ? 'text-ticker-up' : 'text-dark-secondary'} tabular-nums">${leadPct} (${escapeHtml(leadDelta)})</span>
+                  <span class="font-label text-label-md uppercase text-dark-tertiary" id="flow-hero-lead-category">Today's #1 Lead Dispatch · ${escapeHtml(getBeatDisplay(leadPost.category || 'Markets'))}</span>
+                  <span class="font-mono text-mono-sm ${Number(leadMarket.delta24hPts || 0) >= 0 ? 'text-ticker-up' : 'text-dark-secondary'} tabular-nums" id="flow-hero-lead-odds">${leadPct} (${escapeHtml(leadDelta)})</span>
                 </div>
-                <div class="font-headline text-headline-sm text-dark-on-surface">${escapeHtml(leadPost.title || "Read today's top moving market story")}</div>
+                <div id="flow-hero-lead-title" class="font-headline text-headline-sm text-dark-on-surface">${escapeHtml(leadPost.title || "Read today's top moving market story")}</div>
               </a>
             </div>
             <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-md border-t border-dark-outline-variant">
@@ -1728,6 +1729,25 @@ function buildHomepage(seed) {
         if (!Array.isArray(livePosts) || !livePosts.length) return;
         var grid = document.getElementById('flow-dispatches-grid');
         var U = window.__FLOW_UTILS__;
+        var lead = livePosts[0];
+        function refreshLead() {
+          var terms = lead._embedded?.['wp:term']?.[0] || [];
+          var category = terms[0]?.name || 'Markets';
+          var market = (U.SEED.allMarkets || []).find(function (item) {
+            return item.postId === lead.id || item.postSlug === lead.slug;
+          });
+          document.getElementById('flow-hero-spotlight').href = lead.link || '/sentiments/';
+          document.getElementById('flow-hero-cta').href = lead.link || '/sentiments/';
+          document.getElementById('flow-hero-lead-title').textContent = U.stripHtml(lead.title?.rendered);
+          document.getElementById('flow-hero-lead-category').textContent = "Today's #1 Lead Dispatch · " + U.beatLabel(category);
+          var badge = document.getElementById('flow-hero-lead-odds');
+          badge.innerHTML = Number.isFinite(market?.yesProb)
+            ? U.oddsText(market, Math.round(market.yesProb * 100)) + ' YES'
+            : '';
+          badge.hidden = !badge.textContent;
+        }
+        refreshLead();
+        document.addEventListener('flow:markets-updated', refreshLead);
         var usedImgs = {};
         usedImgs[U.COVERS.hero] = true;
         function pickImg(cat, feat, idx){
@@ -1828,6 +1848,7 @@ function buildArticlePage(seed) {
 <!-- wp:html -->
 <div class="flow-preview-root alignfull bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
   ${buildSharedHead('Market Dispatch — Public Sentiment')}
+  ${chartResizeScript()}
   ${buildHeaderHtml('dispatches', seed)}
 
   <main class="flex-1">
@@ -2077,7 +2098,7 @@ function buildArticlePage(seed) {
       }
       if (fb) {
         if ((p.content || '').indexOf('<iframe') === -1 && m.chartEmbedUrl) {
-          fb.innerHTML = '<iframe src="' + U.esc(m.chartEmbedUrl) + '" style="width:100%;height:520px;border:0;" loading="lazy"></iframe>';
+          fb.innerHTML = '<iframe src="' + U.esc(m.chartEmbedUrl) + '" style="width:100%;height:1040px;border:0;" loading="lazy"></iframe>';
           fb.hidden = false;
         } else {
           fb.hidden = true;

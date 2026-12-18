@@ -606,8 +606,12 @@ function buildInteractiveEmbedHtml({ story, storyIndex, polyData, kalshiData, de
     } : null
   };
 
+  return renderMarketEmbed(payload);
+}
+
+export function renderMarketEmbed(payload) {
   const safeJson = JSON.stringify(payload).replace(/</g, '\\u003c');
-  const accentColor = primaryPlatform === 'Kalshi' ? '#059669' : '#2563EB';
+  const accentColor = payload.primaryPlatform === 'Kalshi' ? '#059669' : '#2563EB';
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -1561,7 +1565,7 @@ function buildInteractiveEmbedHtml({ story, storyIndex, polyData, kalshiData, de
       const both = Boolean(polyDriver && kalshiDriver);
 
       subEl.textContent = both
-        ? 'Main market driver: ' + DATA.driverLabel + ' · Comparing live Polymarket vs. Kalshi odds'
+        ? 'Main market driver: ' + DATA.driverLabel + ' · Polymarket and Kalshi odds'
         : 'Main market driver: ' + DATA.driverLabel + ' · Listed on ' + (DATA.polymarket ? 'Polymarket' : 'Kalshi') + ' today';
 
       const series = [];
@@ -1590,7 +1594,7 @@ function buildInteractiveEmbedHtml({ story, storyIndex, polyData, kalshiData, de
           '<div class="pshq-legend">' +
             '<span class="pshq-legend-item"><span class="pshq-dot" style="background:' + POLY_COLOR + '"></span>Polymarket: ' + fmtPct(polyDriver.currentProb) + '</span>' +
             '<span class="pshq-legend-item"><span class="pshq-dot" style="background:' + KALSHI_COLOR + '"></span>Kalshi: ' + fmtPct(kalshiDriver.currentProb) + '</span>' +
-            '<span style="color:#64748B;font-weight:600">Live Spread: ' + spread + ' pts</span>' +
+            '<span style="color:#64748B;font-weight:600">Quote difference: ' + spread + ' pts</span>' +
           '</div>' +
           '<div style="font-size:11.5px;color:#64748B">Switch tabs above to explore all options</div>';
       } else {
@@ -1629,7 +1633,7 @@ function buildInteractiveEmbedHtml({ story, storyIndex, polyData, kalshiData, de
       return;
     }
 
-    subEl.textContent = platName + ' live odds across all ' + plat.outcomes.length + ' options · ★ Top Mover: ' + plat.driverLabel;
+    subEl.textContent = platName + ' odds across all ' + plat.outcomes.length + ' options · ★ Top Mover: ' + plat.driverLabel;
 
     const selectedSet = state.selectedIds[platKey];
     const series = [];
@@ -1911,6 +1915,8 @@ function buildInteractiveEmbedHtml({ story, storyIndex, polyData, kalshiData, de
           const inverse = !direct && id.endsWith('-no') ? quotes.get(id.slice(0, -3)) : null;
           const quote = direct || inverse;
           if (!quote || stale) continue;
+          const token = quote.tokenIds?.[inverse ? 1 : 0];
+          if (!outcome.tokenId && typeof token === 'string' && /^\\d{1,100}$/.test(token)) outcome.tokenId = token;
           const price = inverse ? 1 - quote.price : quote.price;
           if (quote.closed) {
             closed++;
@@ -1922,16 +1928,16 @@ function buildInteractiveEmbedHtml({ story, storyIndex, polyData, kalshiData, de
           outcome.closed = false;
           recordLivePoint(outcome, Math.floor(checkedAt / 1000), price);
         }
-        return { checkedAt, active, closed };
+        return { platform, checkedAt, active, closed };
       }));
 
       const fresh = results.filter(result => result.active > 0);
       const checkedAt = Math.max(0, ...fresh.map(result => result.checkedAt));
-      const allClosed = results.length && results.every(result => result.closed > 0 && !result.active);
       if (liveTextEl) {
-        liveTextEl.textContent = checkedAt
-          ? (results.every(result => result.active || result.closed) ? 'Live' : 'Partial live data') + ' · ' + odds.formatTime(checkedAt)
-          : allClosed ? 'Market closed' : 'Snapshot / last available odds';
+        const statuses = results.map(result => result.platform + ' ' +
+          (result.active ? 'live' : result.closed ? 'closed' : 'snapshot'));
+        liveTextEl.textContent = (statuses.join(' · ') || 'Snapshot') +
+          (checkedAt ? ' · Checked ' + odds.formatTime(checkedAt) : '');
       }
       if (results.some(result => result.active || result.closed)) {
         const selected = betOutcomeSelect.value;
@@ -1944,6 +1950,20 @@ function buildInteractiveEmbedHtml({ story, storyIndex, polyData, kalshiData, de
     } finally {
       refreshing = false;
     }
+  }
+
+  if (window.parent !== window && typeof ResizeObserver === 'function') {
+    const widget = document.getElementById('pshq-widget');
+    let lastHeight = 0;
+    function reportHeight() {
+      const height = Math.ceil(document.body.getBoundingClientRect().height);
+      if (height !== lastHeight) {
+        lastHeight = height;
+        window.parent.postMessage({ type: 'public-sentiment-chart-height', height }, 'https://publicsentiment.news');
+      }
+    }
+    new ResizeObserver(reportHeight).observe(widget);
+    reportHeight();
   }
 
   if (refreshBtn) refreshBtn.addEventListener('click', () => refreshLiveOdds(true));
@@ -1969,7 +1989,7 @@ function buildInteractiveEmbedHtml({ story, storyIndex, polyData, kalshiData, de
 
 function buildGalleryHtml(report) {
   const cards = report.charts.map(c => {
-    const iframeCode = `<iframe src="${c.urls.embedUrl}" style="width:100%;height:760px;border:0;border-radius:14px;" loading="lazy" title="${escapeHtml(c.eventTitle)} interactive chart"></iframe>`;
+    const iframeCode = `<iframe src="${c.urls.embedUrl}" style="width:100%;height:1040px;border:0;border-radius:14px;" loading="lazy" title="${escapeHtml(c.eventTitle)} interactive chart"></iframe>`;
     const platSummary = c.platforms.join(' + ');
     return `
       <section class="story-card">
@@ -2139,7 +2159,7 @@ function buildMarkdownReport(report) {
     lines.push(`- **Interactive Chart Link:** [Open Live Interactive Chart](${c.urls.embedUrl})`);
     lines.push(`- **WordPress Custom HTML Embed:**`);
     lines.push('```html');
-    lines.push(`<iframe src="${c.urls.embedUrl}" style="width:100%;height:640px;border:0;border-radius:14px;" loading="lazy" title="${c.eventTitle.replace(/"/g, '&quot;')} interactive chart"></iframe>`);
+    lines.push(`<iframe src="${c.urls.embedUrl}" style="width:100%;height:1040px;border:0;border-radius:14px;" loading="lazy" title="${c.eventTitle.replace(/"/g, '&quot;')} interactive chart"></iframe>`);
     lines.push('```');
     lines.push('');
   }

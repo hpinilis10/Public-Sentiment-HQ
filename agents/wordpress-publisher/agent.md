@@ -26,3 +26,5 @@ Open articles with the story text. Keep any article chart at its existing placeh
 ## Code & Abilities
 - Custom logic for this agent lives in [`handler.js`](./handler.js).
 - Session handoff & progress log: [`HANDOFF.md`](./HANDOFF.md)
+
+Allow the article chart to resize to its content, with a taller fallback while it loads.

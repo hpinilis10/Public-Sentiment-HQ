@@ -19,3 +19,5 @@ Read **only** `agents/wordpress-publisher/HANDOFF.md`, `agents/wordpress-publish
 - Never publish articles without a `Fact-Checker` `APPROVED` verdict — hold flagged drafts as **Pending Review**.
 - Package verified copy into WordPress Gutenberg blocks with URL slug, SEO meta title (≤60 chars), meta description (≤155 chars), `NewsArticle` JSON-LD schema, and ticker/topic tags.
 - Articles open directly with story text. The previous Interactive Market Terminal banner and telemetry heading are no longer inserted.
+
+New chart embeds use a taller initial height and accept resize messages from the project chart host only. Existing native WordPress articles need the updated chart block to resize automatically.
