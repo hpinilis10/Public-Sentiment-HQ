@@ -740,6 +740,14 @@ globalThis.tailwind.config = {
     overflow: hidden;
     background: #ECECE6;
   }
+  #flow-primary-nav .flow-nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+  #flow-primary-nav .flow-nav-link[aria-current="page"] {
+    box-shadow: inset 0 -2px currentColor;
+  }
   .flow-mobile-menu, .flow-mobile-subscribe { display: none; }
   @media (max-width: 639px) {
     .flow-preview-root .px-page-margin { padding-inline: 16px; }
@@ -754,8 +762,9 @@ globalThis.tailwind.config = {
     .flow-mobile-menu, .flow-mobile-subscribe { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
     #flow-open-search-btn, .flow-mobile-menu { min-width: 44px; min-height: 44px; }
     #flow-primary-nav:not([data-open]) { display: none; }
-    #flow-primary-nav ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 0 16px; }
-    #flow-primary-nav li > a, #flow-nav-all-categories, #flow-categories-btn { display: flex; align-items: center; min-height: 44px; }
+    #flow-primary-nav ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; width: 100%; gap: 0 8px; }
+    #flow-primary-nav .flow-nav-link, #flow-categories-btn { min-height: 44px; }
+    #flow-categories-btn { min-width: 44px; }
     #flow-categories-menu { position: static; width: 100%; box-shadow: none; }
     .flow-preview-root .ticker-wrap { min-width: 0; overflow-x: auto; scrollbar-width: none; }
     .flow-preview-root .ticker-track { animation: none; }
@@ -839,10 +848,9 @@ function buildTickerHtml(seed) {
 }
 
 function buildHeaderHtml(activeKey, seed) {
-  const linkCls = (key) =>
-    key === activeKey
-      ? 'font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-gutter-xs'
-      : 'font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+  const navLinkAttrs = (key) => key === activeKey
+    ? 'class="flow-nav-link font-label text-label-lg text-light-primary whitespace-nowrap" aria-current="page"'
+    : 'class="flow-nav-link font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change whitespace-nowrap"';
 
   const nlTarget = activeKey === 'article' ? '#article-newsletter' : activeKey === 'home' ? '#newsletter' : '/new-page/';
 
@@ -873,11 +881,11 @@ function buildHeaderHtml(activeKey, seed) {
 
         <nav id="flow-primary-nav" aria-label="Primary sections" class="pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
           <ul class="flex flex-wrap items-center gap-gutter-md sm:gap-gutter-lg">
-            <li><a href="/" class="${linkCls('home')}">Home</a></li>
-            <li><a href="/markets/" class="${linkCls('markets')}">Markets</a></li>
+            <li><a href="/" ${navLinkAttrs('home')}>Home</a></li>
+            <li><a href="/markets/" ${navLinkAttrs('markets')}>Markets</a></li>
             <li class="relative" id="flow-categories-nav">
               <div class="flex items-center gap-1">
-                <a id="flow-nav-all-categories" href="/sentiments/" class="${linkCls('dispatches')} whitespace-nowrap">All Categories</a>
+                <a id="flow-nav-all-categories" href="/sentiments/" ${navLinkAttrs('dispatches')}>All Categories</a>
               <button id="flow-categories-btn" type="button" aria-label="Open category menu" aria-haspopup="true" aria-expanded="false" aria-controls="flow-categories-menu" class="inline-flex items-center justify-center w-10 h-10 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
                 <span id="flow-categories-chevron" class="material-symbols-outlined text-title-sm transition-transform duration-state-change" aria-hidden="true">expand_more</span>
               </button>
@@ -891,9 +899,9 @@ function buildHeaderHtml(activeKey, seed) {
                 <a role="menuitem" data-nav-beat="sports" href="/sentiments/?beat=sports" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Sports</a>
               </div>
             </li>
-            <li><a href="/analysis/" class="${linkCls('analysis')}">Analysis</a></li>
-            <li><a href="/why-it-works/" class="${linkCls('why-it-works')}">Why It Works</a></li>
-            <li><a href="/about/" class="${linkCls('about')}">About</a></li>
+            <li><a href="/analysis/" ${navLinkAttrs('analysis')}>Analysis</a></li>
+            <li><a href="/why-it-works/" ${navLinkAttrs('why-it-works')}>Why It Works</a></li>
+            <li><a href="/about/" ${navLinkAttrs('about')}>About</a></li>
           </ul>
           <a href="${nlTarget}" class="flow-mobile-subscribe bg-light-primary text-light-on-primary px-4 rounded-sm font-label text-label-lg">Subscribe</a>
           <a href="/markets/" id="flow-active-count" class="font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary tabular-nums">${seed.activeTrackedCount.toLocaleString()} Active Markets Tracked</a>
