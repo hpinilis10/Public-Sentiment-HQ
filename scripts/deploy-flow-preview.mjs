@@ -2890,7 +2890,7 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
             <a href="${escapeHtml(leadPost.link || '/sentiments/')}" aria-label="${escapeHtml('Read article: ' + (leadPost.title || 'Lead Dispatch'))}" class="group block md:col-span-6 aspect-video md:aspect-auto bg-light-surface-container border-b md:border-b-0 md:border-r border-light-outline-variant overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px]">
               <img data-featured-post="${Number(leadPost.id) || 0}" src="${escapeHtml(leadImg)}" alt="${escapeHtml(leadPost.featuredImageAlt || leadPost.title || 'Lead Dispatch')}" class="w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
             </a>
-            <div class="md:col-span-6 p-gutter-xl flex flex-col justify-between gap-gutter-md">
+            <a href="${escapeHtml(leadPost.link || '/sentiments/')}" aria-label="${escapeHtml('Read article: ' + (leadPost.title || 'Lead Dispatch'))}" class="group md:col-span-6 p-gutter-xl flex flex-col justify-between gap-gutter-md no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px]">
               <div class="flex flex-col gap-gutter-sm">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-label text-label-md uppercase tracking-wider text-accent">Lead Dispatch · ${escapeHtml(getBeatDisplay(leadPost.category || 'Markets'))}</span>
@@ -2901,9 +2901,9 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
               </div>
               <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
                 <span class="font-body text-body-sm text-light-on-surface-variant">${escapeHtml(leadDate)}</span>
-                <a href="${escapeHtml(leadPost.link || '/sentiments/')}" class="font-label text-label-lg text-light-primary hover:underline">Read Dispatch →</a>
+                <span class="font-label text-label-lg text-light-primary group-hover:underline">Read Dispatch →</span>
               </div>
-            </div>
+            </a>
           </article>
 
           <!-- 2-Column Archive Dispatches Grid -->
