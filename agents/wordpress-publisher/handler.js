@@ -9,7 +9,7 @@
  *   WP_APP_PASSWORD (WordPress Application Password)
  */
 
-import { chartResizeScript } from '../graph-agent/resize-embed.js';
+import { chartResizeScript, CHART_FALLBACK_HEIGHT } from '../graph-agent/resize-embed.js';
 import { photoCreditHtml } from '../image-generator/commons-photos.js';
 
 const CATEGORIES = ['Politics', 'Culture', 'Finance', 'Tech', 'Sports'];
@@ -72,7 +72,7 @@ function buildChartBlock(article = {}) {
   return [
     '<!-- wp:html -->',
     `<div class="pshq-chart-embed" style="margin:24px 0;">`,
-    `  <iframe src="${safeUrl}" title="${safeTitle}" style="display:block;width:100%;height:1040px;border:0;border-radius:14px;overflow:hidden;" loading="lazy"></iframe>`,
+    `  <iframe src="${safeUrl}" title="${safeTitle}" style="display:block;width:100%;height:${CHART_FALLBACK_HEIGHT}px;border:0;border-radius:14px;overflow:hidden;" loading="lazy"></iframe>`,
     '</div>',
     chartResizeScript(),
     '<!-- /wp:html -->'

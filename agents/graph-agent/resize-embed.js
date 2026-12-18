@@ -1,5 +1,18 @@
 const CHART_ORIGIN = 'https://hpinilis10.github.io';
-const CHART_PATH = '/Public-Sentiment-HQ/reports/graph-agent/charts/';
+const CHART_PATHS = [
+  '/Public-Sentiment-HQ/reports/graph-agent/charts/',
+  '/Public-Sentiment-HQ/reports/chart-archive/'
+];
+export const CHART_FALLBACK_HEIGHT = 1040;
+
+export function isArticleChart(source) {
+  try {
+    const url = new URL(source);
+    return url.origin === CHART_ORIGIN && CHART_PATHS.some(prefix => url.pathname.startsWith(prefix));
+  } catch {
+    return false;
+  }
+}
 
 // Serialize the same listener into native WordPress posts and the interactive reader.
 export function chartResizeScript() {
@@ -14,7 +27,7 @@ export function chartResizeScript() {
     for (var frame of document.querySelectorAll('.pshq-chart-embed iframe, #fa-chart-fallback iframe')) {
       if (frame.contentWindow !== event.source) continue;
       var url = new URL(frame.src, location.href);
-      if (url.origin === event.origin && url.pathname.startsWith(${JSON.stringify(CHART_PATH)})) {
+      if (url.origin === event.origin && ${JSON.stringify(CHART_PATHS)}.some(function (prefix) { return url.pathname.startsWith(prefix); })) {
         frame.style.height = height + 'px';
       }
       return;

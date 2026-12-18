@@ -25,7 +25,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { chartResizeScript } from '../agents/graph-agent/resize-embed.js';
+import { chartResizeScript, CHART_FALLBACK_HEIGHT } from '../agents/graph-agent/resize-embed.js';
 
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, 'wordpress-flow');
@@ -2098,7 +2098,7 @@ function buildArticlePage(seed) {
       }
       if (fb) {
         if ((p.content || '').indexOf('<iframe') === -1 && m.chartEmbedUrl) {
-          fb.innerHTML = '<iframe src="' + U.esc(m.chartEmbedUrl) + '" style="width:100%;height:1040px;border:0;" loading="lazy"></iframe>';
+          fb.innerHTML = '<iframe src="' + U.esc(m.chartEmbedUrl) + '" style="width:100%;height:${CHART_FALLBACK_HEIGHT}px;border:0;" loading="lazy"></iframe>';
           fb.hidden = false;
         } else {
           fb.hidden = true;
@@ -2863,7 +2863,7 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
   const leadImg = pickDistinctPostImage(leadPost, usedArchiveImgs);
   const leadDate = leadPost.date ? new Date(leadPost.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : seed.dateLabel;
 
-  const archiveCardsHtml = posts.map((p) => {
+  function renderArchiveCard(p) {
     const m = allMarkets.find((x) => x.postId === p.id || x.postSlug === p.slug) || {};
     const bs = getBeatSlug(p.category);
     const pct = m.yesProb !== undefined ? `${liveOddsText(m, Math.round(m.yesProb * 100))} (${formatDeltaPts(m.delta24hPts)})` : escapeHtml(p.category);
@@ -2872,7 +2872,7 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
     const imgUrl = pickDistinctPostImage(p, usedArchiveImgs);
 
     return `
-      <a href="${escapeHtml(p.link || '/sentiments/')}" data-beat="${bs}" data-is-lead="${Boolean(leadPost.id && p.id === leadPost.id)}" class="archive-card h-full group flex flex-col justify-between bg-light-surface-container-low border border-light-outline-variant rounded-sm overflow-hidden hover:bg-light-surface-container-lowest hover:border-light-outline transition-colors">
+      <a href="${escapeHtml(p.link || '/sentiments/')}" data-post-id="${Number(p.id) || 0}" data-beat="${bs}" data-is-lead="${Boolean(leadPost.id && p.id === leadPost.id)}" class="archive-card h-full group flex flex-col justify-between bg-light-surface-container-low border border-light-outline-variant rounded-sm overflow-hidden hover:bg-light-surface-container-lowest hover:border-light-outline transition-colors">
         <div class="aspect-video w-full bg-light-surface-container border-b border-light-outline-variant overflow-hidden">
           <img data-featured-post="${Number(p.id) || 0}" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(p.featuredImageAlt || p.title)}" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200">
         </div>
@@ -2885,10 +2885,11 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
             <h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-light-primary transition-colors text-balance">${escapeHtml(p.title)}</h3>
             <p class="font-body text-body-md text-light-on-surface-variant text-pretty">${escapeHtml(p.excerpt)}</p>
           </div>
-          <span class="font-body text-body-sm text-light-on-surface-variant pt-gutter-sm border-t border-light-outline-variant">By Public Sentiment Desk · ${escapeHtml(dStr)} · ${escapeHtml(p.readTime || '4 min read')}</span>
+          <span data-dispatch-byline class="font-body text-body-sm text-light-on-surface-variant pt-gutter-sm border-t border-light-outline-variant">By Public Sentiment Desk · ${escapeHtml(dStr)} · ${escapeHtml(p.readTime || '4 min read')}</span>
         </div>
       </a>`;
-  }).join('\n');
+  }
+  const archiveCardsHtml = posts.map(renderArchiveCard).join('\n');
 
   const sidebarContractsHtml = allMarkets.slice(0, 6).map((m) => {
     const pct = Math.max(1, Math.min(99, Math.round((m.yesProb ?? 0.5) * 100)));
@@ -3001,6 +3002,7 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
           <div id="archive-grid" class="grid grid-cols-1 md:grid-cols-2 items-stretch gap-gutter-lg">
             ${archiveCardsHtml}
           </div>
+          <template id="archive-card-template">${renderArchiveCard({ id: 0, title: '', category: 'Markets' })}</template>
           <div id="archive-empty" hidden class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-xl text-center">
             <p class="font-title text-title-md text-light-on-surface">No dispatches in this category yet</p>
             <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Select All Categories above to read all live stories, or explore the Markets dashboard.</p>
@@ -3026,7 +3028,7 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
   <script>
   (function () {
     var btns = document.querySelectorAll('.cat-filter-btn');
-    var cards = document.querySelectorAll('.archive-card');
+    var grid = document.getElementById('archive-grid');
     var contracts = document.querySelectorAll('.archive-contract');
     var featuredCard = document.getElementById('cat-featured-card');
     var headingEl = document.getElementById('cat-heading');
@@ -3058,7 +3060,7 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
         featuredCard.style.display = showLead ? '' : 'none';
       }
       var count = 0;
-      cards.forEach(function (c) {
+      grid.querySelectorAll('.archive-card').forEach(function (c) {
         var match = active === 'all' ? c.dataset.isLead !== 'true' || !showLead : c.dataset.beat === active;
         c.hidden = !match;
         c.style.display = match ? '' : 'none';
@@ -3079,35 +3081,80 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
 
     applyBeat(active);
 
-    // Refresh the cards from WordPress without replacing the archive layout.
-    var thumbnails = new Map();
-    document.querySelectorAll('img[data-featured-post]').forEach(function (image) {
-      var id = Number(image.dataset.featuredPost);
-      if (!Number.isInteger(id) || id <= 0) return;
-      if (!thumbnails.has(id)) thumbnails.set(id, []);
-      thumbnails.get(id).push(image);
-    });
-    if (!thumbnails.size) return;
-    var params = new URLSearchParams({
-      include: Array.from(thumbnails.keys()).join(','),
-      per_page: String(thumbnails.size),
-      _embed: 'wp:featuredmedia'
-    });
-    fetch('/wp-json/wp/v2/posts?' + params, { cache: 'no-store' })
+    // Published posts are the source of truth even if the generated page is older.
+    var U = window.__FLOW_UTILS__;
+    var cardTemplate = document.getElementById('archive-card-template')?.content.firstElementChild;
+    fetch('/wp-json/wp/v2/posts?per_page=30&_embed=1', { cache: 'no-store', signal: AbortSignal.timeout(15000) })
       .then(function (response) { return response.ok ? response.json() : []; })
       .then(function (posts) {
-        posts.forEach(function (post) {
-          var media = post._embedded && post._embedded['wp:featuredmedia'] && post._embedded['wp:featuredmedia'][0];
-          if (!media || !media.source_url || !thumbnails.has(post.id)) return;
-          var url = new URL(media.source_url, window.location.origin);
-          if (url.protocol !== 'https:' && url.origin !== window.location.origin) return;
-          thumbnails.get(post.id).forEach(function (image) {
-            image.src = url.href;
-            if (media.alt_text) image.alt = media.alt_text;
-          });
+        if (!cardTemplate || !Array.isArray(posts) || !posts.length) return;
+        var existing = new Map(Array.from(grid.querySelectorAll('.archive-card')).map(function (card) {
+          return [Number(card.dataset.postId), card];
+        }));
+        function updateImage(image, post, beat, title) {
+          if (!image) return;
+          var media = post._embedded?.['wp:featuredmedia']?.[0];
+          image.src = media?.source_url || U.COVERS[beat];
+          image.alt = media?.alt_text || title;
+          image.dataset.featuredPost = post.id;
+        }
+        function postCategory(post) {
+          return post._embedded?.['wp:term']?.[0]?.[0]?.name || 'Markets';
+        }
+        function postDate(post) {
+          return new Date(post.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+        var cards = posts.map(function (post, index) {
+          var category = postCategory(post);
+          var beat = U.beatSlug(category);
+          var title = U.stripHtml(post.title?.rendered);
+          var previous = existing.get(post.id);
+          var card = previous || cardTemplate.cloneNode(true);
+          card.href = post.link;
+          card.dataset.postId = post.id;
+          card.dataset.beat = beat;
+          card.dataset.isLead = String(index === 0);
+          card.querySelector('h3').textContent = title;
+          card.querySelector('p').textContent = U.stripHtml(post.excerpt?.rendered);
+          updateImage(card.querySelector('img'), post, beat, title);
+          if (!previous) {
+            var meta = card.querySelectorAll('div.items-center.justify-between > span');
+            meta[0].textContent = U.beatLabel(category);
+            meta[1].replaceChildren();
+            meta[1].hidden = true;
+            card.querySelector('[data-dispatch-byline]').textContent = 'By Public Sentiment Desk · ' + postDate(post);
+          }
+          return card;
         });
+        var lead = posts[0];
+        if (featuredCard) {
+          var leadTitle = U.stripHtml(lead.title?.rendered);
+          var leadCategory = postCategory(lead);
+          var leadImage = featuredCard.querySelector('img');
+          var changed = Number(leadImage?.dataset.featuredPost) !== lead.id;
+          featuredCard.dataset.beat = U.beatSlug(leadCategory);
+          featuredCard.querySelectorAll('a[href]').forEach(function (link) {
+            link.href = lead.link;
+            link.setAttribute('aria-label', 'Read article: ' + leadTitle);
+          });
+          featuredCard.querySelector('h2').textContent = leadTitle;
+          featuredCard.querySelector('p').textContent = U.stripHtml(lead.excerpt?.rendered);
+          updateImage(leadImage, lead, featuredCard.dataset.beat, leadTitle);
+          if (changed) {
+            var leadMeta = featuredCard.querySelectorAll('div.items-center.justify-between > span');
+            leadMeta[0].textContent = 'Lead Dispatch · ' + U.beatLabel(leadCategory);
+            leadMeta[1].replaceChildren();
+            leadMeta[1].hidden = true;
+            leadMeta[2].textContent = postDate(lead);
+          }
+        }
+        grid.replaceChildren.apply(grid, cards);
+        var stats = document.getElementById('cat-stats');
+        if (stats) stats.textContent = posts.length + ' Dispatches · ' + ${JSON.stringify(allMarkets.length)} + ' Linked Contracts';
+        applyBeat(active);
       })
       .catch(function () {});
+
   })();
   <\/script>
 </div>
