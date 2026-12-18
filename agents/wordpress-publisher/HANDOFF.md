@@ -22,3 +22,4 @@ Read **only** `agents/wordpress-publisher/HANDOFF.md`, `agents/wordpress-publish
 ## Recommended Next Steps
 1. Implement Gutenberg block + `NewsArticle` JSON-LD packager (e.g., `agents/wordpress-publisher/publisher.mjs` wired into `handler.js`) that embeds `reports/graph-agent/latest.json` chart iframes cleanly.
 2. Wire WordPress REST API draft/publish calls using repository secrets (`WP_SITE_URL`, `WP_USERNAME`, `WP_APP_PASSWORD`) and update `agents.config.json`, `agent.md`, and this `HANDOFF.md` before pushing.
+- Articles open directly with story text. The previous Interactive Market Terminal banner and telemetry heading are no longer inserted.
