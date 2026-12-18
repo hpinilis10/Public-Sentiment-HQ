@@ -9,6 +9,9 @@
  *   WP_APP_PASSWORD (WordPress Application Password)
  */
 
+import { chartResizeScript, CHART_FALLBACK_HEIGHT } from '../graph-agent/resize-embed.js';
+import { photoCreditHtml } from '../image-generator/commons-photos.js';
+
 const CATEGORIES = ['Politics', 'Culture', 'Finance', 'Tech', 'Sports'];
 const DEFAULT_CATEGORY = 'Finance';
 
@@ -69,8 +72,9 @@ function buildChartBlock(article = {}) {
   return [
     '<!-- wp:html -->',
     `<div class="pshq-chart-embed" style="margin:24px 0;">`,
-    `  <iframe src="${safeUrl}" title="${safeTitle}" style="width:100%;height:560px;border:0;border-radius:14px;overflow:hidden;" loading="lazy"></iframe>`,
+    `  <iframe src="${safeUrl}" title="${safeTitle}" style="display:block;width:100%;height:${CHART_FALLBACK_HEIGHT}px;border:0;border-radius:14px;overflow:hidden;" loading="lazy"></iframe>`,
     '</div>',
+    chartResizeScript(),
     '<!-- /wp:html -->'
   ].join('\n');
 }
@@ -137,6 +141,12 @@ export function toGutenbergBlocks(article = {}) {
     blocks.push(chartBlock);
   }
 
+  const photoCredit = photoCreditHtml(article.featuredPhotoCredit);
+  if (photoCredit) {
+    blocks.push(`<!-- wp:paragraph -->\n<p><em>${photoCredit}</em></p>\n<!-- /wp:paragraph -->`);
+  } else if (article.generatedFeaturedImage) {
+    blocks.push('<!-- wp:paragraph -->\n<p><em>Featured image: AI-generated editorial illustration by Public Sentiment.</em></p>\n<!-- /wp:paragraph -->');
+  }
   const site = 'https://publicsentiment.news';
   let marketLink = '';
   try {

@@ -1,0 +1,84 @@
+name: Cloudflare Image Check
+
+on:
+  push:
+    branches: [Codex]
+    paths:
+      - '.github/workflows/cloudflare-image-check.yml'
+      - 'agents/image-generator/handler.js'
+      - 'agents/image-generator/commons-photos.js'
+      - 'agents/image-generator/agent.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate-samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Select sample images from recent articles
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { mkdir, readFile, writeFile } from 'node:fs/promises';
+          import { selectFeaturedImage } from './agents/image-generator/handler.js';
+
+          const scan = JSON.parse(await readFile('reports/market-scanner/latest.json'));
+          const newsroom = JSON.parse(await readFile('reports/newsroom/latest.json'));
+          const posts = newsroom.results.filter(post => post.wpStatus === 'publish' && post.headline);
+          const samples = [...new Map(posts.map(post => [post.category, post])).values()].slice(0, 3);
+          assert.ok(samples.length, 'No published stories found');
+
+          await mkdir('image-samples');
+          const reviews = [];
+          const subjects = new Set();
+          const failures = [];
+          for (const post of samples) {
+            const imageReviews = [];
+            try {
+              const market = scan.topStories.find(story => story.eventTitle === post.topic);
+              const story = market || { eventTitle: post.topic };
+              const url = new URL('/wp-json/wp/v2/posts/' + post.postId, 'https://publicsentiment.news');
+              url.searchParams.set('_fields', 'excerpt,content');
+              const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
+              assert.ok(response.ok, 'Failed to read published article ' + post.postId);
+              const source = await response.json();
+              const article = { ...post, dek: source.excerpt.rendered, body: source.content.rendered };
+              const { image, ...review } = await selectFeaturedImage(story, article, imageReviews);
+              const subject = review.subject || review.credit.title;
+              const subjectKey = subject.toLowerCase();
+              assert.ok(!subjects.has(subjectKey), 'Two stories received the same visual subject');
+              subjects.add(subjectKey);
+              const file = 'story-' + post.storyIndex + (image.type === 'image/png' ? '.png' : '.jpg');
+              reviews.push({ file, headline: post.headline, ...review });
+              console.log(JSON.stringify(reviews.at(-1)));
+              await writeFile('image-samples/' + file, Buffer.from(await image.arrayBuffer()));
+              console.log('Selected ' + review.kind + ' for ' + post.headline);
+            } catch (error) {
+              failures.push({ headline: post.headline, error: error.message, reviews: imageReviews });
+              console.error(post.headline + ': ' + error.message);
+            }
+          }
+          await writeFile('image-samples/reviews.json', JSON.stringify(reviews, null, 2) + '\n');
+          await writeFile('image-samples/headlines.txt', reviews.map(review => review.file + ' — ' + review.headline).join('\n') + '\n');
+          await writeFile('image-samples/failures.json', JSON.stringify(failures, null, 2) + '\n');
+          assert.equal(failures.length, 0, 'One or more stories could not produce a reviewed image');
+          JS
+      - name: Save sample images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloudflare-editorial-samples
+          path: image-samples/

@@ -28,3 +28,5 @@ For each of the 5 daily stories:
 ## Code & Abilities
 - Custom logic for this agent lives in [`handler.js`](./handler.js).
 - Session handoff & progress log: [`HANDOFF.md`](./HANDOFF.md)
+
+Article charts report their height to the WordPress embed and show each exchange’s quote status independently.
