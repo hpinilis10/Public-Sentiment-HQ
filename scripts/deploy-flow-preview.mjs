@@ -673,7 +673,7 @@ globalThis.tailwind.config = {
     width: max-content;
     animation: ticker-scroll 38s linear infinite;
   }
-  .ticker-wrap:hover .ticker-track {
+  .ticker-wrap:hover .ticker-track, .ticker-wrap:focus-within .ticker-track {
     animation-play-state: paused;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -783,27 +783,40 @@ function liveOddsText(market, percent) {
   return `<span${liveOddsAttributes(market)} data-odds-state="snapshot">${percent}%</span>`;
 }
 
+function matchingPublishedStory(scanner, newsroom, story, index) {
+  if (!scanner.dateET || scanner.dateET !== newsroom?.dateET) return null;
+  const result = newsroom.results?.find(item => item.storyIndex === index + 1 && item.topic === story.eventTitle);
+  return result?.wpStatus === 'publish' && result.postUrl ? result : null;
+}
+
+function tickerArticlePath(link) {
+  try {
+    const url = new URL(link);
+    if (url.origin === 'https://publicsentiment.news' && url.pathname !== '/') return url.pathname;
+  } catch {
+    // A market with no published article does not go in the ribbon.
+  }
+  return '';
+}
+
 function buildTickerItemsMarkup(markets = [], hiddenClone = false) {
   return markets
     .slice(0, 6)
     .map((m) => {
-      const pct = Math.round((m.yesProb || 0.5) * 100);
-      const d = Number(m.delta24hPts || 0);
-      const dSign = d >= 0 ? `+${Math.round(d)}` : `${Math.round(d)}`;
-      const colorCls = d >= 0 ? 'text-ticker-up' : 'text-dark-secondary';
-      const label = escapeHtml(m.shortTicker || m.eventTitle || 'Market').slice(0, 26);
-      const href = m.postSlug ? `/flow-article/?post=${encodeURIComponent(m.postSlug)}` : '/markets/';
+      const pct = Math.round((m.yesProb ?? 0.5) * 100);
+      const label = escapeHtml(String(m.shortTicker || m.eventTitle || 'Market').slice(0, 42));
+      const href = tickerArticlePath(m.postUrl);
       const cloneAttrs = hiddenClone ? ' aria-hidden="true" tabindex="-1"' : '';
-      return `<a href="${href}"${cloneAttrs} class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity shrink-0">
+      return `<a href="${escapeHtml(href)}" title="${escapeHtml(m.postTitle || m.eventTitle)}"${cloneAttrs} class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity shrink-0">
         <span class="font-label text-label-md text-light-on-primary uppercase">${label}</span>
-        <span class="font-mono text-mono-sm ${colorCls} tabular-nums">${liveOddsText(m, pct)} (${dSign})</span>
+        <span class="font-mono text-mono-sm text-ticker-up tabular-nums">${liveOddsText(m, pct)}</span>
       </a>`;
     })
     .join('\n');
 }
 
 function buildTickerHtml(seed) {
-  const tickerList = [...(seed.markets || []), ...(seed.historicalMarkets || [])].slice(0, 6);
+  const tickerList = (seed.markets || []).filter(m => tickerArticlePath(m.postUrl)).slice(0, 6);
   const trackHtml =
     buildTickerItemsMarkup(tickerList, false) +
     '\n' +
@@ -817,7 +830,7 @@ function buildTickerHtml(seed) {
         <span id="flow-odds-status" class="font-mono text-mono-sm text-light-on-primary-container shrink-0"></span>
         <div class="ticker-wrap flex-1 overflow-hidden">
           <div id="flow-ticker-items" class="ticker-track items-center gap-gutter-xl">
-            ${trackHtml}
+            ${trackHtml || '<a href="/sentiments/">Browse the latest articles →</a>'}
           </div>
         </div>
       </div>
@@ -1248,76 +1261,90 @@ function buildSharedBootScript(pageType, seed) {
   }
 
   // Refresh live Polymarket & Kalshi ticker + stories from GitHub Pages reports whenever new agent runs finish
-  Promise.all([
-    fetch('${REPORTS_BASE}/market-scanner/latest.json', { signal: AbortSignal.timeout(8000) }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
-    fetch('${REPORTS_BASE}/newsroom/latest.json', { signal: AbortSignal.timeout(8000) }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
-  ]).then(function(res){
-    var scanner = res[0];
-    var newsroom = res[1];
-    if (!scanner || !Array.isArray(scanner.topStories) || !scanner.topStories.length) { refreshOdds(); return; }
-    var nrResults = (newsroom && Array.isArray(newsroom.results)) ? newsroom.results : [];
-    SEED.markets = scanner.topStories.map(function(st, idx){
-      var nr = nrResults[idx] || nrResults.find(function(x){ return x.topic === st.eventTitle; }) || {};
-      var publicPost = !nr.wpStatus || nr.wpStatus === 'publish';
-      var slug = '';
-      if (publicPost && nr.postUrl) {
-        var mSlug = nr.postUrl.replace(/\\/+$/, '').split('/').pop();
-        if (mSlug) slug = mSlug;
-      }
-      return {
-        storyIndex: idx + 1,
-        eventId: st.eventId,
-        marketId: st.marketId,
-        eventTitle: st.eventTitle,
-        outcomeLabel: st.outcomeLabel || '',
-        shortTicker: String(st.eventTitle || '').replace(/\\b(will|the|announce[sd]?|a|in|by)\\b/gi, '').replace(/\\s+/g, ' ').trim(),
-        platform: st.platform || 'Polymarket',
-        category: (st.category && st.category.label) || st.category || 'Finance',
-        yesProb: st.yesProb !== undefined ? st.yesProb : 0.5,
-        delta24hPts: st.delta24hPts !== undefined ? st.delta24hPts : 0,
-        delta1hPts: st.delta1hPts !== undefined ? st.delta1hPts : null,
-        volume24h: st.volume24h || 0,
-        volume24hUnit: st.volume24hUnit || 'usd',
-        url: st.url || '',
-        reasons: st.reasons || [],
-        postId: publicPost ? nr.postId || null : null,
-        postSlug: slug,
-        postTitle: (publicPost && nr.headline) || st.eventTitle,
-        chartEmbedUrl: nr.chartEmbedUrl || ''
-      };
-    });
-    SEED.allMarkets = SEED.markets.concat(SEED.historicalMarkets || []);
+  var matchingPublishedStory = ${matchingPublishedStory.toString()};
+  var tickerArticlePath = ${tickerArticlePath.toString()};
+  var tickerVersion = '';
+  var loadingReports = false;
+  async function refreshMarketReports() {
+    if (document.hidden || loadingReports) return;
+    loadingReports = true;
+    try {
+      await Promise.all([
+        fetch('${REPORTS_BASE}/market-scanner/latest.json', { cache: 'no-store', signal: AbortSignal.timeout(8000) }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
+        fetch('${REPORTS_BASE}/newsroom/latest.json', { cache: 'no-store', signal: AbortSignal.timeout(8000) }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
+      ]).then(function(res){
+        var scanner = res[0];
+        var newsroom = res[1];
+        if (!scanner || !Array.isArray(scanner.topStories) || !scanner.topStories.length) { refreshOdds(); return; }
+        SEED.markets = scanner.topStories.map(function(st, idx){
+          var nr = matchingPublishedStory(scanner, newsroom, st, idx) || {};
+          var publicPost = Boolean(tickerArticlePath(nr.postUrl));
+          var slug = '';
+          if (publicPost && nr.postUrl) {
+            var mSlug = nr.postUrl.replace(/\\/+$/, '').split('/').pop();
+            if (mSlug) slug = mSlug;
+          }
+          return {
+            storyIndex: idx + 1,
+            eventId: st.eventId,
+            marketId: st.marketId,
+            eventTitle: st.eventTitle,
+            outcomeLabel: st.outcomeLabel || '',
+            shortTicker: String(st.eventTitle || '').replace(/\\b(will|the|announce[sd]?|a|in|by)\\b/gi, '').replace(/\\s+/g, ' ').trim(),
+            platform: st.platform || 'Polymarket',
+            category: (st.category && st.category.label) || st.category || 'Finance',
+            yesProb: st.yesProb !== undefined ? st.yesProb : 0.5,
+            delta24hPts: st.delta24hPts !== undefined ? st.delta24hPts : 0,
+            delta1hPts: st.delta1hPts !== undefined ? st.delta1hPts : null,
+            volume24h: st.volume24h || 0,
+            volume24hUnit: st.volume24hUnit || 'usd',
+            url: st.url || '',
+            reasons: st.reasons || [],
+            postId: publicPost ? nr.postId || null : null,
+            postSlug: slug,
+            postUrl: publicPost ? nr.postUrl : '',
+            postTitle: (publicPost && nr.headline) || st.eventTitle,
+            chartEmbedUrl: nr.chartEmbedUrl || ''
+          };
+        });
+        SEED.allMarkets = SEED.markets.concat(SEED.historicalMarkets || []);
 
-    var activeCount = Number((scanner.baselines && scanner.baselines.polymarket && scanner.baselines.polymarket.activeMarketsWithVolume) || 0) +
-      Number((scanner.baselines && scanner.baselines.kalshi && scanner.baselines.kalshi.activeMarketsWithVolume) || 0);
-    if (activeCount > 0) {
-      var acEl = document.getElementById('flow-active-count');
-      if (acEl) acEl.textContent = activeCount.toLocaleString() + ' Active Markets Tracked';
+        var activeCount = Number((scanner.baselines && scanner.baselines.polymarket && scanner.baselines.polymarket.activeMarketsWithVolume) || 0) +
+          Number((scanner.baselines && scanner.baselines.kalshi && scanner.baselines.kalshi.activeMarketsWithVolume) || 0);
+        if (activeCount > 0) {
+          var acEl = document.getElementById('flow-active-count');
+          if (acEl) acEl.textContent = activeCount.toLocaleString() + ' Active Markets Tracked';
+        }
+        var tickList = SEED.markets.filter(function (market) { return tickerArticlePath(market.postUrl); }).slice(0, 6);
+        if (tickList.length && scanner.dateET) {
+          var dObj = new Date(scanner.dateET + 'T12:00:00Z');
+          var dEl = document.getElementById('flow-ticker-date');
+          if (dEl) dEl.textContent = dObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' · Morning report';
+        }
+        var tickEl = document.getElementById('flow-ticker-items');
+        var version = JSON.stringify(tickList.map(function (market) { return [market.postUrl, market.eventId, market.marketId]; }));
+        if (tickEl && tickList.length && version !== tickerVersion) {
+          tickerVersion = version;
+          function renderTrack(isClone){
+            return tickList.map(function(m){
+              var pct = Math.round((m.yesProb ?? 0.5) * 100);
+              var label = esc(String(m.shortTicker || m.eventTitle).slice(0, 42));
+              var href = tickerArticlePath(m.postUrl);
+              return '<a href="' + esc(href) + '" title="' + esc(m.postTitle || m.eventTitle) + '"' + (isClone ? ' aria-hidden="true" tabindex="-1"' : '') + ' class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity shrink-0"><span class="font-label text-label-md text-light-on-primary uppercase">' + label + '</span><span class="font-mono text-mono-sm text-ticker-up tabular-nums">' + browserOddsText(m, pct) + '</span></a>';
+            }).join('');
+          }
+          tickEl.innerHTML = renderTrack(false) + renderTrack(true);
+        }
+        document.dispatchEvent(new CustomEvent('flow:markets-updated', { detail: SEED }));
+        refreshOdds();
+      });
+    } finally {
+      loadingReports = false;
     }
-    if (scanner.dateET) {
-      var dObj = new Date(scanner.dateET + 'T12:00:00Z');
-      var dEl = document.getElementById('flow-ticker-date');
-      if (dEl) dEl.textContent = dObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' · Morning report';
-    }
-    var tickEl = document.getElementById('flow-ticker-items');
-    if (tickEl) {
-      var tickList = SEED.allMarkets.slice(0, 6);
-      function renderTrack(isClone){
-        return tickList.map(function(m){
-          var pct = Math.round((m.yesProb || 0.5) * 100);
-          var d = Number(m.delta24hPts || 0);
-          var dSign = d >= 0 ? ('+' + Math.round(d)) : String(Math.round(d));
-          var cls = d >= 0 ? 'text-ticker-up' : 'text-dark-secondary';
-          var label = esc(String(m.shortTicker || m.eventTitle).slice(0, 26));
-          var href = m.postSlug ? '/flow-article/?post=' + encodeURIComponent(m.postSlug) : '/markets/';
-          return '<a href="' + href + '"' + (isClone ? ' aria-hidden="true" tabindex="-1"' : '') + ' class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity shrink-0"><span class="font-label text-label-md text-light-on-primary uppercase">' + label + '</span><span class="font-mono text-mono-sm ' + cls + ' tabular-nums">' + browserOddsText(m, pct) + ' (' + dSign + ')</span></a>';
-        }).join('');
-      }
-      tickEl.innerHTML = renderTrack(false) + renderTrack(true);
-    }
-    document.dispatchEvent(new CustomEvent('flow:markets-updated', { detail: SEED }));
-    refreshOdds();
-  });
+  }
+  refreshMarketReports();
+  setInterval(refreshMarketReports, 60000);
+  document.addEventListener('visibilitychange', refreshMarketReports);
 })();
 <\/script>`;
 }
@@ -3932,17 +3959,16 @@ async function main() {
   const wpPosts = await fetchLiveWpPosts();
 
   const stories = scanner.topStories || [];
-  const nrResults = newsroom.results || [];
   const charts = graphData.charts || [];
 
   const markets = stories.map((st, idx) => {
-    const nr = nrResults[idx] || nrResults.find((r) => r.topic === st.eventTitle) || {};
+    const nr = matchingPublishedStory(scanner, newsroom, st, idx) || {};
     const ch = charts.find((c) => c.storyIndex === idx + 1) || charts[idx] || {};
     const polySummary = ch.polymarketSummary || ch.poly || {};
     const kalshiSummary = ch.kalshiSummary || ch.kalshi || {};
-    const publicPost = !nr.wpStatus || nr.wpStatus === 'publish';
+    const publicPost = Boolean(tickerArticlePath(nr.postUrl));
     const matchedPost = publicPost
-      ? wpPosts.find((p) => p.id === nr.postId || (nr.postUrl && p.link === nr.postUrl)) || wpPosts[idx] || {}
+      ? wpPosts.find((p) => p.id === nr.postId || (nr.postUrl && p.link === nr.postUrl)) || {}
       : {};
     return {
       storyIndex: idx + 1,
@@ -3961,7 +3987,8 @@ async function main() {
       url: st.url || polySummary.url || kalshiSummary.url || '',
       reasons: st.reasons || [],
       postId: matchedPost.id || (publicPost && nr.postId) || null,
-      postSlug: matchedPost.slug || '',
+      postSlug: matchedPost.slug || (publicPost ? tickerArticlePath(nr.postUrl).split('/').filter(Boolean).at(-1) : ''),
+      postUrl: publicPost ? nr.postUrl : '',
       postTitle: matchedPost.title || (publicPost && nr.headline) || st.eventTitle,
       chartEmbedUrl: ch.eventTitle === st.eventTitle ? ch.urls?.embedUrl || nr.chartEmbedUrl || '' : nr.chartEmbedUrl || ''
     };
