@@ -133,5 +133,50 @@
     "eventTitle": "2028 Democratic presidential nominee",
     "yesProb": 0.023,
     "vsAvgMultiple": 237.22
+  },
+  {
+    "dateET": "2026-12-18",
+    "platform": "Polymarket",
+    "eventId": "770451",
+    "marketId": "3215013",
+    "eventTitle": "Fed Decision in January?",
+    "yesProb": 0.815,
+    "vsAvgMultiple": 103.91
+  },
+  {
+    "dateET": "2026-12-18",
+    "platform": "Kalshi",
+    "eventId": "KXRT-AVE",
+    "marketId": "KXRT-AVE-43",
+    "eventTitle": "Avengers: Doomsday: Rotten Tomatoes score",
+    "yesProb": 0.2,
+    "vsAvgMultiple": 71.71
+  },
+  {
+    "dateET": "2026-12-18",
+    "platform": "Polymarket",
+    "eventId": "1545443",
+    "marketId": "7747378",
+    "eventTitle": "Bitcoin above ___ on December 18?",
+    "yesProb": 0.095,
+    "vsAvgMultiple": 11.33
+  },
+  {
+    "dateET": "2026-12-18",
+    "platform": "Kalshi",
+    "eventId": "KXNCAAF-27",
+    "marketId": "KXNCAAF-27-WAKE",
+    "eventTitle": "College Football National Championship Winner",
+    "yesProb": 0.05,
+    "vsAvgMultiple": 500.42
+  },
+  {
+    "dateET": "2026-12-18",
+    "platform": "Polymarket",
+    "eventId": "906699",
+    "marketId": "3860600",
+    "eventTitle": "Will Russia announce a new forced mobilization by...?",
+    "yesProb": 0.135,
+    "vsAvgMultiple": 20.22
   }
 ]

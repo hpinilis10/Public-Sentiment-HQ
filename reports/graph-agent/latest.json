@@ -1,473 +1,18 @@
 {
   "agentId": "graph-agent",
   "agentName": "Graph Agent",
-  "dateET": "2026-12-17",
-  "generatedAtISO": "2026-12-17T16:05:39.846Z",
-  "generatedAtET": "Dec 17, 2026, 11:05 AM EST",
-  "sourceReportDateET": "2026-12-17",
+  "dateET": "2026-12-18",
+  "generatedAtISO": "2026-12-18T11:24:51.247Z",
+  "generatedAtET": "Dec 18, 2026, 6:24 AM EST",
+  "sourceReportDateET": "2026-12-18",
   "galleryUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/",
   "warnings": [],
   "charts": [
     {
       "storyIndex": 1,
-      "eventTitle": "What price will Bitcoin hit in 2026?",
-      "question": "Will Bitcoin dip to $40,000 by December 31, 2026?",
-      "driverLabel": "↓ 40,000",
-      "category": "Finance",
-      "platforms": [
-        "Polymarket",
-        "Kalshi"
-      ],
-      "isDualPlatform": true,
-      "defaultTimeframe": "7d",
-      "views": [
-        "Top Mover: Polymarket vs. Kalshi",
-        "Polymarket (All Options)",
-        "Kalshi (All Options)"
-      ],
-      "polymarketSummary": {
-        "eventId": "89502",
-        "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027",
-        "optionCount": 29,
-        "driverOption": "↓ 40,000",
-        "driverProb": 0.3615,
-        "topOptions": [
-          {
-            "marketId": "1339768",
-            "label": "↓ 40,000",
-            "isDriver": true,
-            "currentProb": 0.3615,
-            "delta24hPts": -29
-          },
-          {
-            "marketId": "7704664",
-            "label": "↑ 55,000",
-            "isDriver": false,
-            "currentProb": 0.135,
-            "delta24hPts": 5
-          },
-          {
-            "marketId": "701503",
-            "label": "↓ 35,000",
-            "isDriver": false,
-            "currentProb": 0.1145,
-            "delta24hPts": -11.6
-          },
-          {
-            "marketId": "7704663",
-            "label": "↑ 60,000",
-            "isDriver": false,
-            "currentProb": 0.044,
-            "delta24hPts": 0.9
-          },
-          {
-            "marketId": "1339769",
-            "label": "↓ 30,000",
-            "isDriver": false,
-            "currentProb": 0.0385,
-            "delta24hPts": -4.2
-          },
-          {
-            "marketId": "7704665",
-            "label": "↑ 65,000",
-            "isDriver": false,
-            "currentProb": 0.022,
-            "delta24hPts": 0.1
-          }
-        ]
-      },
-      "kalshiSummary": {
-        "eventId": "KXBTCY-27JAN0100",
-        "url": "https://kalshi.com/markets/kxbtcy",
-        "optionCount": 28,
-        "driverOption": "40,000 to 44,999.99",
-        "driverProb": 0.258,
-        "topOptions": [
-          {
-            "marketId": "KXBTCY-27JAN0100-B47500",
-            "label": "45,000 to 49,999.99",
-            "isDriver": false,
-            "currentProb": 0.338,
-            "delta24hPts": 9.7
-          },
-          {
-            "marketId": "KXBTCY-27JAN0100-B42500",
-            "label": "40,000 to 44,999.99",
-            "isDriver": true,
-            "currentProb": 0.258,
-            "delta24hPts": 1
-          },
-          {
-            "marketId": "KXBTCY-27JAN0100-B52500",
-            "label": "50,000 to 54,999.99",
-            "isDriver": false,
-            "currentProb": 0.138,
-            "delta24hPts": 2.6
-          },
-          {
-            "marketId": "KXBTCY-27JAN0100-B37500",
-            "label": "35,000 to 39,999.99",
-            "isDriver": false,
-            "currentProb": 0.132,
-            "delta24hPts": -5.2
-          },
-          {
-            "marketId": "KXBTCY-27JAN0100-B32500",
-            "label": "30,000 to 34,999.99",
-            "isDriver": false,
-            "currentProb": 0.04,
-            "delta24hPts": -6.3
-          },
-          {
-            "marketId": "KXBTCY-27JAN0100-B57500",
-            "label": "55,000 to 59,999.99",
-            "isDriver": false,
-            "currentProb": 0.036,
-            "delta24hPts": 1.4
-          }
-        ]
-      },
-      "files": {
-        "embedHtml": "reports/graph-agent/charts/polymarket-1339768-embed.html"
-      },
-      "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-1339768-embed.html"
-      }
-    },
-    {
-      "storyIndex": 2,
-      "eventTitle": "Avengers: Doomsday: Rotten Tomatoes score",
-      "question": "Avengers: Doomsday Rotten Tomatoes score?",
-      "driverLabel": "Above 50",
-      "category": "Culture",
-      "platforms": [
-        "Polymarket",
-        "Kalshi"
-      ],
-      "isDualPlatform": true,
-      "defaultTimeframe": "7d",
-      "views": [
-        "Top Mover: Polymarket vs. Kalshi",
-        "Polymarket (All Options)",
-        "Kalshi (All Options)"
-      ],
-      "polymarketSummary": {
-        "eventId": "1433199",
-        "url": "https://polymarket.com/event/avengers-doomsday-popcornmeter-score-20261221",
-        "optionCount": 5,
-        "driverOption": "75+",
-        "driverProb": 0.56,
-        "topOptions": [
-          {
-            "marketId": "7206137",
-            "label": "75+",
-            "isDriver": true,
-            "currentProb": 0.56,
-            "delta24hPts": -1.9
-          },
-          {
-            "marketId": "7206138",
-            "label": "80+",
-            "isDriver": false,
-            "currentProb": 0.2595,
-            "delta24hPts": -18.9
-          },
-          {
-            "marketId": "7206139",
-            "label": "85+",
-            "isDriver": false,
-            "currentProb": 0.24,
-            "delta24hPts": -18.5
-          },
-          {
-            "marketId": "7206140",
-            "label": "90+",
-            "isDriver": false,
-            "currentProb": 0.12,
-            "delta24hPts": -17
-          },
-          {
-            "marketId": "7206141",
-            "label": "95+",
-            "isDriver": false,
-            "currentProb": 0.065,
-            "delta24hPts": -8
-          }
-        ]
-      },
-      "kalshiSummary": {
-        "eventId": "KXRT-AVE",
-        "url": "https://kalshi.com/markets/kxrt",
-        "optionCount": 34,
-        "driverOption": "Above 50",
-        "driverProb": 0.02,
-        "topOptions": [
-          {
-            "marketId": "KXRT-AVE-35",
-            "label": "Above 35",
-            "isDriver": false,
-            "currentProb": 0.995,
-            "delta24hPts": 0.5
-          },
-          {
-            "marketId": "KXRT-AVE-36",
-            "label": "Above 36",
-            "isDriver": false,
-            "currentProb": 0.99,
-            "delta24hPts": 33
-          },
-          {
-            "marketId": "KXRT-AVE-37",
-            "label": "Above 37",
-            "isDriver": false,
-            "currentProb": 0.98,
-            "delta24hPts": 3
-          },
-          {
-            "marketId": "KXRT-AVE-38",
-            "label": "Above 38",
-            "isDriver": false,
-            "currentProb": 0.96,
-            "delta24hPts": 27
-          },
-          {
-            "marketId": "KXRT-AVE-39",
-            "label": "Above 39",
-            "isDriver": false,
-            "currentProb": 0.9,
-            "delta24hPts": 21
-          },
-          {
-            "marketId": "KXRT-AVE-40",
-            "label": "Above 40",
-            "isDriver": false,
-            "currentProb": 0.84,
-            "delta24hPts": -12
-          }
-        ]
-      },
-      "files": {
-        "embedHtml": "reports/graph-agent/charts/kalshi-KXRT-AVE-50-embed.html"
-      },
-      "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXRT-AVE-50-embed.html"
-      }
-    },
-    {
-      "storyIndex": 3,
-      "eventTitle": "Avengers: Doomsday Cast",
-      "question": "Will Brie Larson perform as Captain Marvel in Avengers: Doomsday?",
-      "driverLabel": "Brie Larson as Captain Marvel?",
-      "category": "Culture",
-      "platforms": [
-        "Polymarket",
-        "Kalshi"
-      ],
-      "isDualPlatform": true,
-      "defaultTimeframe": "7d",
-      "views": [
-        "Top Mover: Polymarket vs. Kalshi",
-        "Polymarket (All Options)",
-        "Kalshi (All Options)"
-      ],
-      "polymarketSummary": {
-        "eventId": "333162",
-        "url": "https://polymarket.com/event/which-characters-will-appear-in-avengers-doomsday",
-        "optionCount": 19,
-        "driverOption": "Brie Larson as Captain Marvel",
-        "driverProb": 0.385,
-        "topOptions": [
-          {
-            "marketId": "1818697",
-            "label": "Tobey Maguire as Spider-Man",
-            "isDriver": false,
-            "currentProb": 0.999,
-            "delta24hPts": 0.1
-          },
-          {
-            "marketId": "1818690",
-            "label": "Ryan Reynolds as Deadpool",
-            "isDriver": false,
-            "currentProb": 0.9975,
-            "delta24hPts": 0.2
-          },
-          {
-            "marketId": "1818698",
-            "label": "Hugh Jackman as Wolverine",
-            "isDriver": false,
-            "currentProb": 0.9975,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "2926644",
-            "label": "Elizabeth Olsen as Scarlet Witch",
-            "isDriver": false,
-            "currentProb": 0.9325,
-            "delta24hPts": -6.6
-          },
-          {
-            "marketId": "1818691",
-            "label": "Benedict Wong as Wong",
-            "isDriver": false,
-            "currentProb": 0.866,
-            "delta24hPts": 12.7
-          },
-          {
-            "marketId": "1818696",
-            "label": "Benedict Cumberbatch as Doctor Strange",
-            "isDriver": false,
-            "currentProb": 0.8575,
-            "delta24hPts": 13.3
-          }
-        ]
-      },
-      "kalshiSummary": {
-        "eventId": "KXROLEINPRODUCTIONDOOMSDAY",
-        "url": "https://kalshi.com/markets/kxroleinproductiondoomsday",
-        "optionCount": 14,
-        "driverOption": "Brie Larson as Captain Marvel?",
-        "driverProb": 0.41,
-        "topOptions": [
-          {
-            "marketId": "KXROLEINPRODUCTIONDOOMSDAY-BEN",
-            "label": "Benedict Cumberbatch as Doctor Strange?",
-            "isDriver": false,
-            "currentProb": 0.89,
-            "delta24hPts": 31
-          },
-          {
-            "marketId": "KXROLEINPRODUCTIONDOOMSDAY-BENE",
-            "label": "Benedict Wong as Wong?",
-            "isDriver": false,
-            "currentProb": 0.87,
-            "delta24hPts": 31
-          },
-          {
-            "marketId": "KXROLEINPRODUCTIONDOOMSDAY-MAR",
-            "label": "Mark Ruffalo as Hulk?",
-            "isDriver": false,
-            "currentProb": 0.75,
-            "delta24hPts": 35
-          },
-          {
-            "marketId": "KXROLEINPRODUCTIONDOOMSDAY-BRI",
-            "label": "Brie Larson as Captain Marvel?",
-            "isDriver": true,
-            "currentProb": 0.41,
-            "delta24hPts": 12
-          },
-          {
-            "marketId": "KXROLEINPRODUCTIONDOOMSDAY-TEY",
-            "label": "Teyonah Parris as Monica Rambeau?",
-            "isDriver": false,
-            "currentProb": 0.41,
-            "delta24hPts": 9
-          },
-          {
-            "marketId": "KXROLEINPRODUCTIONDOOMSDAY-TOM",
-            "label": "Tom Holland as Spider-Man?",
-            "isDriver": false,
-            "currentProb": 0.24,
-            "delta24hPts": -3
-          }
-        ]
-      },
-      "files": {
-        "embedHtml": "reports/graph-agent/charts/kalshi-KXROLEINPRODUCTIONDOOMSDAY-BRI-embed.html"
-      },
-      "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXROLEINPRODUCTIONDOOMSDAY-BRI-embed.html"
-      }
-    },
-    {
-      "storyIndex": 4,
-      "eventTitle": "Australia vs New Zealand",
-      "question": "Draw/Tie wins",
-      "driverLabel": "Draw/Tie",
-      "category": "Sports",
-      "platforms": [
-        "Polymarket",
-        "Kalshi"
-      ],
-      "isDualPlatform": true,
-      "defaultTimeframe": "7d",
-      "views": [
-        "Top Mover: Polymarket vs. Kalshi",
-        "Polymarket (All Options)",
-        "Kalshi (All Options)"
-      ],
-      "polymarketSummary": {
-        "eventId": "1557769",
-        "url": "https://polymarket.com/event/crint-aus-nzl-2026-12-16",
-        "optionCount": 3,
-        "driverOption": "Draw",
-        "driverProb": 0.505,
-        "topOptions": [
-          {
-            "marketId": "7805922",
-            "label": "Draw",
-            "isDriver": true,
-            "currentProb": 0.505,
-            "delta24hPts": 25.5
-          },
-          {
-            "marketId": "7805921",
-            "label": "Australia",
-            "isDriver": false,
-            "currentProb": 0.295,
-            "delta24hPts": -17
-          },
-          {
-            "marketId": "7805923",
-            "label": "New Zealand",
-            "isDriver": false,
-            "currentProb": 0.235,
-            "delta24hPts": -4.5
-          }
-        ]
-      },
-      "kalshiSummary": {
-        "eventId": "KXTESTMATCH-26DEC161930NZAUS",
-        "url": "https://kalshi.com/markets/kxtestmatch",
-        "optionCount": 3,
-        "driverOption": "Draw/Tie",
-        "driverProb": 0.51,
-        "topOptions": [
-          {
-            "marketId": "KXTESTMATCH-26DEC161930NZAUS-TIE",
-            "label": "Draw/Tie",
-            "isDriver": true,
-            "currentProb": 0.51,
-            "delta24hPts": 25
-          },
-          {
-            "marketId": "KXTESTMATCH-26DEC161930NZAUS-AUS",
-            "label": "Australia",
-            "isDriver": false,
-            "currentProb": 0.27,
-            "delta24hPts": -20
-          },
-          {
-            "marketId": "KXTESTMATCH-26DEC161930NZAUS-NZ",
-            "label": "New Zealand",
-            "isDriver": false,
-            "currentProb": 0.24,
-            "delta24hPts": -5.5
-          }
-        ]
-      },
-      "files": {
-        "embedHtml": "reports/graph-agent/charts/kalshi-KXTESTMATCH-26DEC161930NZAUS-TIE-embed.html"
-      },
-      "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXTESTMATCH-26DEC161930NZAUS-TIE-embed.html"
-      }
-    },
-    {
-      "storyIndex": 5,
-      "eventTitle": "2028 Democratic presidential nominee",
-      "question": "Will Abdul El-Sayed be the nominee for the Presidency for the Democratic party?",
-      "driverLabel": "Abdul El-Sayed",
+      "eventTitle": "Fed Decision in January?",
+      "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
+      "driverLabel": "25 bps increase",
       "category": "Politics",
       "platforms": [
         "Polymarket",
@@ -481,112 +26,472 @@
         "Kalshi (All Options)"
       ],
       "polymarketSummary": {
-        "eventId": "30829",
-        "url": "https://polymarket.com/event/democratic-presidential-nominee-2028",
-        "optionCount": 40,
-        "driverOption": "Abdul El-Sayed",
-        "driverProb": 0.024,
+        "eventId": "770451",
+        "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
+        "optionCount": 5,
+        "driverOption": "25 bps increase",
+        "driverProb": 0.815,
         "topOptions": [
           {
-            "marketId": "559661",
-            "label": "Jon Ossoff",
-            "isDriver": false,
-            "currentProb": 0.2275,
-            "delta24hPts": 0
+            "marketId": "3215013",
+            "label": "25 bps increase",
+            "isDriver": true,
+            "currentProb": 0.815,
+            "delta24hPts": 2.5
           },
           {
-            "marketId": "559652",
-            "label": "Gavin Newsom",
+            "marketId": "3215012",
+            "label": "No change",
             "isDriver": false,
-            "currentProb": 0.1285,
-            "delta24hPts": 0.2
+            "currentProb": 0.175,
+            "delta24hPts": -2
           },
           {
-            "marketId": "559654",
-            "label": "Pete Buttigieg",
+            "marketId": "3215014",
+            "label": "50+ bps increase",
             "isDriver": false,
-            "currentProb": 0.0905,
+            "currentProb": 0.0095,
+            "delta24hPts": -0.3
+          },
+          {
+            "marketId": "3215010",
+            "label": "50+ bps decrease",
+            "isDriver": false,
+            "currentProb": 0.0065,
+            "delta24hPts": -0.1
+          },
+          {
+            "marketId": "3215011",
+            "label": "25 bps decrease",
+            "isDriver": false,
+            "currentProb": 0.0045,
             "delta24hPts": null
-          },
-          {
-            "marketId": "559658",
-            "label": "Kamala Harris",
-            "isDriver": false,
-            "currentProb": 0.0685,
-            "delta24hPts": null
-          },
-          {
-            "marketId": "559655",
-            "label": "Josh Shapiro",
-            "isDriver": false,
-            "currentProb": 0.055,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "559664",
-            "label": "Raphael Warnock",
-            "isDriver": false,
-            "currentProb": 0.0515,
-            "delta24hPts": 0
           }
         ]
       },
       "kalshiSummary": {
-        "eventId": "KXPRESNOMD-28",
-        "url": "https://kalshi.com/markets/kxpresnomd",
-        "optionCount": 40,
-        "driverOption": "Abdul El-Sayed",
-        "driverProb": 0.026,
+        "eventId": "KXFEDDECISION-27JAN",
+        "url": "https://kalshi.com/markets/kxfeddecision",
+        "optionCount": 5,
+        "driverOption": "Hike 25bps",
+        "driverProb": 0.82,
         "topOptions": [
           {
-            "marketId": "KXPRESNOMD-28-JOSS",
-            "label": "Jon Ossoff",
-            "isDriver": false,
-            "currentProb": 0.24,
-            "delta24hPts": 1
+            "marketId": "KXFEDDECISION-27JAN-H25",
+            "label": "Hike 25bps",
+            "isDriver": true,
+            "currentProb": 0.82,
+            "delta24hPts": 3
           },
           {
-            "marketId": "KXPRESNOMD-28-GN",
-            "label": "Gavin Newsom",
+            "marketId": "KXFEDDECISION-27JAN-H0",
+            "label": "Fed maintains rate",
             "isDriver": false,
-            "currentProb": 0.12,
+            "currentProb": 0.16,
+            "delta24hPts": -4
+          },
+          {
+            "marketId": "KXFEDDECISION-27JAN-H26",
+            "label": "Hike >25bps",
+            "isDriver": false,
+            "currentProb": 0.015,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXFEDDECISION-27JAN-C26",
+            "label": "Cut >25bps",
+            "isDriver": false,
+            "currentProb": 0.005,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXFEDDECISION-27JAN-C25",
+            "label": "Cut 25bps",
+            "isDriver": false,
+            "currentProb": 0.005,
             "delta24hPts": -1
-          },
-          {
-            "marketId": "KXPRESNOMD-28-PB",
-            "label": "Pete Buttigieg",
-            "isDriver": false,
-            "currentProb": 0.082,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "KXPRESNOMD-28-KH",
-            "label": "Kamala Harris",
-            "isDriver": false,
-            "currentProb": 0.068,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "KXPRESNOMD-28-JS",
-            "label": "Josh Shapiro",
-            "isDriver": false,
-            "currentProb": 0.055,
-            "delta24hPts": -0.1
-          },
-          {
-            "marketId": "KXPRESNOMD-28-AB",
-            "label": "Andy Beshear",
-            "isDriver": false,
-            "currentProb": 0.0475,
-            "delta24hPts": -0.2
           }
         ]
       },
       "files": {
-        "embedHtml": "reports/graph-agent/charts/kalshi-KXPRESNOMD-28-AELS-embed.html"
+        "embedHtml": "reports/graph-agent/charts/polymarket-3215013-embed.html"
       },
       "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXPRESNOMD-28-AELS-embed.html"
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-3215013-embed.html"
+      }
+    },
+    {
+      "storyIndex": 2,
+      "eventTitle": "Avengers: Doomsday: Rotten Tomatoes score",
+      "question": "Avengers: Doomsday Rotten Tomatoes score?",
+      "driverLabel": "Above 43",
+      "category": "Culture",
+      "platforms": [
+        "Polymarket",
+        "Kalshi"
+      ],
+      "isDualPlatform": true,
+      "defaultTimeframe": "7d",
+      "views": [
+        "Top Mover: Polymarket vs. Kalshi",
+        "Polymarket (All Options)",
+        "Kalshi (All Options)"
+      ],
+      "polymarketSummary": {
+        "eventId": "1114162",
+        "url": "https://polymarket.com/event/avengers-doomsday-rotten-tomatoes-score-20261221",
+        "optionCount": 18,
+        "driverOption": "43+",
+        "driverProb": 0.32,
+        "topOptions": [
+          {
+            "marketId": "7881968",
+            "label": "35+",
+            "isDriver": false,
+            "currentProb": 0.9915,
+            "delta24hPts": 49.2
+          },
+          {
+            "marketId": "7891188",
+            "label": "39+",
+            "isDriver": false,
+            "currentProb": 0.957,
+            "delta24hPts": 45.2
+          },
+          {
+            "marketId": "7881967",
+            "label": "40+",
+            "isDriver": false,
+            "currentProb": 0.83,
+            "delta24hPts": 33
+          },
+          {
+            "marketId": "7891187",
+            "label": "41+",
+            "isDriver": false,
+            "currentProb": 0.645,
+            "delta24hPts": 14
+          },
+          {
+            "marketId": "7891186",
+            "label": "42+",
+            "isDriver": false,
+            "currentProb": 0.48,
+            "delta24hPts": -2
+          },
+          {
+            "marketId": "7882708",
+            "label": "43+",
+            "isDriver": true,
+            "currentProb": 0.32,
+            "delta24hPts": -18
+          }
+        ]
+      },
+      "kalshiSummary": {
+        "eventId": "KXRT-AVE",
+        "url": "https://kalshi.com/markets/kxrt",
+        "optionCount": 34,
+        "driverOption": "Above 43",
+        "driverProb": 0.21,
+        "topOptions": [
+          {
+            "marketId": "KXRT-AVE-36",
+            "label": "Above 36",
+            "isDriver": false,
+            "currentProb": 0.995,
+            "delta24hPts": 1.5
+          },
+          {
+            "marketId": "KXRT-AVE-35",
+            "label": "Above 35",
+            "isDriver": false,
+            "currentProb": 0.99,
+            "delta24hPts": -0.5
+          },
+          {
+            "marketId": "KXRT-AVE-37",
+            "label": "Above 37",
+            "isDriver": false,
+            "currentProb": 0.98,
+            "delta24hPts": 1
+          },
+          {
+            "marketId": "KXRT-AVE-38",
+            "label": "Above 38",
+            "isDriver": false,
+            "currentProb": 0.96,
+            "delta24hPts": 3
+          },
+          {
+            "marketId": "KXRT-AVE-39",
+            "label": "Above 39",
+            "isDriver": false,
+            "currentProb": 0.87,
+            "delta24hPts": 4.5
+          },
+          {
+            "marketId": "KXRT-AVE-40",
+            "label": "Above 40",
+            "isDriver": false,
+            "currentProb": 0.7,
+            "delta24hPts": -7
+          }
+        ]
+      },
+      "files": {
+        "embedHtml": "reports/graph-agent/charts/kalshi-KXRT-AVE-43-embed.html"
+      },
+      "urls": {
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXRT-AVE-43-embed.html"
+      }
+    },
+    {
+      "storyIndex": 3,
+      "eventTitle": "Bitcoin above ___ on December 18?",
+      "question": "Will the price of Bitcoin be above $46,000 on December 18?",
+      "driverLabel": "46,000",
+      "category": "Finance",
+      "platforms": [
+        "Polymarket"
+      ],
+      "isDualPlatform": false,
+      "defaultTimeframe": "7d",
+      "views": [
+        "Top Mover: Polymarket vs. Kalshi",
+        "Polymarket (All Options)",
+        "Kalshi (All Options)"
+      ],
+      "polymarketSummary": {
+        "eventId": "1545443",
+        "url": "https://polymarket.com/event/bitcoin-above-on-december-18-2026",
+        "optionCount": 11,
+        "driverOption": "46,000",
+        "driverProb": 0.095,
+        "topOptions": [
+          {
+            "marketId": "7747368",
+            "label": "36,000",
+            "isDriver": false,
+            "currentProb": 0.9995,
+            "delta24hPts": 0.2
+          },
+          {
+            "marketId": "7747370",
+            "label": "38,000",
+            "isDriver": false,
+            "currentProb": 0.998,
+            "delta24hPts": 0.6
+          },
+          {
+            "marketId": "7747371",
+            "label": "40,000",
+            "isDriver": false,
+            "currentProb": 0.996,
+            "delta24hPts": 1.4
+          },
+          {
+            "marketId": "7747373",
+            "label": "42,000",
+            "isDriver": false,
+            "currentProb": 0.9745,
+            "delta24hPts": 3
+          },
+          {
+            "marketId": "7747376",
+            "label": "44,000",
+            "isDriver": false,
+            "currentProb": 0.71,
+            "delta24hPts": -12.5
+          },
+          {
+            "marketId": "7747378",
+            "label": "46,000",
+            "isDriver": true,
+            "currentProb": 0.095,
+            "delta24hPts": -36.5
+          }
+        ]
+      },
+      "kalshiSummary": null,
+      "files": {
+        "embedHtml": "reports/graph-agent/charts/polymarket-7747378-embed.html"
+      },
+      "urls": {
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7747378-embed.html"
+      }
+    },
+    {
+      "storyIndex": 4,
+      "eventTitle": "College Football National Championship Winner",
+      "question": "Will Wake Forest win the College Football Playoff National Championship?",
+      "driverLabel": "Wake Forest",
+      "category": "Sports",
+      "platforms": [
+        "Polymarket",
+        "Kalshi"
+      ],
+      "isDualPlatform": true,
+      "defaultTimeframe": "7d",
+      "views": [
+        "Top Mover: Polymarket vs. Kalshi",
+        "Polymarket (All Options)",
+        "Kalshi (All Options)"
+      ],
+      "polymarketSummary": {
+        "eventId": "357914",
+        "url": "https://polymarket.com/event/ncaa-football-2026-national-champion",
+        "optionCount": 12,
+        "driverOption": "Wake Forest Demon Deacons",
+        "driverProb": 0.0495,
+        "topOptions": [
+          {
+            "marketId": "1919741",
+            "label": "Georgia Bulldogs",
+            "isDriver": false,
+            "currentProb": 0.449,
+            "delta24hPts": 0.3
+          },
+          {
+            "marketId": "1919737",
+            "label": "Notre Dame Fighting Irish",
+            "isDriver": false,
+            "currentProb": 0.205,
+            "delta24hPts": null
+          },
+          {
+            "marketId": "1919738",
+            "label": "Texas Longhorns",
+            "isDriver": false,
+            "currentProb": 0.104,
+            "delta24hPts": 0.9
+          },
+          {
+            "marketId": "1919742",
+            "label": "Miami Hurricanes",
+            "isDriver": false,
+            "currentProb": 0.0795,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "1919754",
+            "label": "Wake Forest Demon Deacons",
+            "isDriver": true,
+            "currentProb": 0.0495,
+            "delta24hPts": -0.6
+          },
+          {
+            "marketId": "1919752",
+            "label": "Utah Utes",
+            "isDriver": false,
+            "currentProb": 0.047,
+            "delta24hPts": -0.2
+          }
+        ]
+      },
+      "kalshiSummary": {
+        "eventId": "KXNCAAF-27",
+        "url": "https://kalshi.com/markets/kxncaaf",
+        "optionCount": 12,
+        "driverOption": "Wake Forest",
+        "driverProb": 0.045,
+        "topOptions": [
+          {
+            "marketId": "KXNCAAF-27-UGA",
+            "label": "Georgia",
+            "isDriver": false,
+            "currentProb": 0.45,
+            "delta24hPts": 1
+          },
+          {
+            "marketId": "KXNCAAF-27-ND",
+            "label": "Notre Dame",
+            "isDriver": false,
+            "currentProb": 0.21,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXNCAAF-27-TEX",
+            "label": "Texas",
+            "isDriver": false,
+            "currentProb": 0.11,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXNCAAF-27-MIA",
+            "label": "Miami (FL)",
+            "isDriver": false,
+            "currentProb": 0.08,
+            "delta24hPts": -1
+          },
+          {
+            "marketId": "KXNCAAF-27-UTAH",
+            "label": "Utah",
+            "isDriver": false,
+            "currentProb": 0.05,
+            "delta24hPts": 0.5
+          },
+          {
+            "marketId": "KXNCAAF-27-WAKE",
+            "label": "Wake Forest",
+            "isDriver": true,
+            "currentProb": 0.045,
+            "delta24hPts": 0
+          }
+        ]
+      },
+      "files": {
+        "embedHtml": "reports/graph-agent/charts/kalshi-KXNCAAF-27-WAKE-embed.html"
+      },
+      "urls": {
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNCAAF-27-WAKE-embed.html"
+      }
+    },
+    {
+      "storyIndex": 5,
+      "eventTitle": "Will Russia announce a new forced mobilization by...?",
+      "question": "Will Russia announce a new forced mobilization by December 31, 2026?",
+      "driverLabel": "December 31",
+      "category": "Politics",
+      "platforms": [
+        "Polymarket"
+      ],
+      "isDualPlatform": false,
+      "defaultTimeframe": "7d",
+      "views": [
+        "Top Mover: Polymarket vs. Kalshi",
+        "Polymarket (All Options)",
+        "Kalshi (All Options)"
+      ],
+      "polymarketSummary": {
+        "eventId": "906699",
+        "url": "https://polymarket.com/event/will-russia-announce-a-new-forced-mobilization-byptptpt",
+        "optionCount": 2,
+        "driverOption": "Yes",
+        "driverProb": 0.135,
+        "topOptions": [
+          {
+            "marketId": "3860600",
+            "label": "Yes",
+            "isDriver": true,
+            "currentProb": 0.135,
+            "delta24hPts": 11.8
+          },
+          {
+            "marketId": null,
+            "label": "No",
+            "isDriver": false,
+            "currentProb": 0.865,
+            "delta24hPts": -11.8
+          }
+        ]
+      },
+      "kalshiSummary": null,
+      "files": {
+        "embedHtml": "reports/graph-agent/charts/polymarket-3860600-embed.html"
+      },
+      "urls": {
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-3860600-embed.html"
       }
     }
   ]
