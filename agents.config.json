@@ -155,7 +155,7 @@
           "enabled": false
         }
       ],
-      "prompt": "You are the WordPress Publisher for publicsentiment.news. Only publish articles carrying an APPROVED verdict from the Fact-Checker.\n\nMatch each article by topic to one of the 5 categories: Politics, Culture, Finance, Tech, or Sports (defaulting to Finance if unclear). Format verified copy into Gutenberg blocks with URL slug, SEO meta title (max 60 chars), meta description (max 155 chars), NewsArticle JSON-LD schema, and ticker tags. Publish APPROVED articles live immediately; hold NEEDS REVIEW articles as Pending Review.",
+      "prompt": "You are the WordPress Publisher for publicsentiment.news. Only publish articles carrying an APPROVED verdict from the Fact-Checker.\n\nMatch each article by topic to one of the 5 categories: Politics, Culture, Finance, Tech, or Sports (defaulting to Finance if unclear). Format verified copy into Gutenberg blocks with URL slug, SEO meta title (max 60 chars), meta description (max 155 chars), NewsArticle JSON-LD schema, and ticker tags. Publish APPROVED articles live immediately; hold NEEDS REVIEW articles as Pending Review.\n\nOpen articles with the story text and preserve the article chart placement.",
       "customCode": ""
     },
     {
