@@ -2887,9 +2887,9 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
         <div class="col-span-12 lg:col-span-8 flex flex-col gap-gutter-xl">
           <!-- Featured Lead Dispatch -->
           <article id="cat-featured-card" data-beat="${getBeatSlug(leadPost.category)}" class="grid grid-cols-1 md:grid-cols-12 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden">
-            <div class="md:col-span-6 aspect-video md:aspect-auto bg-light-surface-container border-b md:border-b-0 md:border-r border-light-outline-variant overflow-hidden">
+            <a href="${escapeHtml(leadPost.link || '/sentiments/')}" aria-label="${escapeHtml('Read article: ' + (leadPost.title || 'Lead Dispatch'))}" class="block md:col-span-6 aspect-video md:aspect-auto bg-light-surface-container border-b md:border-b-0 md:border-r border-light-outline-variant overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px]">
               <img data-featured-post="${Number(leadPost.id) || 0}" src="${escapeHtml(leadImg)}" alt="${escapeHtml(leadPost.featuredImageAlt || leadPost.title || 'Lead Dispatch')}" class="w-full h-full object-cover">
-            </div>
+            </a>
             <div class="md:col-span-6 p-gutter-xl flex flex-col justify-between gap-gutter-md">
               <div class="flex flex-col gap-gutter-sm">
                 <div class="flex items-center justify-between gap-2">
