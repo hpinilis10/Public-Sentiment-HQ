@@ -754,7 +754,7 @@ globalThis.tailwind.config = {
     #flow-open-search-btn, .flow-mobile-menu { min-width: 44px; min-height: 44px; }
     #flow-primary-nav:not([data-open]) { display: none; }
     #flow-primary-nav ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 0 16px; }
-    #flow-primary-nav li > a, #flow-categories-btn { display: flex; align-items: center; min-height: 44px; }
+    #flow-primary-nav li > a, #flow-nav-all-categories, #flow-categories-btn { display: flex; align-items: center; min-height: 44px; }
     #flow-categories-menu { position: static; width: 100%; box-shadow: none; }
     .flow-preview-root .ticker-wrap { min-width: 0; overflow-x: auto; scrollbar-width: none; }
     .flow-preview-root .ticker-track { animation: none; }
@@ -851,7 +851,7 @@ function buildHeaderHtml(activeKey, seed) {
               <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
             </button>
             <a href="${nlTarget}" class="flow-desktop-subscribe inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary whitespace-nowrap">
-              <span class="font-label text-label-lg">Subscribe Free</span>
+              <span class="font-label text-label-lg">Subscribe</span>
             </a>
             <button id="flow-mobile-menu" class="flow-mobile-menu rounded-sm border border-light-outline-variant" type="button" aria-label="Site menu" aria-controls="flow-primary-nav" aria-expanded="false"><span class="material-symbols-outlined" aria-hidden="true">menu</span></button>
           </div>
@@ -862,11 +862,14 @@ function buildHeaderHtml(activeKey, seed) {
             <li><a href="/" class="${linkCls('home')}">Home</a></li>
             <li><a href="/markets/" class="${linkCls('markets')}">Markets</a></li>
             <li class="relative" id="flow-categories-nav">
-              <button id="flow-categories-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="flow-categories-menu" class="${linkCls('categories')} inline-flex items-center gap-1 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
-                <span>Categories</span>
+              <div class="flex items-center gap-1">
+                <a id="flow-nav-all-categories" href="/sentiments/" class="${linkCls('dispatches')} whitespace-nowrap">All Categories</a>
+              <button id="flow-categories-btn" type="button" aria-label="Open category menu" aria-haspopup="true" aria-expanded="false" aria-controls="flow-categories-menu" class="inline-flex items-center justify-center w-10 h-10 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
                 <span id="flow-categories-chevron" class="material-symbols-outlined text-title-sm transition-transform duration-state-change" aria-hidden="true">expand_more</span>
               </button>
+              </div>
               <div id="flow-categories-menu" role="menu" aria-label="Categories" hidden class="absolute left-0 top-full mt-2 w-44 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm shadow-lg py-1 z-40">
+                <a role="menuitem" data-nav-beat="all" href="/sentiments/" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">All Categories</a>
                 <a role="menuitem" data-nav-beat="politics" href="/sentiments/?beat=politics" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Politics</a>
                 <a role="menuitem" data-nav-beat="culture" href="/sentiments/?beat=culture" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Culture</a>
                 <a role="menuitem" data-nav-beat="finance" href="/sentiments/?beat=finance" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Finance</a>
@@ -874,12 +877,11 @@ function buildHeaderHtml(activeKey, seed) {
                 <a role="menuitem" data-nav-beat="sports" href="/sentiments/?beat=sports" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors">Sports</a>
               </div>
             </li>
-            <li><a id="flow-nav-dispatches" href="/sentiments/" class="${linkCls('dispatches')}">Dispatches</a></li>
             <li><a href="/analysis/" class="${linkCls('analysis')}">Analysis</a></li>
             <li><a href="/why-it-works/" class="${linkCls('why-it-works')}">Why It Works</a></li>
             <li><a href="/about/" class="${linkCls('about')}">About</a></li>
           </ul>
-          <a href="${nlTarget}" class="flow-mobile-subscribe bg-light-primary text-light-on-primary px-4 rounded-sm font-label text-label-lg">Subscribe Free</a>
+          <a href="${nlTarget}" class="flow-mobile-subscribe bg-light-primary text-light-on-primary px-4 rounded-sm font-label text-label-lg">Subscribe</a>
           <a href="/markets/" id="flow-active-count" class="font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary tabular-nums">${seed.activeTrackedCount.toLocaleString()} Active Markets Tracked</a>
         </nav>
       </div>
@@ -922,7 +924,7 @@ function buildFooterHtml() {
             <span class="font-label text-label-md uppercase text-light-on-primary-container">Sections</span>
             <a href="/" class="font-body text-body-sm text-light-on-primary hover:underline">Home</a>
             <a href="/markets/" class="font-body text-body-sm text-light-on-primary hover:underline">Markets</a>
-            <a href="/sentiments/" class="font-body text-body-sm text-light-on-primary hover:underline">Dispatches</a>
+            <a href="/sentiments/" class="font-body text-body-sm text-light-on-primary hover:underline">All Categories</a>
             <a href="/analysis/" class="font-body text-body-sm text-light-on-primary hover:underline">Analysis</a>
             <a href="/search-results/" class="font-body text-body-sm text-light-on-primary hover:underline">Search Archive</a>
           </div>
@@ -1186,13 +1188,7 @@ function buildSharedBootScript(pageType, seed) {
       if (activeNavItem) {
         activeNavItem.classList.add('bg-light-surface-container-low', 'text-light-primary');
       }
-      if (PAGE_TYPE === 'dispatches') {
-        catBtn.className = 'font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-gutter-xs inline-flex items-center gap-1 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
-        var dispNav = document.getElementById('flow-nav-dispatches');
-        if (dispNav) {
-          dispNav.className = 'font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
-        }
-      }
+
     }
   }
 
@@ -1530,7 +1526,7 @@ function buildHomepage(seed) {
           <h2 class="font-headline text-headline-lg text-light-on-surface">Latest Dispatches</h2>
           <span class="font-body text-body-sm text-light-on-surface-variant">Live published reporting anchored to Polymarket &amp; Kalshi liquidity</span>
         </div>
-        <a href="/sentiments/" class="font-label text-label-lg text-light-primary hover:underline">All Dispatches Archive →</a>
+        <a href="/sentiments/" class="font-label text-label-lg text-light-primary hover:underline">All Categories →</a>
       </div>
 
       <div id="flow-dispatches-grid" class="grid grid-cols-1 md:grid-cols-3 items-stretch gap-gutter-lg">
@@ -1824,7 +1820,7 @@ function buildArticlePage(seed) {
             <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_back</span>
             <span>Back to Home</span>
           </a>
-          <a href="/sentiments/" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors">All Dispatches Archive</a>
+          <a href="/sentiments/" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors">All Categories</a>
         </div>
         <div class="flex items-center gap-gutter-sm">
           <a id="fa-orig-link" href="${escapeHtml(p.link || '/')}" target="_blank" rel="noopener" class="font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary">
@@ -1903,7 +1899,7 @@ function buildArticlePage(seed) {
                 <input name="email" type="email" required placeholder="you@domain.com" inputmode="email" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant border border-light-outline-variant rounded-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
               </label>
               <button type="submit" name="jetpack_subscriptions_widget" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-light-primary-container transition-colors shrink-0">
-                <span class="font-label text-label-lg">Subscribe Free</span>
+                <span class="font-label text-label-lg">Subscribe</span>
               </button>
             </form>
           </section>
@@ -2176,7 +2172,7 @@ function buildArticlePage(seed) {
 <div id="flow-jp-source" style="display:none" aria-hidden="true">
 <!-- /wp:html -->
 
-<!-- wp:jetpack/subscriptions {"submitButtonText":"Subscribe Free","subscribePlaceholder":"you@domain.com","showSubscribersTotal":false} /-->
+<!-- wp:jetpack/subscriptions {"submitButtonText":"Subscribe","subscribePlaceholder":"you@domain.com","showSubscribersTotal":false} /-->
 
 <!-- wp:html -->
 </div>
@@ -2874,7 +2870,7 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
   }).join('\n');
 
   const isAnalysis = pageVariant === 'analysis';
-  const headingTitle = isAnalysis ? 'Analysis &amp; Crowd Signals' : 'Dispatches &amp; Category Archive';
+  const headingTitle = isAnalysis ? 'Analysis &amp; Crowd Signals' : 'All Categories';
   const headingEyebrow = isAnalysis ? 'Original Research &amp; Reporting' : 'Track The Crowd';
   const headingCopy = isAnalysis
     ? 'The signal is only the beginning. A market can tell us where collective expectations stand; understanding why — and how much weight to give them — takes deeper reporting.'
@@ -2883,7 +2879,7 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
   const html = `
 <!-- wp:html -->
 <div class="flow-preview-root alignfull bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
-  ${buildSharedHead(isAnalysis ? 'Analysis &amp; Crowd Signals — Public Sentiment' : 'Dispatches &amp; Category Archive — Public Sentiment')}
+  ${buildSharedHead(isAnalysis ? 'Analysis &amp; Crowd Signals — Public Sentiment' : 'All Categories — Public Sentiment')}
   ${buildHeaderHtml(isAnalysis ? 'analysis' : 'dispatches', seed)}
 
   <main id="archive-top" class="flex-1">
@@ -3593,7 +3589,7 @@ function buildSubscribePage(seed) {
             </fieldset>
 
             <button type="submit" name="jetpack_subscriptions_widget" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-light-primary-container transition-colors">
-              <span class="font-label text-label-lg">See The Future — Subscribe Free</span>
+              <span class="font-label text-label-lg">Subscribe</span>
             </button>
 
             <p id="subscribe-status" hidden class="font-body text-body-sm text-market-up">Submitting your subscription to The Morning Sentiment...</p>
@@ -4112,7 +4108,7 @@ async function main() {
   const pageTargets = [
     { pageId: 5,   slug: 'home',           title: 'Home',                                    file: 'flow-home.html' },
     { pageId: 6,   slug: 'markets',        title: 'Markets',                                 file: 'flow-markets.html' },
-    { pageId: 47,  slug: 'sentiments',     title: 'Track The Crowd',                         file: 'flow-archive.html' },
+    { pageId: 47,  slug: 'sentiments',     title: 'All Categories',                         file: 'flow-archive.html' },
     { pageId: 7,   slug: 'analysis',       title: 'Analysis',                                file: 'flow-analysis.html' },
     { pageId: 45,  slug: 'why-it-works',   title: 'Why It Works',                            file: 'flow-methodology.html' },
     { pageId: 44,  slug: 'future',         title: 'Learn More',                              file: 'flow-future.html' },
