@@ -2781,7 +2781,7 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
     const imgUrl = pickDistinctPostImage(p, usedArchiveImgs);
 
     return `
-      <a href="${escapeHtml(p.link || '/sentiments/')}" data-beat="${bs}" class="archive-card h-full group flex flex-col justify-between bg-light-surface-container-low border border-light-outline-variant rounded-sm overflow-hidden hover:bg-light-surface-container-lowest hover:border-light-outline transition-colors">
+      <a href="${escapeHtml(p.link || '/sentiments/')}" data-beat="${bs}" data-is-lead="${Boolean(leadPost.id && p.id === leadPost.id)}" class="archive-card h-full group flex flex-col justify-between bg-light-surface-container-low border border-light-outline-variant rounded-sm overflow-hidden hover:bg-light-surface-container-lowest hover:border-light-outline transition-colors">
         <div class="aspect-video w-full bg-light-surface-container border-b border-light-outline-variant overflow-hidden">
           <img data-featured-post="${Number(p.id) || 0}" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(p.featuredImageAlt || p.title)}" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200">
         </div>
@@ -2887,8 +2887,8 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
         <div class="col-span-12 lg:col-span-8 flex flex-col gap-gutter-xl">
           <!-- Featured Lead Dispatch -->
           <article id="cat-featured-card" data-beat="${getBeatSlug(leadPost.category)}" class="grid grid-cols-1 md:grid-cols-12 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden">
-            <a href="${escapeHtml(leadPost.link || '/sentiments/')}" aria-label="${escapeHtml('Read article: ' + (leadPost.title || 'Lead Dispatch'))}" class="block md:col-span-6 aspect-video md:aspect-auto bg-light-surface-container border-b md:border-b-0 md:border-r border-light-outline-variant overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px]">
-              <img data-featured-post="${Number(leadPost.id) || 0}" src="${escapeHtml(leadImg)}" alt="${escapeHtml(leadPost.featuredImageAlt || leadPost.title || 'Lead Dispatch')}" class="w-full h-full object-cover">
+            <a href="${escapeHtml(leadPost.link || '/sentiments/')}" aria-label="${escapeHtml('Read article: ' + (leadPost.title || 'Lead Dispatch'))}" class="group block md:col-span-6 aspect-video md:aspect-auto bg-light-surface-container border-b md:border-b-0 md:border-r border-light-outline-variant overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px]">
+              <img data-featured-post="${Number(leadPost.id) || 0}" src="${escapeHtml(leadImg)}" alt="${escapeHtml(leadPost.featuredImageAlt || leadPost.title || 'Lead Dispatch')}" class="w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
             </a>
             <div class="md:col-span-6 p-gutter-xl flex flex-col justify-between gap-gutter-md">
               <div class="flex flex-col gap-gutter-sm">
@@ -2961,20 +2961,23 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
       if (headingEl) {
         headingEl.textContent = (active !== 'all' && catNames[active]) ? catNames[active] : defaultHeading;
       }
+      var showLead = active === 'all' && featuredCard && Boolean(featuredCard.querySelector('img[data-featured-post]:not([data-featured-post="0"])'));
       if (featuredCard) {
-        featuredCard.hidden = !(active === 'all' || featuredCard.getAttribute('data-beat') === active);
+        featuredCard.hidden = !showLead;
+        featuredCard.style.display = showLead ? '' : 'none';
       }
       var count = 0;
       cards.forEach(function (c) {
-        var match = active === 'all' || c.getAttribute('data-beat') === active;
+        var match = active === 'all' ? c.dataset.isLead !== 'true' || !showLead : c.dataset.beat === active;
         c.hidden = !match;
+        c.style.display = match ? '' : 'none';
         if (match) count++;
       });
       contracts.forEach(function (c) {
         var match = active === 'all' || c.getAttribute('data-beat') === active;
         c.hidden = !match;
       });
-      if (emptyEl) emptyEl.hidden = count > 0;
+      if (emptyEl) emptyEl.hidden = count > 0 || Boolean(showLead);
     }
 
     btns.forEach(function (btn) {
