@@ -1,19 +1,19 @@
 {
   "agentId": "graph-agent",
   "agentName": "Graph Agent",
-  "dateET": "2026-12-18",
-  "generatedAtISO": "2026-12-18T11:24:51.247Z",
-  "generatedAtET": "Dec 18, 2026, 6:24 AM EST",
-  "sourceReportDateET": "2026-12-18",
+  "dateET": "2026-12-19",
+  "generatedAtISO": "2026-12-19T11:16:04.586Z",
+  "generatedAtET": "Dec 19, 2026, 6:16 AM EST",
+  "sourceReportDateET": "2026-12-19",
   "galleryUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/",
   "warnings": [],
   "charts": [
     {
       "storyIndex": 1,
-      "eventTitle": "Fed Decision in January?",
-      "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
-      "driverLabel": "25 bps increase",
-      "category": "Politics",
+      "eventTitle": "What price will Bitcoin hit December 14-20?",
+      "question": "Will Bitcoin reach $48,000 December 14-20?",
+      "driverLabel": "↑ 48,000",
+      "category": "Finance",
       "platforms": [
         "Polymarket",
         "Kalshi"
@@ -26,105 +26,119 @@
         "Kalshi (All Options)"
       ],
       "polymarketSummary": {
-        "eventId": "770451",
-        "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
-        "optionCount": 5,
-        "driverOption": "25 bps increase",
-        "driverProb": 0.815,
+        "eventId": "1558463",
+        "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-december-14-20-2026",
+        "optionCount": 15,
+        "driverOption": "↑ 48,000",
+        "driverProb": 0.64,
         "topOptions": [
           {
-            "marketId": "3215013",
-            "label": "25 bps increase",
+            "marketId": "7819998",
+            "label": "↑ 48,000",
             "isDriver": true,
-            "currentProb": 0.815,
-            "delta24hPts": 2.5
+            "currentProb": 0.64,
+            "delta24hPts": 55
           },
           {
-            "marketId": "3215012",
-            "label": "No change",
+            "marketId": "7807919",
+            "label": "↑ 50,000",
             "isDriver": false,
-            "currentProb": 0.175,
-            "delta24hPts": -2
+            "currentProb": 0.1535,
+            "delta24hPts": 12.8
           },
           {
-            "marketId": "3215014",
-            "label": "50+ bps increase",
+            "marketId": "7906392",
+            "label": "↓ 44,000",
             "isDriver": false,
-            "currentProb": 0.0095,
-            "delta24hPts": -0.3
+            "currentProb": 0.095,
+            "delta24hPts": -41
           },
           {
-            "marketId": "3215010",
-            "label": "50+ bps decrease",
+            "marketId": "7807916",
+            "label": "↑ 52,000",
             "isDriver": false,
-            "currentProb": 0.0065,
-            "delta24hPts": -0.1
+            "currentProb": 0.0365,
+            "delta24hPts": 2.4
           },
           {
-            "marketId": "3215011",
-            "label": "25 bps decrease",
+            "marketId": "7807926",
+            "label": "↓ 42,000",
             "isDriver": false,
-            "currentProb": 0.0045,
-            "delta24hPts": null
+            "currentProb": 0.024,
+            "delta24hPts": -25.1
+          },
+          {
+            "marketId": "7807911",
+            "label": "↑ 54,000",
+            "isDriver": false,
+            "currentProb": 0.018,
+            "delta24hPts": 1.1
           }
         ]
       },
       "kalshiSummary": {
-        "eventId": "KXFEDDECISION-27JAN",
-        "url": "https://kalshi.com/markets/kxfeddecision",
-        "optionCount": 5,
-        "driverOption": "Hike 25bps",
-        "driverProb": 0.82,
+        "eventId": "KXBTCD-26DEC2517",
+        "url": "https://kalshi.com/markets/kxbtcd",
+        "optionCount": 40,
+        "driverOption": "$48,000 or above",
+        "driverProb": 0.415,
         "topOptions": [
           {
-            "marketId": "KXFEDDECISION-27JAN-H25",
-            "label": "Hike 25bps",
-            "isDriver": true,
-            "currentProb": 0.82,
-            "delta24hPts": 3
+            "marketId": "KXBTCD-26DEC2517-T31499.99",
+            "label": "$31,500 or above",
+            "isDriver": false,
+            "currentProb": 0.995,
+            "delta24hPts": 0.5
           },
           {
-            "marketId": "KXFEDDECISION-27JAN-H0",
-            "label": "Fed maintains rate",
+            "marketId": "KXBTCD-26DEC2517-T31999.99",
+            "label": "$32,000 or above",
             "isDriver": false,
-            "currentProb": 0.16,
-            "delta24hPts": -4
+            "currentProb": 0.995,
+            "delta24hPts": 0.5
           },
           {
-            "marketId": "KXFEDDECISION-27JAN-H26",
-            "label": "Hike >25bps",
+            "marketId": "KXBTCD-26DEC2517-T32499.99",
+            "label": "$32,500 or above",
             "isDriver": false,
-            "currentProb": 0.015,
+            "currentProb": 0.99,
             "delta24hPts": 0
           },
           {
-            "marketId": "KXFEDDECISION-27JAN-C26",
-            "label": "Cut >25bps",
+            "marketId": "KXBTCD-26DEC2517-T32999.99",
+            "label": "$33,000 or above",
             "isDriver": false,
-            "currentProb": 0.005,
+            "currentProb": 0.99,
             "delta24hPts": 0
           },
           {
-            "marketId": "KXFEDDECISION-27JAN-C25",
-            "label": "Cut 25bps",
+            "marketId": "KXBTCD-26DEC2517-T33499.99",
+            "label": "$33,500 or above",
             "isDriver": false,
-            "currentProb": 0.005,
-            "delta24hPts": -1
+            "currentProb": 0.99,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXBTCD-26DEC2517-T33999.99",
+            "label": "$34,000 or above",
+            "isDriver": false,
+            "currentProb": 0.99,
+            "delta24hPts": 0.5
           }
         ]
       },
       "files": {
-        "embedHtml": "reports/graph-agent/charts/polymarket-3215013-embed.html"
+        "embedHtml": "reports/graph-agent/charts/polymarket-7819998-embed.html"
       },
       "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-3215013-embed.html"
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7819998-embed.html"
       }
     },
     {
       "storyIndex": 2,
-      "eventTitle": "Avengers: Doomsday: Rotten Tomatoes score",
-      "question": "Avengers: Doomsday Rotten Tomatoes score?",
-      "driverLabel": "Above 43",
+      "eventTitle": "Avengers: Doomsday Cast",
+      "question": "Will Mark Ruffalo perform as Hulk in Avengers: Doomsday?",
+      "driverLabel": "Mark Ruffalo as Hulk?",
       "category": "Culture",
       "platforms": [
         "Polymarket",
@@ -138,124 +152,111 @@
         "Kalshi (All Options)"
       ],
       "polymarketSummary": {
-        "eventId": "1114162",
-        "url": "https://polymarket.com/event/avengers-doomsday-rotten-tomatoes-score-20261221",
-        "optionCount": 18,
-        "driverOption": "43+",
-        "driverProb": 0.32,
+        "eventId": "333162",
+        "url": "https://polymarket.com/event/which-characters-will-appear-in-avengers-doomsday",
+        "optionCount": 4,
+        "driverOption": "Mark Ruffalo as Hulk",
+        "driverProb": 0.9995,
         "topOptions": [
           {
-            "marketId": "7881968",
-            "label": "35+",
+            "marketId": "7730636",
+            "label": "Robert Downey Jr. as Iron Man",
             "isDriver": false,
-            "currentProb": 0.9915,
-            "delta24hPts": 49.2
+            "currentProb": 0.9995,
+            "delta24hPts": 27.5
           },
           {
-            "marketId": "7891188",
-            "label": "39+",
-            "isDriver": false,
-            "currentProb": 0.957,
-            "delta24hPts": 45.2
-          },
-          {
-            "marketId": "7881967",
-            "label": "40+",
-            "isDriver": false,
-            "currentProb": 0.83,
-            "delta24hPts": 33
-          },
-          {
-            "marketId": "7891187",
-            "label": "41+",
-            "isDriver": false,
-            "currentProb": 0.645,
-            "delta24hPts": 14
-          },
-          {
-            "marketId": "7891186",
-            "label": "42+",
-            "isDriver": false,
-            "currentProb": 0.48,
-            "delta24hPts": -2
-          },
-          {
-            "marketId": "7882708",
-            "label": "43+",
+            "marketId": "1818700",
+            "label": "Mark Ruffalo as Hulk",
             "isDriver": true,
-            "currentProb": 0.32,
-            "delta24hPts": -18
+            "currentProb": 0.9995,
+            "delta24hPts": 33.4
+          },
+          {
+            "marketId": "1818699",
+            "label": "Brie Larson as Captain Marvel",
+            "isDriver": false,
+            "currentProb": 0.91,
+            "delta24hPts": 31
+          },
+          {
+            "marketId": "1818695",
+            "label": "Teyonah Parris as Monica Rambeau",
+            "isDriver": false,
+            "currentProb": 0.35,
+            "delta24hPts": -29
           }
         ]
       },
       "kalshiSummary": {
-        "eventId": "KXRT-AVE",
-        "url": "https://kalshi.com/markets/kxrt",
-        "optionCount": 34,
-        "driverOption": "Above 43",
-        "driverProb": 0.21,
+        "eventId": "KXROLEINPRODUCTIONDOOMSDAY",
+        "url": "https://kalshi.com/markets/kxroleinproductiondoomsday",
+        "optionCount": 11,
+        "driverOption": "Mark Ruffalo as Hulk?",
+        "driverProb": 0.41,
         "topOptions": [
           {
-            "marketId": "KXRT-AVE-36",
-            "label": "Above 36",
+            "marketId": "KXROLEINPRODUCTIONDOOMSDAY-TEY",
+            "label": "Teyonah Parris as Monica Rambeau?",
             "isDriver": false,
-            "currentProb": 0.995,
-            "delta24hPts": 1.5
+            "currentProb": 0.47,
+            "delta24hPts": -17
           },
           {
-            "marketId": "KXRT-AVE-35",
-            "label": "Above 35",
-            "isDriver": false,
-            "currentProb": 0.99,
-            "delta24hPts": -0.5
+            "marketId": "KXROLEINPRODUCTIONDOOMSDAY-MAR",
+            "label": "Mark Ruffalo as Hulk?",
+            "isDriver": true,
+            "currentProb": 0.41,
+            "delta24hPts": -25
           },
           {
-            "marketId": "KXRT-AVE-37",
-            "label": "Above 37",
+            "marketId": "KXROLEINPRODUCTIONDOOMSDAY-TOM",
+            "label": "Tom Holland as Spider-Man?",
             "isDriver": false,
-            "currentProb": 0.98,
+            "currentProb": 0.16,
+            "delta24hPts": -8
+          },
+          {
+            "marketId": "KXROLEINPRODUCTIONDOOMSDAY-AND",
+            "label": "Andrew Garfield as Spider-Man?",
+            "isDriver": false,
+            "currentProb": 0.02,
             "delta24hPts": 1
           },
           {
-            "marketId": "KXRT-AVE-38",
-            "label": "Above 38",
+            "marketId": "KXROLEINPRODUCTIONDOOMSDAY-EVA",
+            "label": "Evangeline Lilly as the Wasp?",
             "isDriver": false,
-            "currentProb": 0.96,
-            "delta24hPts": 3
+            "currentProb": 0.02,
+            "delta24hPts": 1
           },
           {
-            "marketId": "KXRT-AVE-39",
-            "label": "Above 39",
+            "marketId": "KXROLEINPRODUCTIONDOOMSDAY-XOC",
+            "label": "Xochitl Gomez as America Chavez?",
             "isDriver": false,
-            "currentProb": 0.87,
-            "delta24hPts": 4.5
-          },
-          {
-            "marketId": "KXRT-AVE-40",
-            "label": "Above 40",
-            "isDriver": false,
-            "currentProb": 0.7,
-            "delta24hPts": -7
+            "currentProb": 0.01,
+            "delta24hPts": -1
           }
         ]
       },
       "files": {
-        "embedHtml": "reports/graph-agent/charts/kalshi-KXRT-AVE-43-embed.html"
+        "embedHtml": "reports/graph-agent/charts/kalshi-KXROLEINPRODUCTIONDOOMSDAY-MAR-embed.html"
       },
       "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXRT-AVE-43-embed.html"
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXROLEINPRODUCTIONDOOMSDAY-MAR-embed.html"
       }
     },
     {
       "storyIndex": 3,
-      "eventTitle": "Bitcoin above ___ on December 18?",
-      "question": "Will the price of Bitcoin be above $46,000 on December 18?",
-      "driverLabel": "46,000",
-      "category": "Finance",
+      "eventTitle": "South Africa vs England",
+      "question": "England wins",
+      "driverLabel": "England",
+      "category": "Sports",
       "platforms": [
-        "Polymarket"
+        "Polymarket",
+        "Kalshi"
       ],
-      "isDualPlatform": false,
+      "isDualPlatform": true,
       "defaultTimeframe": "7d",
       "views": [
         "Top Mover: Polymarket vs. Kalshi",
@@ -263,69 +264,77 @@
         "Kalshi (All Options)"
       ],
       "polymarketSummary": {
-        "eventId": "1545443",
-        "url": "https://polymarket.com/event/bitcoin-above-on-december-18-2026",
-        "optionCount": 11,
-        "driverOption": "46,000",
-        "driverProb": 0.095,
+        "eventId": "1559175",
+        "url": "https://polymarket.com/event/crint-zaf-gbr-2026-12-17",
+        "optionCount": 3,
+        "driverOption": "England",
+        "driverProb": 0.915,
         "topOptions": [
           {
-            "marketId": "7747368",
-            "label": "36,000",
-            "isDriver": false,
-            "currentProb": 0.9995,
-            "delta24hPts": 0.2
-          },
-          {
-            "marketId": "7747370",
-            "label": "38,000",
-            "isDriver": false,
-            "currentProb": 0.998,
-            "delta24hPts": 0.6
-          },
-          {
-            "marketId": "7747371",
-            "label": "40,000",
-            "isDriver": false,
-            "currentProb": 0.996,
-            "delta24hPts": 1.4
-          },
-          {
-            "marketId": "7747373",
-            "label": "42,000",
-            "isDriver": false,
-            "currentProb": 0.9745,
-            "delta24hPts": 3
-          },
-          {
-            "marketId": "7747376",
-            "label": "44,000",
-            "isDriver": false,
-            "currentProb": 0.71,
-            "delta24hPts": -12.5
-          },
-          {
-            "marketId": "7747378",
-            "label": "46,000",
+            "marketId": "7811439",
+            "label": "England",
             "isDriver": true,
-            "currentProb": 0.095,
-            "delta24hPts": -36.5
+            "currentProb": 0.915,
+            "delta24hPts": 38
+          },
+          {
+            "marketId": "7811437",
+            "label": "South Africa",
+            "isDriver": false,
+            "currentProb": 0.065,
+            "delta24hPts": -25.5
+          },
+          {
+            "marketId": "7811438",
+            "label": "Draw",
+            "isDriver": false,
+            "currentProb": 0.031,
+            "delta24hPts": -10.9
           }
         ]
       },
-      "kalshiSummary": null,
+      "kalshiSummary": {
+        "eventId": "KXTESTMATCH-26DEC170300ENGSA",
+        "url": "https://kalshi.com/markets/kxtestmatch",
+        "optionCount": 3,
+        "driverOption": "England",
+        "driverProb": 0.88,
+        "topOptions": [
+          {
+            "marketId": "KXTESTMATCH-26DEC170300ENGSA-ENG",
+            "label": "England",
+            "isDriver": true,
+            "currentProb": 0.88,
+            "delta24hPts": 16
+          },
+          {
+            "marketId": "KXTESTMATCH-26DEC170300ENGSA-SA",
+            "label": "South Africa",
+            "isDriver": false,
+            "currentProb": 0.06,
+            "delta24hPts": -13
+          },
+          {
+            "marketId": "KXTESTMATCH-26DEC170300ENGSA-TIE",
+            "label": "Draw/Tie",
+            "isDriver": false,
+            "currentProb": 0.03,
+            "delta24hPts": -4
+          }
+        ]
+      },
       "files": {
-        "embedHtml": "reports/graph-agent/charts/polymarket-7747378-embed.html"
+        "embedHtml": "reports/graph-agent/charts/kalshi-KXTESTMATCH-26DEC170300ENGSA-ENG-embed.html"
       },
       "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7747378-embed.html"
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXTESTMATCH-26DEC170300ENGSA-ENG-embed.html"
       }
     },
     {
       "storyIndex": 4,
-      "eventTitle": "College Football National Championship Winner",
-      "question": "Will Wake Forest win the College Football Playoff National Championship?",
-      "driverLabel": "Wake Forest",
+      "eventTitle": "Wake Forest Football Next Head Coach",
+      "question": "Wake Forest Football Next Head Coach: Matt Entz",
+      "driverLabel": "Matt Entz",
       "category": "Sports",
       "platforms": [
         "Polymarket",
@@ -341,120 +350,120 @@
       "polymarketSummary": {
         "eventId": "357914",
         "url": "https://polymarket.com/event/ncaa-football-2026-national-champion",
-        "optionCount": 12,
+        "optionCount": 11,
         "driverOption": "Wake Forest Demon Deacons",
-        "driverProb": 0.0495,
+        "driverProb": 0.0445,
         "topOptions": [
           {
             "marketId": "1919741",
             "label": "Georgia Bulldogs",
             "isDriver": false,
-            "currentProb": 0.449,
-            "delta24hPts": 0.3
+            "currentProb": 0.4675,
+            "delta24hPts": 1.9
           },
           {
             "marketId": "1919737",
             "label": "Notre Dame Fighting Irish",
             "isDriver": false,
-            "currentProb": 0.205,
-            "delta24hPts": null
+            "currentProb": 0.215,
+            "delta24hPts": 0
           },
           {
             "marketId": "1919738",
             "label": "Texas Longhorns",
             "isDriver": false,
-            "currentProb": 0.104,
-            "delta24hPts": 0.9
+            "currentProb": 0.1,
+            "delta24hPts": -0.4
           },
           {
             "marketId": "1919742",
             "label": "Miami Hurricanes",
             "isDriver": false,
-            "currentProb": 0.0795,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "1919754",
-            "label": "Wake Forest Demon Deacons",
-            "isDriver": true,
-            "currentProb": 0.0495,
-            "delta24hPts": -0.6
+            "currentProb": 0.069,
+            "delta24hPts": -0.8
           },
           {
             "marketId": "1919752",
             "label": "Utah Utes",
             "isDriver": false,
-            "currentProb": 0.047,
-            "delta24hPts": -0.2
+            "currentProb": 0.0505,
+            "delta24hPts": 0.4
+          },
+          {
+            "marketId": "1919754",
+            "label": "Wake Forest Demon Deacons",
+            "isDriver": true,
+            "currentProb": 0.0445,
+            "delta24hPts": -0.5
           }
         ]
       },
       "kalshiSummary": {
-        "eventId": "KXNCAAF-27",
-        "url": "https://kalshi.com/markets/kxncaaf",
-        "optionCount": 12,
-        "driverOption": "Wake Forest",
-        "driverProb": 0.045,
+        "eventId": "KXNCAAFNEXTCOACH-WAKE26",
+        "url": "https://kalshi.com/markets/kxncaafnextcoach",
+        "optionCount": 28,
+        "driverOption": "Matt Entz",
+        "driverProb": 0.95,
         "topOptions": [
           {
-            "marketId": "KXNCAAF-27-UGA",
-            "label": "Georgia",
-            "isDriver": false,
-            "currentProb": 0.45,
-            "delta24hPts": 1
-          },
-          {
-            "marketId": "KXNCAAF-27-ND",
-            "label": "Notre Dame",
-            "isDriver": false,
-            "currentProb": 0.21,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "KXNCAAF-27-TEX",
-            "label": "Texas",
-            "isDriver": false,
-            "currentProb": 0.11,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "KXNCAAF-27-MIA",
-            "label": "Miami (FL)",
-            "isDriver": false,
-            "currentProb": 0.08,
-            "delta24hPts": -1
-          },
-          {
-            "marketId": "KXNCAAF-27-UTAH",
-            "label": "Utah",
-            "isDriver": false,
-            "currentProb": 0.05,
-            "delta24hPts": 0.5
-          },
-          {
-            "marketId": "KXNCAAF-27-WAKE",
-            "label": "Wake Forest",
+            "marketId": "KXNCAAFNEXTCOACH-WAKE26-MENT",
+            "label": "Matt Entz",
             "isDriver": true,
-            "currentProb": 0.045,
+            "currentProb": 0.95,
+            "delta24hPts": 49
+          },
+          {
+            "marketId": "KXNCAAFNEXTCOACH-WAKE26-KWOM",
+            "label": "Kane Wommack",
+            "isDriver": false,
+            "currentProb": 0.01,
+            "delta24hPts": -23
+          },
+          {
+            "marketId": "KXNCAAFNEXTCOACH-WAKE26-BFAU",
+            "label": "Buster Faulkner",
+            "isDriver": false,
+            "currentProb": 0.005,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXNCAAFNEXTCOACH-WAKE26-SHAZ",
+            "label": "Scottie Hazelton",
+            "isDriver": false,
+            "currentProb": 0.005,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXNCAAFNEXTCOACH-WAKE26-REZE",
+            "label": "Rob Ezell",
+            "isDriver": false,
+            "currentProb": 0.005,
+            "delta24hPts": -2
+          },
+          {
+            "marketId": "KXNCAAFNEXTCOACH-WAKE26-JKRA",
+            "label": "Justin Kramer",
+            "isDriver": false,
+            "currentProb": 0.005,
             "delta24hPts": 0
           }
         ]
       },
       "files": {
-        "embedHtml": "reports/graph-agent/charts/kalshi-KXNCAAF-27-WAKE-embed.html"
+        "embedHtml": "reports/graph-agent/charts/kalshi-KXNCAAFNEXTCOACH-WAKE26-MENT-embed.html"
       },
       "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNCAAF-27-WAKE-embed.html"
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNCAAFNEXTCOACH-WAKE26-MENT-embed.html"
       }
     },
     {
       "storyIndex": 5,
-      "eventTitle": "Will Russia announce a new forced mobilization by...?",
-      "question": "Will Russia announce a new forced mobilization by December 31, 2026?",
-      "driverLabel": "December 31",
-      "category": "Politics",
+      "eventTitle": "US gas prices this week",
+      "question": "Will average **gas prices** be above $3.3500?",
+      "driverLabel": "Above 3.3500",
+      "category": "Finance",
       "platforms": [
-        "Polymarket"
+        "Kalshi"
       ],
       "isDualPlatform": false,
       "defaultTimeframe": "7d",
@@ -463,35 +472,63 @@
         "Polymarket (All Options)",
         "Kalshi (All Options)"
       ],
-      "polymarketSummary": {
-        "eventId": "906699",
-        "url": "https://polymarket.com/event/will-russia-announce-a-new-forced-mobilization-byptptpt",
-        "optionCount": 2,
-        "driverOption": "Yes",
-        "driverProb": 0.135,
+      "polymarketSummary": null,
+      "kalshiSummary": {
+        "eventId": "KXAAAGASW-26DEC21",
+        "url": "https://kalshi.com/markets/kxaaagasw",
+        "optionCount": 24,
+        "driverOption": "Above 3.3500",
+        "driverProb": 0.04,
         "topOptions": [
           {
-            "marketId": "3860600",
-            "label": "Yes",
-            "isDriver": true,
-            "currentProb": 0.135,
-            "delta24hPts": 11.8
+            "marketId": "KXAAAGASW-26DEC21-3.1800",
+            "label": "Above 3.1800",
+            "isDriver": false,
+            "currentProb": 0.995,
+            "delta24hPts": 0
           },
           {
-            "marketId": null,
-            "label": "No",
+            "marketId": "KXAAAGASW-26DEC21-3.2000",
+            "label": "Above 3.2000",
             "isDriver": false,
-            "currentProb": 0.865,
-            "delta24hPts": -11.8
+            "currentProb": 0.995,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXAAAGASW-26DEC21-3.2200",
+            "label": "Above 3.2200",
+            "isDriver": false,
+            "currentProb": 0.995,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXAAAGASW-26DEC21-3.2400",
+            "label": "Above 3.2400",
+            "isDriver": false,
+            "currentProb": 0.995,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXAAAGASW-26DEC21-3.2600",
+            "label": "Above 3.2600",
+            "isDriver": false,
+            "currentProb": 0.995,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXAAAGASW-26DEC21-3.2800",
+            "label": "Above 3.2800",
+            "isDriver": false,
+            "currentProb": 0.995,
+            "delta24hPts": 0
           }
         ]
       },
-      "kalshiSummary": null,
       "files": {
-        "embedHtml": "reports/graph-agent/charts/polymarket-3860600-embed.html"
+        "embedHtml": "reports/graph-agent/charts/kalshi-KXAAAGASW-26DEC21-3.3500-embed.html"
       },
       "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-3860600-embed.html"
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXAAAGASW-26DEC21-3.3500-embed.html"
       }
     }
   ]

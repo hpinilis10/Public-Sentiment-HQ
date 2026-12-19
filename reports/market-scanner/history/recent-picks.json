@@ -178,5 +178,50 @@
     "eventTitle": "Will Russia announce a new forced mobilization by...?",
     "yesProb": 0.135,
     "vsAvgMultiple": 20.22
+  },
+  {
+    "dateET": "2026-12-19",
+    "platform": "Polymarket",
+    "eventId": "1558463",
+    "marketId": "7819998",
+    "eventTitle": "What price will Bitcoin hit December 14-20?",
+    "yesProb": 0.635,
+    "vsAvgMultiple": 16.56
+  },
+  {
+    "dateET": "2026-12-19",
+    "platform": "Kalshi",
+    "eventId": "KXROLEINPRODUCTIONDOOMSDAY",
+    "marketId": "KXROLEINPRODUCTIONDOOMSDAY-MAR",
+    "eventTitle": "Avengers: Doomsday Cast",
+    "yesProb": 0.38,
+    "vsAvgMultiple": 259.02
+  },
+  {
+    "dateET": "2026-12-19",
+    "platform": "Kalshi",
+    "eventId": "KXTESTMATCH-26DEC170300ENGSA",
+    "marketId": "KXTESTMATCH-26DEC170300ENGSA-ENG",
+    "eventTitle": "South Africa vs England",
+    "yesProb": 0.93,
+    "vsAvgMultiple": 55.58
+  },
+  {
+    "dateET": "2026-12-19",
+    "platform": "Kalshi",
+    "eventId": "KXNCAAFNEXTCOACH-WAKE26",
+    "marketId": "KXNCAAFNEXTCOACH-WAKE26-MENT",
+    "eventTitle": "Wake Forest Football Next Head Coach",
+    "yesProb": 0.95,
+    "vsAvgMultiple": 34.36
+  },
+  {
+    "dateET": "2026-12-19",
+    "platform": "Kalshi",
+    "eventId": "KXAAAGASW-26DEC21",
+    "marketId": "KXAAAGASW-26DEC21-3.3500",
+    "eventTitle": "US gas prices this week",
+    "yesProb": 0.04,
+    "vsAvgMultiple": 39.04
   }
 ]
