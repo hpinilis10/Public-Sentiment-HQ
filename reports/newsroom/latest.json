@@ -1,6 +1,6 @@
 {
-  "dateET": "2026-12-18",
-  "ranAt": "2026-12-18T11:33:31.111Z",
+  "dateET": "2026-12-19",
+  "ranAt": "2026-12-19T11:32:52.618Z",
   "activeModel": "gemini-3.1-flash-lite",
   "storiesAttempted": 5,
   "storiesPublished": 5,
@@ -9,72 +9,258 @@
   "results": [
     {
       "storyIndex": 1,
-      "topic": "Fed Decision in January?",
-      "headline": "Markets Price in January Fed Rate Hike as Hawkish Signals Mount",
-      "category": "Politics",
+      "topic": "What price will Bitcoin hit December 14-20?",
+      "headline": "Bitcoin $48K Sprint Triggers Surge in Prediction Markets Ahead of Expiration",
+      "category": "Finance",
       "verdict": "APPROVED",
       "revisionRounds": 0,
       "modelUsed": "gemini-3.6-flash",
       "wpStatus": "publish",
-      "postId": 241,
-      "postUrl": "https://publicsentiment.news/2026/12/18/markets-price-in-january-fed-rate-hike-as-hawkish-signals-mount/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-3215013-embed.html",
+      "featuredImageStatus": "generated",
+      "featuredImageKind": "illustration",
+      "featuredImageSource": null,
+      "featuredImageReviews": [
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bitcoin_Cryptocurrency_Laws_%26_Regulations.jpg",
+          "outcome": "rejected",
+          "reason": "The image is a generic stock-style conceptual photo rather than a depiction of the specific market event, trading activity, or real-world subject matter discussed in the article."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bitcoin_Blockchain_Cryptocurrency.jpg",
+          "outcome": "rejected",
+          "reason": "The image is a digital render or artistic illustration rather than a real-world photograph of Bitcoin, which is a digital asset. It does not meet the requirement for a real photograph or an authentic interface screenshot."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:An_actual_Bitcoin_transaction_from_the_Kraken_cryptocurrency_exchange_to_a_hardware_LedgerWallet.jpg",
+          "outcome": "rejected",
+          "reason": "The image is outdated (2017) and does not depict the specific prediction market interface or the current Bitcoin market context discussed in the article."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guichet_-_Bitcoin_Avenue.png",
+          "outcome": "rejected",
+          "reason": "The image is a generic storefront photo that does not provide context for the specific prediction market activity, price volatility, or the financial news discussed in the article."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Polymarket.jpg",
+          "outcome": "rejected",
+          "reason": "The image depicts a physical grocery store pop-up, which is unrelated to the prediction market platform Polymarket discussed in the article."
+        },
+        {
+          "kind": "photo",
+          "outcome": "fallback",
+          "reason": "No licensed photo passed the article match and quality checks."
+        },
+        {
+          "kind": "illustration",
+          "subject": "A physical Bitcoin coin",
+          "outcome": "rejected",
+          "reason": "The image is too abstract and does not convey the specific development of the $48,000 price target or the time-sensitive nature of the December 20 deadline mentioned in the source detail."
+        },
+        {
+          "kind": "illustration",
+          "subject": "A large, physical Bitcoin token",
+          "outcome": "selected",
+          "reason": "A gold Bitcoin coin and a metallic number 48 stand on a white marble surface, with a blurred calendar in the background showing a red circle around the date of December 20."
+        }
+      ],
+      "featuredMediaId": 288,
+      "postId": 289,
+      "postUrl": "https://publicsentiment.news/2026/12/19/bitcoin-48k-sprint-triggers-surge-in-prediction-markets-ahead-of-expir/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7819998-embed.html",
       "ok": true
     },
     {
       "storyIndex": 2,
-      "topic": "Avengers: Doomsday: Rotten Tomatoes score",
-      "headline": "Marvel’s Multiverse Meltdown: 'Avengers: Doomsday' Critical Score Plummets",
+      "topic": "Avengers: Doomsday Cast",
+      "headline": "Marvel Multiverse of Confusion: Prediction Markets Split on Mark Ruffalo’s Hulk in 'Avengers: Doomsday'",
       "category": "Culture",
       "verdict": "APPROVED",
       "revisionRounds": 0,
       "modelUsed": "gemini-3.1-flash-lite",
       "wpStatus": "publish",
-      "postId": 242,
-      "postUrl": "https://publicsentiment.news/2026/12/18/marvels-multiverse-meltdown-avengers-doomsday-critical-score-plummets/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXRT-AVE-43-embed.html",
+      "featuredImageStatus": "sourced",
+      "featuredImageKind": "photo",
+      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Avengers_Age_of_Ultron_SDCC_2014_panel.jpg",
+      "featuredImageReviews": [
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Avengers_Age_of_Ultron_SDCC_2014_panel.jpg",
+          "outcome": "selected",
+          "reason": "The image features Mark Ruffalo in a professional, context-rich setting related to his role in the Marvel Cinematic Universe, which is directly relevant to the article's discussion of his potential involvement in future Avengers films."
+        }
+      ],
+      "featuredMediaId": 290,
+      "postId": 291,
+      "postUrl": "https://publicsentiment.news/2026/12/19/marvel-multiverse-of-confusion-prediction-markets-split-on-mark-ruffal/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXROLEINPRODUCTIONDOOMSDAY-MAR-embed.html",
       "ok": true
     },
     {
       "storyIndex": 3,
-      "topic": "Bitcoin above ___ on December 18?",
-      "headline": "Bitcoin Stalls as Cryptographic Concerns Dampen Rally",
-      "category": "Finance",
-      "verdict": "APPROVED",
-      "revisionRounds": 0,
-      "modelUsed": "gemini-3.1-flash-lite",
-      "wpStatus": "publish",
-      "postId": 243,
-      "postUrl": "https://publicsentiment.news/2026/12/18/bitcoin-stalls-as-cryptographic-concerns-dampen-rally/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7747378-embed.html",
-      "ok": true
-    },
-    {
-      "storyIndex": 4,
-      "topic": "College Football National Championship Winner",
-      "headline": "The Demon Deacons' Longshot Gamble: Why Traders Are Betting on Wake Forest",
+      "topic": "South Africa vs England",
+      "headline": "England Tightens Grip on Wanderers Test as Markets Surge",
       "category": "Sports",
       "verdict": "APPROVED",
       "revisionRounds": 0,
       "modelUsed": "gemini-3.1-flash-lite",
       "wpStatus": "publish",
-      "postId": 244,
-      "postUrl": "https://publicsentiment.news/2026/12/18/the-demon-deacons-longshot-gamble-why-traders-are-betting-on-wake-fore/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNCAAF-27-WAKE-embed.html",
+      "featuredImageStatus": "fallback",
+      "featuredImageKind": "category",
+      "featuredImageSource": null,
+      "featuredImageReviews": [
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bolton_Wanderers_FC,_Reebok_Stadium_-_geograph.org.uk_-_2870275.jpg",
+          "outcome": "rejected",
+          "reason": "The image depicts a football stadium in England (Bolton Wanderers), whereas the article is about a cricket match at the Wanderers Stadium in Johannesburg, South Africa. The subjects are unrelated."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reebok_Stadium,_Bolton_Wanderers_FC_-_geograph.org.uk_-_2870441.jpg",
+          "outcome": "rejected",
+          "reason": "The image depicts the Reebok Stadium in Bolton, England, which is a football venue. The article discusses a cricket match at the Wanderers Stadium in Johannesburg, South Africa. The image is of an unrelated venue."
+        },
+        {
+          "kind": "photo",
+          "outcome": "fallback",
+          "reason": "No licensed photo passed the article match and quality checks."
+        },
+        {
+          "kind": "illustration",
+          "subject": "A weathered leather cricket ball",
+          "outcome": "rejected",
+          "reason": "The image depicts a cricket ball on a surface that resembles a tennis court or artificial turf rather than a professional cricket pitch, and the composition does not convey the specific narrative of a closing window for a comeback in a Test match."
+        },
+        {
+          "kind": "illustration",
+          "subject": "A pristine, red leather cricket ball",
+          "outcome": "rejected",
+          "reason": "The image depicts a baseball rather than a cricket ball, and the metaphor of a ball sitting on cracked earth does not effectively convey the specific narrative of a closing window for a comeback in a cricket match."
+        },
+        {
+          "kind": "illustration",
+          "subject": "A worn, red leather cricket ball",
+          "outcome": "rejected",
+          "reason": "The image depicts a cricket ball on a wooden surface, which is not a cricket pitch, and fails to convey the story of a Test match at the Wanderers Stadium or the specific development of England's dominant position."
+        },
+        {
+          "kind": "category",
+          "outcome": "fallback",
+          "reason": "Generated image did not pass editorial image review: The image depicts a cricket ball on a wooden surface, which is not a cricket pitch, and fails to convey the story of a Test match at the Wanderers Stadium or the specific development of England's dominant position."
+        }
+      ],
+      "featuredMediaId": null,
+      "postId": 292,
+      "postUrl": "https://publicsentiment.news/2026/12/19/england-tightens-grip-on-wanderers-test-as-markets-surge/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXTESTMATCH-26DEC170300ENGSA-ENG-embed.html",
       "ok": true
     },
     {
-      "storyIndex": 5,
-      "topic": "Will Russia announce a new forced mobilization by...?",
-      "headline": "Russia Mobilization Bets Surge as Year-End Deadline Looms",
-      "category": "Politics",
+      "storyIndex": 4,
+      "topic": "Wake Forest Football Next Head Coach",
+      "headline": "Wake Forest Locks In Its Next Leader: Matt Entz Set to Take the Reins",
+      "category": "Sports",
       "verdict": "APPROVED",
       "revisionRounds": 0,
       "modelUsed": "gemini-3.1-flash-lite",
       "wpStatus": "publish",
-      "postId": 245,
-      "postUrl": "https://publicsentiment.news/2026/12/18/russia-mobilization-bets-surge-as-year-end-deadline-looms/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-3860600-embed.html",
+      "featuredImageStatus": "fallback",
+      "featuredImageKind": "category",
+      "featuredImageSource": null,
+      "featuredImageReviews": [
+        {
+          "kind": "photo",
+          "outcome": "fallback",
+          "reason": "No licensed photo passed the article match and quality checks."
+        },
+        {
+          "kind": "illustration",
+          "subject": "A single, worn leather football coach's whistle",
+          "outcome": "rejected",
+          "reason": "The image contains fake, garbled text that does not accurately represent the article content, and the object used as a metaphor is unclear and visually distracting."
+        },
+        {
+          "kind": "illustration",
+          "outcome": "rejected",
+          "reason": "The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary."
+        },
+        {
+          "kind": "illustration",
+          "subject": "A weathered leather football coach's whistle",
+          "outcome": "rejected",
+          "reason": "The image fails to represent the specific subject of the article, Matt Entz, or the concept of a prediction market probability shift. The objects shown are generic and do not convey the development described in the source detail."
+        },
+        {
+          "kind": "category",
+          "outcome": "fallback",
+          "reason": "Generated image did not pass editorial image review: The image fails to represent the specific subject of the article, Matt Entz, or the concept of a prediction market probability shift. The objects shown are generic and do not convey the development described in the source detail."
+        }
+      ],
+      "featuredMediaId": null,
+      "postId": 293,
+      "postUrl": "https://publicsentiment.news/2026/12/19/wake-forest-locks-in-its-next-leader-matt-entz-set-to-take-the-reins/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNCAAFNEXTCOACH-WAKE26-MENT-embed.html",
+      "ok": true
+    },
+    {
+      "storyIndex": 5,
+      "topic": "US gas prices this week",
+      "headline": "Gas Prices Cool Down: Market Bets on Sub-$3.35 Average",
+      "category": "Finance",
+      "verdict": "APPROVED",
+      "revisionRounds": 0,
+      "modelUsed": "gemini-3.1-flash-lite",
+      "wpStatus": "publish",
+      "featuredImageStatus": "fallback",
+      "featuredImageKind": "category",
+      "featuredImageSource": null,
+      "featuredImageReviews": [
+        {
+          "kind": "photo",
+          "outcome": "fallback",
+          "reason": "No licensed photo passed the article match and quality checks."
+        },
+        {
+          "kind": "illustration",
+          "subject": "A standard gas station pump nozzle",
+          "outcome": "rejected",
+          "reason": "The image fails to convey the story of gas prices cooling due to unseasonably warm weather. Instead, it uses a literal, confusing metaphor of a gas nozzle touching ice, which does not represent the market trend or the specific cause of warm temperatures effectively."
+        },
+        {
+          "kind": "illustration",
+          "subject": "A single, oversized, weathered gas station price sign displaying a digital '3.35' in fading red LEDs",
+          "outcome": "rejected",
+          "reason": "The image fails to convey the story direction of unseasonably warm weather. While it displays the price threshold, the inclusion of a single dried leaf on concrete suggests autumn or decay rather than the specific context of warm winter weather dampening demand."
+        },
+        {
+          "kind": "illustration",
+          "subject": "A classic gas pump nozzle",
+          "outcome": "rejected",
+          "reason": "The image is abstract and does not depict the subject of US gas prices or the context of unseasonably warm weather. The presence of a sprout growing from a puddle under a mechanical tool is confusing and unrelated to the article's content."
+        },
+        {
+          "kind": "category",
+          "outcome": "fallback",
+          "reason": "Generated image did not pass editorial image review: The image is abstract and does not depict the subject of US gas prices or the context of unseasonably warm weather. The presence of a sprout growing from a puddle under a mechanical tool is confusing and unrelated to the article's content."
+        }
+      ],
+      "featuredMediaId": null,
+      "postId": 294,
+      "postUrl": "https://publicsentiment.news/2026/12/19/gas-prices-cool-down-market-bets-on-sub-335-average/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXAAAGASW-26DEC21-3.3500-embed.html",
       "ok": true
     }
   ]
