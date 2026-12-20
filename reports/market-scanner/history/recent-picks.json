@@ -223,5 +223,50 @@
     "eventTitle": "US gas prices this week",
     "yesProb": 0.04,
     "vsAvgMultiple": 39.04
+  },
+  {
+    "dateET": "2026-12-20",
+    "platform": "Polymarket",
+    "eventId": "73130",
+    "marketId": "665374",
+    "eventTitle": "Will the U.S. invade Iran before 2027?",
+    "yesProb": 0.0095,
+    "vsAvgMultiple": 75.74
+  },
+  {
+    "dateET": "2026-12-20",
+    "platform": "Kalshi",
+    "eventId": "KXBILLS",
+    "marketId": "KXBILLS-NIL",
+    "eventTitle": "Which bills will become law in 2026?",
+    "yesProb": 0.24,
+    "vsAvgMultiple": 150.78
+  },
+  {
+    "dateET": "2026-12-20",
+    "platform": "Kalshi",
+    "eventId": "KXRT-AVE",
+    "marketId": "KXRT-AVE-39",
+    "eventTitle": "Avengers: Doomsday: Rotten Tomatoes score",
+    "yesProb": 0.85,
+    "vsAvgMultiple": 53.38
+  },
+  {
+    "dateET": "2026-12-20",
+    "platform": "Polymarket",
+    "eventId": "1488034",
+    "marketId": "7819379",
+    "eventTitle": "What price will Bitcoin hit in December?",
+    "yesProb": 0.821,
+    "vsAvgMultiple": 23.18
+  },
+  {
+    "dateET": "2026-12-20",
+    "platform": "Kalshi",
+    "eventId": "KXTOPAI-27",
+    "marketId": "KXTOPAI-27-JAN01-OPEN",
+    "eventTitle": "Which companies will have a top-ranked AI model this year?",
+    "yesProb": 0.42,
+    "vsAvgMultiple": 33.13
   }
 ]
