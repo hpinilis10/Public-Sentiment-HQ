@@ -5,9 +5,9 @@ import { downloadCommonsPhoto, photoCreditHtml, readPhotoCredit, searchCommonsPh
 const MODEL = '@cf/black-forest-labs/flux-2-klein-4b';
 const TEXT_MODEL = 'gemini-3.1-flash-lite';
 const MEDIUM_DIRECTION = {
-  'cut-paper': 'Editorial cut-paper collage made of matte colored stock. Clean distinct silhouettes and believable overlapping layers with subtle contact shadows.',
-  'ink-gouache': 'Editorial ink and opaque gouache on uncoated paper. Use confident contours, flat painted shapes, and restrained brush texture.',
-  'studio-still-life': 'Conceptual studio still life with tangible props and plausible scale. Use one broad light source, consistent contact shadows, and natural material surfaces.'
+  'minimal-editorial': 'Minimalist, sharp, high-clarity editorial visual with clean geometric forms, crisp edges, generous negative space, and a restrained modern palette.',
+  'minimal-studio': 'Clean, sharp, minimalist studio composition with a single clear focal object, soft even lighting, crisp focus, and an uncluttered neutral background.',
+  'clean-vector': 'Sharp, minimal modern editorial illustration with crisp lines, flat clean shapes, balanced whitespace, and zero visual clutter.'
 };
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 const CREDIT = 'AI-generated editorial illustration by Public Sentiment.';
@@ -155,7 +155,10 @@ export async function selectFeaturedImage(story, article, reviews = []) {
     reviews.push({ kind: 'photo', outcome: 'unavailable', reason: plainText(error.message, 300) });
   }
   if (!photo) reviews.push({ kind: 'photo', outcome: 'fallback', reason: 'No licensed photo passed the article match and quality checks.' });
-  return { ...(photo || { ...await generateImage(story, article, reviews), kind: 'illustration' }), reviews };
+  if (photo) return { ...photo, reviews };
+  const illustration = await generateImage(story, article, reviews);
+  if (illustration) return { ...illustration, kind: 'illustration', reviews };
+  return { image: null, kind: 'none', reviews };
 }
 
 export async function generateImage(story, article, reviews = []) {
@@ -246,7 +249,8 @@ export async function generateImage(story, article, reviews = []) {
     if (approved) return { image, subject, scene, secondaryDetail, sourceDetail, medium, altText };
     previousReview = { subject, issue: reason };
   }
-  throw new Error('Generated image did not pass editorial image review: ' + previousReview.issue);
+  reviews.push({ kind: 'illustration', outcome: 'none', reason: 'Generated image did not pass editorial image review: ' + (previousReview?.issue || 'no approved image') });
+  return null;
 }
 
 export async function runAgent({ story, article, date, reviews = [] }) {
@@ -274,6 +278,9 @@ export async function runAgent({ story, article, date, reviews = [] }) {
   if (savedIllustration) return { mediaId: savedIllustration.id, status: 'reused', kind: 'illustration' };
 
   const { image, altText, kind, credit } = await selectFeaturedImage(story, article, reviews);
+  if (!image) {
+    return { mediaId: null, status: 'none', kind: 'none', reviews };
+  }
   const slug = kind === 'photo' ? photoSlug : illustrationSlug;
   const title = String(article.headline || story.eventTitle || 'Market dispatch').slice(0, 180);
   const form = new FormData();
