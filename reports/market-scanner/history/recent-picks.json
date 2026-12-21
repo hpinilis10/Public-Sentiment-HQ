@@ -268,5 +268,50 @@
     "eventTitle": "Which companies will have a top-ranked AI model this year?",
     "yesProb": 0.42,
     "vsAvgMultiple": 33.13
+  },
+  {
+    "dateET": "2026-12-21",
+    "platform": "Polymarket",
+    "eventId": "906699",
+    "marketId": "3860600",
+    "eventTitle": "Will Russia announce a new forced mobilization by...?",
+    "yesProb": 0.0275,
+    "vsAvgMultiple": 84.09
+  },
+  {
+    "dateET": "2026-12-21",
+    "platform": "Kalshi",
+    "eventId": "KXNFLNFCNORTH-27",
+    "marketId": "KXNFLNFCNORTH-27-MIN",
+    "eventTitle": "NFC North Division Winner",
+    "yesProb": 0.12,
+    "vsAvgMultiple": 75.48
+  },
+  {
+    "dateET": "2026-12-21",
+    "platform": "Polymarket",
+    "eventId": "1488034",
+    "marketId": "7819379",
+    "eventTitle": "What price will Bitcoin hit in December?",
+    "yesProb": 0.619,
+    "vsAvgMultiple": 25.01
+  },
+  {
+    "dateET": "2026-12-21",
+    "platform": "Kalshi",
+    "eventId": "KXSB-27",
+    "marketId": "KXSB-27-CHI",
+    "eventTitle": "Pro Football Champion",
+    "yesProb": 0.08,
+    "vsAvgMultiple": 622.16
+  },
+  {
+    "dateET": "2026-12-21",
+    "platform": "Polymarket",
+    "eventId": "153719",
+    "marketId": "1144471",
+    "eventTitle": "Will Satoshi move any Bitcoin by...?",
+    "yesProb": 0.031,
+    "vsAvgMultiple": 78.37
   }
 ]
