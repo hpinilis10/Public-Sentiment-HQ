@@ -1,13 +1,13 @@
-# Morning Newsroom Run (2026-12-20)
+# Morning Newsroom Run (2026-12-21)
 
-- **Completed:** 2026-12-20T11:28:51.569Z
+- **Completed:** 2026-12-21T11:40:00.718Z
 - **Model Used:** `gemini-3.1-flash-lite`
 - **Published:** 5/5 stories
 - **Saved as Drafts:** 0 stories
 
 ## Stories
-1. **Traders Put Near-Zero Probability on U.S. Iran Invasion by 2027** (Politics) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/20/traders-put-near-zero-probability-on-us-iran-invasion-by-2027/)
-2. **Congress Runs Out the Clock on Federal College Sports Framework** (Politics) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/20/congress-runs-out-the-clock-on-federal-college-sports-framework/)
-3. **Marvel's 'Avengers: Doomsday' Critical Dip Drives Massive Odds Rebalancing in Film Markets** (Culture) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/20/marvels-avengers-doomsday-critical-dip-drives-massive-odds-rebalancing/)
-4. **Bitcoin’s December Rally Hits a Wall as Traders Dial Back Expectations** (Finance) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/20/bitcoins-december-rally-hits-a-wall-as-traders-dial-back-expectations/)
-5. **The AI Throne: OpenAI Faces Late-Year Turbulence in Prediction Markets** (Tech) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/20/the-ai-throne-openai-faces-late-year-turbulence-in-prediction-markets/)
+1. **The Kremlin’s ‘Stealth’ Draft: Why Markets Are Betting Against a Formal Mobilization Decree** (Politics) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/21/the-kremlins-stealth-draft-why-markets-are-betting-against-a-formal-mo/)
+2. **Vikings' NFC North Hopes Falter as Market Sentiment Plummets** (Sports) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/21/vikings-nfc-north-hopes-falter-as-market-sentiment-plummets/)
+3. **Bitcoin’s December Rally Faces a Reality Check** (Finance) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/21/bitcoins-december-rally-faces-a-reality-check/)
+4. **Bears Championship Odds Stir Market Frenzy as Playoff Race Tightens** (Sports) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/21/bears-championship-odds-stir-market-frenzy-as-playoff-race-tightens/)
+5. **The 'Satoshi' Question: Why Markets Are Suddenly Betting on a Bitcoin Ghost** (Finance) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/21/the-satoshi-question-why-markets-are-suddenly-betting-on-a-bitcoin-gho/)
