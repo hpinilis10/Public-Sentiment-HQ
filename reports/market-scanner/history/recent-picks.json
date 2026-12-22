@@ -313,5 +313,50 @@
     "eventTitle": "Will Satoshi move any Bitcoin by...?",
     "yesProb": 0.031,
     "vsAvgMultiple": 78.37
+  },
+  {
+    "dateET": "2026-12-22",
+    "platform": "Polymarket",
+    "eventId": "655483",
+    "marketId": "2757901",
+    "eventTitle": "Next Prime Minister of Serbia?",
+    "yesProb": 0.8375,
+    "vsAvgMultiple": 14.9
+  },
+  {
+    "dateET": "2026-12-22",
+    "platform": "Polymarket",
+    "eventId": "1547843",
+    "marketId": "7760863",
+    "eventTitle": "Elon Musk # tweets December 15 - December 22, 2026?",
+    "yesProb": 0.475,
+    "vsAvgMultiple": 12.01
+  },
+  {
+    "dateET": "2026-12-22",
+    "platform": "Polymarket",
+    "eventId": "1497651",
+    "marketId": "7547086",
+    "eventTitle": "Boxing: Jake Paul vs. Cédric Doumbé",
+    "yesProb": 0.695,
+    "vsAvgMultiple": 73.44
+  },
+  {
+    "dateET": "2026-12-22",
+    "platform": "Polymarket",
+    "eventId": "556382",
+    "marketId": "2431413",
+    "eventTitle": "Which company has best AI model end of 2026?",
+    "yesProb": 0.22,
+    "vsAvgMultiple": 26.42
+  },
+  {
+    "dateET": "2026-12-22",
+    "platform": "Kalshi",
+    "eventId": "KXLLM1-26DEC31",
+    "marketId": "KXLLM1-26DEC31-A",
+    "eventTitle": "Best AI at the end of 2026? (Arena AI)",
+    "yesProb": 0.241,
+    "vsAvgMultiple": 192.88
   }
 ]

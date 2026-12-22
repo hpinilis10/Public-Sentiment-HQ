@@ -1,23 +1,24 @@
 {
   "agentId": "graph-agent",
   "agentName": "Graph Agent",
-  "dateET": "2026-12-21",
-  "generatedAtISO": "2026-12-21T11:34:13.791Z",
-  "generatedAtET": "Dec 21, 2026, 6:34 AM EST",
-  "sourceReportDateET": "2026-12-21",
+  "dateET": "2026-12-22",
+  "generatedAtISO": "2026-12-22T11:27:49.576Z",
+  "generatedAtET": "Dec 22, 2026, 6:27 AM EST",
+  "sourceReportDateET": "2026-12-22",
   "galleryUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/",
   "warnings": [],
   "charts": [
     {
       "storyIndex": 1,
-      "eventTitle": "Will Russia announce a new forced mobilization by...?",
-      "question": "Will Russia announce a new forced mobilization by December 31, 2026?",
-      "driverLabel": "December 31",
+      "eventTitle": "Next Prime Minister of Serbia?",
+      "question": "Will Dejan Šoškić be the next Prime Minister of Serbia?",
+      "driverLabel": "Dejan Šoškić",
       "category": "Politics",
       "platforms": [
-        "Polymarket"
+        "Polymarket",
+        "Kalshi"
       ],
-      "isDualPlatform": false,
+      "isDualPlatform": true,
       "defaultTimeframe": "7d",
       "views": [
         "Top Mover: Polymarket vs. Kalshi",
@@ -25,41 +26,245 @@
         "Kalshi (All Options)"
       ],
       "polymarketSummary": {
-        "eventId": "906699",
-        "url": "https://polymarket.com/event/will-russia-announce-a-new-forced-mobilization-byptptpt",
-        "optionCount": 2,
-        "driverOption": "Yes",
-        "driverProb": 0.0265,
+        "eventId": "655483",
+        "url": "https://polymarket.com/event/next-prime-minister-of-serbia-20260629223938642",
+        "optionCount": 30,
+        "driverOption": "Dejan Šoškić",
+        "driverProb": 0.835,
         "topOptions": [
           {
-            "marketId": "3860600",
-            "label": "Yes",
+            "marketId": "2757901",
+            "label": "Dejan Šoškić",
             "isDriver": true,
-            "currentProb": 0.0265,
-            "delta24hPts": -14.8
+            "currentProb": 0.835,
+            "delta24hPts": 35.4
           },
           {
-            "marketId": null,
-            "label": "No",
+            "marketId": "2757911",
+            "label": "Jugoslav Gašić",
             "isDriver": false,
-            "currentProb": 0.9735,
-            "delta24hPts": 14.8
+            "currentProb": 0.0525,
+            "delta24hPts": -14.3
+          },
+          {
+            "marketId": "2757910",
+            "label": "Miloš Pavlović (former dean of FDU)",
+            "isDriver": false,
+            "currentProb": 0.049,
+            "delta24hPts": -1.3
+          },
+          {
+            "marketId": "2757907",
+            "label": "Vesna Spasojević Brkić",
+            "isDriver": false,
+            "currentProb": 0.0075,
+            "delta24hPts": -16.2
+          },
+          {
+            "marketId": "2757891",
+            "label": "Aleksandar Vučić",
+            "isDriver": false,
+            "currentProb": 0.0025,
+            "delta24hPts": -0.5
+          },
+          {
+            "marketId": "2757902",
+            "label": "Radomir Saičić",
+            "isDriver": false,
+            "currentProb": 0.0025,
+            "delta24hPts": -0.6
           }
         ]
       },
-      "kalshiSummary": null,
+      "kalshiSummary": {
+        "eventId": "KXSERBIAPM-27DEC31",
+        "url": "https://kalshi.com/markets/kxserbiapm",
+        "optionCount": 14,
+        "driverOption": "Dejan Šoškić",
+        "driverProb": 0.855,
+        "topOptions": [
+          {
+            "marketId": "KXSERBIAPM-27DEC31-DSOS",
+            "label": "Dejan Šoškić",
+            "isDriver": true,
+            "currentProb": 0.855,
+            "delta24hPts": 34.5
+          },
+          {
+            "marketId": "KXSERBIAPM-27DEC31-ISRD",
+            "label": "Ilija Srdanović",
+            "isDriver": false,
+            "currentProb": 0.025,
+            "delta24hPts": -15.5
+          },
+          {
+            "marketId": "KXSERBIAPM-27DEC31-BMIL",
+            "label": "Branko Milutinović",
+            "isDriver": false,
+            "currentProb": 0.02,
+            "delta24hPts": -4.5
+          },
+          {
+            "marketId": "KXSERBIAPM-27DEC31-AVUC",
+            "label": "Aleksandar Vučić",
+            "isDriver": false,
+            "currentProb": 0.02,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXSERBIAPM-27DEC31-ABRN",
+            "label": "Ana Brnabić",
+            "isDriver": false,
+            "currentProb": 0.02,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXSERBIAPM-27DEC31-MVUC",
+            "label": "Miloš Vučević",
+            "isDriver": false,
+            "currentProb": 0.02,
+            "delta24hPts": 0
+          }
+        ]
+      },
       "files": {
-        "embedHtml": "reports/graph-agent/charts/polymarket-3860600-embed.html"
+        "embedHtml": "reports/graph-agent/charts/polymarket-2757901-embed.html"
       },
       "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-3860600-embed.html"
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-2757901-embed.html"
       }
     },
     {
       "storyIndex": 2,
-      "eventTitle": "NFC North Division Winner",
-      "question": "Will Minnesota win the Pro Football NFC North Division?",
-      "driverLabel": "Minnesota",
+      "eventTitle": "Elon Musk # tweets December 15 - December 22, 2026?",
+      "question": "Will Elon Musk post 340-359 tweets from December 15 to December 22, 2026?",
+      "driverLabel": "340-359",
+      "category": "Politics",
+      "platforms": [
+        "Polymarket",
+        "Kalshi"
+      ],
+      "isDualPlatform": true,
+      "defaultTimeframe": "7d",
+      "views": [
+        "Top Mover: Polymarket vs. Kalshi",
+        "Polymarket (All Options)",
+        "Kalshi (All Options)"
+      ],
+      "polymarketSummary": {
+        "eventId": "1547843",
+        "url": "https://polymarket.com/event/elon-musk-of-tweets-december-15-december-22-2026",
+        "optionCount": 14,
+        "driverOption": "340-359",
+        "driverProb": 0.455,
+        "topOptions": [
+          {
+            "marketId": "7760862",
+            "label": "320-339",
+            "isDriver": false,
+            "currentProb": 0.49,
+            "delta24hPts": 20.5
+          },
+          {
+            "marketId": "7760863",
+            "label": "340-359",
+            "isDriver": true,
+            "currentProb": 0.455,
+            "delta24hPts": 36.5
+          },
+          {
+            "marketId": "7760864",
+            "label": "360-379",
+            "isDriver": false,
+            "currentProb": 0.0385,
+            "delta24hPts": 1.7
+          },
+          {
+            "marketId": "7760865",
+            "label": "380-399",
+            "isDriver": false,
+            "currentProb": 0.0055,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "7760866",
+            "label": "400-419",
+            "isDriver": false,
+            "currentProb": 0.001,
+            "delta24hPts": -0.1
+          },
+          {
+            "marketId": "7760867",
+            "label": "420-439",
+            "isDriver": false,
+            "currentProb": 0.0005,
+            "delta24hPts": -0.1
+          }
+        ]
+      },
+      "kalshiSummary": {
+        "eventId": "KXNEWROLEX-27JAN",
+        "url": "https://kalshi.com/markets/kxnewrolex",
+        "optionCount": 8,
+        "driverOption": "Elon Musk",
+        "driverProb": 0.06,
+        "topOptions": [
+          {
+            "marketId": "KXNEWROLEX-27JAN-ELON",
+            "label": "Elon Musk",
+            "isDriver": true,
+            "currentProb": 0.06,
+            "delta24hPts": -1
+          },
+          {
+            "marketId": "KXNEWROLEX-27JAN-GROK",
+            "label": "Grok",
+            "isDriver": false,
+            "currentProb": 0.03,
+            "delta24hPts": 2
+          },
+          {
+            "marketId": "KXNEWROLEX-27JAN-NIKI",
+            "label": "Nikita Bier",
+            "isDriver": false,
+            "currentProb": 0.03,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXNEWROLEX-27JAN-JACK",
+            "label": "Jack Dorsey",
+            "isDriver": false,
+            "currentProb": 0.01,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXNEWROLEX-27JAN-JIMM",
+            "label": "Jimmy Donaldson",
+            "isDriver": false,
+            "currentProb": 0.01,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXNEWROLEX-27JAN-SAM",
+            "label": "Sam Altman",
+            "isDriver": false,
+            "currentProb": 0.01,
+            "delta24hPts": 0
+          }
+        ]
+      },
+      "files": {
+        "embedHtml": "reports/graph-agent/charts/polymarket-7760863-embed.html"
+      },
+      "urls": {
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7760863-embed.html"
+      }
+    },
+    {
+      "storyIndex": 3,
+      "eventTitle": "Boxing: Jake Paul vs. Cédric Doumbé",
+      "question": "Boxing: Jake Paul vs. Cédric Doumbé",
+      "driverLabel": "Paul",
       "category": "Sports",
       "platforms": [
         "Polymarket",
@@ -73,66 +278,227 @@
         "Kalshi (All Options)"
       ],
       "polymarketSummary": {
-        "eventId": "232622",
-        "url": "https://polymarket.com/event/pro-football-nfc-north-champion",
-        "optionCount": 3,
-        "driverOption": "Minnesota Vikings",
-        "driverProb": 0.135,
+        "eventId": "1497651",
+        "url": "https://polymarket.com/event/boxing-paul-doumbe-2026-12-24",
+        "optionCount": 11,
+        "driverOption": "Paul",
+        "driverProb": 0.695,
         "topOptions": [
           {
-            "marketId": "1447975",
-            "label": "Chicago Bears",
-            "isDriver": false,
-            "currentProb": 0.455,
-            "delta24hPts": 9.5
-          },
-          {
-            "marketId": "1447976",
-            "label": "Detroit Lions",
-            "isDriver": false,
-            "currentProb": 0.41,
-            "delta24hPts": 24.5
-          },
-          {
-            "marketId": "1447978",
-            "label": "Minnesota Vikings",
+            "marketId": "7547086",
+            "label": "Paul",
             "isDriver": true,
-            "currentProb": 0.135,
-            "delta24hPts": -33
+            "currentProb": 0.695,
+            "delta24hPts": 3
+          },
+          {
+            "marketId": "7966117",
+            "label": "Paul by decision",
+            "isDriver": false,
+            "currentProb": 0.67,
+            "delta24hPts": 16.5
+          },
+          {
+            "marketId": "7966121",
+            "label": "O/U 4.5 Rounds",
+            "isDriver": false,
+            "currentProb": 0.64,
+            "delta24hPts": 13.5
+          },
+          {
+            "marketId": "7966122",
+            "label": "O/U 5.5 Rounds",
+            "isDriver": false,
+            "currentProb": 0.62,
+            "delta24hPts": 11.5
+          },
+          {
+            "marketId": "7966123",
+            "label": "O/U 6.5 Rounds",
+            "isDriver": false,
+            "currentProb": 0.565,
+            "delta24hPts": 6
+          },
+          {
+            "marketId": "7966124",
+            "label": "O/U 7.5 Rounds",
+            "isDriver": false,
+            "currentProb": 0.56,
+            "delta24hPts": 5.5
           }
         ]
       },
       "kalshiSummary": {
-        "eventId": "KXNFLNFCNORTH-27",
-        "url": "https://kalshi.com/markets/kxnflnfcnorth",
-        "optionCount": 4,
-        "driverOption": "Minnesota",
-        "driverProb": 0.12,
+        "eventId": "KXBOXINGVICROUND-26DEC24PAULDOUMBE",
+        "url": "https://kalshi.com/markets/kxboxingvicround",
+        "optionCount": 9,
+        "driverOption": "Jake Paul to win in Rounds 1–2",
+        "driverProb": 0.21,
         "topOptions": [
           {
-            "marketId": "KXNFLNFCNORTH-27-CHI",
-            "label": "Chicago",
+            "marketId": "KXBOXINGVICROUND-26DEC24PAULDOUMBE-OTHER",
+            "label": "Decision / Draw / No Contest",
             "isDriver": false,
-            "currentProb": 0.435,
-            "delta24hPts": 6.5
+            "currentProb": 0.48,
+            "delta24hPts": -2
           },
           {
-            "marketId": "KXNFLNFCNORTH-27-DET",
-            "label": "Detroit",
-            "isDriver": false,
-            "currentProb": 0.395,
-            "delta24hPts": 23.5
-          },
-          {
-            "marketId": "KXNFLNFCNORTH-27-MIN",
-            "label": "Minnesota",
+            "marketId": "KXBOXINGVICROUND-26DEC24PAULDOUMBE-PAULR1TO2",
+            "label": "Jake Paul to win in Rounds 1–2",
             "isDriver": true,
-            "currentProb": 0.12,
-            "delta24hPts": -34
+            "currentProb": 0.21,
+            "delta24hPts": -29
           },
           {
-            "marketId": "KXNFLNFCNORTH-27-GB",
-            "label": "Green Bay",
+            "marketId": "KXBOXINGVICROUND-26DEC24PAULDOUMBE-DOUMBER1TO2",
+            "label": "Cedric Doumbe to win in Rounds 1–2",
+            "isDriver": false,
+            "currentProb": 0.075,
+            "delta24hPts": -42.5
+          },
+          {
+            "marketId": "KXBOXINGVICROUND-26DEC24PAULDOUMBE-PAULR3TO4",
+            "label": "Jake Paul to win in Rounds 3–4",
+            "isDriver": false,
+            "currentProb": 0.065,
+            "delta24hPts": -43.5
+          },
+          {
+            "marketId": "KXBOXINGVICROUND-26DEC24PAULDOUMBE-PAULR5TO6",
+            "label": "Jake Paul to win in Rounds 5–6",
+            "isDriver": false,
+            "currentProb": 0.065,
+            "delta24hPts": -43.5
+          },
+          {
+            "marketId": "KXBOXINGVICROUND-26DEC24PAULDOUMBE-PAULR7TO8",
+            "label": "Jake Paul to win in Rounds 7–8",
+            "isDriver": false,
+            "currentProb": 0.05,
+            "delta24hPts": -45
+          }
+        ]
+      },
+      "files": {
+        "embedHtml": "reports/graph-agent/charts/polymarket-7547086-embed.html"
+      },
+      "urls": {
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7547086-embed.html"
+      }
+    },
+    {
+      "storyIndex": 4,
+      "eventTitle": "Which company has best AI model end of 2026?",
+      "question": "Will Anthropic have the best AI model at the end of December 2026?",
+      "driverLabel": "Anthropic",
+      "category": "Tech",
+      "platforms": [
+        "Polymarket",
+        "Kalshi"
+      ],
+      "isDualPlatform": true,
+      "defaultTimeframe": "7d",
+      "views": [
+        "Top Mover: Polymarket vs. Kalshi",
+        "Polymarket (All Options)",
+        "Kalshi (All Options)"
+      ],
+      "polymarketSummary": {
+        "eventId": "556382",
+        "url": "https://polymarket.com/event/which-company-has-best-ai-model-end-of-2026",
+        "optionCount": 15,
+        "driverOption": "Anthropic",
+        "driverProb": 0.245,
+        "topOptions": [
+          {
+            "marketId": "2431414",
+            "label": "OpenAI",
+            "isDriver": false,
+            "currentProb": 0.6945,
+            "delta24hPts": -10.1
+          },
+          {
+            "marketId": "2431413",
+            "label": "Anthropic",
+            "isDriver": true,
+            "currentProb": 0.245,
+            "delta24hPts": 10
+          },
+          {
+            "marketId": "2431412",
+            "label": "Google",
+            "isDriver": false,
+            "currentProb": 0.068,
+            "delta24hPts": 1.9
+          },
+          {
+            "marketId": "2431423",
+            "label": "Meta",
+            "isDriver": false,
+            "currentProb": 0.0035,
+            "delta24hPts": -0.8
+          },
+          {
+            "marketId": "2431415",
+            "label": "Alibaba",
+            "isDriver": false,
+            "currentProb": 0.0015,
+            "delta24hPts": -0.1
+          },
+          {
+            "marketId": "2431417",
+            "label": "xAI",
+            "isDriver": false,
+            "currentProb": 0.0015,
+            "delta24hPts": -0.1
+          }
+        ]
+      },
+      "kalshiSummary": {
+        "eventId": "KXCODINGMODEL-26DEC",
+        "url": "https://kalshi.com/markets/kxcodingmodel",
+        "optionCount": 9,
+        "driverOption": "Anthropic",
+        "driverProb": 0.14,
+        "topOptions": [
+          {
+            "marketId": "KXCODINGMODEL-26DEC-OPEN",
+            "label": "OpenAI",
+            "isDriver": false,
+            "currentProb": 0.79,
+            "delta24hPts": 7.5
+          },
+          {
+            "marketId": "KXCODINGMODEL-26DEC-ANTH",
+            "label": "Anthropic",
+            "isDriver": true,
+            "currentProb": 0.14,
+            "delta24hPts": -7.5
+          },
+          {
+            "marketId": "KXCODINGMODEL-26DEC-GOOG",
+            "label": "Google",
+            "isDriver": false,
+            "currentProb": 0.09,
+            "delta24hPts": 2
+          },
+          {
+            "marketId": "KXCODINGMODEL-26DEC-ALIB",
+            "label": "Alibaba",
+            "isDriver": false,
+            "currentProb": 0.005,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXCODINGMODEL-26DEC-XAI",
+            "label": "xAI",
+            "isDriver": false,
+            "currentProb": 0.005,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXCODINGMODEL-26DEC-DEEP",
+            "label": "DeepSeek",
             "isDriver": false,
             "currentProb": 0.005,
             "delta24hPts": 0
@@ -140,270 +506,18 @@
         ]
       },
       "files": {
-        "embedHtml": "reports/graph-agent/charts/kalshi-KXNFLNFCNORTH-27-MIN-embed.html"
+        "embedHtml": "reports/graph-agent/charts/polymarket-2431413-embed.html"
       },
       "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNFLNFCNORTH-27-MIN-embed.html"
-      }
-    },
-    {
-      "storyIndex": 3,
-      "eventTitle": "What price will Bitcoin hit in December?",
-      "question": "Will Bitcoin reach $47,500 in December?",
-      "driverLabel": "↑ 47,500",
-      "category": "Finance",
-      "platforms": [
-        "Polymarket",
-        "Kalshi"
-      ],
-      "isDualPlatform": true,
-      "defaultTimeframe": "7d",
-      "views": [
-        "Top Mover: Polymarket vs. Kalshi",
-        "Polymarket (All Options)",
-        "Kalshi (All Options)"
-      ],
-      "polymarketSummary": {
-        "eventId": "1488034",
-        "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026",
-        "optionCount": 22,
-        "driverOption": "↑ 47,500",
-        "driverProb": 0.6065,
-        "topOptions": [
-          {
-            "marketId": "7819379",
-            "label": "↑ 47,500",
-            "isDriver": true,
-            "currentProb": 0.6065,
-            "delta24hPts": -22.4
-          },
-          {
-            "marketId": "7612069",
-            "label": "↓ 42,500",
-            "isDriver": false,
-            "currentProb": 0.58,
-            "delta24hPts": 14.2
-          },
-          {
-            "marketId": "7494893",
-            "label": "↓ 40,000",
-            "isDriver": false,
-            "currentProb": 0.3295,
-            "delta24hPts": 9.4
-          },
-          {
-            "marketId": "7729422",
-            "label": "↑ 50,000",
-            "isDriver": false,
-            "currentProb": 0.315,
-            "delta24hPts": -18
-          },
-          {
-            "marketId": "7494894",
-            "label": "↓ 37,500",
-            "isDriver": false,
-            "currentProb": 0.1835,
-            "delta24hPts": 5.9
-          },
-          {
-            "marketId": "7580708",
-            "label": "↑ 52,500",
-            "isDriver": false,
-            "currentProb": 0.175,
-            "delta24hPts": -9
-          }
-        ]
-      },
-      "kalshiSummary": {
-        "eventId": "KXBTCD-26DEC2517",
-        "url": "https://kalshi.com/markets/kxbtcd",
-        "optionCount": 40,
-        "driverOption": "$47,500 or above",
-        "driverProb": 0.27,
-        "topOptions": [
-          {
-            "marketId": "KXBTCD-26DEC2517-T31999.99",
-            "label": "$32,000 or above",
-            "isDriver": false,
-            "currentProb": 0.995,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "KXBTCD-26DEC2517-T31499.99",
-            "label": "$31,500 or above",
-            "isDriver": false,
-            "currentProb": 0.995,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "KXBTCD-26DEC2517-T32499.99",
-            "label": "$32,500 or above",
-            "isDriver": false,
-            "currentProb": 0.99,
-            "delta24hPts": -0.5
-          },
-          {
-            "marketId": "KXBTCD-26DEC2517-T32999.99",
-            "label": "$33,000 or above",
-            "isDriver": false,
-            "currentProb": 0.99,
-            "delta24hPts": -0.5
-          },
-          {
-            "marketId": "KXBTCD-26DEC2517-T34499.99",
-            "label": "$34,500 or above",
-            "isDriver": false,
-            "currentProb": 0.99,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "KXBTCD-26DEC2517-T33499.99",
-            "label": "$33,500 or above",
-            "isDriver": false,
-            "currentProb": 0.99,
-            "delta24hPts": -0.5
-          }
-        ]
-      },
-      "files": {
-        "embedHtml": "reports/graph-agent/charts/polymarket-7819379-embed.html"
-      },
-      "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7819379-embed.html"
-      }
-    },
-    {
-      "storyIndex": 4,
-      "eventTitle": "Pro Football Champion",
-      "question": "Will Chicago win the 2027 Pro Football Championship?",
-      "driverLabel": "Chicago",
-      "category": "Sports",
-      "platforms": [
-        "Polymarket",
-        "Kalshi"
-      ],
-      "isDualPlatform": true,
-      "defaultTimeframe": "7d",
-      "views": [
-        "Top Mover: Polymarket vs. Kalshi",
-        "Polymarket (All Options)",
-        "Kalshi (All Options)"
-      ],
-      "polymarketSummary": {
-        "eventId": "202857",
-        "url": "https://polymarket.com/event/pro-football-2027-champion-20260729185915366",
-        "optionCount": 21,
-        "driverOption": "Chicago Bears",
-        "driverProb": 0.08,
-        "topOptions": [
-          {
-            "marketId": "1357398",
-            "label": "San Francisco 49ers",
-            "isDriver": false,
-            "currentProb": 0.307,
-            "delta24hPts": -0.4
-          },
-          {
-            "marketId": "1357374",
-            "label": "Buffalo Bills",
-            "isDriver": false,
-            "currentProb": 0.165,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "1357386",
-            "label": "Kansas City Chiefs",
-            "isDriver": false,
-            "currentProb": 0.0915,
-            "delta24hPts": null
-          },
-          {
-            "marketId": "1357376",
-            "label": "Chicago Bears",
-            "isDriver": true,
-            "currentProb": 0.08,
-            "delta24hPts": -0.7
-          },
-          {
-            "marketId": "1357385",
-            "label": "Jacksonville Jaguars",
-            "isDriver": false,
-            "currentProb": 0.0715,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "1357399",
-            "label": "Seattle Seahawks",
-            "isDriver": false,
-            "currentProb": 0.062,
-            "delta24hPts": 1.1
-          }
-        ]
-      },
-      "kalshiSummary": {
-        "eventId": "KXSB-27",
-        "url": "https://kalshi.com/markets/kxsb",
-        "optionCount": 21,
-        "driverOption": "Chicago",
-        "driverProb": 0.08,
-        "topOptions": [
-          {
-            "marketId": "KXSB-27-SF",
-            "label": "San Francisco",
-            "isDriver": false,
-            "currentProb": 0.33,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "KXSB-27-BUF",
-            "label": "Buffalo",
-            "isDriver": false,
-            "currentProb": 0.17,
-            "delta24hPts": 2
-          },
-          {
-            "marketId": "KXSB-27-JAC",
-            "label": "Jacksonville",
-            "isDriver": false,
-            "currentProb": 0.08,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "KXSB-27-CHI",
-            "label": "Chicago",
-            "isDriver": true,
-            "currentProb": 0.08,
-            "delta24hPts": -2
-          },
-          {
-            "marketId": "KXSB-27-KC",
-            "label": "Kansas City",
-            "isDriver": false,
-            "currentProb": 0.07,
-            "delta24hPts": -2
-          },
-          {
-            "marketId": "KXSB-27-DEN",
-            "label": "Denver",
-            "isDriver": false,
-            "currentProb": 0.06,
-            "delta24hPts": 1
-          }
-        ]
-      },
-      "files": {
-        "embedHtml": "reports/graph-agent/charts/kalshi-KXSB-27-CHI-embed.html"
-      },
-      "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXSB-27-CHI-embed.html"
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-2431413-embed.html"
       }
     },
     {
       "storyIndex": 5,
-      "eventTitle": "Will Satoshi move any Bitcoin by...?",
-      "question": "Will Satoshi move any Bitcoin in 2026?",
-      "driverLabel": "December 31, 2026",
-      "category": "Finance",
+      "eventTitle": "Best AI at the end of 2026? (Arena AI)",
+      "question": "Best AI on Dec 31, 2026?",
+      "driverLabel": "Claude",
+      "category": "Tech",
       "platforms": [
         "Polymarket",
         "Kalshi"
@@ -416,63 +530,112 @@
         "Kalshi (All Options)"
       ],
       "polymarketSummary": {
-        "eventId": "153719",
-        "url": "https://polymarket.com/event/will-satoshi-move-any-bitcoin-in-2026",
-        "optionCount": 3,
-        "driverOption": "December 31, 2026",
-        "driverProb": 0.031,
+        "eventId": "206787",
+        "url": "https://polymarket.com/event/which-companys-ai-will-first-hit-1550-on-chatbot-arena-in-2026",
+        "optionCount": 9,
+        "driverOption": "OpenAI",
+        "driverProb": 0.2435,
         "topOptions": [
           {
-            "marketId": "7559110",
-            "label": "December 31, 2027",
+            "marketId": "1370614",
+            "label": "None in 2026",
             "isDriver": false,
-            "currentProb": 0.225,
-            "delta24hPts": 5.5
-          },
-          {
-            "marketId": "7559111",
-            "label": "June 30, 2027",
-            "isDriver": false,
-            "currentProb": 0.165,
+            "currentProb": 0.605,
             "delta24hPts": 2
           },
           {
-            "marketId": "1144471",
-            "label": "December 31, 2026",
+            "marketId": "1370609",
+            "label": "OpenAI",
             "isDriver": true,
-            "currentProb": 0.031,
-            "delta24hPts": 1.8
+            "currentProb": 0.2435,
+            "delta24hPts": -0.3
+          },
+          {
+            "marketId": "1370611",
+            "label": "Anthropic",
+            "isDriver": false,
+            "currentProb": 0.1325,
+            "delta24hPts": 3.3
+          },
+          {
+            "marketId": "1370612",
+            "label": "Google",
+            "isDriver": false,
+            "currentProb": 0.017,
+            "delta24hPts": -4.4
+          },
+          {
+            "marketId": "1370610",
+            "label": "xAI",
+            "isDriver": false,
+            "currentProb": 0.0005,
+            "delta24hPts": null
+          },
+          {
+            "marketId": "1370613",
+            "label": "DeepSeek",
+            "isDriver": false,
+            "currentProb": 0.0005,
+            "delta24hPts": 0
           }
         ]
       },
       "kalshiSummary": {
-        "eventId": "KXSATOSHIBTCYEAR-28",
-        "url": "https://kalshi.com/markets/kxsatoshibtcyear",
-        "optionCount": 2,
-        "driverOption": "Before 2028",
-        "driverProb": 0.23,
+        "eventId": "KXLLM1-26DEC31",
+        "url": "https://kalshi.com/markets/kxllm1",
+        "optionCount": 8,
+        "driverOption": "Claude",
+        "driverProb": 0.242,
         "topOptions": [
           {
-            "marketId": null,
-            "label": "No",
+            "marketId": "KXLLM1-26DEC31-OAI",
+            "label": "ChatGPT",
             "isDriver": false,
-            "currentProb": 0.77,
-            "delta24hPts": -7
+            "currentProb": 0.666,
+            "delta24hPts": -12.2
           },
           {
-            "marketId": "KXSATOSHIBTCYEAR-28",
-            "label": "Before 2028",
+            "marketId": "KXLLM1-26DEC31-A",
+            "label": "Claude",
             "isDriver": true,
-            "currentProb": 0.23,
-            "delta24hPts": 7
+            "currentProb": 0.242,
+            "delta24hPts": 10.3
+          },
+          {
+            "marketId": "KXLLM1-26DEC31-GOOG",
+            "label": "Gemini",
+            "isDriver": false,
+            "currentProb": 0.064,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXLLM1-26DEC31-MOON",
+            "label": "Kimi",
+            "isDriver": false,
+            "currentProb": 0.005,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXLLM1-26DEC31-META",
+            "label": "Muse",
+            "isDriver": false,
+            "currentProb": 0.005,
+            "delta24hPts": -0.4
+          },
+          {
+            "marketId": "KXLLM1-26DEC31-XAI",
+            "label": "Grok",
+            "isDriver": false,
+            "currentProb": 0.004,
+            "delta24hPts": -0.2
           }
         ]
       },
       "files": {
-        "embedHtml": "reports/graph-agent/charts/polymarket-1144471-embed.html"
+        "embedHtml": "reports/graph-agent/charts/kalshi-KXLLM1-26DEC31-A-embed.html"
       },
       "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-1144471-embed.html"
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXLLM1-26DEC31-A-embed.html"
       }
     }
   ]
