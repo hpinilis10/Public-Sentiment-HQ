@@ -1,6 +1,6 @@
 {
-  "dateET": "2026-12-21",
-  "ranAt": "2026-12-21T11:40:00.718Z",
+  "dateET": "2026-12-22",
+  "ranAt": "2026-12-22T11:36:49.396Z",
   "activeModel": "gemini-3.1-flash-lite",
   "storiesAttempted": 5,
   "storiesPublished": 5,
@@ -9,8 +9,8 @@
   "results": [
     {
       "storyIndex": 1,
-      "topic": "Will Russia announce a new forced mobilization by...?",
-      "headline": "The Kremlin’s ‘Stealth’ Draft: Why Markets Are Betting Against a Formal Mobilization Decree",
+      "topic": "Next Prime Minister of Serbia?",
+      "headline": "Belgrade Braces for Change: Markets Bet on Dejan Šoškić as Next Serbian PM",
       "category": "Politics",
       "verdict": "APPROVED",
       "revisionRounds": 0,
@@ -18,27 +18,40 @@
       "wpStatus": "publish",
       "featuredImageStatus": "sourced",
       "featuredImageKind": "photo",
-      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:R%C3%ADo_Moscova,_Mosc%C3%BA,_Rusia,_2016-10-03,_DD_16-17_HDR.jpg",
+      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Gojkovi%C4%87,_Vu%C4%8Devi%C4%87_i_Nedimovi%C4%87_u_posetili_Sremsku_Mitrovicu.jpg",
       "featuredImageReviews": [
         {
           "kind": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Signature_Dejan_Soskic.png",
+          "outcome": "unavailable",
+          "reason": "The operation was aborted due to timeout"
+        },
+        {
+          "kind": "photo",
           "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:R%C3%ADo_Moscova,_Mosc%C3%BA,_Rusia,_2016-10-03,_DD_16-17_HDR.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Serbian_Deputy_Prime_Minister_and_Minister_of_Defence_Milo%C5%A1_Vu%C4%8Devi%C4%87_hosts_United_States_Army_General_Daniel_Hokanson,_chief_of_the_National_Guard_Bureau,_for_talks_in_Belgrade,_Serbia_on_June_7,_2023_-_3.jpg",
+          "outcome": "rejected",
+          "reason": "The image depicts General Milan Mojsilović and General Daniel Hokanson, not the article's subject, Miloš Vučević. The provided metadata incorrectly identifies the person in the photo as Miloš Vučević, making it unsuitable for the article."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gojkovi%C4%87,_Vu%C4%8Devi%C4%87_i_Nedimovi%C4%87_u_posetili_Sremsku_Mitrovicu.jpg",
           "outcome": "selected",
-          "reason": "The image provides a high-quality, wide-angle view of the Kremlin, which is the central subject of the article regarding Russian political strategy."
+          "reason": "The image clearly depicts Miloš Vučević, who is a central figure in the article's narrative regarding the political situation in Serbia."
         }
       ],
-      "featuredMediaId": 333,
-      "postId": 334,
-      "postUrl": "https://publicsentiment.news/2026/12/21/the-kremlins-stealth-draft-why-markets-are-betting-against-a-formal-mo/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-3860600-embed.html",
+      "featuredMediaId": 358,
+      "postId": 359,
+      "postUrl": "https://publicsentiment.news/2026/12/22/belgrade-braces-for-change-markets-bet-on-dejan-oki-as-next-serbian-pm/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-2757901-embed.html",
       "ok": true
     },
     {
       "storyIndex": 2,
-      "topic": "NFC North Division Winner",
-      "headline": "Vikings' NFC North Hopes Falter as Market Sentiment Plummets",
-      "category": "Sports",
+      "topic": "Elon Musk # tweets December 15 - December 22, 2026?",
+      "headline": "The Musk Meter: Traders Bet on Elon’s Holiday Posting Habits",
+      "category": "Politics",
       "verdict": "APPROVED",
       "revisionRounds": 0,
       "modelUsed": "gemini-3.1-flash-lite",
@@ -50,16 +63,44 @@
         {
           "kind": "photo",
           "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Minnesota_Vikings_Uniforms_(2024).png",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trump-Musk-Putin.jpg",
           "outcome": "rejected",
-          "reason": "The image is a digital illustration or graphic, not a real photograph or an authentic product screenshot as required by the editorial guidelines."
+          "reason": "The image is a collage, which is explicitly rejected by the guidelines. Furthermore, it does not provide relevant context to the article about prediction markets and Elon Musk's tweeting habits."
         },
         {
           "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Minnesota_Vikings_Uniforms_(2026).png",
-          "outcome": "rejected",
-          "reason": "The image is a digital illustration or render, not a real photograph of the team, players, or a game event as required by the editorial guidelines."
+          "outcome": "fallback",
+          "reason": "No licensed photo passed the article match and quality checks."
+        },
+        {
+          "kind": "category",
+          "outcome": "fallback",
+          "reason": "Gemini image editor returned HTTP 503"
+        }
+      ],
+      "featuredMediaId": null,
+      "postId": 360,
+      "postUrl": "https://publicsentiment.news/2026/12/22/the-musk-meter-traders-bet-on-elons-holiday-posting-habits/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7760863-embed.html",
+      "ok": true
+    },
+    {
+      "storyIndex": 3,
+      "topic": "Boxing: Jake Paul vs. Cédric Doumbé",
+      "headline": "Christmas Eve Clash: Betting Markets Lean Toward Jake Paul",
+      "category": "Sports",
+      "verdict": "APPROVED",
+      "revisionRounds": 0,
+      "modelUsed": "gemini-3.1-flash-lite",
+      "wpStatus": "publish",
+      "featuredImageStatus": "fallback",
+      "featuredImageKind": "category",
+      "featuredImageSource": null,
+      "featuredImageReviews": [
+        {
+          "kind": "photo",
+          "outcome": "unavailable",
+          "reason": "Wikimedia Commons search returned HTTP 500"
         },
         {
           "kind": "photo",
@@ -68,100 +109,66 @@
         },
         {
           "kind": "illustration",
-          "subject": "A Minnesota Vikings football helmet",
+          "subject": "A pair of professional boxing gloves",
           "outcome": "rejected",
-          "reason": "The image features a generic, non-official team logo that does not represent the Minnesota Vikings, and it fails to visually convey the specific narrative of the market probability cratering as required by the sourceDetail."
+          "reason": "The image fails to convey the specific context of the betting market data. The inclusion of a physical sculpture of the number 69 is an abstract and confusing representation of the 69.5% probability statistic, which does not clearly communicate the story subject or the development in the source deta"
         },
         {
           "kind": "illustration",
-          "subject": "A Minnesota Vikings football helmet",
+          "subject": "A single professional boxing glove",
           "outcome": "rejected",
-          "reason": "The image features a generic, non-official logo on the helmet rather than the Minnesota Vikings team branding, making it fail to represent the specific subject of the article."
+          "reason": "The image fails to convey the specific story detail regarding the 69.5% probability of a Jake Paul victory. The composition is abstract and does not represent the betting market data or the competitive nature of the specific fight mentioned in the article."
         },
         {
           "kind": "illustration",
-          "outcome": "unavailable",
-          "reason": "The renderer rejected the last prompt. Describe a simpler composition with fewer props and short, concrete visual language."
+          "subject": "Two professional boxing gloves",
+          "outcome": "rejected",
+          "reason": "The image fails to convey the specific story detail regarding the 69.5% probability of a Jake Paul victory. It uses generic boxing imagery that does not represent the betting market data or the specific context of the Jake Paul vs. Cédric Doumbé fight."
         },
         {
           "kind": "category",
           "outcome": "fallback",
-          "reason": "Generated image did not pass editorial image review: The renderer rejected the last prompt. Describe a simpler composition with fewer props and short, concrete visual language."
+          "reason": "Generated image did not pass editorial image review: The image fails to convey the specific story detail regarding the 69.5% probability of a Jake Paul victory. It uses generic boxing imagery that does not represent the betting market data or the specific context of the Jake Paul vs. Cédric Doumbé fight."
         }
       ],
       "featuredMediaId": null,
-      "postId": 335,
-      "postUrl": "https://publicsentiment.news/2026/12/21/vikings-nfc-north-hopes-falter-as-market-sentiment-plummets/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNFLNFCNORTH-27-MIN-embed.html",
+      "postId": 361,
+      "postUrl": "https://publicsentiment.news/2026/12/22/christmas-eve-clash-betting-markets-lean-toward-jake-paul/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7547086-embed.html",
       "ok": true
     },
     {
-      "storyIndex": 3,
-      "topic": "What price will Bitcoin hit in December?",
-      "headline": "Bitcoin’s December Rally Faces a Reality Check",
-      "category": "Finance",
+      "storyIndex": 4,
+      "topic": "Which company has best AI model end of 2026?",
+      "headline": "Anthropic’s Year-End Sprint: Betting Markets React to Shifting AI Landscape",
+      "category": "Tech",
       "verdict": "APPROVED",
       "revisionRounds": 0,
       "modelUsed": "gemini-3.1-flash-lite",
       "wpStatus": "publish",
       "featuredImageStatus": "sourced",
       "featuredImageKind": "photo",
-      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Melanion_Capital_-_Euronext_Paris.jpg",
+      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Secretary_of_State_Peter_Kyle_visits_Anthropic_in_San_Francisco._(54098999333).jpg",
       "featuredImageReviews": [
         {
           "kind": "photo",
           "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bitcoin_Blockchain_Cryptocurrency.jpg",
-          "outcome": "rejected",
-          "reason": "The image is a digital render/illustration rather than a real photograph of a physical subject or a relevant interface screenshot, which does not meet the editorial standards for authentic imagery."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bitcoin_Cryptocurrency_Laws_%26_Regulations.jpg",
-          "outcome": "rejected",
-          "reason": "The image is a generic, staged stock photo used to represent a concept rather than a real-world event, person, or location relevant to the article's specific market analysis."
-        },
-        {
-          "kind": "photo",
-          "medium": "screenshot",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:An_actual_Bitcoin_transaction_from_the_Kraken_cryptocurrency_exchange_to_a_hardware_LedgerWallet.jpg",
-          "outcome": "rejected",
-          "reason": "The image is outdated (2017) and does not provide relevant context for the current market analysis article regarding 2026 Bitcoin price predictions."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guichet_-_Bitcoin_Avenue.png",
-          "outcome": "rejected",
-          "reason": "The image depicts a generic cryptocurrency storefront that is not directly involved in the specific market analysis or the events described in the article."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Devanture_-_Bitcoin_Avenue.png",
-          "outcome": "rejected",
-          "reason": "The image depicts a local storefront that is not directly involved in the market volatility or the specific financial events discussed in the article. It serves as a generic illustration of a business using the name 'Bitcoin' rather than providing context for the market analysis."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melanion_Capital_-_Euronext_Paris.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Secretary_of_State_Peter_Kyle_visits_Anthropic_in_San_Francisco._(54098999333).jpg",
           "outcome": "selected",
-          "reason": "The image provides relevant context regarding Bitcoin ETFs, which are a central topic in the article's discussion of market sentiment and institutional investment."
+          "reason": "This is a high-quality, authentic photograph showing a visit to the Anthropic offices, providing relevant context for an article about the company."
         }
       ],
-      "featuredMediaId": 336,
-      "postId": 337,
-      "postUrl": "https://publicsentiment.news/2026/12/21/bitcoins-december-rally-faces-a-reality-check/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7819379-embed.html",
+      "featuredMediaId": 362,
+      "postId": 363,
+      "postUrl": "https://publicsentiment.news/2026/12/22/anthropics-year-end-sprint-betting-markets-react-to-shifting-ai-landsc/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-2431413-embed.html",
       "ok": true
     },
     {
-      "storyIndex": 4,
-      "topic": "Pro Football Champion",
-      "headline": "Bears Championship Odds Stir Market Frenzy as Playoff Race Tightens",
-      "category": "Sports",
+      "storyIndex": 5,
+      "topic": "Best AI at the end of 2026? (Arena AI)",
+      "headline": "The Final AI Sprint: Claude Gains Ground as 2026 Closes",
+      "category": "Tech",
       "verdict": "APPROVED",
       "revisionRounds": 0,
       "modelUsed": "gemini-3.1-flash-lite",
@@ -173,9 +180,36 @@
         {
           "kind": "photo",
           "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:NRA_Wayne_LaPierre_at_CPAC_2017_on_February_24th_2017_a_by_Michael_Vadon_02.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:All-sky_ultraviolet_map_of_the_Milky_Way_galaxy_(uv-galex-anthropic-bmenard-reproject).jpg",
           "outcome": "rejected",
-          "reason": "The image depicts a political figure at a conference and is completely unrelated to the Chicago Bears or professional football."
+          "reason": "The image is an astronomical map and is completely unrelated to the article about the AI company Anthropic and its model Claude."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:RoadTripMap2016_copy.jpg",
+          "outcome": "rejected",
+          "reason": "The image is a map of the United States and is completely unrelated to the article about Anthropic and AI performance benchmarks."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anthropic_cut_marks_in_extinct_megafauna_bones_from_the_Pampean_region_2.jpg",
+          "outcome": "rejected",
+          "reason": "The image depicts archaeological bone fragments and is completely unrelated to the article about the AI company Anthropic. The term 'anthropic' in the image description refers to human-made markings, not the technology company."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Biblioth%C3%A8que_humaniste_de_S%C3%A9lestat_21_janvier_2014-97.jpg",
+          "outcome": "rejected",
+          "reason": "The image depicts a historical library and a bust of a historical figure, which is completely unrelated to the article about AI models and prediction markets."
+        },
+        {
+          "kind": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Serge_Gainsbourg_par_Claude_Truong-Ngoc_1981.jpg",
+          "outcome": "unavailable",
+          "reason": "The operation was aborted due to timeout"
         },
         {
           "kind": "photo",
@@ -184,119 +218,31 @@
         },
         {
           "kind": "illustration",
-          "subject": "A weathered, regulation-sized leather football",
           "outcome": "rejected",
-          "reason": "The image features a distorted, spherical football that does not accurately represent a standard professional football, and the composition fails to convey the specific narrative of a high-pressure divisional race or market volatility."
+          "reason": "The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary."
         },
         {
           "kind": "illustration",
-          "subject": "A professional-grade leather football",
+          "subject": "A single, high-end, sleek Anthropic Claude server blade",
           "outcome": "rejected",
-          "reason": "The image is too abstract and fails to convey the specific story of the Chicago Bears' market volatility or the high-pressure divisional race mentioned in the source detail."
+          "reason": "The image depicts an abstract, unidentifiable piece of hardware that does not convey the story of AI model performance, market sentiment, or the increasing operational costs of high-end AI models."
         },
         {
           "kind": "illustration",
-          "subject": "A weathered, official-size leather football",
+          "subject": "A stack of high-end, heavy-duty server racks",
           "outcome": "rejected",
-          "reason": "The image uses unrelated props (C-clamps) to represent market volatility, which creates a confusing metaphor that does not clearly convey the article's focus on a high-pressure divisional race or the specific team's championship odds."
+          "reason": "The image fails to convey the specific story subject of Claude AI or the concept of rising operational costs. The inclusion of a random green lightning-bolt-shaped graphic on the floor is an unexplained, distracting element that does not relate to the article's content."
         },
         {
           "kind": "category",
           "outcome": "fallback",
-          "reason": "Generated image did not pass editorial image review: The image uses unrelated props (C-clamps) to represent market volatility, which creates a confusing metaphor that does not clearly convey the article's focus on a high-pressure divisional race or the specific team's championship odds."
+          "reason": "Generated image did not pass editorial image review: The image fails to convey the specific story subject of Claude AI or the concept of rising operational costs. The inclusion of a random green lightning-bolt-shaped graphic on the floor is an unexplained, distracting element that does not relate to the article's content."
         }
       ],
       "featuredMediaId": null,
-      "postId": 338,
-      "postUrl": "https://publicsentiment.news/2026/12/21/bears-championship-odds-stir-market-frenzy-as-playoff-race-tightens/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXSB-27-CHI-embed.html",
-      "ok": true
-    },
-    {
-      "storyIndex": 5,
-      "topic": "Will Satoshi move any Bitcoin by...?",
-      "headline": "The 'Satoshi' Question: Why Markets Are Suddenly Betting on a Bitcoin Ghost",
-      "category": "Finance",
-      "verdict": "APPROVED",
-      "revisionRounds": 0,
-      "modelUsed": "gemini-3.1-flash-lite",
-      "wpStatus": "publish",
-      "featuredImageStatus": "generated",
-      "featuredImageKind": "illustration",
-      "featuredImageSource": null,
-      "featuredImageReviews": [
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Woman_holding_a_Bitcoin_physical_coin_and_showing_thumbs_up.jpg",
-          "outcome": "rejected",
-          "reason": "This is a generic stock-style photograph that does not depict the specific subject of the article, which concerns the potential movement of Satoshi Nakamoto's original Bitcoin stash. It lacks the necessary context and relevance to the specific news event discussed."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Young_kid_pointing_light_at_the_Bitcoin_physical_coin.jpg",
-          "outcome": "rejected",
-          "reason": "This is a generic, staged stock-style photo that does not provide relevant context to the article about Satoshi Nakamoto or specific market events. It fails to meet the requirement for a strong subject that adds context to the story."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Woman_holding_a_Bitcoin_physical_coin_with_blurry_background.jpg",
-          "outcome": "rejected",
-          "reason": "The image is a generic stock-style photo of a physical Bitcoin token. It does not depict the subject of the article (Satoshi Nakamoto or specific market events) and fails to provide meaningful editorial context for the story."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guichet_-_Bitcoin_Avenue.png",
-          "outcome": "rejected",
-          "reason": "The image depicts a generic cryptocurrency storefront that is not involved in the specific subject of the article, which concerns the pseudonymous creator of Bitcoin and speculation regarding their original wallet holdings."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Devanture_-_Bitcoin_Avenue.png",
-          "outcome": "rejected",
-          "reason": "The image depicts a generic storefront that uses the Bitcoin name and logo, but it is not involved in the article's subject matter regarding Satoshi Nakamoto or the movement of early Bitcoin wallets."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Newbury_Street_Back_Bay,_Boston_Photo_by_David_Adam_Kess._Newbury_Street,_Boston_Back_Bay,_USA.jpg",
-          "outcome": "rejected",
-          "reason": "The image is of a street in Boston and has no connection to the subject of the article, Adam Back."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Newbury_Street_Back_Bay,_Boston_Photo_by_David_Adam_Kess_2019_Newbury_Street,_Boston_Back_Bay,_USA_(pic.a)3.jpg",
-          "outcome": "rejected",
-          "reason": "The image is a generic cityscape of Boston and does not depict Adam Back, the subject of the article."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Newbury_Street,_Boston_Back_Bay,_USA_(pic.a1a)_Newbury_Street_Back_Bay,_Boston_Photo_by_David_Adam_Kess_2019.jpg",
-          "outcome": "rejected",
-          "reason": "The image is a generic architectural photo of a street in Boston and does not depict the subject of the article, cryptographer Adam Back."
-        },
-        {
-          "kind": "photo",
-          "outcome": "fallback",
-          "reason": "No licensed photo passed the article match and quality checks."
-        },
-        {
-          "kind": "illustration",
-          "subject": "A heavy, rusted iron vault door",
-          "outcome": "selected",
-          "reason": "The image effectively captures the metaphorical 'locked vault' mentioned in the article, with the light escaping from the slightly open door symbolizing the uncertainty and speculation regarding whether Satoshi's Bitcoin stash remains inaccessible."
-        }
-      ],
-      "featuredMediaId": 339,
-      "postId": 340,
-      "postUrl": "https://publicsentiment.news/2026/12/21/the-satoshi-question-why-markets-are-suddenly-betting-on-a-bitcoin-gho/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-1144471-embed.html",
+      "postId": 364,
+      "postUrl": "https://publicsentiment.news/2026/12/22/the-final-ai-sprint-claude-gains-ground-as-2026-closes/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXLLM1-26DEC31-A-embed.html",
       "ok": true
     }
   ]
