@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NFL: Cleveland vs Baltimore: Touchdowns — Interactive Market Chart | Public Sentiment HQ</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: transparent;
+    color: #0F172A;
+    padding: 4px;
+  }
+  .pshq-card {
+    background: #FFFFFF;
+    border: 1.5px solid #E2E8F0;
+    border-top: 4px solid #059669;
+    border-radius: 14px;
+    padding: 18px 20px 14px;
+    max-width: 860px;
+    margin: 0 auto;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+  }
+  .pshq-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .pshq-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .pshq-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.35px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .pshq-pill-cat { background: #F1F5F9; color: #334155; text-transform: uppercase; }
+  .pshq-pill-driver { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+  .pshq-pill-poly { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+  .pshq-pill-kalshi { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+  .pshq-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .pshq-brand { font-size: 11px; font-weight: 700; letter-spacing: 0.8px; color: #94A3B8; }
+
+  .pshq-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .pshq-title { font-size: 20px; font-weight: 800; line-height: 1.25; color: #0F172A; }
+  .pshq-sub { font-size: 13px; color: #475569; margin-top: 3px; }
+  .pshq-kpis { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+  .pshq-kpi { text-align: right; min-width: 96px; }
+  .pshq-kpi-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: #64748B; }
+  .pshq-prob { font-size: 26px; font-weight: 800; line-height: 1.1; margin-top: 2px; }
+  .pshq-delta { font-size: 12px; font-weight: 700; margin-top: 2px; }
+  .pshq-delta.up { color: #059669; }
+  .pshq-delta.down { color: #DC2626; }
+  .pshq-delta.flat { color: #64748B; }
+
+  .pshq-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #F1F5F9;
+  }
+  .pshq-mode-tabs {
+    display: inline-flex;
+    background: #F1F5F9;
+    padding: 3px;
+    border-radius: 10px;
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+  .pshq-mode-btn {
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pshq-mode-btn:hover:not(.disabled) { color: #0F172A; }
+  .pshq-mode-btn.active { background: #FFFFFF; color: #0F172A; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12); }
+  .pshq-mode-btn.disabled { opacity: 0.5; }
+  .pshq-count {
+    font-size: 10.5px;
+    font-weight: 700;
+    background: #E2E8F0;
+    color: #475569;
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+  .pshq-mode-btn.active .pshq-count { background: #EFF6FF; color: #1D4ED8; }
+
+  .pshq-tf-tabs { display: inline-flex; background: #F1F5F9; padding: 3px; border-radius: 8px; gap: 2px; }
+  .pshq-tf-btn {
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .pshq-tf-btn.active { background: #FFFFFF; color: #0F172A; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1); }
+
+  .pshq-subbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: #475569;
+  }
+  .pshq-legend { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .pshq-legend-item { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: #1E293B; }
+
+  .pshq-chart-wrap { position: relative; width: 100%; min-height: 245px; }
+  .pshq-chart-wrap svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .pshq-empty {
+    background: #F8FAFC;
+    border: 1.5px dashed #CBD5E1;
+    border-radius: 12px;
+    padding: 46px 20px;
+    text-align: center;
+    color: #475569;
+  }
+  .pshq-empty h3 { font-size: 15px; color: #0F172A; margin-bottom: 6px; }
+  .pshq-empty p { font-size: 13px; margin-bottom: 14px; }
+  .pshq-switch-btn {
+    border: none;
+    background: #2563EB;
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .pshq-switch-btn:hover { background: #1D4ED8; }
+
+  .pshq-tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: rgba(15, 23, 42, 0.95);
+    color: #FFFFFF;
+    padding: 8px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.45;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+    display: none;
+    white-space: nowrap;
+    z-index: 20;
+  }
+  .pshq-tooltip-time { font-size: 11px; color: #CBD5E1; margin-bottom: 3px; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 3px; }
+
+  .pshq-options-panel {
+    margin-top: 12px;
+    border-top: 1px solid #E2E8F0;
+    padding-top: 10px;
+    display: none;
+  }
+  .pshq-options-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .pshq-options-title { font-size: 12px; font-weight: 700; color: #334155; }
+  .pshq-options-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .pshq-search {
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    padding: 4px 9px;
+    font-size: 12px;
+    color: #0F172A;
+    width: 150px;
+    outline: none;
+  }
+  .pshq-search:focus { border-color: #2563EB; }
+  .pshq-mini-btn {
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .pshq-mini-btn:hover { background: #F1F5F9; }
+  .pshq-mini-btn.active { background: #0F172A; color: #FFFFFF; border-color: #0F172A; }
+
+  .pshq-options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 6px;
+    max-height: 148px;
+    overflow-y: auto;
+    padding-right: 3px;
+  }
+  .pshq-opt-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    border: 1.2px solid #E2E8F0;
+    background: #F8FAFC;
+    cursor: pointer;
+    font-size: 12px;
+    text-align: left;
+    transition: all 0.12s ease;
+    width: 100%;
+  }
+  .pshq-opt-chip:hover { border-color: #94A3B8; background: #FFFFFF; }
+  .pshq-opt-chip.selected { background: #FFFFFF; border-color: #94A3B8; box-shadow: 0 1px 3px rgba(15,23,42,0.06); }
+  .pshq-opt-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .pshq-opt-swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 2px solid #CBD5E1;
+    background: transparent;
+  }
+  .pshq-opt-name {
+    font-weight: 600;
+    color: #1E293B;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pshq-opt-star { color: #D97706; font-size: 11px; margin-right: 2px; }
+  .pshq-opt-right { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; }
+  .pshq-opt-prob { font-weight: 800; color: #0F172A; font-size: 12px; line-height: 1.1; }
+  .pshq-opt-delta { font-size: 10px; font-weight: 700; line-height: 1.2; }
+  .pshq-opt-delta.up { color: #059669; }
+  .pshq-opt-delta.down { color: #DC2626; }
+  .pshq-opt-delta.flat { color: #94A3B8; }
+
+  .pshq-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    border-top: 1px solid #F1F5F9;
+    margin-top: 12px;
+    padding-top: 10px;
+    font-size: 11.5px;
+    color: #64748B;
+  }
+  .pshq-links { display: flex; gap: 12px; flex-wrap: wrap; }
+  .pshq-links a { color: #2563EB; text-decoration: none; font-weight: 700; }
+  .pshq-links a:hover { text-decoration: underline; }
+  .pshq-live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #059669;
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .pshq-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10B981;
+    animation: pshq-pulse 1.8s infinite;
+  }
+  @keyframes pshq-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  .pshq-refresh-btn {
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 6px;
+  }
+  .pshq-refresh-btn:hover { background: #F1F5F9; }
+  .pshq-calc {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+  }
+  .pshq-calc-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .pshq-calc-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0F172A;
+  }
+  .pshq-calc-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .pshq-bet-wrap {
+    display: inline-flex;
+    align-items: center;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    padding: 0 8px;
+    height: 32px;
+  }
+  .pshq-bet-wrap span {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #64748B;
+    margin-right: 3px;
+  }
+  .pshq-bet-input {
+    width: 68px;
+    border: none;
+    outline: none;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0F172A;
+    background: transparent;
+  }
+  .pshq-calc-select {
+    flex: 1 1 200px;
+    height: 32px;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    padding: 0 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0F172A;
+    background: #FFFFFF;
+  }
+  .pshq-side-toggle {
+    display: inline-flex;
+    background: #E2E8F0;
+    border-radius: 7px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .pshq-side-btn {
+    border: none;
+    background: transparent;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .pshq-side-btn.active[data-side="yes"] {
+    background: #059669;
+    color: #FFFFFF;
+  }
+  .pshq-side-btn.active[data-side="no"] {
+    background: #E11D48;
+    color: #FFFFFF;
+  }
+  .pshq-payout-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+  }
+  .pshq-payout-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 9px 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .pshq-payout-card.poly { border-left: 3px solid #2563EB; }
+  .pshq-payout-card.kalshi { border-left: 3px solid #059669; }
+  .pshq-payout-plat {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #475569;
+  }
+  .pshq-payout-odds {
+    font-size: 11.5px;
+    color: #64748B;
+    margin-top: 2px;
+  }
+  .pshq-payout-win {
+    text-align: right;
+  }
+  .pshq-payout-total {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0F172A;
+  }
+  .pshq-payout-profit {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #059669;
+  }
+  .pshq-payout-na {
+    font-size: 12px;
+    color: #94A3B8;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+<div class="pshq-card" id="pshq-widget">
+  <div class="pshq-eyebrow">
+    <div class="pshq-pills" id="pshq-pills"></div>
+    <div class="pshq-brand">PUBLIC SENTIMENT HQ</div>
+  </div>
+
+  <div class="pshq-header">
+    <div>
+      <div class="pshq-title" id="pshq-title"></div>
+      <div class="pshq-sub" id="pshq-sub"></div>
+    </div>
+    <div class="pshq-kpis" id="pshq-kpis"></div>
+  </div>
+
+  <div class="pshq-controls">
+    <div class="pshq-mode-tabs" id="pshq-mode-tabs">
+      <button class="pshq-mode-btn active" data-mode="compare" id="btn-mode-compare">Top Mover: Poly vs. Kalshi</button>
+      <button class="pshq-mode-btn" data-mode="polymarket" id="btn-mode-poly">Polymarket <span class="pshq-count" id="count-poly"></span></button>
+      <button class="pshq-mode-btn" data-mode="kalshi" id="btn-mode-kalshi">Kalshi <span class="pshq-count" id="count-kalshi"></span></button>
+    </div>
+    <div class="pshq-tf-tabs" id="pshq-tf-tabs">
+      <button class="pshq-tf-btn" data-tf="24h">24H</button>
+      <button class="pshq-tf-btn" data-tf="7d">7D</button>
+      <button class="pshq-tf-btn" data-tf="30d">30D</button>
+    </div>
+  </div>
+
+  <div class="pshq-subbar" id="pshq-subbar"></div>
+
+  <div class="pshq-chart-wrap" id="pshq-chart-wrap">
+    <svg id="pshq-svg" viewBox="0 0 800 265"></svg>
+    <div class="pshq-empty" id="pshq-empty" style="display:none"></div>
+    <div class="pshq-tooltip" id="pshq-tooltip"></div>
+  </div>
+
+  <div class="pshq-options-panel" id="pshq-options-panel">
+    <div class="pshq-options-head">
+      <div class="pshq-options-title" id="pshq-options-title"></div>
+      <div class="pshq-options-tools">
+        <input type="text" class="pshq-search" id="pshq-search" placeholder="Filter options..." style="display:none" />
+        <button class="pshq-mini-btn active" data-preset="top5">Top 5</button>
+        <button class="pshq-mini-btn" data-preset="driver">Top Mover Only</button>
+        <button class="pshq-mini-btn" data-preset="all">All</button>
+      </div>
+    </div>
+    <div class="pshq-options-grid" id="pshq-options-grid"></div>
+  </div>
+
+  <div class="pshq-calc" id="pshq-calc">
+    <div class="pshq-calc-head">
+      <div class="pshq-calc-title">Hypothetical Bet &amp; Payout Calculator</div>
+      <div style="display:flex;gap:4px;align-items:center;">
+        <button class="pshq-mini-btn pshq-bet-preset" data-amt="10">$10</button>
+        <button class="pshq-mini-btn pshq-bet-preset" data-amt="25">$25</button>
+        <button class="pshq-mini-btn pshq-bet-preset" data-amt="100">$100</button>
+      </div>
+    </div>
+    <div class="pshq-calc-controls">
+      <div class="pshq-bet-wrap">
+        <span>$</span>
+        <input type="number" id="pshq-bet-amt" class="pshq-bet-input" value="10" min="1" step="1" aria-label="Bet amount in dollars" />
+      </div>
+      <select id="pshq-bet-outcome" class="pshq-calc-select" aria-label="Select outcome"></select>
+      <div class="pshq-side-toggle">
+        <button type="button" class="pshq-side-btn active" data-side="yes" id="btn-side-yes">Yes</button>
+        <button type="button" class="pshq-side-btn" data-side="no" id="btn-side-no">No</button>
+      </div>
+    </div>
+    <div class="pshq-payout-grid" id="pshq-payout-grid"></div>
+  </div>
+
+  <div class="pshq-footer">
+    <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
+      <span class="pshq-live-pill" id="pshq-live-pill"><span class="pshq-live-dot"></span><span id="pshq-live-text" aria-live="polite">Snapshot</span></span>
+      <button type="button" class="pshq-refresh-btn" id="pshq-refresh-btn" title="Fetch latest live odds">↻ Refresh</button>
+      <span id="pshq-source"></span>
+    </div>
+    <div class="pshq-links" id="pshq-links"></div>
+  </div>
+</div>
+
+<script src="https://hpinilis10.github.io/Public-Sentiment-HQ/wordpress-flow/assets/live-odds.js"></script>
+<script src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/odds-config.js"></script>
+<script>
+(function() {
+  const DATA = {"storyIndex":2,"title":"NFL: Cleveland vs Baltimore: Touchdowns","driverLabel":"Raheim Sanders: 1+","category":"Sports","primaryPlatform":"Kalshi","signalType":"Breakout (Heavy Money + Sharp Swing)","defaultTimeframe":"7d","updatedET":"Dec 24, 2026, 6:31 AM EST","polymarket":null,"kalshi":{"eventId":"KXNFLTD-26DEC27CLEBAL","eventTitle":"Cleveland vs Baltimore: Touchdowns","url":"https://kalshi.com/markets/kxnfltd","volumeLabel":"201.2K contracts","driverOutcomeId":"KXNFLTD-26DEC27CLEBAL-CLERSANDERS23-1","driverLabel":"Raheim Sanders: 1+","outcomes":[{"id":"KXNFLTD-26DEC27CLEBAL-BALDHENRY22-1","label":"Derrick Henry: 1+","isDriver":false,"currentProb":0.485,"delta24hPts":0,"volume24h":70.19,"timeframes":{"24h":[{"t":1798030800,"p":0.485},{"t":1798034400,"p":0.5},{"t":1798038000,"p":0.5},{"t":1798041600,"p":0.505},{"t":1798045200,"p":0.505},{"t":1798048800,"p":0.505},{"t":1798052400,"p":0.5},{"t":1798056000,"p":0.5},{"t":1798059600,"p":0.51},{"t":1798063200,"p":0.475},{"t":1798066800,"p":0.49},{"t":1798070400,"p":0.5},{"t":1798074000,"p":0.505},{"t":1798077600,"p":0.51},{"t":1798081200,"p":0.505},{"t":1798084800,"p":0.51},{"t":1798088400,"p":0.5},{"t":1798092000,"p":0.495},{"t":1798095600,"p":0.495},{"t":1798099200,"p":0.495},{"t":1798102800,"p":0.46},{"t":1798110000,"p":0.485}],"7d":[{"t":1797966000,"p":0.5},{"t":1797969600,"p":0.49},{"t":1797973200,"p":0.445},{"t":1797976800,"p":0.495},{"t":1797980400,"p":0.495},{"t":1797991200,"p":0.495},{"t":1797994800,"p":0.495},{"t":1798002000,"p":0.495},{"t":1798005600,"p":0.495},{"t":1798030800,"p":0.485},{"t":1798034400,"p":0.5},{"t":1798038000,"p":0.5},{"t":1798041600,"p":0.505},{"t":1798045200,"p":0.505},{"t":1798048800,"p":0.505},{"t":1798052400,"p":0.5},{"t":1798056000,"p":0.5},{"t":1798059600,"p":0.51},{"t":1798063200,"p":0.475},{"t":1798066800,"p":0.49},{"t":1798070400,"p":0.5},{"t":1798074000,"p":0.505},{"t":1798077600,"p":0.51},{"t":1798081200,"p":0.505},{"t":1798084800,"p":0.51},{"t":1798088400,"p":0.5},{"t":1798092000,"p":0.495},{"t":1798095600,"p":0.495},{"t":1798099200,"p":0.495},{"t":1798102800,"p":0.46},{"t":1798110000,"p":0.485}],"30d":[{"t":1798002000,"p":0.495},{"t":1798088400,"p":0.51}]}},{"id":"KXNFLTD-26DEC27CLEBAL-BALZFLOWERS4-1","label":"Zay Flowers: 1+","isDriver":false,"currentProb":0.35,"delta24hPts":1.5,"volume24h":0,"timeframes":{"24h":[{"t":1798027200,"p":0.335},{"t":1798030800,"p":0.335},{"t":1798034400,"p":0.345},{"t":1798038000,"p":0.345},{"t":1798041600,"p":0.345},{"t":1798045200,"p":0.345},{"t":1798052400,"p":0.345},{"t":1798056000,"p":0.345},{"t":1798063200,"p":0.355},{"t":1798066800,"p":0.36},{"t":1798070400,"p":0.36},{"t":1798074000,"p":0.35},{"t":1798077600,"p":0.35},{"t":1798081200,"p":0.36},{"t":1798084800,"p":0.36},{"t":1798088400,"p":0.36},{"t":1798092000,"p":0.36},{"t":1798095600,"p":0.34},{"t":1798099200,"p":0.345},{"t":1798102800,"p":0.34},{"t":1798110000,"p":0.35}],"7d":[{"t":1797966000,"p":0.33},{"t":1797973200,"p":0.295},{"t":1797976800,"p":0.32},{"t":1797980400,"p":0.335},{"t":1797984000,"p":0.335},{"t":1797991200,"p":0.335},{"t":1797994800,"p":0.335},{"t":1798002000,"p":0.335},{"t":1798012800,"p":0.335},{"t":1798016400,"p":0.335},{"t":1798027200,"p":0.335},{"t":1798030800,"p":0.335},{"t":1798034400,"p":0.345},{"t":1798038000,"p":0.345},{"t":1798041600,"p":0.345},{"t":1798045200,"p":0.345},{"t":1798052400,"p":0.345},{"t":1798056000,"p":0.345},{"t":1798063200,"p":0.355},{"t":1798066800,"p":0.36},{"t":1798070400,"p":0.36},{"t":1798074000,"p":0.35},{"t":1798077600,"p":0.35},{"t":1798081200,"p":0.36},{"t":1798084800,"p":0.36},{"t":1798088400,"p":0.36},{"t":1798092000,"p":0.36},{"t":1798095600,"p":0.34},{"t":1798099200,"p":0.345},{"t":1798102800,"p":0.34},{"t":1798110000,"p":0.35}],"30d":[{"t":1798002000,"p":0.335},{"t":1798088400,"p":0.36}]}},{"id":"KXNFLTD-26DEC27CLEBAL-CLEHFANNIN44-1","label":"Harold Fannin Jr.: 1+","isDriver":false,"currentProb":0.26,"delta24hPts":-1,"volume24h":0,"timeframes":{"24h":[{"t":1798027200,"p":0.27},{"t":1798030800,"p":0.26},{"t":1798034400,"p":0.275},{"t":1798041600,"p":0.28},{"t":1798048800,"p":0.28},{"t":1798052400,"p":0.275},{"t":1798056000,"p":0.275},{"t":1798059600,"p":0.275},{"t":1798063200,"p":0.26},{"t":1798066800,"p":0.265},{"t":1798070400,"p":0.265},{"t":1798074000,"p":0.275},{"t":1798077600,"p":0.275},{"t":1798084800,"p":0.275},{"t":1798088400,"p":0.27},{"t":1798092000,"p":0.275},{"t":1798099200,"p":0.26},{"t":1798102800,"p":0.27},{"t":1798106400,"p":0.265},{"t":1798110000,"p":0.26}],"7d":[{"t":1797966000,"p":0.275},{"t":1797969600,"p":0.27},{"t":1797973200,"p":0.3},{"t":1797976800,"p":0.265},{"t":1797980400,"p":0.265},{"t":1797984000,"p":0.265},{"t":1797987600,"p":0.24},{"t":1797991200,"p":0.265},{"t":1797994800,"p":0.3},{"t":1797998400,"p":0.265},{"t":1798002000,"p":0.27},{"t":1798005600,"p":0.27},{"t":1798009200,"p":0.28},{"t":1798012800,"p":0.28},{"t":1798016400,"p":0.27},{"t":1798020000,"p":0.265},{"t":1798023600,"p":0.265},{"t":1798027200,"p":0.27},{"t":1798030800,"p":0.26},{"t":1798034400,"p":0.275},{"t":1798041600,"p":0.28},{"t":1798048800,"p":0.28},{"t":1798052400,"p":0.275},{"t":1798056000,"p":0.275},{"t":1798059600,"p":0.275},{"t":1798063200,"p":0.26},{"t":1798066800,"p":0.265},{"t":1798070400,"p":0.265},{"t":1798074000,"p":0.275},{"t":1798077600,"p":0.275},{"t":1798084800,"p":0.275},{"t":1798088400,"p":0.27},{"t":1798092000,"p":0.275},{"t":1798099200,"p":0.26},{"t":1798102800,"p":0.27},{"t":1798106400,"p":0.265},{"t":1798110000,"p":0.26}],"30d":[{"t":1798002000,"p":0.3},{"t":1798088400,"p":0.27}]}},{"id":"KXNFLTD-26DEC27CLEBAL-CLEKCONCEPCION1-1","label":"KC Concepcion Jr.: 1+","isDriver":false,"currentProb":0.23,"delta24hPts":0,"volume24h":15.66,"timeframes":{"24h":[{"t":1798030800,"p":0.23},{"t":1798034400,"p":0.235},{"t":1798038000,"p":0.235},{"t":1798041600,"p":0.235},{"t":1798045200,"p":0.235},{"t":1798048800,"p":0.235},{"t":1798052400,"p":0.235},{"t":1798056000,"p":0.235},{"t":1798059600,"p":0.23},{"t":1798063200,"p":0.235},{"t":1798066800,"p":0.225},{"t":1798070400,"p":0.225},{"t":1798074000,"p":0.25},{"t":1798077600,"p":0.235},{"t":1798084800,"p":0.235},{"t":1798088400,"p":0.235},{"t":1798092000,"p":0.24},{"t":1798099200,"p":0.22},{"t":1798102800,"p":0.225},{"t":1798110000,"p":0.23}],"7d":[{"t":1797966000,"p":0.23},{"t":1797980400,"p":0.235},{"t":1797991200,"p":0.235},{"t":1797994800,"p":0.235},{"t":1797998400,"p":0.235},{"t":1798002000,"p":0.23},{"t":1798005600,"p":0.235},{"t":1798012800,"p":0.235},{"t":1798030800,"p":0.23},{"t":1798034400,"p":0.235},{"t":1798038000,"p":0.235},{"t":1798041600,"p":0.235},{"t":1798045200,"p":0.235},{"t":1798048800,"p":0.235},{"t":1798052400,"p":0.235},{"t":1798056000,"p":0.235},{"t":1798059600,"p":0.23},{"t":1798063200,"p":0.235},{"t":1798066800,"p":0.225},{"t":1798070400,"p":0.225},{"t":1798074000,"p":0.25},{"t":1798077600,"p":0.235},{"t":1798084800,"p":0.235},{"t":1798088400,"p":0.235},{"t":1798092000,"p":0.24},{"t":1798099200,"p":0.22},{"t":1798102800,"p":0.225},{"t":1798110000,"p":0.23}],"30d":[{"t":1798002000,"p":0.23},{"t":1798088400,"p":0.25}]}},{"id":"KXNFLTD-26DEC27CLEBAL-BALJHILL43-1","label":"Justice Hill: 1+","isDriver":false,"currentProb":0.225,"delta24hPts":0.5,"volume24h":0,"timeframes":{"24h":[{"t":1798030800,"p":0.22},{"t":1798034400,"p":0.22},{"t":1798038000,"p":0.22},{"t":1798041600,"p":0.22},{"t":1798045200,"p":0.22},{"t":1798048800,"p":0.22},{"t":1798052400,"p":0.22},{"t":1798056000,"p":0.22},{"t":1798063200,"p":0.225},{"t":1798066800,"p":0.235},{"t":1798070400,"p":0.235},{"t":1798074000,"p":0.235},{"t":1798077600,"p":0.235},{"t":1798084800,"p":0.23},{"t":1798088400,"p":0.225},{"t":1798092000,"p":0.23},{"t":1798095600,"p":0.235},{"t":1798099200,"p":0.225},{"t":1798102800,"p":0.22},{"t":1798110000,"p":0.225}],"7d":[{"t":1798020000,"p":0.22},{"t":1798030800,"p":0.22},{"t":1798034400,"p":0.22},{"t":1798038000,"p":0.22},{"t":1798041600,"p":0.22},{"t":1798045200,"p":0.22},{"t":1798048800,"p":0.22},{"t":1798052400,"p":0.22},{"t":1798056000,"p":0.22},{"t":1798063200,"p":0.225},{"t":1798066800,"p":0.235},{"t":1798070400,"p":0.235},{"t":1798074000,"p":0.235},{"t":1798077600,"p":0.235},{"t":1798084800,"p":0.23},{"t":1798088400,"p":0.225},{"t":1798092000,"p":0.23},{"t":1798095600,"p":0.235},{"t":1798099200,"p":0.225},{"t":1798102800,"p":0.22},{"t":1798110000,"p":0.225}],"30d":[{"t":1798088400,"p":0.225}]}},{"id":"KXNFLTD-26DEC27CLEBAL-CLEDBOSTON12-1","label":"Denzel Boston: 1+","isDriver":false,"currentProb":0.22,"delta24hPts":1.5,"volume24h":0,"timeframes":{"24h":[{"t":1798027200,"p":0.205},{"t":1798030800,"p":0.2},{"t":1798034400,"p":0.205},{"t":1798038000,"p":0.205},{"t":1798041600,"p":0.205},{"t":1798048800,"p":0.205},{"t":1798052400,"p":0.205},{"t":1798056000,"p":0.22},{"t":1798063200,"p":0.205},{"t":1798066800,"p":0.21},{"t":1798070400,"p":0.21},{"t":1798074000,"p":0.21},{"t":1798077600,"p":0.21},{"t":1798081200,"p":0.22},{"t":1798084800,"p":0.22},{"t":1798088400,"p":0.215},{"t":1798092000,"p":0.22},{"t":1798095600,"p":0.195},{"t":1798099200,"p":0.2},{"t":1798102800,"p":0.18},{"t":1798110000,"p":0.22}],"7d":[{"t":1797966000,"p":0.205},{"t":1797969600,"p":0.2},{"t":1797976800,"p":0.2},{"t":1797980400,"p":0.2},{"t":1797984000,"p":0.2},{"t":1797991200,"p":0.2},{"t":1798002000,"p":0.205},{"t":1798005600,"p":0.2},{"t":1798027200,"p":0.205},{"t":1798030800,"p":0.2},{"t":1798034400,"p":0.205},{"t":1798038000,"p":0.205},{"t":1798041600,"p":0.205},{"t":1798048800,"p":0.205},{"t":1798052400,"p":0.205},{"t":1798056000,"p":0.22},{"t":1798063200,"p":0.205},{"t":1798066800,"p":0.21},{"t":1798070400,"p":0.21},{"t":1798074000,"p":0.21},{"t":1798077600,"p":0.21},{"t":1798081200,"p":0.22},{"t":1798084800,"p":0.22},{"t":1798088400,"p":0.215},{"t":1798092000,"p":0.22},{"t":1798095600,"p":0.195},{"t":1798099200,"p":0.2},{"t":1798102800,"p":0.18},{"t":1798110000,"p":0.22}],"30d":[{"t":1798002000,"p":0.205},{"t":1798088400,"p":0.215}]}},{"id":"KXNFLTD-26DEC27CLEBAL-BALJLANE6-1","label":"Ja'Kobi Lane: 1+","isDriver":false,"currentProb":0.21,"delta24hPts":0.5,"volume24h":1,"timeframes":{"24h":[{"t":1798027200,"p":0.205},{"t":1798030800,"p":0.205},{"t":1798034400,"p":0.21},{"t":1798038000,"p":0.225},{"t":1798041600,"p":0.225},{"t":1798045200,"p":0.225},{"t":1798048800,"p":0.225},{"t":1798052400,"p":0.225},{"t":1798056000,"p":0.225},{"t":1798059600,"p":0.225},{"t":1798063200,"p":0.21},{"t":1798066800,"p":0.21},{"t":1798070400,"p":0.205},{"t":1798074000,"p":0.225},{"t":1798077600,"p":0.225},{"t":1798081200,"p":0.225},{"t":1798084800,"p":0.225},{"t":1798088400,"p":0.21},{"t":1798092000,"p":0.21},{"t":1798095600,"p":0.21},{"t":1798099200,"p":0.21},{"t":1798102800,"p":0.22},{"t":1798106400,"p":0.225},{"t":1798110000,"p":0.21}],"7d":[{"t":1797966000,"p":0.195},{"t":1797973200,"p":0.19},{"t":1797976800,"p":0.2},{"t":1797980400,"p":0.205},{"t":1797991200,"p":0.21},{"t":1797994800,"p":0.21},{"t":1798002000,"p":0.21},{"t":1798009200,"p":0.21},{"t":1798012800,"p":0.24},{"t":1798016400,"p":0.205},{"t":1798020000,"p":0.205},{"t":1798023600,"p":0.205},{"t":1798027200,"p":0.205},{"t":1798030800,"p":0.205},{"t":1798034400,"p":0.21},{"t":1798038000,"p":0.225},{"t":1798041600,"p":0.225},{"t":1798045200,"p":0.225},{"t":1798048800,"p":0.225},{"t":1798052400,"p":0.225},{"t":1798056000,"p":0.225},{"t":1798059600,"p":0.225},{"t":1798063200,"p":0.21},{"t":1798066800,"p":0.21},{"t":1798070400,"p":0.205},{"t":1798074000,"p":0.225},{"t":1798077600,"p":0.225},{"t":1798081200,"p":0.225},{"t":1798084800,"p":0.225},{"t":1798088400,"p":0.21},{"t":1798092000,"p":0.21},{"t":1798095600,"p":0.21},{"t":1798099200,"p":0.21},{"t":1798102800,"p":0.22},{"t":1798106400,"p":0.225},{"t":1798110000,"p":0.21}],"30d":[{"t":1798002000,"p":0.21},{"t":1798088400,"p":0.21}]}},{"id":"KXNFLTD-26DEC27CLEBAL-BALMANDREWS89-1","label":"Mark Andrews: 1+","isDriver":false,"currentProb":0.185,"delta24hPts":-0.5,"volume24h":0,"timeframes":{"24h":[{"t":1798027200,"p":0.19},{"t":1798030800,"p":0.185},{"t":1798034400,"p":0.19},{"t":1798038000,"p":0.19},{"t":1798041600,"p":0.19},{"t":1798045200,"p":0.19},{"t":1798048800,"p":0.19},{"t":1798052400,"p":0.19},{"t":1798063200,"p":0.185},{"t":1798066800,"p":0.195},{"t":1798070400,"p":0.195},{"t":1798074000,"p":0.195},{"t":1798077600,"p":0.195},{"t":1798084800,"p":0.195},{"t":1798088400,"p":0.185},{"t":1798092000,"p":0.195},{"t":1798099200,"p":0.185},{"t":1798102800,"p":0.18},{"t":1798110000,"p":0.185}],"7d":[{"t":1797966000,"p":0.19},{"t":1797969600,"p":0.19},{"t":1797973200,"p":0.175},{"t":1797976800,"p":0.185},{"t":1797980400,"p":0.19},{"t":1797991200,"p":0.19},{"t":1798002000,"p":0.195},{"t":1798005600,"p":0.185},{"t":1798009200,"p":0.19},{"t":1798012800,"p":0.185},{"t":1798016400,"p":0.19},{"t":1798020000,"p":0.185},{"t":1798023600,"p":0.19},{"t":1798027200,"p":0.19},{"t":1798030800,"p":0.185},{"t":1798034400,"p":0.19},{"t":1798038000,"p":0.19},{"t":1798041600,"p":0.19},{"t":1798045200,"p":0.19},{"t":1798048800,"p":0.19},{"t":1798052400,"p":0.19},{"t":1798063200,"p":0.185},{"t":1798066800,"p":0.195},{"t":1798070400,"p":0.195},{"t":1798074000,"p":0.195},{"t":1798077600,"p":0.195},{"t":1798084800,"p":0.195},{"t":1798088400,"p":0.185},{"t":1798092000,"p":0.195},{"t":1798099200,"p":0.185},{"t":1798102800,"p":0.18},{"t":1798110000,"p":0.185}],"30d":[{"t":1798002000,"p":0.195},{"t":1798088400,"p":0.185}]}},{"id":"KXNFLTD-26DEC27CLEBAL-CLESSANDERS2-1","label":"Shedeur Sanders: 1+","isDriver":false,"currentProb":0.155,"delta24hPts":0.5,"volume24h":110.73,"timeframes":{"24h":[{"t":1798027200,"p":0.15},{"t":1798030800,"p":0.14},{"t":1798034400,"p":0.145},{"t":1798038000,"p":0.15},{"t":1798041600,"p":0.15},{"t":1798045200,"p":0.145},{"t":1798048800,"p":0.145},{"t":1798052400,"p":0.145},{"t":1798056000,"p":0.16},{"t":1798059600,"p":0.17},{"t":1798063200,"p":0.15},{"t":1798066800,"p":0.15},{"t":1798070400,"p":0.16},{"t":1798074000,"p":0.17},{"t":1798077600,"p":0.155},{"t":1798081200,"p":0.16},{"t":1798084800,"p":0.16},{"t":1798088400,"p":0.16},{"t":1798092000,"p":0.16},{"t":1798095600,"p":0.15},{"t":1798099200,"p":0.155},{"t":1798102800,"p":0.155},{"t":1798106400,"p":0.17},{"t":1798110000,"p":0.155}],"7d":[{"t":1797966000,"p":0.135},{"t":1797969600,"p":0.145},{"t":1797973200,"p":0.135},{"t":1797976800,"p":0.135},{"t":1797991200,"p":0.135},{"t":1797994800,"p":0.135},{"t":1798002000,"p":0.135},{"t":1798005600,"p":0.14},{"t":1798009200,"p":0.14},{"t":1798016400,"p":0.145},{"t":1798027200,"p":0.15},{"t":1798030800,"p":0.14},{"t":1798034400,"p":0.145},{"t":1798038000,"p":0.15},{"t":1798041600,"p":0.15},{"t":1798045200,"p":0.145},{"t":1798048800,"p":0.145},{"t":1798052400,"p":0.145},{"t":1798056000,"p":0.16},{"t":1798059600,"p":0.17},{"t":1798063200,"p":0.15},{"t":1798066800,"p":0.15},{"t":1798070400,"p":0.16},{"t":1798074000,"p":0.17},{"t":1798077600,"p":0.155},{"t":1798081200,"p":0.16},{"t":1798084800,"p":0.16},{"t":1798088400,"p":0.16},{"t":1798092000,"p":0.16},{"t":1798095600,"p":0.15},{"t":1798099200,"p":0.155},{"t":1798102800,"p":0.155},{"t":1798106400,"p":0.17},{"t":1798110000,"p":0.155}],"30d":[{"t":1798002000,"p":0.135},{"t":1798088400,"p":0.16}]}},{"id":"KXNFLTD-26DEC27CLEBAL-CLERSANDERS23-1","label":"Raheim Sanders: 1+","isDriver":true,"currentProb":0.14,"delta24hPts":-18,"volume24h":201204.39,"timeframes":{"24h":[{"t":1798030800,"p":0.32},{"t":1798034400,"p":0.33},{"t":1798038000,"p":0.325},{"t":1798045200,"p":0.32},{"t":1798048800,"p":0.3},{"t":1798052400,"p":0.3},{"t":1798056000,"p":0.28},{"t":1798059600,"p":0.29},{"t":1798063200,"p":0.19},{"t":1798066800,"p":0.11},{"t":1798070400,"p":0.12},{"t":1798074000,"p":0.12},{"t":1798077600,"p":0.12},{"t":1798081200,"p":0.11},{"t":1798084800,"p":0.115},{"t":1798088400,"p":0.125},{"t":1798092000,"p":0.125},{"t":1798095600,"p":0.12},{"t":1798099200,"p":0.12},{"t":1798102800,"p":0.13},{"t":1798110000,"p":0.14}],"7d":[{"t":1797966000,"p":0.4},{"t":1797976800,"p":0.395},{"t":1797980400,"p":0.4},{"t":1797984000,"p":0.4},{"t":1797987600,"p":0.37},{"t":1797991200,"p":0.4},{"t":1797994800,"p":0.4},{"t":1797998400,"p":0.43},{"t":1798002000,"p":0.4},{"t":1798005600,"p":0.39},{"t":1798009200,"p":0.395},{"t":1798016400,"p":0.395},{"t":1798030800,"p":0.32},{"t":1798034400,"p":0.33},{"t":1798038000,"p":0.325},{"t":1798045200,"p":0.32},{"t":1798048800,"p":0.3},{"t":1798052400,"p":0.3},{"t":1798056000,"p":0.28},{"t":1798059600,"p":0.29},{"t":1798063200,"p":0.19},{"t":1798066800,"p":0.11},{"t":1798070400,"p":0.12},{"t":1798074000,"p":0.12},{"t":1798077600,"p":0.12},{"t":1798081200,"p":0.11},{"t":1798084800,"p":0.115},{"t":1798088400,"p":0.125},{"t":1798092000,"p":0.125},{"t":1798095600,"p":0.12},{"t":1798099200,"p":0.12},{"t":1798102800,"p":0.13},{"t":1798110000,"p":0.14}],"30d":[{"t":1798002000,"p":0.43},{"t":1798088400,"p":0.12}]}},{"id":"KXNFLTD-26DEC27CLEBAL-BALDHENRY22-2","label":"Derrick Henry: 2+","isDriver":false,"currentProb":0.135,"delta24hPts":-0.5,"volume24h":42,"timeframes":{"24h":[{"t":1798034400,"p":0.14},{"t":1798038000,"p":0.14},{"t":1798041600,"p":0.14},{"t":1798045200,"p":0.16},{"t":1798048800,"p":0.145},{"t":1798052400,"p":0.145},{"t":1798063200,"p":0.14},{"t":1798066800,"p":0.14},{"t":1798074000,"p":0.15},{"t":1798077600,"p":0.145},{"t":1798084800,"p":0.145},{"t":1798088400,"p":0.145},{"t":1798099200,"p":0.14},{"t":1798102800,"p":0.12},{"t":1798110000,"p":0.135}],"7d":[{"t":1797966000,"p":0.145},{"t":1797969600,"p":0.14},{"t":1797980400,"p":0.145},{"t":1797991200,"p":0.145},{"t":1797994800,"p":0.145},{"t":1798002000,"p":0.15},{"t":1798005600,"p":0.145},{"t":1798034400,"p":0.14},{"t":1798038000,"p":0.14},{"t":1798041600,"p":0.14},{"t":1798045200,"p":0.16},{"t":1798048800,"p":0.145},{"t":1798052400,"p":0.145},{"t":1798063200,"p":0.14},{"t":1798066800,"p":0.14},{"t":1798074000,"p":0.15},{"t":1798077600,"p":0.145},{"t":1798084800,"p":0.145},{"t":1798088400,"p":0.145},{"t":1798099200,"p":0.14},{"t":1798102800,"p":0.12},{"t":1798110000,"p":0.135}],"30d":[{"t":1798002000,"p":0.15},{"t":1798088400,"p":0.14}]}},{"id":"KXNFLTD-26DEC27CLEBAL-CLEDSAMPSON22-1","label":"Dylan Sampson: 1+","isDriver":false,"currentProb":0.125,"delta24hPts":-6,"volume24h":4.5,"timeframes":{"24h":[{"t":1798027200,"p":0.185},{"t":1798030800,"p":0.185},{"t":1798034400,"p":0.18},{"t":1798038000,"p":0.18},{"t":1798041600,"p":0.18},{"t":1798045200,"p":0.18},{"t":1798048800,"p":0.18},{"t":1798052400,"p":0.18},{"t":1798056000,"p":0.18},{"t":1798059600,"p":0.2},{"t":1798063200,"p":0.16},{"t":1798066800,"p":0.13},{"t":1798070400,"p":0.125},{"t":1798074000,"p":0.125},{"t":1798077600,"p":0.125},{"t":1798081200,"p":0.125},{"t":1798084800,"p":0.125},{"t":1798088400,"p":0.135},{"t":1798092000,"p":0.13},{"t":1798095600,"p":0.125},{"t":1798099200,"p":0.125},{"t":1798102800,"p":0.13},{"t":1798110000,"p":0.125}],"7d":[{"t":1797966000,"p":0.185},{"t":1797973200,"p":0.185},{"t":1797991200,"p":0.185},{"t":1798002000,"p":0.185},{"t":1798005600,"p":0.185},{"t":1798012800,"p":0.185},{"t":1798023600,"p":0.185},{"t":1798027200,"p":0.185},{"t":1798030800,"p":0.185},{"t":1798034400,"p":0.18},{"t":1798038000,"p":0.18},{"t":1798041600,"p":0.18},{"t":1798045200,"p":0.18},{"t":1798048800,"p":0.18},{"t":1798052400,"p":0.18},{"t":1798056000,"p":0.18},{"t":1798059600,"p":0.2},{"t":1798063200,"p":0.16},{"t":1798066800,"p":0.13},{"t":1798070400,"p":0.125},{"t":1798074000,"p":0.125},{"t":1798077600,"p":0.125},{"t":1798081200,"p":0.125},{"t":1798084800,"p":0.125},{"t":1798088400,"p":0.135},{"t":1798092000,"p":0.13},{"t":1798095600,"p":0.125},{"t":1798099200,"p":0.125},{"t":1798102800,"p":0.13},{"t":1798110000,"p":0.125}],"30d":[{"t":1798002000,"p":0.185},{"t":1798088400,"p":0.2}]}},{"id":"KXNFLTD-26DEC27CLEBAL-CLEJJEUDY3-1","label":"Jerry Jeudy: 1+","isDriver":false,"currentProb":0.105,"delta24hPts":0.5,"volume24h":0,"timeframes":{"24h":[{"t":1798030800,"p":0.1},{"t":1798034400,"p":0.105},{"t":1798038000,"p":0.105},{"t":1798041600,"p":0.105},{"t":1798045200,"p":0.105},{"t":1798048800,"p":0.105},{"t":1798052400,"p":0.105},{"t":1798056000,"p":0.105},{"t":1798063200,"p":0.1},{"t":1798066800,"p":0.105},{"t":1798070400,"p":0.105},{"t":1798074000,"p":0.105},{"t":1798077600,"p":0.105},{"t":1798081200,"p":0.105},{"t":1798084800,"p":0.105},{"t":1798088400,"p":0.105},{"t":1798092000,"p":0.11},{"t":1798099200,"p":0.105},{"t":1798102800,"p":0.12},{"t":1798110000,"p":0.105}],"7d":[{"t":1797966000,"p":0.095},{"t":1797969600,"p":0.095},{"t":1797976800,"p":0.1},{"t":1797980400,"p":0.095},{"t":1797984000,"p":0.1},{"t":1797991200,"p":0.1},{"t":1798002000,"p":0.1},{"t":1798005600,"p":0.1},{"t":1798009200,"p":0.1},{"t":1798016400,"p":0.1},{"t":1798020000,"p":0.1},{"t":1798023600,"p":0.1},{"t":1798030800,"p":0.1},{"t":1798034400,"p":0.105},{"t":1798038000,"p":0.105},{"t":1798041600,"p":0.105},{"t":1798045200,"p":0.105},{"t":1798048800,"p":0.105},{"t":1798052400,"p":0.105},{"t":1798056000,"p":0.105},{"t":1798063200,"p":0.1},{"t":1798066800,"p":0.105},{"t":1798070400,"p":0.105},{"t":1798074000,"p":0.105},{"t":1798077600,"p":0.105},{"t":1798081200,"p":0.105},{"t":1798084800,"p":0.105},{"t":1798088400,"p":0.105},{"t":1798092000,"p":0.11},{"t":1798099200,"p":0.105},{"t":1798102800,"p":0.12},{"t":1798110000,"p":0.105}],"30d":[{"t":1798002000,"p":0.1},{"t":1798088400,"p":0.105}]}},{"id":"KXNFLTD-26DEC27CLEBAL-BALBALDST-1","label":"BAL Ravens D/ST: 1+","isDriver":false,"currentProb":0.09,"delta24hPts":-1,"volume24h":0,"timeframes":{"24h":[{"t":1798030800,"p":0.1},{"t":1798034400,"p":0.14},{"t":1798038000,"p":0.14},{"t":1798041600,"p":0.14},{"t":1798045200,"p":0.135},{"t":1798048800,"p":0.135},{"t":1798052400,"p":0.135},{"t":1798056000,"p":0.135},{"t":1798063200,"p":0.09},{"t":1798066800,"p":0.12},{"t":1798070400,"p":0.12},{"t":1798074000,"p":0.125},{"t":1798081200,"p":0.125},{"t":1798084800,"p":0.125},{"t":1798088400,"p":0.1},{"t":1798092000,"p":0.095},{"t":1798099200,"p":0.09}],"7d":[{"t":1797966000,"p":0.1},{"t":1797991200,"p":0.1},{"t":1798002000,"p":0.1},{"t":1798030800,"p":0.1},{"t":1798034400,"p":0.14},{"t":1798038000,"p":0.14},{"t":1798041600,"p":0.14},{"t":1798045200,"p":0.135},{"t":1798048800,"p":0.135},{"t":1798052400,"p":0.135},{"t":1798056000,"p":0.135},{"t":1798063200,"p":0.09},{"t":1798066800,"p":0.12},{"t":1798070400,"p":0.12},{"t":1798074000,"p":0.125},{"t":1798081200,"p":0.125},{"t":1798084800,"p":0.125},{"t":1798088400,"p":0.1},{"t":1798092000,"p":0.095},{"t":1798099200,"p":0.09}],"30d":[{"t":1798002000,"p":0.1},{"t":1798088400,"p":0.1}]}},{"id":"KXNFLTD-26DEC27CLEBAL-CLECLEDST-1","label":"CLE Browns D/ST: 1+","isDriver":false,"currentProb":0.09,"delta24hPts":0,"volume24h":0,"timeframes":{"24h":[{"t":1798030800,"p":0.09},{"t":1798034400,"p":0.145},{"t":1798038000,"p":0.14},{"t":1798041600,"p":0.14},{"t":1798045200,"p":0.14},{"t":1798048800,"p":0.14},{"t":1798052400,"p":0.14},{"t":1798056000,"p":0.14},{"t":1798063200,"p":0.095},{"t":1798066800,"p":0.11},{"t":1798070400,"p":0.11},{"t":1798074000,"p":0.115},{"t":1798077600,"p":0.115},{"t":1798081200,"p":0.115},{"t":1798084800,"p":0.115},{"t":1798088400,"p":0.09},{"t":1798092000,"p":0.09},{"t":1798099200,"p":0.09}],"7d":[{"t":1797966000,"p":0.095},{"t":1797980400,"p":0.09},{"t":1797991200,"p":0.09},{"t":1798002000,"p":0.09},{"t":1798016400,"p":0.09},{"t":1798030800,"p":0.09},{"t":1798034400,"p":0.145},{"t":1798038000,"p":0.14},{"t":1798041600,"p":0.14},{"t":1798045200,"p":0.14},{"t":1798048800,"p":0.14},{"t":1798052400,"p":0.14},{"t":1798056000,"p":0.14},{"t":1798063200,"p":0.095},{"t":1798066800,"p":0.11},{"t":1798070400,"p":0.11},{"t":1798074000,"p":0.115},{"t":1798077600,"p":0.115},{"t":1798081200,"p":0.115},{"t":1798084800,"p":0.115},{"t":1798088400,"p":0.09},{"t":1798092000,"p":0.09},{"t":1798099200,"p":0.09}],"30d":[{"t":1798002000,"p":0.09},{"t":1798088400,"p":0.09}]}},{"id":"KXNFLTD-26DEC27CLEBAL-BALMHIBNER88-1","label":"Matt Hibner: 1+","isDriver":false,"currentProb":0.085,"delta24hPts":0.5,"volume24h":28.21,"timeframes":{"24h":[{"t":1798030800,"p":0.08},{"t":1798034400,"p":0.09},{"t":1798038000,"p":0.095},{"t":1798041600,"p":0.09},{"t":1798045200,"p":0.09},{"t":1798048800,"p":0.09},{"t":1798052400,"p":0.09},{"t":1798056000,"p":0.09},{"t":1798059600,"p":0.1},{"t":1798063200,"p":0.075},{"t":1798066800,"p":0.09},{"t":1798070400,"p":0.1},{"t":1798074000,"p":0.095},{"t":1798077600,"p":0.095},{"t":1798081200,"p":0.095},{"t":1798084800,"p":0.1},{"t":1798088400,"p":0.09},{"t":1798092000,"p":0.09},{"t":1798099200,"p":0.09},{"t":1798102800,"p":0.1},{"t":1798110000,"p":0.085}],"7d":[{"t":1797966000,"p":0.075},{"t":1797980400,"p":0.08},{"t":1797984000,"p":0.08},{"t":1797987600,"p":0.08},{"t":1797991200,"p":0.08},{"t":1798002000,"p":0.085},{"t":1798005600,"p":0.095},{"t":1798009200,"p":0.095},{"t":1798016400,"p":0.085},{"t":1798030800,"p":0.08},{"t":1798034400,"p":0.09},{"t":1798038000,"p":0.095},{"t":1798041600,"p":0.09},{"t":1798045200,"p":0.09},{"t":1798048800,"p":0.09},{"t":1798052400,"p":0.09},{"t":1798056000,"p":0.09},{"t":1798059600,"p":0.1},{"t":1798063200,"p":0.075},{"t":1798066800,"p":0.09},{"t":1798070400,"p":0.1},{"t":1798074000,"p":0.095},{"t":1798077600,"p":0.095},{"t":1798081200,"p":0.095},{"t":1798084800,"p":0.1},{"t":1798088400,"p":0.09},{"t":1798092000,"p":0.09},{"t":1798099200,"p":0.09},{"t":1798102800,"p":0.1},{"t":1798110000,"p":0.085}],"30d":[{"t":1798002000,"p":0.085},{"t":1798088400,"p":0.1}]}},{"id":"KXNFLTD-26DEC27CLEBAL-BALJBRISSETT7-1","label":"Jacoby Brissett: 1+","isDriver":false,"currentProb":0.085,"delta24hPts":-1,"volume24h":0,"timeframes":{"24h":[{"t":1798027200,"p":0.095},{"t":1798030800,"p":0.095},{"t":1798034400,"p":0.085},{"t":1798038000,"p":0.1},{"t":1798041600,"p":0.1},{"t":1798045200,"p":0.1},{"t":1798052400,"p":0.1},{"t":1798056000,"p":0.1},{"t":1798059600,"p":0.095},{"t":1798063200,"p":0.095},{"t":1798066800,"p":0.085},{"t":1798070400,"p":0.085},{"t":1798074000,"p":0.085},{"t":1798077600,"p":0.085},{"t":1798081200,"p":0.095},{"t":1798084800,"p":0.095},{"t":1798092000,"p":0.095},{"t":1798095600,"p":0.09},{"t":1798099200,"p":0.08},{"t":1798102800,"p":0.09},{"t":1798110000,"p":0.085}],"7d":[{"t":1797966000,"p":0.07},{"t":1797969600,"p":0.085},{"t":1797973200,"p":0.09},{"t":1797976800,"p":0.09},{"t":1797984000,"p":0.095},{"t":1797987600,"p":0.095},{"t":1797991200,"p":0.095},{"t":1797994800,"p":0.09},{"t":1797998400,"p":0.095},{"t":1798002000,"p":0.095},{"t":1798009200,"p":0.095},{"t":1798012800,"p":0.095},{"t":1798020000,"p":0.095},{"t":1798023600,"p":0.075},{"t":1798027200,"p":0.095},{"t":1798030800,"p":0.095},{"t":1798034400,"p":0.085},{"t":1798038000,"p":0.1},{"t":1798041600,"p":0.1},{"t":1798045200,"p":0.1},{"t":1798052400,"p":0.1},{"t":1798056000,"p":0.1},{"t":1798059600,"p":0.095},{"t":1798063200,"p":0.095},{"t":1798066800,"p":0.085},{"t":1798070400,"p":0.085},{"t":1798074000,"p":0.085},{"t":1798077600,"p":0.085},{"t":1798081200,"p":0.095},{"t":1798084800,"p":0.095},{"t":1798092000,"p":0.095},{"t":1798095600,"p":0.09},{"t":1798099200,"p":0.08},{"t":1798102800,"p":0.09},{"t":1798110000,"p":0.085}],"30d":[{"t":1798002000,"p":0.095},{"t":1798088400,"p":0.095}]}},{"id":"KXNFLTD-26DEC27CLEBAL-BALESARRATT13-1","label":"Elijah Sarratt: 1+","isDriver":false,"currentProb":0.075,"delta24hPts":0.5,"volume24h":0,"timeframes":{"24h":[{"t":1798030800,"p":0.07},{"t":1798034400,"p":0.09},{"t":1798038000,"p":0.095},{"t":1798041600,"p":0.095},{"t":1798045200,"p":0.1},{"t":1798048800,"p":0.1},{"t":1798052400,"p":0.1},{"t":1798056000,"p":0.1},{"t":1798063200,"p":0.08},{"t":1798066800,"p":0.09},{"t":1798070400,"p":0.09},{"t":1798074000,"p":0.095},{"t":1798077600,"p":0.095},{"t":1798081200,"p":0.095},{"t":1798084800,"p":0.095},{"t":1798088400,"p":0.08},{"t":1798092000,"p":0.095},{"t":1798095600,"p":0.1},{"t":1798099200,"p":0.075},{"t":1798102800,"p":0.09},{"t":1798110000,"p":0.075}],"7d":[{"t":1797966000,"p":0.07},{"t":1797973200,"p":0.065},{"t":1797976800,"p":0.06},{"t":1797980400,"p":0.06},{"t":1797984000,"p":0.06},{"t":1797987600,"p":0.06},{"t":1797994800,"p":0.07},{"t":1797998400,"p":0.07},{"t":1798030800,"p":0.07},{"t":1798034400,"p":0.09},{"t":1798038000,"p":0.095},{"t":1798041600,"p":0.095},{"t":1798045200,"p":0.1},{"t":1798048800,"p":0.1},{"t":1798052400,"p":0.1},{"t":1798056000,"p":0.1},{"t":1798063200,"p":0.08},{"t":1798066800,"p":0.09},{"t":1798070400,"p":0.09},{"t":1798074000,"p":0.095},{"t":1798077600,"p":0.095},{"t":1798081200,"p":0.095},{"t":1798084800,"p":0.095},{"t":1798088400,"p":0.08},{"t":1798092000,"p":0.095},{"t":1798095600,"p":0.1},{"t":1798099200,"p":0.075},{"t":1798102800,"p":0.09},{"t":1798110000,"p":0.075}],"30d":[{"t":1798002000,"p":0.07},{"t":1798088400,"p":0.08}]}},{"id":"KXNFLTD-26DEC27CLEBAL-BALJCUEVAS85-1","label":"Josh Cuevas: 1+","isDriver":false,"currentProb":0.07,"delta24hPts":-0.5,"volume24h":18.81,"timeframes":{"24h":[{"t":1798030800,"p":0.075},{"t":1798034400,"p":0.09},{"t":1798038000,"p":0.09},{"t":1798041600,"p":0.09},{"t":1798045200,"p":0.09},{"t":1798048800,"p":0.09},{"t":1798052400,"p":0.09},{"t":1798056000,"p":0.09},{"t":1798059600,"p":0.1},{"t":1798063200,"p":0.075},{"t":1798066800,"p":0.09},{"t":1798070400,"p":0.09},{"t":1798074000,"p":0.09},{"t":1798077600,"p":0.09},{"t":1798084800,"p":0.09},{"t":1798088400,"p":0.09},{"t":1798092000,"p":0.09},{"t":1798099200,"p":0.07},{"t":1798102800,"p":0.08},{"t":1798110000,"p":0.07}],"7d":[{"t":1798020000,"p":0.08},{"t":1798030800,"p":0.075},{"t":1798034400,"p":0.09},{"t":1798038000,"p":0.09},{"t":1798041600,"p":0.09},{"t":1798045200,"p":0.09},{"t":1798048800,"p":0.09},{"t":1798052400,"p":0.09},{"t":1798056000,"p":0.09},{"t":1798059600,"p":0.1},{"t":1798063200,"p":0.075},{"t":1798066800,"p":0.09},{"t":1798070400,"p":0.09},{"t":1798074000,"p":0.09},{"t":1798077600,"p":0.09},{"t":1798084800,"p":0.09},{"t":1798088400,"p":0.09},{"t":1798092000,"p":0.09},{"t":1798099200,"p":0.07},{"t":1798102800,"p":0.08},{"t":1798110000,"p":0.07}],"30d":[{"t":1798088400,"p":0.1}]}},{"id":"KXNFLTD-26DEC27CLEBAL-BALZFLOWERS4-2","label":"Zay Flowers: 2+","isDriver":false,"currentProb":0.055,"delta24hPts":-1,"volume24h":0,"timeframes":{"24h":[{"t":1798034400,"p":0.065},{"t":1798038000,"p":0.065},{"t":1798041600,"p":0.065},{"t":1798045200,"p":0.065},{"t":1798052400,"p":0.065},{"t":1798063200,"p":0.065},{"t":1798066800,"p":0.065},{"t":1798070400,"p":0.065},{"t":1798074000,"p":0.065},{"t":1798077600,"p":0.065},{"t":1798084800,"p":0.065},{"t":1798088400,"p":0.065},{"t":1798092000,"p":0.07},{"t":1798099200,"p":0.06},{"t":1798102800,"p":0.05},{"t":1798106400,"p":0.05},{"t":1798110000,"p":0.055}],"7d":[{"t":1797966000,"p":0.07},{"t":1797973200,"p":0.075},{"t":1797976800,"p":0.07},{"t":1797991200,"p":0.07},{"t":1797994800,"p":0.07},{"t":1798002000,"p":0.07},{"t":1798005600,"p":0.07},{"t":1798012800,"p":0.065},{"t":1798016400,"p":0.065},{"t":1798034400,"p":0.065},{"t":1798038000,"p":0.065},{"t":1798041600,"p":0.065},{"t":1798045200,"p":0.065},{"t":1798052400,"p":0.065},{"t":1798063200,"p":0.065},{"t":1798066800,"p":0.065},{"t":1798070400,"p":0.065},{"t":1798074000,"p":0.065},{"t":1798077600,"p":0.065},{"t":1798084800,"p":0.065},{"t":1798088400,"p":0.065},{"t":1798092000,"p":0.07},{"t":1798099200,"p":0.06},{"t":1798102800,"p":0.05},{"t":1798106400,"p":0.05},{"t":1798110000,"p":0.055}],"30d":[{"t":1798002000,"p":0.07},{"t":1798088400,"p":0.065}]}},{"id":"KXNFLTD-26DEC27CLEBAL-CLEHFANNIN44-2","label":"Harold Fannin Jr.: 2+","isDriver":false,"currentProb":0.04,"delta24hPts":0.5,"volume24h":18.75,"timeframes":{"24h":[{"t":1798030800,"p":0.035},{"t":1798034400,"p":0.045},{"t":1798041600,"p":0.045},{"t":1798048800,"p":0.045},{"t":1798052400,"p":0.045},{"t":1798063200,"p":0.035},{"t":1798066800,"p":0.04},{"t":1798070400,"p":0.04},{"t":1798074000,"p":0.05},{"t":1798077600,"p":0.045},{"t":1798084800,"p":0.05},{"t":1798088400,"p":0.045},{"t":1798099200,"p":0.04},{"t":1798102800,"p":0.04},{"t":1798106400,"p":0.035},{"t":1798110000,"p":0.04}],"7d":[{"t":1797966000,"p":0.04},{"t":1797973200,"p":0.05},{"t":1797976800,"p":0.055},{"t":1797980400,"p":0.03},{"t":1797984000,"p":0.035},{"t":1797987600,"p":0.035},{"t":1797991200,"p":0.035},{"t":1798030800,"p":0.035},{"t":1798034400,"p":0.045},{"t":1798041600,"p":0.045},{"t":1798048800,"p":0.045},{"t":1798052400,"p":0.045},{"t":1798063200,"p":0.035},{"t":1798066800,"p":0.04},{"t":1798070400,"p":0.04},{"t":1798074000,"p":0.05},{"t":1798077600,"p":0.045},{"t":1798084800,"p":0.05},{"t":1798088400,"p":0.045},{"t":1798099200,"p":0.04},{"t":1798102800,"p":0.04},{"t":1798106400,"p":0.035},{"t":1798110000,"p":0.04}],"30d":[{"t":1798002000,"p":0.03},{"t":1798088400,"p":0.05}]}},{"id":"KXNFLTD-26DEC27CLEBAL-CLEKCONCEPCION1-2","label":"KC Concepcion Jr.: 2+","isDriver":false,"currentProb":0.03,"delta24hPts":0,"volume24h":0,"timeframes":{"24h":[{"t":1798034400,"p":0.03},{"t":1798038000,"p":0.03},{"t":1798041600,"p":0.03},{"t":1798045200,"p":0.03},{"t":1798048800,"p":0.03},{"t":1798052400,"p":0.03},{"t":1798063200,"p":0.03},{"t":1798066800,"p":0.03},{"t":1798070400,"p":0.03},{"t":1798077600,"p":0.03},{"t":1798084800,"p":0.03},{"t":1798088400,"p":0.03},{"t":1798099200,"p":0.03},{"t":1798102800,"p":0.03},{"t":1798110000,"p":0.03}],"7d":[{"t":1797966000,"p":0.035},{"t":1797973200,"p":0.035},{"t":1797980400,"p":0.035},{"t":1797991200,"p":0.035},{"t":1797994800,"p":0.035},{"t":1798002000,"p":0.035},{"t":1798012800,"p":0.03},{"t":1798034400,"p":0.03},{"t":1798038000,"p":0.03},{"t":1798041600,"p":0.03},{"t":1798045200,"p":0.03},{"t":1798048800,"p":0.03},{"t":1798052400,"p":0.03},{"t":1798063200,"p":0.03},{"t":1798066800,"p":0.03},{"t":1798070400,"p":0.03},{"t":1798077600,"p":0.03},{"t":1798084800,"p":0.03},{"t":1798088400,"p":0.03},{"t":1798099200,"p":0.03},{"t":1798102800,"p":0.03},{"t":1798110000,"p":0.03}],"30d":[{"t":1798002000,"p":0.035},{"t":1798088400,"p":0.03}]}},{"id":"KXNFLTD-26DEC27CLEBAL-BALJHILL43-2","label":"Justice Hill: 2+","isDriver":false,"currentProb":0.03,"delta24hPts":0,"volume24h":0,"timeframes":{"24h":[{"t":1798030800,"p":0.03},{"t":1798034400,"p":0.03},{"t":1798038000,"p":0.03},{"t":1798041600,"p":0.03},{"t":1798045200,"p":0.03},{"t":1798048800,"p":0.03},{"t":1798052400,"p":0.03},{"t":1798056000,"p":0.03},{"t":1798063200,"p":0.03},{"t":1798066800,"p":0.03},{"t":1798070400,"p":0.03},{"t":1798077600,"p":0.03},{"t":1798084800,"p":0.035},{"t":1798088400,"p":0.025},{"t":1798092000,"p":0.03},{"t":1798099200,"p":0.03},{"t":1798102800,"p":0.03},{"t":1798110000,"p":0.03}],"7d":[{"t":1798020000,"p":0.04},{"t":1798023600,"p":0.03},{"t":1798030800,"p":0.03},{"t":1798034400,"p":0.03},{"t":1798038000,"p":0.03},{"t":1798041600,"p":0.03},{"t":1798045200,"p":0.03},{"t":1798048800,"p":0.03},{"t":1798052400,"p":0.03},{"t":1798056000,"p":0.03},{"t":1798063200,"p":0.03},{"t":1798066800,"p":0.03},{"t":1798070400,"p":0.03},{"t":1798077600,"p":0.03},{"t":1798084800,"p":0.035},{"t":1798088400,"p":0.025},{"t":1798092000,"p":0.03},{"t":1798099200,"p":0.03},{"t":1798102800,"p":0.03},{"t":1798110000,"p":0.03}],"30d":[{"t":1798088400,"p":0.025}]}},{"id":"KXNFLTD-26DEC27CLEBAL-BALMANDREWS89-2","label":"Mark Andrews: 2+","isDriver":false,"currentProb":0.025,"delta24hPts":0,"volume24h":0,"timeframes":{"24h":[{"t":1798034400,"p":0.025},{"t":1798038000,"p":0.02},{"t":1798041600,"p":0.02},{"t":1798045200,"p":0.02},{"t":1798048800,"p":0.02},{"t":1798052400,"p":0.02},{"t":1798063200,"p":0.025},{"t":1798066800,"p":0.025},{"t":1798070400,"p":0.025},{"t":1798074000,"p":0.02},{"t":1798077600,"p":0.02},{"t":1798084800,"p":0.025},{"t":1798088400,"p":0.02},{"t":1798099200,"p":0.025},{"t":1798102800,"p":0.025},{"t":1798110000,"p":0.025}],"7d":[{"t":1797966000,"p":0.025},{"t":1797969600,"p":0.025},{"t":1797973200,"p":0.03},{"t":1797976800,"p":0.02},{"t":1797991200,"p":0.02},{"t":1797994800,"p":0.025},{"t":1797998400,"p":0.025},{"t":1798002000,"p":0.02},{"t":1798009200,"p":0.02},{"t":1798012800,"p":0.02},{"t":1798034400,"p":0.025},{"t":1798038000,"p":0.02},{"t":1798041600,"p":0.02},{"t":1798045200,"p":0.02},{"t":1798048800,"p":0.02},{"t":1798052400,"p":0.02},{"t":1798063200,"p":0.025},{"t":1798066800,"p":0.025},{"t":1798070400,"p":0.025},{"t":1798074000,"p":0.02},{"t":1798077600,"p":0.02},{"t":1798084800,"p":0.025},{"t":1798088400,"p":0.02},{"t":1798099200,"p":0.025},{"t":1798102800,"p":0.025},{"t":1798110000,"p":0.025}],"30d":[{"t":1798002000,"p":0.02},{"t":1798088400,"p":0.02}]}},{"id":"KXNFLTD-26DEC27CLEBAL-BALJLANE6-2","label":"Ja'Kobi Lane: 2+","isDriver":false,"currentProb":0.025,"delta24hPts":-0.5,"volume24h":0,"timeframes":{"24h":[{"t":1798034400,"p":0.03},{"t":1798038000,"p":0.03},{"t":1798041600,"p":0.03},{"t":1798045200,"p":0.03},{"t":1798048800,"p":0.03},{"t":1798052400,"p":0.03},{"t":1798059600,"p":0.025},{"t":1798063200,"p":0.025},{"t":1798066800,"p":0.03},{"t":1798070400,"p":0.025},{"t":1798077600,"p":0.025},{"t":1798084800,"p":0.03},{"t":1798088400,"p":0.025},{"t":1798099200,"p":0.025},{"t":1798102800,"p":0.025},{"t":1798110000,"p":0.025}],"7d":[{"t":1797966000,"p":0.025},{"t":1797969600,"p":0.025},{"t":1797973200,"p":0.035},{"t":1797976800,"p":0.03},{"t":1797991200,"p":0.03},{"t":1797994800,"p":0.03},{"t":1798002000,"p":0.03},{"t":1798012800,"p":0.03},{"t":1798034400,"p":0.03},{"t":1798038000,"p":0.03},{"t":1798041600,"p":0.03},{"t":1798045200,"p":0.03},{"t":1798048800,"p":0.03},{"t":1798052400,"p":0.03},{"t":1798059600,"p":0.025},{"t":1798063200,"p":0.025},{"t":1798066800,"p":0.03},{"t":1798070400,"p":0.025},{"t":1798077600,"p":0.025},{"t":1798084800,"p":0.03},{"t":1798088400,"p":0.025},{"t":1798099200,"p":0.025},{"t":1798102800,"p":0.025},{"t":1798110000,"p":0.025}],"30d":[{"t":1798002000,"p":0.03},{"t":1798088400,"p":0.025}]}},{"id":"KXNFLTD-26DEC27CLEBAL-CLEDBOSTON12-2","label":"Denzel Boston: 2+","isDriver":false,"currentProb":0.025,"delta24hPts":0,"volume24h":0,"timeframes":{"24h":[{"t":1798034400,"p":0.025},{"t":1798038000,"p":0.025},{"t":1798041600,"p":0.025},{"t":1798048800,"p":0.025},{"t":1798052400,"p":0.025},{"t":1798063200,"p":0.025},{"t":1798066800,"p":0.025},{"t":1798070400,"p":0.025},{"t":1798074000,"p":0.025},{"t":1798077600,"p":0.025},{"t":1798084800,"p":0.025},{"t":1798088400,"p":0.02},{"t":1798092000,"p":0.025},{"t":1798099200,"p":0.025},{"t":1798102800,"p":0.025},{"t":1798110000,"p":0.025}],"7d":[{"t":1797966000,"p":0.03},{"t":1797980400,"p":0.025},{"t":1797991200,"p":0.03},{"t":1797994800,"p":0.025},{"t":1798012800,"p":0.025},{"t":1798034400,"p":0.025},{"t":1798038000,"p":0.025},{"t":1798041600,"p":0.025},{"t":1798048800,"p":0.025},{"t":1798052400,"p":0.025},{"t":1798063200,"p":0.025},{"t":1798066800,"p":0.025},{"t":1798070400,"p":0.025},{"t":1798074000,"p":0.025},{"t":1798077600,"p":0.025},{"t":1798084800,"p":0.025},{"t":1798088400,"p":0.02},{"t":1798092000,"p":0.025},{"t":1798099200,"p":0.025},{"t":1798102800,"p":0.025},{"t":1798110000,"p":0.025}],"30d":[{"t":1798002000,"p":0.025},{"t":1798088400,"p":0.02}]}},{"id":"KXNFLTD-26DEC27CLEBAL-BALDHENRY22-3","label":"Derrick Henry: 3+","isDriver":false,"currentProb":0.02,"delta24hPts":-1,"volume24h":18.75,"timeframes":{"24h":[{"t":1798034400,"p":0.03},{"t":1798038000,"p":0.04},{"t":1798041600,"p":0.035},{"t":1798045200,"p":0.035},{"t":1798048800,"p":0.035},{"t":1798052400,"p":0.035},{"t":1798059600,"p":0.03},{"t":1798063200,"p":0.03},{"t":1798066800,"p":0.03},{"t":1798070400,"p":0.03},{"t":1798074000,"p":0.05},{"t":1798077600,"p":0.03},{"t":1798084800,"p":0.03},{"t":1798088400,"p":0.03},{"t":1798099200,"p":0.025},{"t":1798102800,"p":0.04},{"t":1798110000,"p":0.02}],"7d":[{"t":1797998400,"p":0.035},{"t":1798002000,"p":0.035},{"t":1798009200,"p":0.035},{"t":1798012800,"p":0.035},{"t":1798016400,"p":0.035},{"t":1798034400,"p":0.03},{"t":1798038000,"p":0.04},{"t":1798041600,"p":0.035},{"t":1798045200,"p":0.035},{"t":1798048800,"p":0.035},{"t":1798052400,"p":0.035},{"t":1798059600,"p":0.03},{"t":1798063200,"p":0.03},{"t":1798066800,"p":0.03},{"t":1798070400,"p":0.03},{"t":1798074000,"p":0.05},{"t":1798077600,"p":0.03},{"t":1798084800,"p":0.03},{"t":1798088400,"p":0.03},{"t":1798099200,"p":0.025},{"t":1798102800,"p":0.04},{"t":1798110000,"p":0.02}],"30d":[{"t":1798002000,"p":0.035},{"t":1798088400,"p":0.05}]}},{"id":"KXNFLTD-26DEC27CLEBAL-CLEDSAMPSON22-2","label":"Dylan Sampson: 2+","isDriver":false,"currentProb":0.02,"delta24hPts":-0.5,"volume24h":0,"timeframes":{"24h":[{"t":1798034400,"p":0.025},{"t":1798038000,"p":0.025},{"t":1798041600,"p":0.025},{"t":1798045200,"p":0.025},{"t":1798048800,"p":0.025},{"t":1798052400,"p":0.02},{"t":1798056000,"p":0.02},{"t":1798059600,"p":0.02},{"t":1798063200,"p":0.025},{"t":1798066800,"p":0.02},{"t":1798070400,"p":0.015},{"t":1798077600,"p":0.015},{"t":1798081200,"p":0.015},{"t":1798084800,"p":0.015},{"t":1798088400,"p":0.015},{"t":1798099200,"p":0.015},{"t":1798102800,"p":0.025},{"t":1798110000,"p":0.02}],"7d":[{"t":1797966000,"p":0.025},{"t":1797976800,"p":0.025},{"t":1797980400,"p":0.03},{"t":1797991200,"p":0.03},{"t":1797994800,"p":0.03},{"t":1798002000,"p":0.03},{"t":1798012800,"p":0.03},{"t":1798034400,"p":0.025},{"t":1798038000,"p":0.025},{"t":1798041600,"p":0.025},{"t":1798045200,"p":0.025},{"t":1798048800,"p":0.025},{"t":1798052400,"p":0.02},{"t":1798056000,"p":0.02},{"t":1798059600,"p":0.02},{"t":1798063200,"p":0.025},{"t":1798066800,"p":0.02},{"t":1798070400,"p":0.015},{"t":1798077600,"p":0.015},{"t":1798081200,"p":0.015},{"t":1798084800,"p":0.015},{"t":1798088400,"p":0.015},{"t":1798099200,"p":0.015},{"t":1798102800,"p":0.025},{"t":1798110000,"p":0.02}],"30d":[{"t":1798002000,"p":0.03},{"t":1798088400,"p":0.015}]}},{"id":"KXNFLTD-26DEC27CLEBAL-CLERSANDERS23-2","label":"Raheim Sanders: 2+","isDriver":false,"currentProb":0.02,"delta24hPts":-6.5,"volume24h":8431.55,"timeframes":{"24h":[{"t":1798030800,"p":0.085},{"t":1798034400,"p":0.085},{"t":1798038000,"p":0.085},{"t":1798041600,"p":0.085},{"t":1798045200,"p":0.085},{"t":1798048800,"p":0.08},{"t":1798052400,"p":0.08},{"t":1798056000,"p":0.08},{"t":1798059600,"p":0.085},{"t":1798063200,"p":0.08},{"t":1798066800,"p":0.05},{"t":1798070400,"p":0.02},{"t":1798074000,"p":0.025},{"t":1798077600,"p":0.02},{"t":1798081200,"p":0.02},{"t":1798084800,"p":0.025},{"t":1798088400,"p":0.02},{"t":1798092000,"p":0.015},{"t":1798099200,"p":0.02},{"t":1798102800,"p":0.02},{"t":1798110000,"p":0.02}],"7d":[{"t":1797966000,"p":0.095},{"t":1797980400,"p":0.095},{"t":1797991200,"p":0.095},{"t":1797994800,"p":0.095},{"t":1798002000,"p":0.095},{"t":1798005600,"p":0.1},{"t":1798012800,"p":0.095},{"t":1798016400,"p":0.085},{"t":1798030800,"p":0.085},{"t":1798034400,"p":0.085},{"t":1798038000,"p":0.085},{"t":1798041600,"p":0.085},{"t":1798045200,"p":0.085},{"t":1798048800,"p":0.08},{"t":1798052400,"p":0.08},{"t":1798056000,"p":0.08},{"t":1798059600,"p":0.085},{"t":1798063200,"p":0.08},{"t":1798066800,"p":0.05},{"t":1798070400,"p":0.02},{"t":1798074000,"p":0.025},{"t":1798077600,"p":0.02},{"t":1798081200,"p":0.02},{"t":1798084800,"p":0.025},{"t":1798088400,"p":0.02},{"t":1798092000,"p":0.015},{"t":1798099200,"p":0.02},{"t":1798102800,"p":0.02},{"t":1798110000,"p":0.02}],"30d":[{"t":1798002000,"p":0.095},{"t":1798088400,"p":0.02}]}},{"id":"KXNFLTD-26DEC27CLEBAL-CLESSANDERS2-2","label":"Shedeur Sanders: 2+","isDriver":false,"currentProb":0.02,"delta24hPts":0.5,"volume24h":0,"timeframes":{"24h":[{"t":1798034400,"p":0.015},{"t":1798038000,"p":0.015},{"t":1798041600,"p":0.015},{"t":1798048800,"p":0.015},{"t":1798052400,"p":0.015},{"t":1798063200,"p":0.015},{"t":1798066800,"p":0.02},{"t":1798070400,"p":0.02},{"t":1798081200,"p":0.015},{"t":1798084800,"p":0.02},{"t":1798092000,"p":0.015},{"t":1798099200,"p":0.02},{"t":1798102800,"p":0.02},{"t":1798110000,"p":0.02}],"7d":[{"t":1797966000,"p":0.02},{"t":1797980400,"p":0.015},{"t":1797991200,"p":0.015},{"t":1798034400,"p":0.015},{"t":1798038000,"p":0.015},{"t":1798041600,"p":0.015},{"t":1798048800,"p":0.015},{"t":1798052400,"p":0.015},{"t":1798063200,"p":0.015},{"t":1798066800,"p":0.02},{"t":1798070400,"p":0.02},{"t":1798081200,"p":0.015},{"t":1798084800,"p":0.02},{"t":1798092000,"p":0.015},{"t":1798099200,"p":0.02},{"t":1798102800,"p":0.02},{"t":1798110000,"p":0.02}],"30d":[{"t":1798002000,"p":0.015},{"t":1798088400,"p":0.02}]}},{"id":"KXNFLTD-26DEC27CLEBAL-CLEHFANNIN44-3","label":"Harold Fannin Jr.: 3+","isDriver":false,"currentProb":0.015,"delta24hPts":0,"volume24h":9,"timeframes":{"24h":[{"t":1798034400,"p":0.015},{"t":1798038000,"p":0.015},{"t":1798041600,"p":0.015},{"t":1798045200,"p":0.015},{"t":1798048800,"p":0.015},{"t":1798052400,"p":0.015},{"t":1798059600,"p":0.015},{"t":1798063200,"p":0.015},{"t":1798066800,"p":0.015},{"t":1798070400,"p":0.015},{"t":1798074000,"p":0.015},{"t":1798077600,"p":0.02},{"t":1798081200,"p":0.015},{"t":1798084800,"p":0.015},{"t":1798088400,"p":0.015},{"t":1798095600,"p":0.015},{"t":1798099200,"p":0.015},{"t":1798102800,"p":0.015},{"t":1798110000,"p":0.015}],"7d":[{"t":1797998400,"p":0.01},{"t":1798002000,"p":0.015},{"t":1798012800,"p":0.015},{"t":1798016400,"p":0.015},{"t":1798034400,"p":0.015},{"t":1798038000,"p":0.015},{"t":1798041600,"p":0.015},{"t":1798045200,"p":0.015},{"t":1798048800,"p":0.015},{"t":1798052400,"p":0.015},{"t":1798059600,"p":0.015},{"t":1798063200,"p":0.015},{"t":1798066800,"p":0.015},{"t":1798070400,"p":0.015},{"t":1798074000,"p":0.015},{"t":1798077600,"p":0.02},{"t":1798081200,"p":0.015},{"t":1798084800,"p":0.015},{"t":1798088400,"p":0.015},{"t":1798095600,"p":0.015},{"t":1798099200,"p":0.015},{"t":1798102800,"p":0.015},{"t":1798110000,"p":0.015}],"30d":[{"t":1798002000,"p":0.01},{"t":1798088400,"p":0.02}]}},{"id":"KXNFLTD-26DEC27CLEBAL-BALZFLOWERS4-3","label":"Zay Flowers: 3+","isDriver":false,"currentProb":0.015,"delta24hPts":-0.5,"volume24h":0,"timeframes":{"24h":[{"t":1798034400,"p":0.02},{"t":1798038000,"p":0.015},{"t":1798041600,"p":0.015},{"t":1798045200,"p":0.015},{"t":1798052400,"p":0.015},{"t":1798059600,"p":0.015},{"t":1798063200,"p":0.015},{"t":1798066800,"p":0.02},{"t":1798070400,"p":0.015},{"t":1798074000,"p":0.015},{"t":1798077600,"p":0.015},{"t":1798081200,"p":0.015},{"t":1798084800,"p":0.015},{"t":1798088400,"p":0.015},{"t":1798095600,"p":0.015},{"t":1798099200,"p":0.015},{"t":1798102800,"p":0.015},{"t":1798110000,"p":0.015}],"7d":[{"t":1797998400,"p":0.015},{"t":1798002000,"p":0.02},{"t":1798012800,"p":0.015},{"t":1798034400,"p":0.02},{"t":1798038000,"p":0.015},{"t":1798041600,"p":0.015},{"t":1798045200,"p":0.015},{"t":1798052400,"p":0.015},{"t":1798059600,"p":0.015},{"t":1798063200,"p":0.015},{"t":1798066800,"p":0.02},{"t":1798070400,"p":0.015},{"t":1798074000,"p":0.015},{"t":1798077600,"p":0.015},{"t":1798081200,"p":0.015},{"t":1798084800,"p":0.015},{"t":1798088400,"p":0.015},{"t":1798095600,"p":0.015},{"t":1798099200,"p":0.015},{"t":1798102800,"p":0.015},{"t":1798110000,"p":0.015}],"30d":[{"t":1798002000,"p":0.02},{"t":1798088400,"p":0.015}]}},{"id":"KXNFLTD-26DEC27CLEBAL-BALJBRISSETT7-2","label":"Jacoby Brissett: 2+","isDriver":false,"currentProb":0.015,"delta24hPts":0,"volume24h":0,"timeframes":{"24h":[{"t":1798034400,"p":0.015},{"t":1798038000,"p":0.015},{"t":1798041600,"p":0.015},{"t":1798045200,"p":0.015},{"t":1798052400,"p":0.015},{"t":1798059600,"p":0.015},{"t":1798063200,"p":0.015},{"t":1798066800,"p":0.015},{"t":1798070400,"p":0.015},{"t":1798077600,"p":0.015},{"t":1798081200,"p":0.015},{"t":1798084800,"p":0.015},{"t":1798088400,"p":0.015},{"t":1798099200,"p":0.015},{"t":1798102800,"p":0.015},{"t":1798110000,"p":0.015}],"7d":[{"t":1797994800,"p":0.01},{"t":1797998400,"p":0.015},{"t":1798009200,"p":0.015},{"t":1798012800,"p":0.015},{"t":1798034400,"p":0.015},{"t":1798038000,"p":0.015},{"t":1798041600,"p":0.015},{"t":1798045200,"p":0.015},{"t":1798052400,"p":0.015},{"t":1798059600,"p":0.015},{"t":1798063200,"p":0.015},{"t":1798066800,"p":0.015},{"t":1798070400,"p":0.015},{"t":1798077600,"p":0.015},{"t":1798081200,"p":0.015},{"t":1798084800,"p":0.015},{"t":1798088400,"p":0.015},{"t":1798099200,"p":0.015},{"t":1798102800,"p":0.015},{"t":1798110000,"p":0.015}],"30d":[{"t":1798002000,"p":0.01},{"t":1798088400,"p":0.015}]}},{"id":"KXNFLTD-26DEC27CLEBAL-BALMHIBNER88-2","label":"Matt Hibner: 2+","isDriver":false,"currentProb":0.015,"delta24hPts":0,"volume24h":0,"timeframes":{"24h":[{"t":1798034400,"p":0.015},{"t":1798038000,"p":0.015},{"t":1798041600,"p":0.015},{"t":1798045200,"p":0.015},{"t":1798048800,"p":0.015},{"t":1798052400,"p":0.015},{"t":1798063200,"p":0.015},{"t":1798066800,"p":0.015},{"t":1798077600,"p":0.015},{"t":1798081200,"p":0.015},{"t":1798084800,"p":0.015},{"t":1798088400,"p":0.015},{"t":1798099200,"p":0.015},{"t":1798102800,"p":0.015},{"t":1798110000,"p":0.015}],"7d":[{"t":1797994800,"p":0.01},{"t":1797998400,"p":0.015},{"t":1798002000,"p":0.015},{"t":1798012800,"p":0.015},{"t":1798034400,"p":0.015},{"t":1798038000,"p":0.015},{"t":1798041600,"p":0.015},{"t":1798045200,"p":0.015},{"t":1798048800,"p":0.015},{"t":1798052400,"p":0.015},{"t":1798063200,"p":0.015},{"t":1798066800,"p":0.015},{"t":1798077600,"p":0.015},{"t":1798081200,"p":0.015},{"t":1798084800,"p":0.015},{"t":1798088400,"p":0.015},{"t":1798099200,"p":0.015},{"t":1798102800,"p":0.015},{"t":1798110000,"p":0.015}],"30d":[{"t":1798002000,"p":0.01},{"t":1798088400,"p":0.015}]}},{"id":"KXNFLTD-26DEC27CLEBAL-BALESARRATT13-2","label":"Elijah Sarratt: 2+","isDriver":false,"currentProb":0.015,"delta24hPts":0,"volume24h":0,"timeframes":{"24h":[{"t":1798034400,"p":0.015},{"t":1798038000,"p":0.015},{"t":1798041600,"p":0.015},{"t":1798045200,"p":0.015},{"t":1798048800,"p":0.015},{"t":1798052400,"p":0.015},{"t":1798059600,"p":0.015},{"t":1798063200,"p":0.015},{"t":1798066800,"p":0.015},{"t":1798070400,"p":0.015},{"t":1798077600,"p":0.015},{"t":1798081200,"p":0.015},{"t":1798084800,"p":0.015},{"t":1798088400,"p":0.015},{"t":1798099200,"p":0.015},{"t":1798102800,"p":0.015},{"t":1798110000,"p":0.015}],"7d":[{"t":1797984000,"p":0.01},{"t":1797991200,"p":0.015},{"t":1797994800,"p":0.01},{"t":1798002000,"p":0.015},{"t":1798009200,"p":0.015},{"t":1798012800,"p":0.015},{"t":1798034400,"p":0.015},{"t":1798038000,"p":0.015},{"t":1798041600,"p":0.015},{"t":1798045200,"p":0.015},{"t":1798048800,"p":0.015},{"t":1798052400,"p":0.015},{"t":1798059600,"p":0.015},{"t":1798063200,"p":0.015},{"t":1798066800,"p":0.015},{"t":1798070400,"p":0.015},{"t":1798077600,"p":0.015},{"t":1798081200,"p":0.015},{"t":1798084800,"p":0.015},{"t":1798088400,"p":0.015},{"t":1798099200,"p":0.015},{"t":1798102800,"p":0.015},{"t":1798110000,"p":0.015}],"30d":[{"t":1798002000,"p":0.01},{"t":1798088400,"p":0.015}]}},{"id":"KXNFLTD-26DEC27CLEBAL-CLEJJEUDY3-2","label":"Jerry Jeudy: 2+","isDriver":false,"currentProb":0.015,"delta24hPts":0,"volume24h":0,"timeframes":{"24h":[{"t":1798034400,"p":0.015},{"t":1798038000,"p":0.015},{"t":1798041600,"p":0.015},{"t":1798045200,"p":0.015},{"t":1798048800,"p":0.015},{"t":1798052400,"p":0.015},{"t":1798059600,"p":0.015},{"t":1798063200,"p":0.015},{"t":1798066800,"p":0.015},{"t":1798070400,"p":0.015},{"t":1798077600,"p":0.015},{"t":1798081200,"p":0.015},{"t":1798084800,"p":0.015},{"t":1798092000,"p":0.015},{"t":1798095600,"p":0.015},{"t":1798099200,"p":0.015},{"t":1798102800,"p":0.015},{"t":1798110000,"p":0.015}],"7d":[{"t":1797966000,"p":0.015},{"t":1797973200,"p":0.015},{"t":1797980400,"p":0.01},{"t":1797991200,"p":0.015},{"t":1797998400,"p":0.015},{"t":1798002000,"p":0.015},{"t":1798009200,"p":0.015},{"t":1798012800,"p":0.015},{"t":1798034400,"p":0.015},{"t":1798038000,"p":0.015},{"t":1798041600,"p":0.015},{"t":1798045200,"p":0.015},{"t":1798048800,"p":0.015},{"t":1798052400,"p":0.015},{"t":1798059600,"p":0.015},{"t":1798063200,"p":0.015},{"t":1798066800,"p":0.015},{"t":1798070400,"p":0.015},{"t":1798077600,"p":0.015},{"t":1798081200,"p":0.015},{"t":1798084800,"p":0.015},{"t":1798092000,"p":0.015},{"t":1798095600,"p":0.015},{"t":1798099200,"p":0.015},{"t":1798102800,"p":0.015},{"t":1798110000,"p":0.015}],"30d":[{"t":1798002000,"p":0.01},{"t":1798088400,"p":0.015}]}},{"id":"KXNFLTD-26DEC27CLEBAL-CLERSANDERS23-3","label":"Raheim Sanders: 3+","isDriver":false,"currentProb":0.015,"delta24hPts":-1,"volume24h":301.17,"timeframes":{"24h":[{"t":1798034400,"p":0.025},{"t":1798038000,"p":0.025},{"t":1798041600,"p":0.025},{"t":1798045200,"p":0.025},{"t":1798059600,"p":0.015},{"t":1798063200,"p":0.02},{"t":1798066800,"p":0.01},{"t":1798070400,"p":0.01},{"t":1798074000,"p":0.02},{"t":1798077600,"p":0.015},{"t":1798081200,"p":0.015},{"t":1798084800,"p":0.015},{"t":1798088400,"p":0.015},{"t":1798092000,"p":0.015},{"t":1798095600,"p":0.015},{"t":1798099200,"p":0.015},{"t":1798102800,"p":0.025},{"t":1798110000,"p":0.015}],"7d":[{"t":1797998400,"p":0.025},{"t":1798002000,"p":0.025},{"t":1798009200,"p":0.025},{"t":1798012800,"p":0.025},{"t":1798034400,"p":0.025},{"t":1798038000,"p":0.025},{"t":1798041600,"p":0.025},{"t":1798045200,"p":0.025},{"t":1798059600,"p":0.015},{"t":1798063200,"p":0.02},{"t":1798066800,"p":0.01},{"t":1798070400,"p":0.01},{"t":1798074000,"p":0.02},{"t":1798077600,"p":0.015},{"t":1798081200,"p":0.015},{"t":1798084800,"p":0.015},{"t":1798088400,"p":0.015},{"t":1798092000,"p":0.015},{"t":1798095600,"p":0.015},{"t":1798099200,"p":0.015},{"t":1798102800,"p":0.025},{"t":1798110000,"p":0.015}],"30d":[{"t":1798002000,"p":0.025},{"t":1798088400,"p":0.01}]}},{"id":"KXNFLTD-26DEC27CLEBAL-BALJCUEVAS85-2","label":"Josh Cuevas: 2+","isDriver":false,"currentProb":0.01,"delta24hPts":0,"volume24h":0,"timeframes":{"24h":[{"t":1798034400,"p":0.01},{"t":1798038000,"p":0.005},{"t":1798041600,"p":0.005},{"t":1798045200,"p":0.005},{"t":1798048800,"p":0.005},{"t":1798052400,"p":0.005},{"t":1798063200,"p":0.01},{"t":1798066800,"p":0.01},{"t":1798070400,"p":0.01},{"t":1798081200,"p":0.005},{"t":1798084800,"p":0.01},{"t":1798088400,"p":0.005},{"t":1798099200,"p":0.01},{"t":1798102800,"p":0.01},{"t":1798110000,"p":0.01}],"7d":[{"t":1798020000,"p":0.01},{"t":1798034400,"p":0.01},{"t":1798038000,"p":0.005},{"t":1798041600,"p":0.005},{"t":1798045200,"p":0.005},{"t":1798048800,"p":0.005},{"t":1798052400,"p":0.005},{"t":1798063200,"p":0.01},{"t":1798066800,"p":0.01},{"t":1798070400,"p":0.01},{"t":1798081200,"p":0.005},{"t":1798084800,"p":0.01},{"t":1798088400,"p":0.005},{"t":1798099200,"p":0.01},{"t":1798102800,"p":0.01},{"t":1798110000,"p":0.01}],"30d":[{"t":1798088400,"p":0.01}]}},{"id":"KXNFLTD-26DEC27CLEBAL-BALJHILL43-3","label":"Justice Hill: 3+","isDriver":false,"currentProb":0.01,"delta24hPts":0,"volume24h":2,"timeframes":{"24h":[{"t":1798059600,"p":0.01},{"t":1798063200,"p":0.01},{"t":1798066800,"p":0.015},{"t":1798070400,"p":0.01},{"t":1798074000,"p":0.01},{"t":1798077600,"p":0.005},{"t":1798084800,"p":0.01},{"t":1798088400,"p":0.005},{"t":1798099200,"p":0.01},{"t":1798102800,"p":0.01}],"7d":[{"t":1798059600,"p":0.01},{"t":1798063200,"p":0.01},{"t":1798066800,"p":0.015},{"t":1798070400,"p":0.01},{"t":1798074000,"p":0.01},{"t":1798077600,"p":0.005},{"t":1798084800,"p":0.01},{"t":1798088400,"p":0.005},{"t":1798099200,"p":0.01},{"t":1798102800,"p":0.01}],"30d":[{"t":1798088400,"p":0.01}]}}]}};
+  const POLY_COLOR = '#2563EB';
+  const KALSHI_COLOR = '#059669';
+  const PALETTE = [
+    '#2563EB', '#059669', '#D97706', '#7C3AED', '#E11D48',
+    '#0891B2', '#EA580C', '#4F46E5', '#0D9488', '#DB2777',
+    '#65A30D', '#B45309', '#6366F1', '#0284C7', '#BE123C'
+  ];
+
+  const svg = document.getElementById('pshq-svg');
+  const emptyEl = document.getElementById('pshq-empty');
+  const tooltip = document.getElementById('pshq-tooltip');
+  const wrap = document.getElementById('pshq-chart-wrap');
+  const optionsPanel = document.getElementById('pshq-options-panel');
+  const optionsGrid = document.getElementById('pshq-options-grid');
+  const optionsTitle = document.getElementById('pshq-options-title');
+  const searchInput = document.getElementById('pshq-search');
+
+  const state = {
+    mode: 'compare',
+    tf: DATA.defaultTimeframe || '7d',
+    selectedIds: {
+      polymarket: new Set(),
+      kalshi: new Set()
+    },
+    preset: {
+      polymarket: 'top5',
+      kalshi: 'top5'
+    },
+    searchQuery: ''
+  };
+
+  function initSelection(platformKey) {
+    const plat = DATA[platformKey];
+    if (!plat || !plat.outcomes.length) return;
+    const set = state.selectedIds[platformKey];
+    set.clear();
+    const driver = plat.outcomes.find(o => o.isDriver) || plat.outcomes[0];
+    if (driver) set.add(driver.id);
+    for (const o of plat.outcomes) {
+      if (set.size >= 5) break;
+      set.add(o.id);
+    }
+  }
+  initSelection('polymarket');
+  initSelection('kalshi');
+
+  function getOptionColor(platformKey, idx, isDriver) {
+    if (isDriver) return platformKey === 'kalshi' ? KALSHI_COLOR : POLY_COLOR;
+    const basePalette = platformKey === 'kalshi'
+      ? ['#059669', '#2563EB', '#D97706', '#7C3AED', '#E11D48', '#0891B2', '#EA580C', '#4F46E5', '#0D9488', '#DB2777', '#65A30D']
+      : PALETTE;
+    return basePalette[(idx + 1) % basePalette.length];
+  }
+
+  function fmtPct(p) {
+    return Number.isFinite(p) ? (p * 100).toFixed(1) + '%' : 'N/A';
+  }
+
+  function fmtDelta(d) {
+    if (d === null || d === undefined || !Number.isFinite(d)) return '';
+    if (Math.abs(d) < 0.05) return '0.0 pts';
+    return (d > 0 ? '+' : '') + d.toFixed(1) + ' pts';
+  }
+
+  function fmtTick(ts, span) {
+    const d = new Date(ts * 1000);
+    if (span <= 36 * 3600) {
+      return d.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
+    }
+    return d.toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric' });
+  }
+
+  function fmtFull(ts) {
+    return new Date(ts * 1000).toLocaleString('en-US', {
+      timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
+    });
+  }
+
+  function getPts(outcome, tf) {
+    if (!outcome || !outcome.timeframes) return [];
+    const history = [tf, '7d', '30d'].map(key => outcome.timeframes[key]).find(points => points?.length >= 2)
+      || outcome.timeframes['24h'] || [];
+    const lastHistoryTime = history.at(-1)?.t || 0;
+    const livePoints = (outcome.livePoints || []).filter(point => point.t > lastHistoryTime);
+    return history.concat(livePoints);
+  }
+
+  // Static header elements
+  document.getElementById('pshq-title').textContent = DATA.title;
+  const pillsEl = document.getElementById('pshq-pills');
+  pillsEl.innerHTML =
+    '<span class="pshq-pill pshq-pill-cat">' + DATA.category + '</span>' +
+    '<span class="pshq-pill pshq-pill-driver">★ Top Mover: ' + DATA.driverLabel + '</span>' +
+    (DATA.polymarket ? '<span class="pshq-pill pshq-pill-poly"><span class="pshq-dot" style="background:' + POLY_COLOR + '"></span>Polymarket</span>' : '') +
+    (DATA.kalshi ? '<span class="pshq-pill pshq-pill-kalshi"><span class="pshq-dot" style="background:' + KALSHI_COLOR + '"></span>Kalshi</span>' : '');
+
+  document.getElementById('count-poly').textContent = DATA.polymarket ? DATA.polymarket.outcomes.length : 'N/A';
+  document.getElementById('count-kalshi').textContent = DATA.kalshi ? DATA.kalshi.outcomes.length : 'N/A';
+  if (!DATA.polymarket) document.getElementById('btn-mode-poly').classList.add('disabled');
+  if (!DATA.kalshi) document.getElementById('btn-mode-kalshi').classList.add('disabled');
+
+  const linksEl = document.getElementById('pshq-links');
+  if (DATA.polymarket) {
+    const a = document.createElement('a');
+    a.href = DATA.polymarket.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = 'View on Polymarket ↗';
+    linksEl.appendChild(a);
+  }
+  if (DATA.kalshi) {
+    const a = document.createElement('a');
+    a.href = DATA.kalshi.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.style.color = '#047857';
+    a.textContent = 'View on Kalshi ↗';
+    linksEl.appendChild(a);
+  }
+
+  function renderKpis() {
+    const kpisEl = document.getElementById('pshq-kpis');
+    const polyDriver = DATA.polymarket?.outcomes.find(o => o.isDriver) || DATA.polymarket?.outcomes[0];
+    const kalshiDriver = DATA.kalshi?.outcomes.find(o => o.isDriver) || DATA.kalshi?.outcomes[0];
+    const items = [];
+
+    if (state.mode === 'compare' || state.mode === 'polymarket') {
+      if (polyDriver) {
+        const d = polyDriver.delta24hPts;
+        const cls = d > 0.05 ? 'up' : (d < -0.05 ? 'down' : 'flat');
+        items.push(
+          '<div class="pshq-kpi">' +
+            '<div class="pshq-kpi-label" style="color:' + POLY_COLOR + '">Polymarket · ' + polyDriver.label + '</div>' +
+            '<div class="pshq-prob" style="color:' + POLY_COLOR + '">' + fmtPct(polyDriver.currentProb) + '</div>' +
+            (d !== null && d !== undefined ? '<div class="pshq-delta ' + cls + '">' + (d > 0.05 ? '▲ ' : (d < -0.05 ? '▼ ' : '• ')) + fmtDelta(d) + ' (24h)</div>' : '') +
+          '</div>'
+        );
+      }
+    }
+    if (state.mode === 'compare' || state.mode === 'kalshi') {
+      if (kalshiDriver) {
+        const d = kalshiDriver.delta24hPts;
+        const cls = d > 0.05 ? 'up' : (d < -0.05 ? 'down' : 'flat');
+        items.push(
+          '<div class="pshq-kpi">' +
+            '<div class="pshq-kpi-label" style="color:' + KALSHI_COLOR + '">Kalshi · ' + kalshiDriver.label + '</div>' +
+            '<div class="pshq-prob" style="color:' + KALSHI_COLOR + '">' + fmtPct(kalshiDriver.currentProb) + '</div>' +
+            (d !== null && d !== undefined ? '<div class="pshq-delta ' + cls + '">' + (d > 0.05 ? '▲ ' : (d < -0.05 ? '▼ ' : '• ')) + fmtDelta(d) + ' (24h)</div>' : '') +
+          '</div>'
+        );
+      }
+    }
+    kpisEl.innerHTML = items.join('');
+  }
+
+  function renderOptionsPanel(platformKey) {
+    const plat = DATA[platformKey];
+    if (!plat) {
+      optionsPanel.style.display = 'none';
+      return;
+    }
+    optionsPanel.style.display = 'block';
+    const platName = platformKey === 'polymarket' ? 'Polymarket' : 'Kalshi';
+    const selectedSet = state.selectedIds[platformKey];
+    optionsTitle.textContent = platName + ' — All ' + plat.outcomes.length + ' Live Options (click any option to plot/hide)';
+    searchInput.style.display = plat.outcomes.length > 8 ? 'inline-block' : 'none';
+
+    document.querySelectorAll('.pshq-mini-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.preset === state.preset[platformKey]);
+    });
+
+    const q = state.searchQuery.trim().toLowerCase();
+    const filtered = plat.outcomes
+      .map((o, idx) => ({ o, idx }))
+      .filter(({ o }) => !q || o.label.toLowerCase().includes(q));
+
+    optionsGrid.innerHTML = '';
+    filtered.forEach(({ o, idx }) => {
+      const isSelected = selectedSet.has(o.id);
+      const color = getOptionColor(platformKey, idx, o.isDriver);
+      const d = o.delta24hPts;
+      const dCls = d > 0.05 ? 'up' : (d < -0.05 ? 'down' : 'flat');
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pshq-opt-chip' + (isSelected ? ' selected' : '');
+      btn.innerHTML =
+        '<span class="pshq-opt-left">' +
+          '<span class="pshq-opt-swatch" style="' + (isSelected ? 'background:' + color + ';border-color:' + color : 'border-color:' + color) + '"></span>' +
+          '<span class="pshq-opt-name" title="' + o.label.replace(/"/g, '&quot;') + '">' +
+            (o.isDriver ? '<span class="pshq-opt-star">★</span>' : '') + o.label +
+          '</span>' +
+        '</span>' +
+        '<span class="pshq-opt-right">' +
+          '<span class="pshq-opt-prob">' + fmtPct(o.currentProb) + '</span>' +
+          (d !== null && d !== undefined ? '<span class="pshq-opt-delta ' + dCls + '">' + fmtDelta(d) + '</span>' : '') +
+        '</span>';
+
+      btn.addEventListener('click', () => {
+        if (selectedSet.has(o.id)) {
+          if (selectedSet.size > 1) selectedSet.delete(o.id);
+        } else {
+          selectedSet.add(o.id);
+        }
+        state.preset[platformKey] = 'custom';
+        render();
+      });
+      optionsGrid.appendChild(btn);
+    });
+  }
+
+  function drawChart(seriesList) {
+    const active = seriesList.filter(s => s.pts && s.pts.length >= 1);
+    if (!active.length) {
+      svg.style.display = 'none';
+      emptyEl.style.display = 'block';
+      emptyEl.innerHTML = '<h3>No historical chart points available for this window</h3><p>Try switching to another timeframe (24H / 7D / 30D).</p>';
+      return;
+    }
+
+    svg.style.display = 'block';
+    emptyEl.style.display = 'none';
+
+    const allPts = active.flatMap(s => s.pts);
+    const W = 800, H = 265;
+    const pad = { left: 48, right: 64, top: 14, bottom: 30 };
+    const pw = W - pad.left - pad.right;
+    const ph = H - pad.top - pad.bottom;
+
+    const minV = Math.min(...allPts.map(p => p.p));
+    const maxV = Math.max(...allPts.map(p => p.p));
+    const pPad = Math.max(0.03, (maxV - minV) * 0.14);
+    const rawMin = Math.max(0, minV - pPad);
+    const rawMax = Math.min(1, maxV + pPad);
+    const rawSpan = Math.max(0.12, rawMax - rawMin);
+    const step = [0.05, 0.10, 0.15, 0.20, 0.25].find(s => s * 4 >= rawSpan) || 0.25;
+    const spanY = step * 4;
+    let minY = Math.floor(rawMin / step) * step;
+    if (minY <= step * 0.6) minY = 0;
+    let maxY = minY + spanY;
+    if (maxY < rawMax) {
+      minY = Math.min(1 - spanY, Math.ceil((rawMax - spanY) / step) * step);
+      maxY = minY + spanY;
+    }
+    if (maxY > 1) {
+      maxY = 1;
+      minY = Math.max(0, Number((1 - spanY).toFixed(4)));
+    }
+
+    const minT = Math.min(...allPts.map(p => p.t));
+    const maxT = Math.max(...allPts.map(p => p.t));
+    const spanT = Math.max(60, maxT - minT);
+
+    const xOf = t => pad.left + ((t - minT) / spanT) * pw;
+    const yOf = p => pad.top + ph - ((p - minY) / Math.max(0.001, maxY - minY)) * ph;
+
+    let html = '<defs><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="' + active[0].color + '" stop-opacity="0.16"/>' +
+      '<stop offset="100%" stop-color="' + active[0].color + '" stop-opacity="0.01"/>' +
+      '</linearGradient></defs>';
+
+    for (let i = 0; i <= 4; i++) {
+      const val = minY + step * i;
+      const y = yOf(val).toFixed(1);
+      html += '<line x1="' + pad.left + '" y1="' + y + '" x2="' + (W - pad.right) + '" y2="' + y + '" stroke="#E2E8F0" stroke-dasharray="3,4"/>';
+      html += '<text x="' + (pad.left - 8) + '" y="' + (Number(y) + 4) + '" text-anchor="end" font-size="11" fill="#64748B">' + Math.round(val * 100) + '%</text>';
+    }
+
+    html += '<line x1="' + pad.left + '" y1="' + (pad.top + ph) + '" x2="' + (W - pad.right) + '" y2="' + (pad.top + ph) + '" stroke="#CBD5E1"/>';
+    for (let i = 0; i <= 4; i++) {
+      const ts = Math.round(minT + (spanT * i) / 4);
+      const x = xOf(ts).toFixed(1);
+      const anc = i === 0 ? 'start' : (i === 4 ? 'end' : 'middle');
+      html += '<text x="' + x + '" y="' + (H - 8) + '" text-anchor="' + anc + '" font-size="11" fill="#64748B">' + fmtTick(ts, spanT) + '</text>';
+    }
+
+    // Compute right-edge pills for up to top 6 plotted series so labels never collide
+    const pillTargets = active.slice(0, 6).map((s, idx) => {
+      const last = s.pts[s.pts.length - 1];
+      return { idx, color: s.color, prob: last.p, y: Math.max(pad.top + 10, Math.min(pad.top + ph - 10, yOf(last.p))) };
+    });
+    pillTargets.sort((a, b) => a.y - b.y);
+    const minGap = 21;
+    for (let i = 1; i < pillTargets.length; i++) {
+      if (pillTargets[i].y - pillTargets[i - 1].y < minGap) {
+        pillTargets[i].y = pillTargets[i - 1].y + minGap;
+      }
+    }
+    const maxAllowedY = pad.top + ph - 9;
+    if (pillTargets.length && pillTargets[pillTargets.length - 1].y > maxAllowedY) {
+      const overflow = pillTargets[pillTargets.length - 1].y - maxAllowedY;
+      for (let i = pillTargets.length - 1; i >= 0; i--) {
+        pillTargets[i].y = Math.max(pad.top + 9, pillTargets[i].y - overflow);
+        if (i < pillTargets.length - 1 && pillTargets[i + 1].y - pillTargets[i].y < minGap) {
+          pillTargets[i].y = Math.max(pad.top + 9, pillTargets[i + 1].y - minGap);
+        }
+      }
+    }
+    const pillByIdx = new Map(pillTargets.map(p => [p.idx, p]));
+
+    active.forEach((s, idx) => {
+      const coords = s.pts.map(pt => xOf(pt.t).toFixed(1) + ',' + yOf(pt.p).toFixed(1));
+      const d = coords.length === 1
+        ? 'M ' + pad.left + ',' + yOf(s.pts[0].p).toFixed(1) + ' L ' + (W - pad.right) + ',' + yOf(s.pts[0].p).toFixed(1)
+        : coords.map((point, i) => (i === 0 || s.pts[i].gap ? 'M ' : 'L ') + point).join(' ');
+
+      if (idx === 0 && active.length === 1 && coords.length > 1 && !s.pts.some(point => point.gap)) {
+        html += '<path d="' + d + ' L ' + xOf(s.pts[s.pts.length - 1].t).toFixed(1) + ',' + (pad.top + ph) + ' L ' + xOf(s.pts[0].t).toFixed(1) + ',' + (pad.top + ph) + ' Z" fill="url(#gArea)"/>';
+      }
+
+      const strokeW = s.isDriver ? 3 : (active.length > 8 ? 1.5 : 2.1);
+      const opacity = (!s.isDriver && active.length > 8) ? 0.72 : 1;
+      html += '<path d="' + d + '" fill="none" stroke="' + s.color + '" stroke-width="' + strokeW + '" stroke-opacity="' + opacity + '" stroke-linejoin="round" stroke-linecap="round"' + (s.dashed ? ' stroke-dasharray="6,4"' : '') + '/>';
+
+      const last = s.pts[s.pts.length - 1];
+      const lx = xOf(last.t), ly = yOf(last.p);
+      html += '<circle cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="' + (s.isDriver ? 4.5 : 3.2) + '" fill="' + s.color + '" stroke="#fff" stroke-width="1.6"/>';
+
+      const pill = pillByIdx.get(idx);
+      if (pill) {
+        const pctTxt = (last.p * 100) < 10 ? (last.p * 100).toFixed(1) + '%' : Math.round(last.p * 100) + '%';
+        html += '<rect x="' + (W - pad.right + 7) + '" y="' + (pill.y - 9.5).toFixed(1) + '" width="50" height="19" rx="5" fill="' + s.color + '"/>';
+        html += '<text x="' + (W - pad.right + 32) + '" y="' + (pill.y + 3.5).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">' + pctTxt + '</text>';
+      }
+    });
+
+    html += '<line id="pshq-crosshair" x1="0" y1="' + pad.top + '" x2="0" y2="' + (pad.top + ph) + '" stroke="#94A3B8" stroke-dasharray="3,3" style="display:none"/>';
+    html += '<g id="pshq-hover-dots"></g>';
+    html += '<rect id="pshq-hit" x="' + pad.left + '" y="' + pad.top + '" width="' + pw + '" height="' + ph + '" fill="transparent" style="cursor:crosshair"/>';
+
+    svg.innerHTML = html;
+
+    const hit = document.getElementById('pshq-hit');
+    const cross = document.getElementById('pshq-crosshair');
+    const dotsG = document.getElementById('pshq-hover-dots');
+
+    function nearestPoint(pts, targetT) {
+      let lo = 0, hi = pts.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (pts[mid].t < targetT) lo = mid + 1;
+        else hi = mid;
+      }
+      if (lo > 0 && Math.abs(pts[lo - 1].t - targetT) < Math.abs(pts[lo].t - targetT)) return pts[lo - 1];
+      return pts[lo];
+    }
+
+    hit.addEventListener('mousemove', e => {
+      const rect = svg.getBoundingClientRect();
+      const svgX = ((e.clientX - rect.left) / rect.width) * W;
+      const clampedX = Math.max(pad.left, Math.min(W - pad.right, svgX));
+      const hoverT = minT + ((clampedX - pad.left) / pw) * spanT;
+
+      const matches = active
+        .map(s => ({ s, pt: nearestPoint(s.pts, hoverT) }))
+        .filter(m => m.pt)
+        .sort((a, b) => b.pt.p - a.pt.p);
+
+      if (!matches.length) return;
+      const snapX = xOf(matches[0].pt.t);
+      cross.setAttribute('x1', snapX.toFixed(1));
+      cross.setAttribute('x2', snapX.toFixed(1));
+      cross.style.display = 'block';
+
+      dotsG.innerHTML = matches.slice(0, 10).map(m =>
+        '<circle cx="' + xOf(m.pt.t).toFixed(1) + '" cy="' + yOf(m.pt.p).toFixed(1) + '" r="4.5" fill="' + m.s.color + '" stroke="#fff" stroke-width="1.8"/>'
+      ).join('');
+
+      const rows = matches.slice(0, 8).map(m =>
+        '<div><span style="color:' + m.s.color + '">●</span> ' +
+        (m.s.isDriver ? '★ ' : '') + m.s.name + ': <strong>' + (m.pt.p * 100).toFixed(1) + '%</strong></div>'
+      );
+      if (matches.length > 8) {
+        rows.push('<div style="color:#94A3B8;font-size:11px">+ ' + (matches.length - 8) + ' more plotted</div>');
+      }
+
+      tooltip.innerHTML = '<div class="pshq-tooltip-time">' + fmtFull(matches[0].pt.t) + '</div>' + rows.join('');
+      tooltip.style.display = 'block';
+
+      const wrapRect = wrap.getBoundingClientRect();
+      const leftPx = (snapX / W) * wrapRect.width;
+      const tipW = tooltip.offsetWidth || 180;
+      const posX = leftPx + tipW + 18 > wrapRect.width ? Math.max(4, leftPx - tipW - 14) : leftPx + 14;
+      tooltip.style.left = posX + 'px';
+      tooltip.style.top = '12px';
+    });
+
+    hit.addEventListener('mouseleave', () => {
+      cross.style.display = 'none';
+      dotsG.innerHTML = '';
+      tooltip.style.display = 'none';
+    });
+  }
+
+  function render() {
+    document.querySelectorAll('.pshq-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
+    document.querySelectorAll('.pshq-tf-btn').forEach(b => b.classList.toggle('active', b.dataset.tf === state.tf));
+
+    renderKpis();
+
+    const subEl = document.getElementById('pshq-sub');
+    const subbarEl = document.getElementById('pshq-subbar');
+    const sourceEl = document.getElementById('pshq-source');
+
+    if (state.mode === 'compare') {
+      optionsPanel.style.display = 'none';
+      const polyDriver = DATA.polymarket?.outcomes.find(o => o.isDriver) || DATA.polymarket?.outcomes[0];
+      const kalshiDriver = DATA.kalshi?.outcomes.find(o => o.isDriver) || DATA.kalshi?.outcomes[0];
+      const both = Boolean(polyDriver && kalshiDriver);
+
+      subEl.textContent = both
+        ? 'Main market driver: ' + DATA.driverLabel + ' · Polymarket and Kalshi odds'
+        : 'Main market driver: ' + DATA.driverLabel + ' · Listed on ' + (DATA.polymarket ? 'Polymarket' : 'Kalshi') + ' today';
+
+      const series = [];
+      if (polyDriver) {
+        series.push({
+          name: 'Polymarket (' + polyDriver.label + ')',
+          color: POLY_COLOR,
+          isDriver: true,
+          dashed: false,
+          pts: getPts(polyDriver, state.tf)
+        });
+      }
+      if (kalshiDriver) {
+        series.push({
+          name: 'Kalshi (' + kalshiDriver.label + ')',
+          color: KALSHI_COLOR,
+          isDriver: true,
+          dashed: Boolean(polyDriver),
+          pts: getPts(kalshiDriver, state.tf)
+        });
+      }
+
+      if (both) {
+        const spread = Math.abs((polyDriver.currentProb - kalshiDriver.currentProb) * 100).toFixed(1);
+        subbarEl.innerHTML =
+          '<div class="pshq-legend">' +
+            '<span class="pshq-legend-item"><span class="pshq-dot" style="background:' + POLY_COLOR + '"></span>Polymarket: ' + fmtPct(polyDriver.currentProb) + '</span>' +
+            '<span class="pshq-legend-item"><span class="pshq-dot" style="background:' + KALSHI_COLOR + '"></span>Kalshi: ' + fmtPct(kalshiDriver.currentProb) + '</span>' +
+            '<span style="color:#64748B;font-weight:600">Quote difference: ' + spread + ' pts</span>' +
+          '</div>' +
+          '<div style="font-size:11.5px;color:#64748B">Switch tabs above to explore all options</div>';
+      } else {
+        const onlyPlat = DATA.polymarket ? DATA.polymarket : DATA.kalshi;
+        const onlyName = DATA.polymarket ? 'Polymarket' : 'Kalshi';
+        subbarEl.innerHTML =
+          '<div class="pshq-legend"><span style="font-weight:600;color:#475569">24h Activity: ' + onlyPlat.volumeLabel + ' · ' + onlyPlat.outcomes.length + ' total options on ' + onlyName + '</span></div>' +
+          '<div style="font-size:11.5px;color:#64748B">Click "' + onlyName + '" tab above to view all options</div>';
+      }
+
+      sourceEl.textContent = 'Source: ' + [DATA.polymarket ? 'Polymarket' : null, DATA.kalshi ? 'Kalshi' : null].filter(Boolean).join(' & ') + ' live data · Updated ' + DATA.updatedET;
+      drawChart(series);
+      return;
+    }
+
+    // Platform All-Options Mode (Polymarket or Kalshi)
+    const platKey = state.mode;
+    const plat = DATA[platKey];
+    const platName = platKey === 'polymarket' ? 'Polymarket' : 'Kalshi';
+    const otherKey = platKey === 'polymarket' ? 'kalshi' : 'polymarket';
+    const otherName = platKey === 'polymarket' ? 'Kalshi' : 'Polymarket';
+
+    if (!plat) {
+      subEl.textContent = 'No direct ' + platName + ' equivalent found for this market today.';
+      subbarEl.innerHTML = '';
+      optionsPanel.style.display = 'none';
+      svg.style.display = 'none';
+      emptyEl.style.display = 'block';
+      emptyEl.innerHTML =
+        '<h3>Not currently listed on ' + platName + '</h3>' +
+        '<p>Today&#39;s Market Scanner found this story on ' + otherName + ' with no direct match on ' + platName + '.</p>' +
+        (DATA[otherKey] ? '<button class="pshq-switch-btn" id="pshq-jump-other">View All ' + DATA[otherKey].outcomes.length + ' Options on ' + otherName + '</button>' : '');
+      const jumpBtn = document.getElementById('pshq-jump-other');
+      if (jumpBtn) jumpBtn.addEventListener('click', () => { state.mode = otherKey; render(); });
+      sourceEl.textContent = 'Updated ' + DATA.updatedET;
+      return;
+    }
+
+    subEl.textContent = platName + ' odds across all ' + plat.outcomes.length + ' options · ★ Top Mover: ' + plat.driverLabel;
+
+    const selectedSet = state.selectedIds[platKey];
+    const series = [];
+    plat.outcomes.forEach((o, idx) => {
+      if (!selectedSet.has(o.id)) return;
+      series.push({
+        name: o.label,
+        color: getOptionColor(platKey, idx, o.isDriver),
+        isDriver: o.isDriver,
+        dashed: false,
+        pts: getPts(o, state.tf)
+      });
+    });
+
+    // Keep driver drawn last (on top) or first? Draw driver last in SVG so it pops above secondary lines,
+    // while keeping legend sorted by highest current probability.
+    const legendItems = plat.outcomes
+      .map((o, idx) => ({ o, idx }))
+      .filter(({ o }) => selectedSet.has(o.id))
+      .slice(0, 5)
+      .map(({ o, idx }) =>
+        '<span class="pshq-legend-item"><span class="pshq-dot" style="background:' + getOptionColor(platKey, idx, o.isDriver) + '"></span>' +
+        (o.isDriver ? '★ ' : '') + o.label + ': ' + fmtPct(o.currentProb) + '</span>'
+      );
+    if (selectedSet.size > 5) {
+      legendItems.push('<span style="color:#64748B;font-weight:600">+' + (selectedSet.size - 5) + ' more</span>');
+    }
+
+    subbarEl.innerHTML =
+      '<div class="pshq-legend">' + legendItems.join('') + '</div>' +
+      '<div style="font-size:11.5px;color:#64748B">24h Activity: ' + plat.volumeLabel + '</div>';
+
+    sourceEl.textContent = 'Source: ' + platName + ' live multi-outcome market data · Updated ' + DATA.updatedET;
+    drawChart(series);
+    renderOptionsPanel(platKey);
+  }
+
+  // Bind controls
+  document.querySelectorAll('.pshq-mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.mode = btn.dataset.mode;
+      state.searchQuery = '';
+      searchInput.value = '';
+      render();
+    });
+  });
+
+  document.querySelectorAll('.pshq-tf-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.tf = btn.dataset.tf;
+      render();
+    });
+  });
+
+  document.querySelectorAll('.pshq-mini-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const platKey = state.mode;
+      const plat = DATA[platKey];
+      if (!plat) return;
+      const set = state.selectedIds[platKey];
+      set.clear();
+      const preset = btn.dataset.preset;
+      state.preset[platKey] = preset;
+      const driver = plat.outcomes.find(o => o.isDriver) || plat.outcomes[0];
+
+      if (preset === 'driver') {
+        if (driver) set.add(driver.id);
+      } else if (preset === 'all') {
+        plat.outcomes.forEach(o => set.add(o.id));
+      } else {
+        if (driver) set.add(driver.id);
+        for (const o of plat.outcomes) {
+          if (set.size >= 5) break;
+          set.add(o.id);
+        }
+      }
+      render();
+    });
+  });
+
+  searchInput.addEventListener('input', e => {
+    state.searchQuery = e.target.value || '';
+    renderOptionsPanel(state.mode);
+  });
+
+  const betAmtInput = document.getElementById('pshq-bet-amt');
+  const betOutcomeSelect = document.getElementById('pshq-bet-outcome');
+  const payoutGrid = document.getElementById('pshq-payout-grid');
+  const liveTextEl = document.getElementById('pshq-live-text');
+  const refreshBtn = document.getElementById('pshq-refresh-btn');
+  let betSide = 'yes';
+
+  function normLabel(s) {
+    return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  function findMatchingEntry(entries, key, isDriver) {
+    if (isDriver) {
+      const drv = entries.find(e => e.isDriver);
+      if (drv) return drv;
+    }
+    const exact = entries.find(e => e.key === key);
+    if (exact) return exact;
+    const words = key.split(' ').filter(Boolean);
+    if (!words.length) return null;
+    return entries.find(e => {
+      const eWords = e.key.split(' ').filter(Boolean);
+      if (!eWords.length) return false;
+      const shorter = words.length <= eWords.length ? words : eWords;
+      const longer = words.length <= eWords.length ? eWords : words;
+      return shorter.every((w, i) => i === shorter.length - 1 ? longer[i].startsWith(w) : longer[i] === w) ||
+        (shorter.length === 1 && shorter[0].length >= 4 && longer.includes(shorter[0]));
+    }) || null;
+  }
+
+  function getMergedOutcomes() {
+    const entries = [];
+    const addList = (platKey, list) => {
+      for (const o of (list || [])) {
+        const key = normLabel(o.label);
+        let entry = findMatchingEntry(entries, key, !!o.isDriver);
+        if (!entry) {
+          entry = {
+            key,
+            label: o.label,
+            isDriver: !!o.isDriver,
+            polyProb: null,
+            kalshiProb: null
+          };
+          entries.push(entry);
+        } else if (o.label && o.label.length > entry.label.length && !o.isDriver) {
+          entry.label = o.label;
+        }
+        if (o.isDriver) entry.isDriver = true;
+        if (platKey === 'polymarket' && Number.isFinite(o.currentProb)) entry.polyProb = o.currentProb;
+        if (platKey === 'kalshi' && Number.isFinite(o.currentProb)) entry.kalshiProb = o.currentProb;
+      }
+    };
+    addList('polymarket', DATA.polymarket?.outcomes);
+    addList('kalshi', DATA.kalshi?.outcomes);
+    return entries.sort((a, b) => {
+      if (a.isDriver !== b.isDriver) return a.isDriver ? -1 : 1;
+      const maxA = Math.max(a.polyProb ?? 0, a.kalshiProb ?? 0);
+      const maxB = Math.max(b.polyProb ?? 0, b.kalshiProb ?? 0);
+      return maxB - maxA;
+    });
+  }
+
+  function populateBetOutcomes() {
+    const prev = betOutcomeSelect.value;
+    const items = getMergedOutcomes();
+    betOutcomeSelect.innerHTML = '';
+    items.forEach((item, idx) => {
+      const opt = document.createElement('option');
+      opt.value = item.key;
+      opt.textContent = (item.isDriver ? '★ ' : '') + item.label + (item.isDriver ? ' (Top Mover)' : '');
+      if (prev ? item.key === prev : idx === 0) opt.selected = true;
+      betOutcomeSelect.appendChild(opt);
+    });
+  }
+
+  function formatUsd(n) {
+    return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function renderPayoutCard(platName, cssClass, yesProb, betAmt, unitName) {
+    if (!Number.isFinite(yesProb)) {
+      return '<div class="pshq-payout-card ' + cssClass + '">' +
+        '<div><div class="pshq-payout-plat">' + platName + '</div>' +
+        '<div class="pshq-payout-na">Not listed on ' + platName + '</div></div>' +
+        '</div>';
+    }
+    const price = betSide === 'yes' ? yesProb : (1 - yesProb);
+    const clamped = Math.max(0.005, Math.min(0.995, price));
+    const shares = betAmt / clamped;
+    const payout = shares;
+    const profit = payout - betAmt;
+    const roi = betAmt > 0 ? (profit / betAmt) * 100 : 0;
+    const cents = (clamped * 100).toFixed(1) + '¢';
+    return '<div class="pshq-payout-card ' + cssClass + '">' +
+      '<div>' +
+        '<div class="pshq-payout-plat">' + platName + ' · ' + betSide.toUpperCase() + '</div>' +
+        '<div class="pshq-payout-odds">' + cents + ' (' + (clamped * 100).toFixed(1) + '%) · ' + shares.toFixed(2) + ' ' + unitName + '</div>' +
+      '</div>' +
+      '<div class="pshq-payout-win">' +
+        '<div class="pshq-payout-total">' + formatUsd(payout) + '</div>' +
+        '<div class="pshq-payout-profit">+' + formatUsd(profit) + ' (+' + roi.toFixed(0) + '%)</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderPayout() {
+    const betAmt = Math.max(0, parseFloat(betAmtInput.value) || 0);
+    const items = getMergedOutcomes();
+    const selected = items.find(i => i.key === betOutcomeSelect.value) || items[0];
+    if (!selected) {
+      payoutGrid.innerHTML = '';
+      return;
+    }
+    payoutGrid.innerHTML =
+      renderPayoutCard('Polymarket', 'poly', selected.polyProb, betAmt, 'shares') +
+      renderPayoutCard('Kalshi', 'kalshi', selected.kalshiProb, betAmt, 'contracts');
+  }
+
+  betAmtInput.addEventListener('input', renderPayout);
+  betOutcomeSelect.addEventListener('change', renderPayout);
+  document.querySelectorAll('.pshq-bet-preset').forEach(btn => {
+    btn.addEventListener('click', () => {
+      betAmtInput.value = btn.dataset.amt;
+      renderPayout();
+    });
+  });
+  document.querySelectorAll('.pshq-side-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      betSide = btn.dataset.side;
+      document.querySelectorAll('.pshq-side-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderPayout();
+    });
+  });
+
+  const odds = window.PublicSentimentOdds;
+  const oddsClient = odds?.createClient(window.PublicSentimentOddsFeedUrl || '');
+  const chartMarkets = [
+    { platform: 'Polymarket', data: DATA.polymarket },
+    { platform: 'Kalshi', data: DATA.kalshi }
+  ].filter(market => market.data?.eventId);
+  let refreshing = false;
+  const historyChecks = new Map();
+
+  function recordLivePoint(outcome, time, price) {
+    outcome.currentProb = price;
+    outcome.livePoints ??= [];
+    const previous = outcome.livePoints.at(-1);
+    if (previous && previous.t >= time) return;
+    outcome.livePoints.push({ t: time, p: price, gap: !previous || time - previous.t > 120 });
+    if (outcome.livePoints.length > 96) outcome.livePoints.shift();
+  }
+
+  async function refreshPolymarketHistory() {
+    const timeframe = state.tf;
+    const interval = { '24h': '1d', '7d': '1w', '30d': '1m' }[timeframe];
+    const outcomes = (DATA.polymarket?.outcomes || [])
+      .filter(outcome => outcome.tokenId && (outcome.isDriver || state.selectedIds.polymarket.has(outcome.id)))
+      .slice(0, 6);
+    const changed = await Promise.all(outcomes.map(async outcome => {
+      const key = outcome.tokenId + ':' + timeframe;
+      if (Date.now() - (historyChecks.get(key) || 0) < 300000) return false;
+      historyChecks.set(key, Date.now());
+      try {
+        const url = 'https://data-api.polymarket.com/v2/prices-history?tokenId=' + encodeURIComponent(outcome.tokenId) + '&interval=' + interval;
+        const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
+        if (!response.ok) return false;
+        const result = await response.json();
+        const points = (Array.isArray(result.data) ? result.data : [])
+          .map(point => ({ t: Number(point.timestamp), p: Number(point.price) }))
+          .filter(point => Number.isFinite(point.t) && Number.isFinite(point.p) && point.p >= 0 && point.p <= 1)
+          .sort((a, b) => a.t - b.t);
+        if (points.length < 2) return false;
+        outcome.timeframes[timeframe] = points;
+        return true;
+      } catch {
+        return false;
+      }
+    }));
+    if (changed.some(Boolean) && state.tf === timeframe) render();
+  }
+
+  async function refreshLiveOdds(force = false) {
+    if (!oddsClient || refreshing || document.hidden) return;
+    refreshing = true;
+    try {
+      const results = await Promise.all(chartMarkets.map(async ({ platform, data }) => {
+        const { checkedAt, quotes, stale } = await oddsClient.getEvent(platform, data.eventId, force);
+        let active = 0;
+        let closed = 0;
+        for (const outcome of data.outcomes) {
+          const id = String(outcome.id);
+          const direct = quotes.get(id);
+          const inverse = !direct && id.endsWith('-no') ? quotes.get(id.slice(0, -3)) : null;
+          const quote = direct || inverse;
+          if (!quote || stale) continue;
+          const token = quote.tokenIds?.[inverse ? 1 : 0];
+          if (!outcome.tokenId && typeof token === 'string' && /^\d{1,100}$/.test(token)) outcome.tokenId = token;
+          const price = inverse ? 1 - quote.price : quote.price;
+          if (quote.closed) {
+            closed++;
+            if (!outcome.closed || outcome.currentProb !== price) recordLivePoint(outcome, Math.floor(checkedAt / 1000), price);
+            outcome.closed = true;
+            continue;
+          }
+          active++;
+          outcome.closed = false;
+          recordLivePoint(outcome, Math.floor(checkedAt / 1000), price);
+        }
+        return { platform, checkedAt, active, closed };
+      }));
+
+      const fresh = results.filter(result => result.active > 0);
+      const checkedAt = Math.max(0, ...fresh.map(result => result.checkedAt));
+      if (liveTextEl) {
+        const statuses = results.map(result => result.platform + ' ' +
+          (result.active ? 'live' : result.closed ? 'closed' : 'snapshot'));
+        liveTextEl.textContent = (statuses.join(' · ') || 'Snapshot') +
+          (checkedAt ? ' · Checked ' + odds.formatTime(checkedAt) : '');
+      }
+      if (results.some(result => result.active || result.closed)) {
+        const selected = betOutcomeSelect.value;
+        populateBetOutcomes();
+        if (Array.from(betOutcomeSelect.options).some(option => option.value === selected)) betOutcomeSelect.value = selected;
+        render();
+        renderPayout();
+      }
+      void refreshPolymarketHistory();
+    } finally {
+      refreshing = false;
+    }
+  }
+
+  if (window.parent !== window && typeof ResizeObserver === 'function') {
+    const widget = document.getElementById('pshq-widget');
+    let lastHeight = 0;
+    function reportHeight() {
+      const height = Math.ceil(document.body.getBoundingClientRect().height);
+      if (height !== lastHeight) {
+        lastHeight = height;
+        window.parent.postMessage({ type: 'public-sentiment-chart-height', height }, 'https://publicsentiment.news');
+      }
+    }
+    new ResizeObserver(reportHeight).observe(widget);
+    reportHeight();
+  }
+
+  if (refreshBtn) refreshBtn.addEventListener('click', () => refreshLiveOdds(true));
+
+  populateBetOutcomes();
+  render();
+  renderPayout();
+  if (oddsClient) {
+    refreshLiveOdds();
+    setInterval(refreshLiveOdds, odds.interval);
+    document.addEventListener('visibilitychange', () => refreshLiveOdds());
+  }
+})();
+</script>
+</body>
+</html>

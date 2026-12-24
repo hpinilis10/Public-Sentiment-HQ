@@ -1,50 +1,5 @@
 [
   {
-    "dateET": "2026-12-16",
-    "platform": "Polymarket",
-    "eventId": "1375151",
-    "marketId": "6999516",
-    "eventTitle": "How many Jensen Huang affairs will be reported by December 31?",
-    "yesProb": 0.29,
-    "vsAvgMultiple": 32.18
-  },
-  {
-    "dateET": "2026-12-16",
-    "platform": "Kalshi",
-    "eventId": "KXRT-AVE",
-    "marketId": "KXRT-AVE-70",
-    "eventTitle": "Avengers: Doomsday: Rotten Tomatoes score",
-    "yesProb": 0.01,
-    "vsAvgMultiple": 530.21
-  },
-  {
-    "dateET": "2026-12-16",
-    "platform": "Polymarket",
-    "eventId": "556382",
-    "marketId": "2431414",
-    "eventTitle": "Which company has best AI model end of 2026?",
-    "yesProb": 0.6765,
-    "vsAvgMultiple": 31.04
-  },
-  {
-    "dateET": "2026-12-16",
-    "platform": "Kalshi",
-    "eventId": "KXLLM1-26DEC31",
-    "marketId": "KXLLM1-26DEC31-OAI",
-    "eventTitle": "Best AI at the end of 2026? (Arena AI)",
-    "yesProb": 0.658,
-    "vsAvgMultiple": 191.79
-  },
-  {
-    "dateET": "2026-12-16",
-    "platform": "Polymarket",
-    "eventId": "89502",
-    "marketId": "1339768",
-    "eventTitle": "What price will Bitcoin hit in 2026?",
-    "yesProb": 0.5345,
-    "vsAvgMultiple": 36.69
-  },
-  {
     "dateET": "2026-12-17",
     "platform": "Polymarket",
     "eventId": "89502",
@@ -358,5 +313,50 @@
     "eventTitle": "Which movie has biggest opening week in 2026?",
     "yesProb": 0.0305,
     "vsAvgMultiple": 12.71
+  },
+  {
+    "dateET": "2026-12-24",
+    "platform": "Polymarket",
+    "eventId": "73902",
+    "marketId": "690683",
+    "eventTitle": "Will Variational launch a token by ___ ?",
+    "yesProb": 0.4765,
+    "vsAvgMultiple": 55.67
+  },
+  {
+    "dateET": "2026-12-24",
+    "platform": "Kalshi",
+    "eventId": "KXNFLTD-26DEC27CLEBAL",
+    "marketId": "KXNFLTD-26DEC27CLEBAL-CLERSANDERS23-1",
+    "eventTitle": "Cleveland vs Baltimore: Touchdowns",
+    "yesProb": 0.14,
+    "vsAvgMultiple": 97.35
+  },
+  {
+    "dateET": "2026-12-24",
+    "platform": "Kalshi",
+    "eventId": "KXRT-WER",
+    "marketId": "KXRT-WER-75",
+    "eventTitle": "Werwulf · Rotten Tomatoes score",
+    "yesProb": 0.69,
+    "vsAvgMultiple": 49.08
+  },
+  {
+    "dateET": "2026-12-24",
+    "platform": "Polymarket",
+    "eventId": "143443",
+    "marketId": "1105744",
+    "eventTitle": "Venezuela leader end of 2026?",
+    "yesProb": 0.9935,
+    "vsAvgMultiple": 45.74
+  },
+  {
+    "dateET": "2026-12-24",
+    "platform": "Kalshi",
+    "eventId": "KXNBA-27",
+    "marketId": "KXNBA-27-DEN",
+    "eventTitle": "2027 Pro Basketball Champion",
+    "yesProb": 0.03,
+    "vsAvgMultiple": 394.5
   }
 ]
