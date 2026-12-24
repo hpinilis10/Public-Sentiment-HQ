@@ -1,7 +1,7 @@
 {
-  "dateET": "2026-12-23",
-  "ranAt": "2026-12-23T11:40:59.671Z",
-  "activeModel": "gemini-3.5-flash-lite",
+  "dateET": "2026-12-24",
+  "ranAt": "2026-12-24T11:41:39.913Z",
+  "activeModel": "gemini-3.1-flash-lite",
   "storiesAttempted": 5,
   "storiesPublished": 5,
   "storiesPending": 0,
@@ -9,9 +9,9 @@
   "results": [
     {
       "storyIndex": 1,
-      "topic": "Elon Musk # tweets December 21 - December 23, 2026?",
-      "headline": "Elon Musk’s Tweeting Spree Drives Up Odds in High-Volume Prediction Market",
-      "category": "Politics",
+      "topic": "Will Variational launch a token by ___ ?",
+      "headline": "Token In Time? Variational’s Year-End Airdrop Odds Surge to 48%",
+      "category": "Finance",
       "verdict": "APPROVED",
       "revisionRounds": 0,
       "modelUsed": "gemini-3.6-flash",
@@ -23,98 +23,29 @@
         {
           "kind": "photo",
           "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trump-Musk-Putin.jpg",
-          "outcome": "rejected",
-          "reason": "The image is a collage, which is explicitly rejected by the guidelines. Furthermore, it does not provide context relevant to the article's focus on Musk's social media activity or the prediction market."
-        },
-        {
-          "kind": "photo",
-          "outcome": "fallback",
-          "reason": "No licensed photo passed the article match and quality checks."
-        },
-        {
-          "kind": "illustration",
-          "subject": "A smartphone screen displaying a dense, rapidly scrolling feed of social media posts",
-          "outcome": "rejected",
-          "reason": "The image contains fake, illegible text on the smartphone screen and the paper, which violates the requirement to avoid fake text."
-        },
-        {
-          "kind": "illustration",
-          "subject": "A physical tally board",
-          "outcome": "rejected",
-          "reason": "The image is completely unrelated to the article, which discusses Elon Musk's social media activity and SpaceX rocket launches. The visual content depicts an abstract wooden object and does not represent the story subject or the context of the prediction market."
-        },
-        {
-          "kind": "illustration",
-          "outcome": "unavailable",
-          "reason": "The renderer rejected the last prompt. Describe a simpler composition with fewer props and short, concrete visual language."
-        },
-        {
-          "kind": "illustration",
-          "outcome": "none",
-          "reason": "Generated image did not pass editorial image review: The renderer rejected the last prompt. Describe a simpler composition with fewer props and short, concrete visual language."
-        }
-      ],
-      "featuredMediaId": null,
-      "postId": 412,
-      "postUrl": "https://publicsentiment.news/2026/12/23/elon-musks-tweeting-spree-drives-up-odds-in-high-volume-prediction-mar/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7926733-embed.html",
-      "ok": true
-    },
-    {
-      "storyIndex": 2,
-      "topic": "Bitcoin above ___ on December 23?",
-      "headline": "Bitcoin Reclaims $47,000 as Market Odds of Staying Above $46K Spike 49 Points",
-      "category": "Finance",
-      "verdict": "APPROVED",
-      "revisionRounds": 0,
-      "modelUsed": "gemini-3.6-flash",
-      "wpStatus": "publish",
-      "featuredImageStatus": "generated",
-      "featuredImageKind": "illustration",
-      "featuredImageSource": null,
-      "featuredImageReviews": [
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bitcoin_Cryptocurrency_Laws_%26_Regulations.jpg",
-          "outcome": "rejected",
-          "reason": "This is a staged, stock-style conceptual image rather than a real-world photograph of the subject, event, or context described in the article."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:An_actual_Bitcoin_transaction_from_the_Kraken_cryptocurrency_exchange_to_a_hardware_LedgerWallet.jpg",
-          "outcome": "rejected",
-          "reason": "The image is outdated (2017) and does not relate to the specific market event or the Bitcoin price action discussed in the article."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Green_Cryptocurrency_-_Sustainable_Bitcoin_Mining_Concept_Image.jpg",
-          "outcome": "rejected",
-          "reason": "The image is a digital concept illustration rather than an authentic photograph or a relevant interface screenshot, which does not meet the editorial standards for documenting real-world market events."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Devanture_-_Bitcoin_Avenue.png",
-          "outcome": "rejected",
-          "reason": "The image is of a generic storefront that is not directly involved in the article's subject matter, which concerns Bitcoin market price movements and prediction market activity."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Espace_-_Bitcoin_Avenue.png",
-          "outcome": "rejected",
-          "reason": "The image depicts a generic storefront for a cryptocurrency exchange service, which is not the subject of the article. The article focuses on Bitcoin market price movements and prediction market activity, not the physical retail locations of specific crypto businesses."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
           "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Polymarket.jpg",
           "outcome": "rejected",
-          "reason": "The image depicts a physical pop-up grocery store in New York City, which is unrelated to the digital prediction market platform Polymarket discussed in the article."
+          "reason": "The image depicts a physical pop-up grocery store in New York City, which is completely unrelated to the Polymarket prediction market platform discussed in the article."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cepaea_vindobonensis_-_Banding_variation.jpg",
+          "outcome": "rejected",
+          "reason": "The image depicts snail shells and is completely unrelated to the article about the Variational cryptocurrency protocol."
+        },
+        {
+          "kind": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spirobranchus_giganteus_(Christmastree_Worm_-_yellow_variation).jpg",
+          "outcome": "unavailable",
+          "reason": "The operation was aborted due to timeout"
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reparameterized_Variational_Autoencoder_uk.jpg",
+          "outcome": "rejected",
+          "reason": "The image is a technical diagram of a machine learning concept (Variational Autoencoder) and is completely unrelated to the article, which discusses a cryptocurrency protocol named Variational."
         },
         {
           "kind": "photo",
@@ -128,66 +59,34 @@
         },
         {
           "kind": "illustration",
-          "subject": "A physical Bitcoin coin",
-          "outcome": "selected",
-          "reason": "A physical gold-colored Bitcoin coin stands upright in a slot on a black, wedge-shaped paper stand, casting a long shadow on a white surface."
+          "outcome": "rejected",
+          "reason": "The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary."
+        },
+        {
+          "kind": "illustration",
+          "outcome": "rejected",
+          "reason": "The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary."
+        },
+        {
+          "kind": "illustration",
+          "outcome": "none",
+          "reason": "Generated image did not pass editorial image review: The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary."
         }
       ],
-      "featuredMediaId": 413,
-      "postId": 414,
-      "postUrl": "https://publicsentiment.news/2026/12/23/bitcoin-reclaims-47000-as-market-odds-of-staying-above-46k-spike-49-po/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7866395-embed.html",
+      "featuredMediaId": null,
+      "postId": 434,
+      "postUrl": "https://publicsentiment.news/2026/12/24/token-in-time-variationals-year-end-airdrop-odds-surge-to-48/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-690683-embed.html",
       "ok": true
     },
     {
-      "storyIndex": 3,
-      "topic": "2028 Republican presidential nominee",
-      "headline": "The 'Dark Horse' of 2028: Why John McEntee is Capturing Betting Markets",
-      "category": "Politics",
+      "storyIndex": 2,
+      "topic": "Cleveland vs Baltimore: Touchdowns",
+      "headline": "Raheim Sanders Touchdown Odds Plunge as Bettors Flee Kalshi Market Ahead of Baltimore-Cleveland Clash",
+      "category": "Sports",
       "verdict": "APPROVED",
       "revisionRounds": 0,
-      "modelUsed": "gemini-3.1-flash-lite",
-      "wpStatus": "publish",
-      "featuredImageStatus": "sourced",
-      "featuredImageKind": "photo",
-      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:JD_Vance_-_Budapest,_2026.04.07.png",
-      "featuredImageReviews": [
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gerald_McEntee_and_John_Sweeney_2008.jpg",
-          "outcome": "rejected",
-          "reason": "The image depicts Gerald McEntee, not John McEntee, the subject of the article. Using this photo would be misleading and factually incorrect."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gerald_McEntee_2008_cropped.jpg",
-          "outcome": "rejected",
-          "reason": "The image depicts Gerald McEntee, a labor union leader, whereas the article is about John McEntee, a former Trump aide. Using this photo would be misleading."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:JD_Vance_-_Budapest,_2026.04.07.png",
-          "outcome": "selected",
-          "reason": "The image provides a clear, wide-angle view of J.D. Vance at a public event, which is relevant to the article's discussion of his political standing and the 2028 GOP nomination context."
-        }
-      ],
-      "featuredMediaId": 415,
-      "postId": 416,
-      "postUrl": "https://publicsentiment.news/2026/12/23/the-dark-horse-of-2028-why-john-mcentee-is-capturing-betting-markets/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXPRESNOMR-28-JMCE-embed.html",
-      "ok": true
-    },
-    {
-      "storyIndex": 4,
-      "topic": "What price will Bitcoin hit in 2026?",
-      "headline": "Bitcoin’s Year-End Chill: Traders Hedge Against a Slide to $40K",
-      "category": "Finance",
-      "verdict": "APPROVED",
-      "revisionRounds": 0,
-      "modelUsed": "gemini-3.1-flash-lite",
+      "modelUsed": "gemini-3.6-flash",
       "wpStatus": "publish",
       "featuredImageStatus": "none",
       "featuredImageKind": "none",
@@ -195,59 +94,55 @@
       "featuredImageReviews": [
         {
           "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Woman_holding_a_Bitcoin_physical_coin_and_showing_thumbs_up.jpg",
-          "outcome": "rejected",
-          "reason": "This is a generic stock-style photo that does not provide relevant context to the specific market analysis, volatility, or institutional concerns discussed in the article."
+          "outcome": "fallback",
+          "reason": "No licensed photo passed the article match and quality checks."
         },
         {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Young_kid_pointing_light_at_the_Bitcoin_physical_coin.jpg",
+          "kind": "illustration",
           "outcome": "rejected",
-          "reason": "The image is a generic, staged stock-style photo that does not provide relevant context for a financial news article about market volatility and trading predictions."
+          "reason": "The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary."
         },
         {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Woman_holding_a_Bitcoin_physical_coin_with_blurry_background.jpg",
+          "kind": "illustration",
+          "subject": "A professional-grade football jersey with the name Sanders visible on the back",
           "outcome": "rejected",
-          "reason": "The image is a generic stock-style photo of a physical Bitcoin token, which does not provide relevant context for the specific market analysis and price prediction article provided."
+          "reason": "The image contains distorted and nonsensical text, specifically the name SANDERS which is misspelled as S.ANDERS, and includes loose, dangling threads that appear as clutter."
         },
         {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Devanture_-_Bitcoin_Avenue.png",
+          "kind": "illustration",
+          "subject": "A single, regulation-sized American football resting on a stark, white stadium bench",
           "outcome": "rejected",
-          "reason": "The image depicts a specific local storefront that is not involved in the article's discussion of global Bitcoin market volatility, institutional trading, or prediction markets. It is an unrelated business that simply shares the name of the asset."
+          "reason": "The image fails to convey the specific story subject, which is the plunging betting probability for a player touchdown. A generic football and penalty flag do not represent the market volatility or the specific player-focused narrative described in the article."
         },
         {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Espace_-_Bitcoin_Avenue.png",
-          "outcome": "rejected",
-          "reason": "The image depicts a generic storefront that is not involved in the specific market analysis or the events described in the article. It serves as a generic illustration of a cryptocurrency-related business rather than providing context for the specific Bitcoin price volatility and market sentiment di"
-        },
+          "kind": "illustration",
+          "outcome": "none",
+          "reason": "Generated image did not pass editorial image review: The image fails to convey the specific story subject, which is the plunging betting probability for a player touchdown. A generic football and penalty flag do not represent the market volatility or the specific player-focused narrative described in the article."
+        }
+      ],
+      "featuredMediaId": null,
+      "postId": 435,
+      "postUrl": "https://publicsentiment.news/2026/12/24/raheim-sanders-touchdown-odds-plunge-as-bettors-flee-kalshi-market-ahe/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNFLTD-26DEC27CLEBAL-CLERSANDERS23-1-embed.html",
+      "ok": true
+    },
+    {
+      "storyIndex": 3,
+      "topic": "Werwulf · Rotten Tomatoes score",
+      "headline": "Robert Eggers’ 'Werwulf' Divides Film Critics, Sending Rotten Tomatoes Odds Howling 45 Points Higher",
+      "category": "Culture",
+      "verdict": "APPROVED",
+      "revisionRounds": 0,
+      "modelUsed": "gemini-3.6-flash",
+      "wpStatus": "publish",
+      "featuredImageStatus": "generated",
+      "featuredImageKind": "illustration",
+      "featuredImageSource": null,
+      "featuredImageReviews": [
         {
           "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:An_actual_Bitcoin_transaction_from_the_Kraken_cryptocurrency_exchange_to_a_hardware_LedgerWallet.jpg",
-          "outcome": "rejected",
-          "reason": "The image is outdated (2017) and does not provide relevant context for an article about 2026 market predictions and current volatility."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cryptocurrency_Theft_and_Scams.jpg",
-          "outcome": "rejected",
-          "reason": "The image is a conceptual illustration rather than a real photograph or authentic screenshot of the subject matter discussed in the article."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cryptocurrency_mining_machine.jpg",
-          "outcome": "rejected",
-          "reason": "The image is a generic stock-like photo of mining hardware that does not provide context for the specific market analysis, price movements, or the prediction platforms discussed in the article."
+          "outcome": "unavailable",
+          "reason": "The operation was aborted due to timeout"
         },
         {
           "kind": "photo",
@@ -256,59 +151,84 @@
         },
         {
           "kind": "illustration",
-          "subject": "A single, heavy Bitcoin coin resting on a flat, white marble surface.",
-          "outcome": "rejected",
-          "reason": "The image depicts the coin balancing on the very edge of a surface, which visually implies an imminent fall or crash. This contradicts the article's core message, which states that the market is hedging for a sideways or slightly corrective end to the year rather than a sharp crash."
-        },
-        {
-          "kind": "illustration",
-          "subject": "A single, physical Bitcoin token resting flat on a thick, frosted glass desk.",
-          "outcome": "rejected",
-          "reason": "The image fails to convey the story's focus on market hedging, sideways movement, or the specific price volatility mentioned in the article. The composition is static and does not represent the 'year-end chill' or the corrective market sentiment described in the source detail."
-        },
-        {
-          "kind": "illustration",
-          "subject": "A physical, metallic Bitcoin coin",
-          "outcome": "rejected",
-          "reason": "The image depicts the Bitcoin coin at the edge of a cliff-like structure, which visually suggests a dramatic crash or fall rather than the sideways or corrective consolidation described in the source detail."
-        },
-        {
-          "kind": "illustration",
-          "outcome": "none",
-          "reason": "Generated image did not pass editorial image review: The image depicts the Bitcoin coin at the edge of a cliff-like structure, which visually suggests a dramatic crash or fall rather than the sideways or corrective consolidation described in the source detail."
+          "subject": "A single, pristine red tomato resting on a stark white surface",
+          "outcome": "selected",
+          "reason": "A single fresh red tomato resting on a piece of white graph paper with a hand-drawn black line graph trending upward, symbolizing a rise in critical sentiment."
         }
       ],
-      "featuredMediaId": null,
-      "postId": 417,
-      "postUrl": "https://publicsentiment.news/2026/12/23/bitcoins-year-end-chill-traders-hedge-against-a-slide-to-40k/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-1339768-embed.html",
+      "featuredMediaId": 436,
+      "postId": 437,
+      "postUrl": "https://publicsentiment.news/2026/12/24/robert-eggers-werwulf-divides-film-critics-sending-rotten-tomatoes-odd/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXRT-WER-75-embed.html",
       "ok": true
     },
     {
-      "storyIndex": 5,
-      "topic": "Which movie has biggest opening week in 2026?",
-      "headline": "The Web-Slinger’s Record-Breaking Hopes Get Tangled in Doomsday",
-      "category": "Culture",
+      "storyIndex": 4,
+      "topic": "Venezuela leader end of 2026?",
+      "headline": "Maduro Holds Strong: Odds Surge to 99.4% for Venezuelan Leader Remaining in Power Through End of 2026",
+      "category": "Politics",
       "verdict": "APPROVED",
       "revisionRounds": 0,
-      "modelUsed": "gemini-3.5-flash-lite",
+      "modelUsed": "gemini-3.6-flash",
       "wpStatus": "publish",
       "featuredImageStatus": "sourced",
       "featuredImageKind": "photo",
-      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:West_Midlands_Bus_E267.jpg",
+      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Mar%C3%ADa_Corina_Machado_en_2017.jpg",
       "featuredImageReviews": [
         {
           "kind": "photo",
           "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:West_Midlands_Bus_E267.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mar%C3%ADa_Corina_Machado_en_2017.jpg",
           "outcome": "selected",
-          "reason": "The image provides a clear, real-world context for the film 'Avengers: Doomsday' by showing a promotional bus advertisement in a public setting, which is relevant to the article's subject."
+          "reason": "The image clearly depicts María Corina Machado, a key political figure mentioned in the article, in a relevant context during public protests in Caracas."
         }
       ],
-      "featuredMediaId": 418,
-      "postId": 419,
-      "postUrl": "https://publicsentiment.news/2026/12/23/the-web-slingers-record-breaking-hopes-get-tangled-in-doomsday/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-2000377-embed.html",
+      "featuredMediaId": 438,
+      "postId": 439,
+      "postUrl": "https://publicsentiment.news/2026/12/24/maduro-holds-strong-odds-surge-to-994-for-venezuelan-leader-remaining/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-1105744-embed.html",
+      "ok": true
+    },
+    {
+      "storyIndex": 5,
+      "topic": "2027 Pro Basketball Champion",
+      "headline": "Denver’s Long-Shot NBA Title Bid Sees Unusual Volume Spike",
+      "category": "Sports",
+      "verdict": "APPROVED",
+      "revisionRounds": 0,
+      "modelUsed": "gemini-3.1-flash-lite",
+      "wpStatus": "publish",
+      "featuredImageStatus": "fallback",
+      "featuredImageKind": "category",
+      "featuredImageSource": null,
+      "featuredImageReviews": [
+        {
+          "kind": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lakers_vs_Nuggets_2013-01-06_(15).jpg",
+          "outcome": "unavailable",
+          "reason": "Gemini image editor returned HTTP 503"
+        },
+        {
+          "kind": "photo",
+          "outcome": "fallback",
+          "reason": "No licensed photo passed the article match and quality checks."
+        },
+        {
+          "kind": "illustration",
+          "subject": "A single basketball resting on a patch of artificial turf",
+          "outcome": "rejected",
+          "reason": "The image depicts a basketball on turf, which visually reinforces the confusion between basketball and football mentioned in the article, but it fails to convey the development of the story regarding the market volume or the specific Denver Nuggets context. The composition is too abstract and does n"
+        },
+        {
+          "kind": "category",
+          "outcome": "fallback",
+          "reason": "The operation was aborted due to timeout"
+        }
+      ],
+      "featuredMediaId": null,
+      "postId": 440,
+      "postUrl": "https://publicsentiment.news/2026/12/24/denvers-long-shot-nba-title-bid-sees-unusual-volume-spike/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNBA-27-DEN-embed.html",
       "ok": true
     }
   ]

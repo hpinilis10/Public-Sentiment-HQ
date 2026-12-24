@@ -1,13 +1,13 @@
-# Morning Newsroom Run (2026-12-23)
+# Morning Newsroom Run (2026-12-24)
 
-- **Completed:** 2026-12-23T11:40:59.671Z
-- **Model Used:** `gemini-3.5-flash-lite`
+- **Completed:** 2026-12-24T11:41:39.913Z
+- **Model Used:** `gemini-3.1-flash-lite`
 - **Published:** 5/5 stories
 - **Saved as Drafts:** 0 stories
 
 ## Stories
-1. **Elon Musk’s Tweeting Spree Drives Up Odds in High-Volume Prediction Market** (Politics) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/23/elon-musks-tweeting-spree-drives-up-odds-in-high-volume-prediction-mar/)
-2. **Bitcoin Reclaims $47,000 as Market Odds of Staying Above $46K Spike 49 Points** (Finance) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/23/bitcoin-reclaims-47000-as-market-odds-of-staying-above-46k-spike-49-po/)
-3. **The 'Dark Horse' of 2028: Why John McEntee is Capturing Betting Markets** (Politics) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/23/the-dark-horse-of-2028-why-john-mcentee-is-capturing-betting-markets/)
-4. **Bitcoin’s Year-End Chill: Traders Hedge Against a Slide to $40K** (Finance) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/23/bitcoins-year-end-chill-traders-hedge-against-a-slide-to-40k/)
-5. **The Web-Slinger’s Record-Breaking Hopes Get Tangled in Doomsday** (Culture) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/23/the-web-slingers-record-breaking-hopes-get-tangled-in-doomsday/)
+1. **Token In Time? Variational’s Year-End Airdrop Odds Surge to 48%** (Finance) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/24/token-in-time-variationals-year-end-airdrop-odds-surge-to-48/)
+2. **Raheim Sanders Touchdown Odds Plunge as Bettors Flee Kalshi Market Ahead of Baltimore-Cleveland Clash** (Sports) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/24/raheim-sanders-touchdown-odds-plunge-as-bettors-flee-kalshi-market-ahe/)
+3. **Robert Eggers’ 'Werwulf' Divides Film Critics, Sending Rotten Tomatoes Odds Howling 45 Points Higher** (Culture) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/24/robert-eggers-werwulf-divides-film-critics-sending-rotten-tomatoes-odd/)
+4. **Maduro Holds Strong: Odds Surge to 99.4% for Venezuelan Leader Remaining in Power Through End of 2026** (Politics) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/24/maduro-holds-strong-odds-surge-to-994-for-venezuelan-leader-remaining/)
+5. **Denver’s Long-Shot NBA Title Bid Sees Unusual Volume Spike** (Sports) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/24/denvers-long-shot-nba-title-bid-sees-unusual-volume-spike/)
