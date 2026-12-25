@@ -1,6 +1,6 @@
 {
-  "dateET": "2026-12-24",
-  "ranAt": "2026-12-24T11:41:39.913Z",
+  "dateET": "2026-12-25",
+  "ranAt": "2026-12-25T11:36:52.181Z",
   "activeModel": "gemini-3.1-flash-lite",
   "storiesAttempted": 5,
   "storiesPublished": 5,
@@ -9,128 +9,9 @@
   "results": [
     {
       "storyIndex": 1,
-      "topic": "Will Variational launch a token by ___ ?",
-      "headline": "Token In Time? Variational’s Year-End Airdrop Odds Surge to 48%",
+      "topic": "Bitcoin above ___ on December 25?",
+      "headline": "Bitcoin Santa Rally Pushes $48K Christmas Prediction Market to 98%",
       "category": "Finance",
-      "verdict": "APPROVED",
-      "revisionRounds": 0,
-      "modelUsed": "gemini-3.6-flash",
-      "wpStatus": "publish",
-      "featuredImageStatus": "none",
-      "featuredImageKind": "none",
-      "featuredImageSource": null,
-      "featuredImageReviews": [
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Polymarket.jpg",
-          "outcome": "rejected",
-          "reason": "The image depicts a physical pop-up grocery store in New York City, which is completely unrelated to the Polymarket prediction market platform discussed in the article."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cepaea_vindobonensis_-_Banding_variation.jpg",
-          "outcome": "rejected",
-          "reason": "The image depicts snail shells and is completely unrelated to the article about the Variational cryptocurrency protocol."
-        },
-        {
-          "kind": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spirobranchus_giganteus_(Christmastree_Worm_-_yellow_variation).jpg",
-          "outcome": "unavailable",
-          "reason": "The operation was aborted due to timeout"
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reparameterized_Variational_Autoencoder_uk.jpg",
-          "outcome": "rejected",
-          "reason": "The image is a technical diagram of a machine learning concept (Variational Autoencoder) and is completely unrelated to the article, which discusses a cryptocurrency protocol named Variational."
-        },
-        {
-          "kind": "photo",
-          "outcome": "fallback",
-          "reason": "No licensed photo passed the article match and quality checks."
-        },
-        {
-          "kind": "illustration",
-          "outcome": "rejected",
-          "reason": "The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary."
-        },
-        {
-          "kind": "illustration",
-          "outcome": "rejected",
-          "reason": "The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary."
-        },
-        {
-          "kind": "illustration",
-          "outcome": "rejected",
-          "reason": "The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary."
-        },
-        {
-          "kind": "illustration",
-          "outcome": "none",
-          "reason": "Generated image did not pass editorial image review: The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary."
-        }
-      ],
-      "featuredMediaId": null,
-      "postId": 434,
-      "postUrl": "https://publicsentiment.news/2026/12/24/token-in-time-variationals-year-end-airdrop-odds-surge-to-48/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-690683-embed.html",
-      "ok": true
-    },
-    {
-      "storyIndex": 2,
-      "topic": "Cleveland vs Baltimore: Touchdowns",
-      "headline": "Raheim Sanders Touchdown Odds Plunge as Bettors Flee Kalshi Market Ahead of Baltimore-Cleveland Clash",
-      "category": "Sports",
-      "verdict": "APPROVED",
-      "revisionRounds": 0,
-      "modelUsed": "gemini-3.6-flash",
-      "wpStatus": "publish",
-      "featuredImageStatus": "none",
-      "featuredImageKind": "none",
-      "featuredImageSource": null,
-      "featuredImageReviews": [
-        {
-          "kind": "photo",
-          "outcome": "fallback",
-          "reason": "No licensed photo passed the article match and quality checks."
-        },
-        {
-          "kind": "illustration",
-          "outcome": "rejected",
-          "reason": "The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary."
-        },
-        {
-          "kind": "illustration",
-          "subject": "A professional-grade football jersey with the name Sanders visible on the back",
-          "outcome": "rejected",
-          "reason": "The image contains distorted and nonsensical text, specifically the name SANDERS which is misspelled as S.ANDERS, and includes loose, dangling threads that appear as clutter."
-        },
-        {
-          "kind": "illustration",
-          "subject": "A single, regulation-sized American football resting on a stark, white stadium bench",
-          "outcome": "rejected",
-          "reason": "The image fails to convey the specific story subject, which is the plunging betting probability for a player touchdown. A generic football and penalty flag do not represent the market volatility or the specific player-focused narrative described in the article."
-        },
-        {
-          "kind": "illustration",
-          "outcome": "none",
-          "reason": "Generated image did not pass editorial image review: The image fails to convey the specific story subject, which is the plunging betting probability for a player touchdown. A generic football and penalty flag do not represent the market volatility or the specific player-focused narrative described in the article."
-        }
-      ],
-      "featuredMediaId": null,
-      "postId": 435,
-      "postUrl": "https://publicsentiment.news/2026/12/24/raheim-sanders-touchdown-odds-plunge-as-bettors-flee-kalshi-market-ahe/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNFLTD-26DEC27CLEBAL-CLERSANDERS23-1-embed.html",
-      "ok": true
-    },
-    {
-      "storyIndex": 3,
-      "topic": "Werwulf · Rotten Tomatoes score",
-      "headline": "Robert Eggers’ 'Werwulf' Divides Film Critics, Sending Rotten Tomatoes Odds Howling 45 Points Higher",
-      "category": "Culture",
       "verdict": "APPROVED",
       "revisionRounds": 0,
       "modelUsed": "gemini-3.6-flash",
@@ -151,21 +32,33 @@
         },
         {
           "kind": "illustration",
-          "subject": "A single, pristine red tomato resting on a stark white surface",
+          "subject": "A single physical Bitcoin coin",
+          "outcome": "rejected",
+          "reason": "The image fails to convey the specific story development of a price breach above $50,000 or the context of a prediction market. The composition is abstract and does not represent the market data or the Christmas rally mentioned in the article."
+        },
+        {
+          "kind": "illustration",
+          "subject": "A digital Bitcoin token",
+          "outcome": "rejected",
+          "reason": "The image includes a red paper bow tie that is an unrelated prop and does not contribute to the story of a Bitcoin price rally, adding unnecessary clutter."
+        },
+        {
+          "kind": "illustration",
+          "subject": "A physical Bitcoin coin",
           "outcome": "selected",
-          "reason": "A single fresh red tomato resting on a piece of white graph paper with a hand-drawn black line graph trending upward, symbolizing a rise in critical sentiment."
+          "reason": "The image effectively uses the metaphor of a coin balancing on a threshold to represent the price breaching a key resistance level, which aligns with the article's focus on Bitcoin surpassing the $48,000 and $50,000 marks."
         }
       ],
-      "featuredMediaId": 436,
-      "postId": 437,
-      "postUrl": "https://publicsentiment.news/2026/12/24/robert-eggers-werwulf-divides-film-critics-sending-rotten-tomatoes-odd/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXRT-WER-75-embed.html",
+      "featuredMediaId": 455,
+      "postId": 456,
+      "postUrl": "https://publicsentiment.news/2026/12/25/bitcoin-santa-rally-pushes-48k-christmas-prediction-market-to-98/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7905910-embed.html",
       "ok": true
     },
     {
-      "storyIndex": 4,
-      "topic": "Venezuela leader end of 2026?",
-      "headline": "Maduro Holds Strong: Odds Surge to 99.4% for Venezuelan Leader Remaining in Power Through End of 2026",
+      "storyIndex": 2,
+      "topic": "Which bills will become law in 2026?",
+      "headline": "Odds Surge for Mandated Chip-Tracking Security Laws in Year-End Legislative Push",
       "category": "Politics",
       "verdict": "APPROVED",
       "revisionRounds": 0,
@@ -173,30 +66,36 @@
       "wpStatus": "publish",
       "featuredImageStatus": "sourced",
       "featuredImageKind": "photo",
-      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Mar%C3%ADa_Corina_Machado_en_2017.jpg",
+      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Tower_Semiconductor_Headquarter.jpg",
       "featuredImageReviews": [
         {
           "kind": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Illuminated_white_and_purple_facade_of_the_office_building_Rohm_Semiconductor_in_Kyoto,_Japan.jpg",
+          "outcome": "unavailable",
+          "reason": "The operation was aborted due to timeout"
+        },
+        {
+          "kind": "photo",
           "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mar%C3%ADa_Corina_Machado_en_2017.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tower_Semiconductor_Headquarter.jpg",
           "outcome": "selected",
-          "reason": "The image clearly depicts María Corina Machado, a key political figure mentioned in the article, in a relevant context during public protests in Caracas."
+          "reason": "The image provides a clear, high-quality, and contextually relevant view of a semiconductor company headquarters, which serves as a strong visual anchor for an article discussing semiconductor export legislation."
         }
       ],
-      "featuredMediaId": 438,
-      "postId": 439,
-      "postUrl": "https://publicsentiment.news/2026/12/24/maduro-holds-strong-odds-surge-to-994-for-venezuelan-leader-remaining/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-1105744-embed.html",
+      "featuredMediaId": 457,
+      "postId": 458,
+      "postUrl": "https://publicsentiment.news/2026/12/25/odds-surge-for-mandated-chip-tracking-security-laws-in-year-end-legisl/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXBILLS-CHIP-embed.html",
       "ok": true
     },
     {
-      "storyIndex": 5,
-      "topic": "2027 Pro Basketball Champion",
-      "headline": "Denver’s Long-Shot NBA Title Bid Sees Unusual Volume Spike",
-      "category": "Sports",
+      "storyIndex": 3,
+      "topic": "What price will Bitcoin hit in December?",
+      "headline": "Christmas Surge: Bitcoin Market Bettors Rally Around $52,500 Year-End Target",
+      "category": "Finance",
       "verdict": "APPROVED",
       "revisionRounds": 0,
-      "modelUsed": "gemini-3.1-flash-lite",
+      "modelUsed": "gemini-3.6-flash",
       "wpStatus": "publish",
       "featuredImageStatus": "fallback",
       "featuredImageKind": "category",
@@ -204,7 +103,92 @@
       "featuredImageReviews": [
         {
           "kind": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lakers_vs_Nuggets_2013-01-06_(15).jpg",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bitcoin_Blockchain_Cryptocurrency.jpg",
+          "outcome": "rejected",
+          "reason": "The image is a digital render or stock illustration rather than a real photograph or an authentic screenshot of the software interface discussed in the article."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bitcoin_Cryptocurrency_Laws_%26_Regulations.jpg",
+          "outcome": "rejected",
+          "reason": "This is a generic stock-style conceptual image, not a photograph of the actual market event, venue, or subject matter discussed in the article."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:An_actual_Bitcoin_transaction_from_the_Kraken_cryptocurrency_exchange_to_a_hardware_LedgerWallet.jpg",
+          "outcome": "rejected",
+          "reason": "The image is outdated (2017) and does not provide relevant context for the current market analysis article regarding 2026/2027 Bitcoin price predictions."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Devanture_-_Bitcoin_Avenue.png",
+          "outcome": "rejected",
+          "reason": "The image depicts a generic storefront that is not involved in the specific market prediction or the institutional trading events discussed in the article. It serves as a generic illustration of a Bitcoin-related business rather than a subject directly relevant to the article's focus on prediction m"
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Polymarket.jpg",
+          "outcome": "rejected",
+          "reason": "The image depicts a physical grocery store pop-up that shares a name with the prediction market platform discussed in the article, but it is not the same entity. Using this image would be misleading as it does not show the software or company relevant to the financial news."
+        },
+        {
+          "kind": "photo",
+          "outcome": "fallback",
+          "reason": "No licensed photo passed the article match and quality checks."
+        },
+        {
+          "kind": "illustration",
+          "subject": "A physical Bitcoin coin",
+          "outcome": "rejected",
+          "reason": "The image fails to represent the source detail of institutional trading and options expiration. The use of antique books as a prop is unrelated to the financial subject matter and does not convey the concept of market positioning or options contracts."
+        },
+        {
+          "kind": "category",
+          "outcome": "fallback",
+          "reason": "The operation was aborted due to timeout"
+        }
+      ],
+      "featuredMediaId": null,
+      "postId": 459,
+      "postUrl": "https://publicsentiment.news/2026/12/25/christmas-surge-bitcoin-market-bettors-rally-around-52500-year-end-tar/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7580708-embed.html",
+      "ok": true
+    },
+    {
+      "storyIndex": 4,
+      "topic": "Will Trump veto the chip export bill?",
+      "headline": "Trump Backtracks on Chip Veto Threat, Sending Prediction Odds Plunging",
+      "category": "Politics",
+      "verdict": "APPROVED",
+      "revisionRounds": 0,
+      "modelUsed": "gemini-3.1-flash-lite",
+      "wpStatus": "publish",
+      "featuredImageStatus": "generated",
+      "featuredImageKind": "illustration",
+      "featuredImageSource": null,
+      "featuredImageReviews": [
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wawadit%27la(Mungo_Martin_House)_a_Kwakwaka%27wakw_big_house.jpg",
+          "outcome": "rejected",
+          "reason": "The image depicts a cultural site in British Columbia and is completely unrelated to the White House or the U.S. political events described in the article."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:H%C3%A9rault_River,_Agde_09.jpg",
+          "outcome": "rejected",
+          "reason": "The image is of a river in France and is completely unrelated to the White House or the U.S. political topic discussed in the article."
+        },
+        {
+          "kind": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kew_Gardens_Palm_House,_London_-_July_2009.jpg",
           "outcome": "unavailable",
           "reason": "Gemini image editor returned HTTP 503"
         },
@@ -215,20 +199,52 @@
         },
         {
           "kind": "illustration",
-          "subject": "A single basketball resting on a patch of artificial turf",
-          "outcome": "rejected",
-          "reason": "The image depicts a basketball on turf, which visually reinforces the confusion between basketball and football mentioned in the article, but it fails to convey the development of the story regarding the market volume or the specific Denver Nuggets context. The composition is too abstract and does n"
-        },
-        {
-          "kind": "category",
-          "outcome": "fallback",
-          "reason": "The operation was aborted due to timeout"
+          "subject": "A single, high-end silicon semiconductor wafer",
+          "outcome": "selected",
+          "reason": "The image uses a symbolic, high-contrast composition to represent the binary nature of a veto decision and the subsequent shift in political sentiment, effectively conveying the story of a presidential signature on legislation."
         }
       ],
-      "featuredMediaId": null,
-      "postId": 440,
-      "postUrl": "https://publicsentiment.news/2026/12/24/denvers-long-shot-nba-title-bid-sees-unusual-volume-spike/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNBA-27-DEN-embed.html",
+      "featuredMediaId": 460,
+      "postId": 461,
+      "postUrl": "https://publicsentiment.news/2026/12/25/trump-backtracks-on-chip-veto-threat-sending-prediction-odds-plunging/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7987396-embed.html",
+      "ok": true
+    },
+    {
+      "storyIndex": 5,
+      "topic": "Best AI at the end of 2026? (Arena AI)",
+      "headline": "The AI Leaderboard Standoff: Why Traders Are Betting Against a 2026 Breakthrough",
+      "category": "Tech",
+      "verdict": "APPROVED",
+      "revisionRounds": 0,
+      "modelUsed": "gemini-3.1-flash-lite",
+      "wpStatus": "publish",
+      "featuredImageStatus": "generated",
+      "featuredImageKind": "illustration",
+      "featuredImageSource": null,
+      "featuredImageReviews": [
+        {
+          "kind": "photo",
+          "outcome": "fallback",
+          "reason": "No licensed photo passed the article match and quality checks."
+        },
+        {
+          "kind": "illustration",
+          "subject": "A single, high-end server rack cabinet",
+          "outcome": "rejected",
+          "reason": "The image fails to convey the article's core theme of competitive parity and the clustering of AI models. The inclusion of a single dollar bill is an unrelated prop that does not effectively represent the $6.2 million in trading volume or the complex market dynamics discussed in the text."
+        },
+        {
+          "kind": "illustration",
+          "subject": "Three identical, high-end server rack cabinets",
+          "outcome": "selected",
+          "reason": "The image effectively visualizes the concept of clustered AI models, supporting the article's point about competitive parity and the difficulty of achieving a runaway winner."
+        }
+      ],
+      "featuredMediaId": 462,
+      "postId": 463,
+      "postUrl": "https://publicsentiment.news/2026/12/25/the-ai-leaderboard-standoff-why-traders-are-betting-against-a-2026-bre/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXLLM1-26DEC31-A-embed.html",
       "ok": true
     }
   ]
