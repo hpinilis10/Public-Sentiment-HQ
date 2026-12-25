@@ -1,18 +1,18 @@
 {
   "agentId": "graph-agent",
   "agentName": "Graph Agent",
-  "dateET": "2026-12-24",
-  "generatedAtISO": "2026-12-24T11:31:11.999Z",
-  "generatedAtET": "Dec 24, 2026, 6:31 AM EST",
-  "sourceReportDateET": "2026-12-24",
+  "dateET": "2026-12-25",
+  "generatedAtISO": "2026-12-25T11:26:54.780Z",
+  "generatedAtET": "Dec 25, 2026, 6:26 AM EST",
+  "sourceReportDateET": "2026-12-25",
   "galleryUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/",
   "warnings": [],
   "charts": [
     {
       "storyIndex": 1,
-      "eventTitle": "Will Variational launch a token by ___ ?",
-      "question": "Will Variational launch a token by December 31, 2026?",
-      "driverLabel": "December 31, 2026",
+      "eventTitle": "Bitcoin above ___ on December 25?",
+      "question": "Will the price of Bitcoin be above $48,000 on December 25?",
+      "driverLabel": "48,000",
       "category": "Finance",
       "platforms": [
         "Polymarket"
@@ -25,311 +25,406 @@
         "Kalshi (All Options)"
       ],
       "polymarketSummary": {
-        "eventId": "73902",
-        "url": "https://polymarket.com/event/will-variational-launch-a-token-in-2025",
-        "optionCount": 2,
-        "driverOption": "Yes",
-        "driverProb": 0.4765,
+        "eventId": "1582802",
+        "url": "https://polymarket.com/event/bitcoin-above-on-december-25-2026",
+        "optionCount": 11,
+        "driverOption": "48,000",
+        "driverProb": 0.9775,
         "topOptions": [
           {
-            "marketId": "690683",
+            "marketId": "7905898",
+            "label": "36,000",
+            "isDriver": false,
+            "currentProb": 0.9995,
+            "delta24hPts": 0.3
+          },
+          {
+            "marketId": "7905900",
+            "label": "38,000",
+            "isDriver": false,
+            "currentProb": 0.9995,
+            "delta24hPts": 0.4
+          },
+          {
+            "marketId": "7905902",
+            "label": "40,000",
+            "isDriver": false,
+            "currentProb": 0.9995,
+            "delta24hPts": 0.5
+          },
+          {
+            "marketId": "7905904",
+            "label": "42,000",
+            "isDriver": false,
+            "currentProb": 0.9995,
+            "delta24hPts": 0.7
+          },
+          {
+            "marketId": "7905906",
+            "label": "44,000",
+            "isDriver": false,
+            "currentProb": 0.9995,
+            "delta24hPts": 1.6
+          },
+          {
+            "marketId": "7905908",
+            "label": "46,000",
+            "isDriver": false,
+            "currentProb": 0.996,
+            "delta24hPts": 6.6
+          }
+        ]
+      },
+      "kalshiSummary": null,
+      "files": {
+        "embedHtml": "reports/graph-agent/charts/polymarket-7905910-embed.html"
+      },
+      "urls": {
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7905910-embed.html"
+      }
+    },
+    {
+      "storyIndex": 2,
+      "eventTitle": "Which bills will become law in 2026?",
+      "question": "Will legislation that requires location-verification security mechanisms on certain advanced chips before export become law before Jan 1, 2027?",
+      "driverLabel": "Export-control chip security",
+      "category": "Politics",
+      "platforms": [
+        "Polymarket",
+        "Kalshi"
+      ],
+      "isDualPlatform": true,
+      "defaultTimeframe": "7d",
+      "views": [
+        "Top Mover: Polymarket vs. Kalshi",
+        "Polymarket (All Options)",
+        "Kalshi (All Options)"
+      ],
+      "polymarketSummary": {
+        "eventId": "227701",
+        "url": "https://polymarket.com/event/which-bills-will-become-law-in-2026",
+        "optionCount": 13,
+        "driverOption": "Export-control chip security",
+        "driverProb": 0.77,
+        "topOptions": [
+          {
+            "marketId": "1426259",
+            "label": "Export-control chip security",
+            "isDriver": true,
+            "currentProb": 0.77,
+            "delta24hPts": 70
+          },
+          {
+            "marketId": "1426260",
+            "label": "AI-chip export licensing",
+            "isDriver": false,
+            "currentProb": 0.527,
+            "delta24hPts": 45.6
+          },
+          {
+            "marketId": "1426251",
+            "label": "DEFIANCE Act",
+            "isDriver": false,
+            "currentProb": 0.006,
+            "delta24hPts": 0.1
+          },
+          {
+            "marketId": "1426263",
+            "label": "Trump Airport",
+            "isDriver": false,
+            "currentProb": 0.0055,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "4663527",
+            "label": "NO FAKES Act",
+            "isDriver": false,
+            "currentProb": 0.005,
+            "delta24hPts": 0.1
+          },
+          {
+            "marketId": "1426250",
+            "label": "$2.50 Coin",
+            "isDriver": false,
+            "currentProb": 0.0015,
+            "delta24hPts": null
+          }
+        ]
+      },
+      "kalshiSummary": {
+        "eventId": "KXBILLS",
+        "url": "https://kalshi.com/markets/kxbills",
+        "optionCount": 30,
+        "driverOption": "Export-control chip security",
+        "driverProb": 0.73,
+        "topOptions": [
+          {
+            "marketId": "KXBILLS-ROTOR",
+            "label": "ROTOR Act",
+            "isDriver": false,
+            "currentProb": 0.815,
+            "delta24hPts": 4.5
+          },
+          {
+            "marketId": "KXBILLS-ADSB",
+            "label": "ADS-B revenue-use restriction",
+            "isDriver": false,
+            "currentProb": 0.785,
+            "delta24hPts": -1
+          },
+          {
+            "marketId": "KXBILLS-CHIP",
+            "label": "Export-control chip security",
+            "isDriver": true,
+            "currentProb": 0.73,
+            "delta24hPts": 65.1
+          },
+          {
+            "marketId": "KXBILLS-AIO",
+            "label": "AI-chip export licensing",
+            "isDriver": false,
+            "currentProb": 0.6,
+            "delta24hPts": 52.8
+          },
+          {
+            "marketId": "KXBILLS-NIL",
+            "label": "Protect College Sports Act",
+            "isDriver": false,
+            "currentProb": 0.16,
+            "delta24hPts": 3
+          },
+          {
+            "marketId": "KXBILLS-26MAY-RAIL",
+            "label": "Railway safety bill",
+            "isDriver": false,
+            "currentProb": 0.02,
+            "delta24hPts": 0
+          }
+        ]
+      },
+      "files": {
+        "embedHtml": "reports/graph-agent/charts/kalshi-KXBILLS-CHIP-embed.html"
+      },
+      "urls": {
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXBILLS-CHIP-embed.html"
+      }
+    },
+    {
+      "storyIndex": 3,
+      "eventTitle": "What price will Bitcoin hit in December?",
+      "question": "Will Bitcoin reach $52,500 in December?",
+      "driverLabel": "↑ 52,500",
+      "category": "Finance",
+      "platforms": [
+        "Polymarket",
+        "Kalshi"
+      ],
+      "isDualPlatform": true,
+      "defaultTimeframe": "7d",
+      "views": [
+        "Top Mover: Polymarket vs. Kalshi",
+        "Polymarket (All Options)",
+        "Kalshi (All Options)"
+      ],
+      "polymarketSummary": {
+        "eventId": "1488034",
+        "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026",
+        "optionCount": 22,
+        "driverOption": "↑ 52,500",
+        "driverProb": 0.515,
+        "topOptions": [
+          {
+            "marketId": "7580708",
+            "label": "↑ 52,500",
+            "isDriver": true,
+            "currentProb": 0.515,
+            "delta24hPts": 24
+          },
+          {
+            "marketId": "8024604",
+            "label": "↓ 47,500",
+            "isDriver": false,
+            "currentProb": 0.465,
+            "delta24hPts": -4.5
+          },
+          {
+            "marketId": "7561663",
+            "label": "↑ 55,000",
+            "isDriver": false,
+            "currentProb": 0.215,
+            "delta24hPts": 10
+          },
+          {
+            "marketId": "8013825",
+            "label": "↓ 45,000",
+            "isDriver": false,
+            "currentProb": 0.185,
+            "delta24hPts": -21
+          },
+          {
+            "marketId": "7561665",
+            "label": "↑ 57,500",
+            "isDriver": false,
+            "currentProb": 0.0955,
+            "delta24hPts": 4.4
+          },
+          {
+            "marketId": "7612069",
+            "label": "↓ 42,500",
+            "isDriver": false,
+            "currentProb": 0.082,
+            "delta24hPts": -6.3
+          }
+        ]
+      },
+      "kalshiSummary": {
+        "eventId": "KXBTCY-27JAN0100",
+        "url": "https://kalshi.com/markets/kxbtcy",
+        "optionCount": 28,
+        "driverOption": "30,000 to 34,999.99",
+        "driverProb": 0.006,
+        "topOptions": [
+          {
+            "marketId": "KXBTCY-27JAN0100-B52500",
+            "label": "50,000 to 54,999.99",
+            "isDriver": false,
+            "currentProb": 0.39,
+            "delta24hPts": 13.4
+          },
+          {
+            "marketId": "KXBTCY-27JAN0100-B47500",
+            "label": "45,000 to 49,999.99",
+            "isDriver": false,
+            "currentProb": 0.347,
+            "delta24hPts": -12.5
+          },
+          {
+            "marketId": "KXBTCY-27JAN0100-B57500",
+            "label": "55,000 to 59,999.99",
+            "isDriver": false,
+            "currentProb": 0.113,
+            "delta24hPts": 6.4
+          },
+          {
+            "marketId": "KXBTCY-27JAN0100-B42500",
+            "label": "40,000 to 44,999.99",
+            "isDriver": false,
+            "currentProb": 0.079,
+            "delta24hPts": -8.7
+          },
+          {
+            "marketId": "KXBTCY-27JAN0100-B62500",
+            "label": "60,000 to 64,999.99",
+            "isDriver": false,
+            "currentProb": 0.037,
+            "delta24hPts": 1.9
+          },
+          {
+            "marketId": "KXBTCY-27JAN0100-B37500",
+            "label": "35,000 to 39,999.99",
+            "isDriver": false,
+            "currentProb": 0.019,
+            "delta24hPts": -0.2
+          }
+        ]
+      },
+      "files": {
+        "embedHtml": "reports/graph-agent/charts/polymarket-7580708-embed.html"
+      },
+      "urls": {
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7580708-embed.html"
+      }
+    },
+    {
+      "storyIndex": 4,
+      "eventTitle": "Will Trump veto the chip export bill?",
+      "question": "Will Trump veto the chip export bill?",
+      "driverLabel": "Yes",
+      "category": "Politics",
+      "platforms": [
+        "Polymarket",
+        "Kalshi"
+      ],
+      "isDualPlatform": true,
+      "defaultTimeframe": "7d",
+      "views": [
+        "Top Mover: Polymarket vs. Kalshi",
+        "Polymarket (All Options)",
+        "Kalshi (All Options)"
+      ],
+      "polymarketSummary": {
+        "eventId": "1602851",
+        "url": "https://polymarket.com/event/will-trump-veto-the-chip-export-bill",
+        "optionCount": 2,
+        "driverOption": "Yes",
+        "driverProb": 0.125,
+        "topOptions": [
+          {
+            "marketId": "7987396",
             "label": "Yes",
             "isDriver": true,
-            "currentProb": 0.4765,
-            "delta24hPts": 16.6
+            "currentProb": 0.125,
+            "delta24hPts": -55.5
           },
           {
             "marketId": null,
             "label": "No",
             "isDriver": false,
-            "currentProb": 0.5235,
-            "delta24hPts": -16.6
-          }
-        ]
-      },
-      "kalshiSummary": null,
-      "files": {
-        "embedHtml": "reports/graph-agent/charts/polymarket-690683-embed.html"
-      },
-      "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-690683-embed.html"
-      }
-    },
-    {
-      "storyIndex": 2,
-      "eventTitle": "Cleveland vs Baltimore: Touchdowns",
-      "question": "Raheim Sanders: 1+ touchdowns",
-      "driverLabel": "Raheim Sanders: 1+",
-      "category": "Sports",
-      "platforms": [
-        "Kalshi"
-      ],
-      "isDualPlatform": false,
-      "defaultTimeframe": "7d",
-      "views": [
-        "Top Mover: Polymarket vs. Kalshi",
-        "Polymarket (All Options)",
-        "Kalshi (All Options)"
-      ],
-      "polymarketSummary": null,
-      "kalshiSummary": {
-        "eventId": "KXNFLTD-26DEC27CLEBAL",
-        "url": "https://kalshi.com/markets/kxnfltd",
-        "optionCount": 39,
-        "driverOption": "Raheim Sanders: 1+",
-        "driverProb": 0.14,
-        "topOptions": [
-          {
-            "marketId": "KXNFLTD-26DEC27CLEBAL-BALDHENRY22-1",
-            "label": "Derrick Henry: 1+",
-            "isDriver": false,
-            "currentProb": 0.485,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "KXNFLTD-26DEC27CLEBAL-BALZFLOWERS4-1",
-            "label": "Zay Flowers: 1+",
-            "isDriver": false,
-            "currentProb": 0.35,
-            "delta24hPts": 1.5
-          },
-          {
-            "marketId": "KXNFLTD-26DEC27CLEBAL-CLEHFANNIN44-1",
-            "label": "Harold Fannin Jr.: 1+",
-            "isDriver": false,
-            "currentProb": 0.26,
-            "delta24hPts": -1
-          },
-          {
-            "marketId": "KXNFLTD-26DEC27CLEBAL-CLEKCONCEPCION1-1",
-            "label": "KC Concepcion Jr.: 1+",
-            "isDriver": false,
-            "currentProb": 0.23,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "KXNFLTD-26DEC27CLEBAL-BALJHILL43-1",
-            "label": "Justice Hill: 1+",
-            "isDriver": false,
-            "currentProb": 0.225,
-            "delta24hPts": 0.5
-          },
-          {
-            "marketId": "KXNFLTD-26DEC27CLEBAL-CLEDBOSTON12-1",
-            "label": "Denzel Boston: 1+",
-            "isDriver": false,
-            "currentProb": 0.22,
-            "delta24hPts": 1.5
-          }
-        ]
-      },
-      "files": {
-        "embedHtml": "reports/graph-agent/charts/kalshi-KXNFLTD-26DEC27CLEBAL-CLERSANDERS23-1-embed.html"
-      },
-      "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNFLTD-26DEC27CLEBAL-CLERSANDERS23-1-embed.html"
-      }
-    },
-    {
-      "storyIndex": 3,
-      "eventTitle": "Werwulf · Rotten Tomatoes score",
-      "question": "Werwulf Rotten Tomatoes score?",
-      "driverLabel": "Above 75",
-      "category": "Culture",
-      "platforms": [
-        "Polymarket",
-        "Kalshi"
-      ],
-      "isDualPlatform": true,
-      "defaultTimeframe": "7d",
-      "views": [
-        "Top Mover: Polymarket vs. Kalshi",
-        "Polymarket (All Options)",
-        "Kalshi (All Options)"
-      ],
-      "polymarketSummary": {
-        "eventId": "1450555",
-        "url": "https://polymarket.com/event/werwulf-rotten-tomatoes-score-20261228",
-        "optionCount": 5,
-        "driverOption": "75+",
-        "driverProb": 0.76,
-        "topOptions": [
-          {
-            "marketId": "7298986",
-            "label": "70+",
-            "isDriver": false,
-            "currentProb": 0.973,
-            "delta24hPts": 46.8
-          },
-          {
-            "marketId": "7298987",
-            "label": "75+",
-            "isDriver": true,
-            "currentProb": 0.76,
-            "delta24hPts": 46
-          },
-          {
-            "marketId": "7298988",
-            "label": "80+",
-            "isDriver": false,
-            "currentProb": 0.1965,
-            "delta24hPts": 3.1
-          },
-          {
-            "marketId": "7298989",
-            "label": "85+",
-            "isDriver": false,
-            "currentProb": 0.0185,
-            "delta24hPts": -6.2
-          },
-          {
-            "marketId": "7298990",
-            "label": "90+",
-            "isDriver": false,
-            "currentProb": 0.0075,
-            "delta24hPts": -1
+            "currentProb": 0.875,
+            "delta24hPts": 55.5
           }
         ]
       },
       "kalshiSummary": {
-        "eventId": "KXRT-WER",
-        "url": "https://kalshi.com/markets/kxrt",
-        "optionCount": 17,
-        "driverOption": "Above 75",
-        "driverProb": 0.7,
+        "eventId": "KXCHIPBILLOUTCOME-27",
+        "url": "https://kalshi.com/markets/kxchipbilloutcome",
+        "optionCount": 4,
+        "driverOption": "Pocket veto",
+        "driverProb": 0.002,
         "topOptions": [
           {
-            "marketId": "KXRT-WER-45",
-            "label": "Above 45",
+            "marketId": "KXCHIPBILLOUTCOME-27-SIGN",
+            "label": "Signed",
             "isDriver": false,
-            "currentProb": 0.995,
-            "delta24hPts": 2
+            "currentProb": 0.918,
+            "delta24hPts": 66.3
           },
           {
-            "marketId": "KXRT-WER-50",
-            "label": "Above 50",
+            "marketId": "KXCHIPBILLOUTCOME-27-VETO",
+            "label": "Vetoed",
             "isDriver": false,
-            "currentProb": 0.995,
-            "delta24hPts": 10.5
+            "currentProb": 0.064,
+            "delta24hPts": -57.6
           },
           {
-            "marketId": "KXRT-WER-55",
-            "label": "Above 55",
+            "marketId": "KXCHIPBILLOUTCOME-27-NOSIG",
+            "label": "Becomes law without signature",
             "isDriver": false,
-            "currentProb": 0.995,
-            "delta24hPts": 12.5
+            "currentProb": 0.017,
+            "delta24hPts": -6.9
           },
           {
-            "marketId": "KXRT-WER-60",
-            "label": "Above 60",
-            "isDriver": false,
-            "currentProb": 0.995,
-            "delta24hPts": 25.5
-          },
-          {
-            "marketId": "KXRT-WER-63",
-            "label": "Above 63",
-            "isDriver": false,
-            "currentProb": 0.995,
-            "delta24hPts": 0.5
-          },
-          {
-            "marketId": "KXRT-WER-65",
-            "label": "Above 65",
-            "isDriver": false,
-            "currentProb": 0.995,
-            "delta24hPts": 38.5
-          }
-        ]
-      },
-      "files": {
-        "embedHtml": "reports/graph-agent/charts/kalshi-KXRT-WER-75-embed.html"
-      },
-      "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXRT-WER-75-embed.html"
-      }
-    },
-    {
-      "storyIndex": 4,
-      "eventTitle": "Venezuela leader end of 2026?",
-      "question": "Will Nicolás Maduro be the leader of Venezuela end of 2026?",
-      "driverLabel": "Nicolás Maduro",
-      "category": "Politics",
-      "platforms": [
-        "Polymarket"
-      ],
-      "isDualPlatform": false,
-      "defaultTimeframe": "7d",
-      "views": [
-        "Top Mover: Polymarket vs. Kalshi",
-        "Polymarket (All Options)",
-        "Kalshi (All Options)"
-      ],
-      "polymarketSummary": {
-        "eventId": "143443",
-        "url": "https://polymarket.com/event/venezuela-leader-end-of-2026",
-        "optionCount": 16,
-        "driverOption": "Nicolás Maduro",
-        "driverProb": 0.9935,
-        "topOptions": [
-          {
-            "marketId": "1105744",
-            "label": "Nicolás Maduro",
+            "marketId": "KXCHIPBILLOUTCOME-27-POCK",
+            "label": "Pocket veto",
             "isDriver": true,
-            "currentProb": 0.9935,
-            "delta24hPts": 9.9
-          },
-          {
-            "marketId": "1105742",
-            "label": "Delcy Rodríguez",
-            "isDriver": false,
-            "currentProb": 0.0045,
-            "delta24hPts": -8.6
-          },
-          {
-            "marketId": "1105740",
-            "label": "Edmundo González",
-            "isDriver": false,
-            "currentProb": 0.0005,
-            "delta24hPts": -49.9
-          },
-          {
-            "marketId": "1105741",
-            "label": "María Corina Machado",
-            "isDriver": false,
-            "currentProb": 0.0005,
-            "delta24hPts": -0.1
-          },
-          {
-            "marketId": "1105743",
-            "label": "Diosdado Cabello Rondón",
-            "isDriver": false,
-            "currentProb": 0.0005,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "1105745",
-            "label": "Dinorah Figuera",
-            "isDriver": false,
-            "currentProb": 0.0005,
-            "delta24hPts": -5.5
+            "currentProb": 0.002,
+            "delta24hPts": -0.8
           }
         ]
       },
-      "kalshiSummary": null,
       "files": {
-        "embedHtml": "reports/graph-agent/charts/polymarket-1105744-embed.html"
+        "embedHtml": "reports/graph-agent/charts/polymarket-7987396-embed.html"
       },
       "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-1105744-embed.html"
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7987396-embed.html"
       }
     },
     {
       "storyIndex": 5,
-      "eventTitle": "2027 Pro Basketball Champion",
-      "question": "Will Denver win the 2027 Pro Basketball Finals?",
-      "driverLabel": "Denver",
-      "category": "Sports",
+      "eventTitle": "Best AI at the end of 2026? (Arena AI)",
+      "question": "Best AI on Dec 31, 2026?",
+      "driverLabel": "Claude",
+      "category": "Tech",
       "platforms": [
         "Polymarket",
         "Kalshi"
@@ -342,112 +437,112 @@
         "Kalshi (All Options)"
       ],
       "polymarketSummary": {
-        "eventId": "202857",
-        "url": "https://polymarket.com/event/pro-football-2027-champion-20260729185915366",
-        "optionCount": 18,
-        "driverOption": "Denver Broncos",
-        "driverProb": 0.0525,
+        "eventId": "206787",
+        "url": "https://polymarket.com/event/which-companys-ai-will-first-hit-1550-on-chatbot-arena-in-2026",
+        "optionCount": 9,
+        "driverOption": "OpenAI",
+        "driverProb": 0.178,
         "topOptions": [
           {
-            "marketId": "1357398",
-            "label": "San Francisco 49ers",
+            "marketId": "1370614",
+            "label": "None in 2026",
             "isDriver": false,
-            "currentProb": 0.3115,
-            "delta24hPts": 0.8
+            "currentProb": 0.765,
+            "delta24hPts": 8
           },
           {
-            "marketId": "1357374",
-            "label": "Buffalo Bills",
+            "marketId": "1370609",
+            "label": "OpenAI",
+            "isDriver": true,
+            "currentProb": 0.178,
+            "delta24hPts": -3.4
+          },
+          {
+            "marketId": "1370612",
+            "label": "Google",
             "isDriver": false,
-            "currentProb": 0.165,
+            "currentProb": 0.056,
+            "delta24hPts": 2
+          },
+          {
+            "marketId": "1370611",
+            "label": "Anthropic",
+            "isDriver": false,
+            "currentProb": 0.0085,
+            "delta24hPts": -8.2
+          },
+          {
+            "marketId": "1370610",
+            "label": "xAI",
+            "isDriver": false,
+            "currentProb": 0.0005,
             "delta24hPts": null
           },
           {
-            "marketId": "1357376",
-            "label": "Chicago Bears",
+            "marketId": "1370613",
+            "label": "DeepSeek",
             "isDriver": false,
-            "currentProb": 0.0825,
-            "delta24hPts": 0.3
-          },
-          {
-            "marketId": "1357385",
-            "label": "Jacksonville Jaguars",
-            "isDriver": false,
-            "currentProb": 0.0775,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "1357386",
-            "label": "Kansas City Chiefs",
-            "isDriver": false,
-            "currentProb": 0.06,
-            "delta24hPts": -0.9
-          },
-          {
-            "marketId": "1357380",
-            "label": "Denver Broncos",
-            "isDriver": true,
-            "currentProb": 0.0525,
-            "delta24hPts": 0
+            "currentProb": 0.0005,
+            "delta24hPts": null
           }
         ]
       },
       "kalshiSummary": {
-        "eventId": "KXNBA-27",
-        "url": "https://kalshi.com/markets/kxnba",
-        "optionCount": 30,
-        "driverOption": "Denver",
-        "driverProb": 0.025,
+        "eventId": "KXLLM1-26DEC31",
+        "url": "https://kalshi.com/markets/kxllm1",
+        "optionCount": 8,
+        "driverOption": "Claude",
+        "driverProb": 0.021,
         "topOptions": [
           {
-            "marketId": "KXNBA-27-SAS",
-            "label": "San Antonio",
+            "marketId": "KXLLM1-26DEC31-OAI",
+            "label": "ChatGPT",
             "isDriver": false,
-            "currentProb": 0.27,
+            "currentProb": 0.922,
+            "delta24hPts": 12.5
+          },
+          {
+            "marketId": "KXLLM1-26DEC31-GOOG",
+            "label": "Gemini",
+            "isDriver": false,
+            "currentProb": 0.059,
+            "delta24hPts": -2.9
+          },
+          {
+            "marketId": "KXLLM1-26DEC31-A",
+            "label": "Claude",
+            "isDriver": true,
+            "currentProb": 0.021,
+            "delta24hPts": -9.3
+          },
+          {
+            "marketId": "KXLLM1-26DEC31-MOON",
+            "label": "Kimi",
+            "isDriver": false,
+            "currentProb": 0.005,
             "delta24hPts": 0
           },
           {
-            "marketId": "KXNBA-27-BOS",
-            "label": "Boston",
+            "marketId": "KXLLM1-26DEC31-META",
+            "label": "Muse",
             "isDriver": false,
-            "currentProb": 0.11,
-            "delta24hPts": -1
-          },
-          {
-            "marketId": "KXNBA-27-PHI",
-            "label": "Philadelphia",
-            "isDriver": false,
-            "currentProb": 0.08,
-            "delta24hPts": -1
-          },
-          {
-            "marketId": "KXNBA-27-MIN",
-            "label": "Minnesota",
-            "isDriver": false,
-            "currentProb": 0.075,
-            "delta24hPts": -1.5
-          },
-          {
-            "marketId": "KXNBA-27-OKC",
-            "label": "Oklahoma City",
-            "isDriver": false,
-            "currentProb": 0.065,
-            "delta24hPts": 0.5
-          },
-          {
-            "marketId": "KXNBA-27-HOU",
-            "label": "Houston",
-            "isDriver": false,
-            "currentProb": 0.055,
+            "currentProb": 0.004,
             "delta24hPts": 0
+          },
+          {
+            "marketId": "KXLLM1-26DEC31-XAI",
+            "label": "Grok",
+            "isDriver": false,
+            "currentProb": 0.003,
+            "delta24hPts": -0.1
           }
         ]
       },
       "files": {
-        "embedHtml": "reports/graph-agent/charts/kalshi-KXNBA-27-DEN-embed.html"
+        "embedHtml": "reports/graph-agent/charts/kalshi-KXLLM1-26DEC31-A-embed.html"
       },
       "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNBA-27-DEN-embed.html"
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXLLM1-26DEC31-A-embed.html"
       }
     }
   ]

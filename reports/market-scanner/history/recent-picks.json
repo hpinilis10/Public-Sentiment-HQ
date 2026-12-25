@@ -1,50 +1,5 @@
 [
   {
-    "dateET": "2026-12-17",
-    "platform": "Polymarket",
-    "eventId": "89502",
-    "marketId": "1339768",
-    "eventTitle": "What price will Bitcoin hit in 2026?",
-    "yesProb": 0.3115,
-    "vsAvgMultiple": 23.63
-  },
-  {
-    "dateET": "2026-12-17",
-    "platform": "Kalshi",
-    "eventId": "KXRT-AVE",
-    "marketId": "KXRT-AVE-50",
-    "eventTitle": "Avengers: Doomsday: Rotten Tomatoes score",
-    "yesProb": 0.02,
-    "vsAvgMultiple": 268.59
-  },
-  {
-    "dateET": "2026-12-17",
-    "platform": "Kalshi",
-    "eventId": "KXROLEINPRODUCTIONDOOMSDAY",
-    "marketId": "KXROLEINPRODUCTIONDOOMSDAY-BRI",
-    "eventTitle": "Avengers: Doomsday Cast",
-    "yesProb": 0.41,
-    "vsAvgMultiple": 57.59
-  },
-  {
-    "dateET": "2026-12-17",
-    "platform": "Kalshi",
-    "eventId": "KXTESTMATCH-26DEC161930NZAUS",
-    "marketId": "KXTESTMATCH-26DEC161930NZAUS-TIE",
-    "eventTitle": "Australia vs New Zealand",
-    "yesProb": 0.51,
-    "vsAvgMultiple": 37.62
-  },
-  {
-    "dateET": "2026-12-17",
-    "platform": "Kalshi",
-    "eventId": "KXPRESNOMD-28",
-    "marketId": "KXPRESNOMD-28-AELS",
-    "eventTitle": "2028 Democratic presidential nominee",
-    "yesProb": 0.023,
-    "vsAvgMultiple": 237.22
-  },
-  {
     "dateET": "2026-12-18",
     "platform": "Polymarket",
     "eventId": "770451",
@@ -358,5 +313,50 @@
     "eventTitle": "2027 Pro Basketball Champion",
     "yesProb": 0.03,
     "vsAvgMultiple": 394.5
+  },
+  {
+    "dateET": "2026-12-25",
+    "platform": "Polymarket",
+    "eventId": "1582802",
+    "marketId": "7905910",
+    "eventTitle": "Bitcoin above ___ on December 25?",
+    "yesProb": 0.981,
+    "vsAvgMultiple": 18
+  },
+  {
+    "dateET": "2026-12-25",
+    "platform": "Kalshi",
+    "eventId": "KXBILLS",
+    "marketId": "KXBILLS-CHIP",
+    "eventTitle": "Which bills will become law in 2026?",
+    "yesProb": 0.74,
+    "vsAvgMultiple": 37.15
+  },
+  {
+    "dateET": "2026-12-25",
+    "platform": "Polymarket",
+    "eventId": "1488034",
+    "marketId": "7580708",
+    "eventTitle": "What price will Bitcoin hit in December?",
+    "yesProb": 0.525,
+    "vsAvgMultiple": 19.4
+  },
+  {
+    "dateET": "2026-12-25",
+    "platform": "Polymarket",
+    "eventId": "1602851",
+    "marketId": "7987396",
+    "eventTitle": "Will Trump veto the chip export bill?",
+    "yesProb": 0.125,
+    "vsAvgMultiple": 12.4
+  },
+  {
+    "dateET": "2026-12-25",
+    "platform": "Kalshi",
+    "eventId": "KXLLM1-26DEC31",
+    "marketId": "KXLLM1-26DEC31-A",
+    "eventTitle": "Best AI at the end of 2026? (Arena AI)",
+    "yesProb": 0.021,
+    "vsAvgMultiple": 115.54
   }
 ]
