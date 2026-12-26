@@ -1,50 +1,5 @@
 [
   {
-    "dateET": "2026-12-18",
-    "platform": "Polymarket",
-    "eventId": "770451",
-    "marketId": "3215013",
-    "eventTitle": "Fed Decision in January?",
-    "yesProb": 0.815,
-    "vsAvgMultiple": 103.91
-  },
-  {
-    "dateET": "2026-12-18",
-    "platform": "Kalshi",
-    "eventId": "KXRT-AVE",
-    "marketId": "KXRT-AVE-43",
-    "eventTitle": "Avengers: Doomsday: Rotten Tomatoes score",
-    "yesProb": 0.2,
-    "vsAvgMultiple": 71.71
-  },
-  {
-    "dateET": "2026-12-18",
-    "platform": "Polymarket",
-    "eventId": "1545443",
-    "marketId": "7747378",
-    "eventTitle": "Bitcoin above ___ on December 18?",
-    "yesProb": 0.095,
-    "vsAvgMultiple": 11.33
-  },
-  {
-    "dateET": "2026-12-18",
-    "platform": "Kalshi",
-    "eventId": "KXNCAAF-27",
-    "marketId": "KXNCAAF-27-WAKE",
-    "eventTitle": "College Football National Championship Winner",
-    "yesProb": 0.05,
-    "vsAvgMultiple": 500.42
-  },
-  {
-    "dateET": "2026-12-18",
-    "platform": "Polymarket",
-    "eventId": "906699",
-    "marketId": "3860600",
-    "eventTitle": "Will Russia announce a new forced mobilization by...?",
-    "yesProb": 0.135,
-    "vsAvgMultiple": 20.22
-  },
-  {
     "dateET": "2026-12-19",
     "platform": "Polymarket",
     "eventId": "1558463",
@@ -358,5 +313,50 @@
     "eventTitle": "Best AI at the end of 2026? (Arena AI)",
     "yesProb": 0.021,
     "vsAvgMultiple": 115.54
+  },
+  {
+    "dateET": "2026-12-26",
+    "platform": "Polymarket",
+    "eventId": "1587490",
+    "marketId": "7926580",
+    "eventTitle": "Bitcoin above ___ on December 26?",
+    "yesProb": 0.1575,
+    "vsAvgMultiple": 14.91
+  },
+  {
+    "dateET": "2026-12-26",
+    "platform": "Kalshi",
+    "eventId": "KXSB-27",
+    "marketId": "KXSB-27-BUF",
+    "eventTitle": "Pro Football Champion",
+    "yesProb": 0.2,
+    "vsAvgMultiple": 361.98
+  },
+  {
+    "dateET": "2026-12-26",
+    "platform": "Polymarket",
+    "eventId": "143691",
+    "marketId": "1107878",
+    "eventTitle": "Will the U.S. invade Cuba in 2026?",
+    "yesProb": 0.0845,
+    "vsAvgMultiple": 125.61
+  },
+  {
+    "dateET": "2026-12-26",
+    "platform": "Kalshi",
+    "eventId": "KXNCAAMBGAME-26DEC28FITFGCU",
+    "marketId": "KXNCAAMBGAME-26DEC28FITFGCU-FIT",
+    "eventTitle": "Florida Tech vs Florida Gulf Coast",
+    "yesProb": 0.02,
+    "vsAvgMultiple": 388.26
+  },
+  {
+    "dateET": "2026-12-26",
+    "platform": "Polymarket",
+    "eventId": "143669",
+    "marketId": "1107582",
+    "eventTitle": "US strike on Cuba by...?",
+    "yesProb": 0.1425,
+    "vsAvgMultiple": 113.78
   }
 ]
