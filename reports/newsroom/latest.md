@@ -1,13 +1,13 @@
-# Morning Newsroom Run (2026-12-25)
+# Morning Newsroom Run (2026-12-26)
 
-- **Completed:** 2026-12-25T11:36:52.181Z
-- **Model Used:** `gemini-3.1-flash-lite`
+- **Completed:** 2026-12-26T11:26:01.975Z
+- **Model Used:** `gemini-3.6-flash`
 - **Published:** 5/5 stories
 - **Saved as Drafts:** 0 stories
 
 ## Stories
-1. **Bitcoin Santa Rally Pushes $48K Christmas Prediction Market to 98%** (Finance) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/25/bitcoin-santa-rally-pushes-48k-christmas-prediction-market-to-98/)
-2. **Odds Surge for Mandated Chip-Tracking Security Laws in Year-End Legislative Push** (Politics) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/25/odds-surge-for-mandated-chip-tracking-security-laws-in-year-end-legisl/)
-3. **Christmas Surge: Bitcoin Market Bettors Rally Around $52,500 Year-End Target** (Finance) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/25/christmas-surge-bitcoin-market-bettors-rally-around-52500-year-end-tar/)
-4. **Trump Backtracks on Chip Veto Threat, Sending Prediction Odds Plunging** (Politics) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/25/trump-backtracks-on-chip-veto-threat-sending-prediction-odds-plunging/)
-5. **The AI Leaderboard Standoff: Why Traders Are Betting Against a 2026 Breakthrough** (Tech) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/25/the-ai-leaderboard-standoff-why-traders-are-betting-against-a-2026-bre/)
+1. **Christmas Rally Cools Off as Bitcoin Fails to Punch Through $50,000 Threshold** (Finance) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/26/christmas-rally-cools-off-as-bitcoin-fails-to-punch-through-50000-thre/)
+2. **Bills Mafia Rallies: Buffalo's 2027 Super Bowl Odds Surge on Kalshi** (Sports) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/26/bills-mafia-rallies-buffalos-2027-super-bowl-odds-surge-on-kalshi/)
+3. **U.S. Military Threat Against Cuba Drives Spike in Invasion Odds** (Politics) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/26/us-military-threat-against-cuba-drives-spike-in-invasion-odds/)
+4. **Prediction Markets See Heavy Trading as FGCU Prepares to Host Florida Tech** (Sports) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/26/prediction-markets-see-heavy-trading-as-fgcu-prepares-to-host-florida/)
+5. **Warship Sighting Off Cuban Coast Drives Spike in Military Strike Odds** (Politics) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/26/warship-sighting-off-cuban-coast-drives-spike-in-military-strike-odds/)

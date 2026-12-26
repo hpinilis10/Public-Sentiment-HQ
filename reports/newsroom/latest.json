@@ -1,7 +1,7 @@
 {
-  "dateET": "2026-12-25",
-  "ranAt": "2026-12-25T11:36:52.181Z",
-  "activeModel": "gemini-3.1-flash-lite",
+  "dateET": "2026-12-26",
+  "ranAt": "2026-12-26T11:26:01.975Z",
+  "activeModel": "gemini-3.6-flash",
   "storiesAttempted": 5,
   "storiesPublished": 5,
   "storiesPending": 0,
@@ -9,8 +9,8 @@
   "results": [
     {
       "storyIndex": 1,
-      "topic": "Bitcoin above ___ on December 25?",
-      "headline": "Bitcoin Santa Rally Pushes $48K Christmas Prediction Market to 98%",
+      "topic": "Bitcoin above ___ on December 26?",
+      "headline": "Christmas Rally Cools Off as Bitcoin Fails to Punch Through $50,000 Threshold",
       "category": "Finance",
       "verdict": "APPROVED",
       "revisionRounds": 0,
@@ -22,8 +22,38 @@
       "featuredImageReviews": [
         {
           "kind": "photo",
-          "outcome": "unavailable",
-          "reason": "The operation was aborted due to timeout"
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bitcoin_Blockchain_Cryptocurrency.jpg",
+          "outcome": "rejected",
+          "reason": "The image is a digital rendering/illustration rather than a real photograph or an authentic product screenshot. Editorial standards require real-world photography or actual interface screenshots."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bitcoin_Cryptocurrency_Laws_%26_Regulations.jpg",
+          "outcome": "rejected",
+          "reason": "This is a generic stock-style conceptual image rather than a real-world photograph of the specific market event, venue, or subject matter discussed in the article."
+        },
+        {
+          "kind": "photo",
+          "medium": "screenshot",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:An_actual_Bitcoin_transaction_from_the_Kraken_cryptocurrency_exchange_to_a_hardware_LedgerWallet.jpg",
+          "outcome": "rejected",
+          "reason": "The image is outdated (2017) and does not relate to the specific 2026 market event discussed in the article."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Devanture_-_Bitcoin_Avenue.png",
+          "outcome": "rejected",
+          "reason": "The image depicts a generic storefront that uses the name 'Bitcoin' but is not involved in the specific market event or the price action of Bitcoin discussed in the article."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Polymarket.jpg",
+          "outcome": "rejected",
+          "reason": "The article discusses a cryptocurrency prediction platform, while the image depicts an unrelated physical pop-up grocery store that happens to share the same name."
         },
         {
           "kind": "photo",
@@ -34,65 +64,53 @@
           "kind": "illustration",
           "subject": "A single physical Bitcoin coin",
           "outcome": "rejected",
-          "reason": "The image fails to convey the specific story development of a price breach above $50,000 or the context of a prediction market. The composition is abstract and does not represent the market data or the Christmas rally mentioned in the article."
+          "reason": "The image contains fake, distorted text on the small piece of paper, which violates the requirement to avoid synthetic or distorted text."
         },
         {
           "kind": "illustration",
-          "subject": "A digital Bitcoin token",
-          "outcome": "rejected",
-          "reason": "The image includes a red paper bow tie that is an unrelated prop and does not contribute to the story of a Bitcoin price rally, adding unnecessary clutter."
-        },
-        {
-          "kind": "illustration",
-          "subject": "A physical Bitcoin coin",
+          "subject": "A single, heavy physical Bitcoin coin",
           "outcome": "selected",
-          "reason": "The image effectively uses the metaphor of a coin balancing on a threshold to represent the price breaching a key resistance level, which aligns with the article's focus on Bitcoin surpassing the $48,000 and $50,000 marks."
+          "reason": "The image effectively uses the glass pane as a physical metaphor for the $50,000 resistance level mentioned in the article, illustrating the concept of a rally failing to break through."
         }
       ],
-      "featuredMediaId": 455,
-      "postId": 456,
-      "postUrl": "https://publicsentiment.news/2026/12/25/bitcoin-santa-rally-pushes-48k-christmas-prediction-market-to-98/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7905910-embed.html",
+      "featuredMediaId": 478,
+      "postId": 479,
+      "postUrl": "https://publicsentiment.news/2026/12/26/christmas-rally-cools-off-as-bitcoin-fails-to-punch-through-50000-thre/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7926580-embed.html",
       "ok": true
     },
     {
       "storyIndex": 2,
-      "topic": "Which bills will become law in 2026?",
-      "headline": "Odds Surge for Mandated Chip-Tracking Security Laws in Year-End Legislative Push",
-      "category": "Politics",
+      "topic": "Pro Football Champion",
+      "headline": "Bills Mafia Rallies: Buffalo's 2027 Super Bowl Odds Surge on Kalshi",
+      "category": "Sports",
       "verdict": "APPROVED",
       "revisionRounds": 0,
       "modelUsed": "gemini-3.6-flash",
       "wpStatus": "publish",
       "featuredImageStatus": "sourced",
       "featuredImageKind": "photo",
-      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Tower_Semiconductor_Headquarter.jpg",
+      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Washington_Football_Team_at_Buffalo_Bills_(26_September_2021)_JMG_2031_(51530114465).jpg",
       "featuredImageReviews": [
         {
           "kind": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Illuminated_white_and_purple_facade_of_the_office_building_Rohm_Semiconductor_in_Kyoto,_Japan.jpg",
-          "outcome": "unavailable",
-          "reason": "The operation was aborted due to timeout"
-        },
-        {
-          "kind": "photo",
           "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tower_Semiconductor_Headquarter.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Washington_Football_Team_at_Buffalo_Bills_(26_September_2021)_JMG_2031_(51530114465).jpg",
           "outcome": "selected",
-          "reason": "The image provides a clear, high-quality, and contextually relevant view of a semiconductor company headquarters, which serves as a strong visual anchor for an article discussing semiconductor export legislation."
+          "reason": "The image is a high-quality, authentic action photograph of the Buffalo Bills, which is the central subject of the article. It provides clear context for the team mentioned in the prediction market analysis."
         }
       ],
-      "featuredMediaId": 457,
-      "postId": 458,
-      "postUrl": "https://publicsentiment.news/2026/12/25/odds-surge-for-mandated-chip-tracking-security-laws-in-year-end-legisl/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXBILLS-CHIP-embed.html",
+      "featuredMediaId": 480,
+      "postId": 481,
+      "postUrl": "https://publicsentiment.news/2026/12/26/bills-mafia-rallies-buffalos-2027-super-bowl-odds-surge-on-kalshi/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXSB-27-BUF-embed.html",
       "ok": true
     },
     {
       "storyIndex": 3,
-      "topic": "What price will Bitcoin hit in December?",
-      "headline": "Christmas Surge: Bitcoin Market Bettors Rally Around $52,500 Year-End Target",
-      "category": "Finance",
+      "topic": "Will the U.S. invade Cuba in 2026?",
+      "headline": "U.S. Military Threat Against Cuba Drives Spike in Invasion Odds",
+      "category": "Politics",
       "verdict": "APPROVED",
       "revisionRounds": 0,
       "modelUsed": "gemini-3.6-flash",
@@ -104,37 +122,16 @@
         {
           "kind": "photo",
           "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bitcoin_Blockchain_Cryptocurrency.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Autopista_Havana%E2%80%93Mariel_(OpenStreetMap).png",
           "outcome": "rejected",
-          "reason": "The image is a digital render or stock illustration rather than a real photograph or an authentic screenshot of the software interface discussed in the article."
+          "reason": "The image is a generic map rather than a photograph or relevant screenshot of the subject matter discussed in the article, which focuses on geopolitical tensions and potential military intervention."
         },
         {
           "kind": "photo",
           "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bitcoin_Cryptocurrency_Laws_%26_Regulations.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pentagon-1024SL1.jpg",
           "outcome": "rejected",
-          "reason": "This is a generic stock-style conceptual image, not a photograph of the actual market event, venue, or subject matter discussed in the article."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:An_actual_Bitcoin_transaction_from_the_Kraken_cryptocurrency_exchange_to_a_hardware_LedgerWallet.jpg",
-          "outcome": "rejected",
-          "reason": "The image is outdated (2017) and does not provide relevant context for the current market analysis article regarding 2026/2027 Bitcoin price predictions."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Devanture_-_Bitcoin_Avenue.png",
-          "outcome": "rejected",
-          "reason": "The image depicts a generic storefront that is not involved in the specific market prediction or the institutional trading events discussed in the article. It serves as a generic illustration of a Bitcoin-related business rather than a subject directly relevant to the article's focus on prediction m"
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Polymarket.jpg",
-          "outcome": "rejected",
-          "reason": "The image depicts a physical grocery store pop-up that shares a name with the prediction market platform discussed in the article, but it is not the same entity. Using this image would be misleading as it does not show the software or company relevant to the financial news."
+          "reason": "The image depicts a vintage home computer motherboard, which is completely unrelated to the United States Department of Defense (the Pentagon) discussed in the article."
         },
         {
           "kind": "photo",
@@ -143,9 +140,15 @@
         },
         {
           "kind": "illustration",
-          "subject": "A physical Bitcoin coin",
+          "subject": "A heavy, weathered steel naval compass",
           "outcome": "rejected",
-          "reason": "The image fails to represent the source detail of institutional trading and options expiration. The use of antique books as a prop is unrelated to the financial subject matter and does not convey the concept of market positioning or options contracts."
+          "reason": "The image fails to convey the specific story subject of U.S. military intervention in Cuba. The scrap of paper is an abstract shape that does not represent the geography of Cuba, and the compass is a generic prop that does not communicate the tension or the diplomatic ultimatum described in the arti"
+        },
+        {
+          "kind": "illustration",
+          "subject": "A large, hand-drawn map of Cuba rendered in ink and gouache on heavy, cream-colored paper",
+          "outcome": "rejected",
+          "reason": "The image is an abstract representation that fails to convey the specific story subject of U.S. officials presenting demands to Cuban leadership. It lacks the necessary context to be recognizable as the requested geopolitical scenario."
         },
         {
           "kind": "category",
@@ -154,70 +157,46 @@
         }
       ],
       "featuredMediaId": null,
-      "postId": 459,
-      "postUrl": "https://publicsentiment.news/2026/12/25/christmas-surge-bitcoin-market-bettors-rally-around-52500-year-end-tar/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7580708-embed.html",
+      "postId": 482,
+      "postUrl": "https://publicsentiment.news/2026/12/26/us-military-threat-against-cuba-drives-spike-in-invasion-odds/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-1107878-embed.html",
       "ok": true
     },
     {
       "storyIndex": 4,
-      "topic": "Will Trump veto the chip export bill?",
-      "headline": "Trump Backtracks on Chip Veto Threat, Sending Prediction Odds Plunging",
-      "category": "Politics",
+      "topic": "Florida Tech vs Florida Gulf Coast",
+      "headline": "Prediction Markets See Heavy Trading as FGCU Prepares to Host Florida Tech",
+      "category": "Sports",
       "verdict": "APPROVED",
       "revisionRounds": 0,
-      "modelUsed": "gemini-3.1-flash-lite",
+      "modelUsed": "gemini-3.6-flash",
       "wpStatus": "publish",
-      "featuredImageStatus": "generated",
-      "featuredImageKind": "illustration",
-      "featuredImageSource": null,
+      "featuredImageStatus": "sourced",
+      "featuredImageKind": "photo",
+      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Alico_Arena_eagle_statue.jpg",
       "featuredImageReviews": [
         {
           "kind": "photo",
           "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wawadit%27la(Mungo_Martin_House)_a_Kwakwaka%27wakw_big_house.jpg",
-          "outcome": "rejected",
-          "reason": "The image depicts a cultural site in British Columbia and is completely unrelated to the White House or the U.S. political events described in the article."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:H%C3%A9rault_River,_Agde_09.jpg",
-          "outcome": "rejected",
-          "reason": "The image is of a river in France and is completely unrelated to the White House or the U.S. political topic discussed in the article."
-        },
-        {
-          "kind": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kew_Gardens_Palm_House,_London_-_July_2009.jpg",
-          "outcome": "unavailable",
-          "reason": "Gemini image editor returned HTTP 503"
-        },
-        {
-          "kind": "photo",
-          "outcome": "fallback",
-          "reason": "No licensed photo passed the article match and quality checks."
-        },
-        {
-          "kind": "illustration",
-          "subject": "A single, high-end silicon semiconductor wafer",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alico_Arena_eagle_statue.jpg",
           "outcome": "selected",
-          "reason": "The image uses a symbolic, high-contrast composition to represent the binary nature of a veto decision and the subsequent shift in political sentiment, effectively conveying the story of a presidential signature on legislation."
+          "reason": "The image provides a clear, recognizable, and contextually relevant visual of the venue hosting the game discussed in the article."
         }
       ],
-      "featuredMediaId": 460,
-      "postId": 461,
-      "postUrl": "https://publicsentiment.news/2026/12/25/trump-backtracks-on-chip-veto-threat-sending-prediction-odds-plunging/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7987396-embed.html",
+      "featuredMediaId": 483,
+      "postId": 484,
+      "postUrl": "https://publicsentiment.news/2026/12/26/prediction-markets-see-heavy-trading-as-fgcu-prepares-to-host-florida/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNCAAMBGAME-26DEC28FITFGCU-FIT-embed.html",
       "ok": true
     },
     {
       "storyIndex": 5,
-      "topic": "Best AI at the end of 2026? (Arena AI)",
-      "headline": "The AI Leaderboard Standoff: Why Traders Are Betting Against a 2026 Breakthrough",
-      "category": "Tech",
+      "topic": "US strike on Cuba by...?",
+      "headline": "Warship Sighting Off Cuban Coast Drives Spike in Military Strike Odds",
+      "category": "Politics",
       "verdict": "APPROVED",
       "revisionRounds": 0,
-      "modelUsed": "gemini-3.1-flash-lite",
+      "modelUsed": "gemini-3.6-flash",
       "wpStatus": "publish",
       "featuredImageStatus": "generated",
       "featuredImageKind": "illustration",
@@ -225,26 +204,47 @@
       "featuredImageReviews": [
         {
           "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:02.Trinidad_(59).JPG",
+          "outcome": "rejected",
+          "reason": "The image is a generic travel photograph of a street in Trinidad, Cuba. It does not provide any relevant context to the article's subject of U.S.-Cuba geopolitical tensions or military activity."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cuba_-_Cayo_Coco.jpg",
+          "outcome": "rejected",
+          "reason": "The image is a generic landscape photo of a beach that does not provide any relevant context to the article's subject of geopolitical tension and military activity."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chucho_Vald%C3%A9s_%26_The_Afro-Cuban_Messengers_-_29.jpg",
+          "outcome": "rejected",
+          "reason": "The image depicts a musician at a concert in Madrid and is completely unrelated to the article's subject of geopolitical tensions and potential military action involving Cuba."
+        },
+        {
+          "kind": "photo",
           "outcome": "fallback",
           "reason": "No licensed photo passed the article match and quality checks."
         },
         {
           "kind": "illustration",
-          "subject": "A single, high-end server rack cabinet",
+          "subject": "A single, sharp-edged silhouette of a U.S. naval warship",
           "outcome": "rejected",
-          "reason": "The image fails to convey the article's core theme of competitive parity and the clustering of AI models. The inclusion of a single dollar bill is an unrelated prop that does not effectively represent the $6.2 million in trading volume or the complex market dynamics discussed in the text."
+          "reason": "The image depicts an aggressive, kinetic action (a projectile or beam striking a target) which implies a settled outcome of a military strike, contradicting the article's focus on unconfirmed speculation and strategic posturing."
         },
         {
           "kind": "illustration",
-          "subject": "Three identical, high-end server rack cabinets",
+          "subject": "A U.S. naval warship silhouette",
           "outcome": "selected",
-          "reason": "The image effectively visualizes the concept of clustered AI models, supporting the article's point about competitive parity and the difficulty of achieving a runaway winner."
+          "reason": "The image effectively uses symbolic imagery to represent the U.S. naval presence and the geopolitical tension regarding Cuba, aligning with the article's focus on military posturing."
         }
       ],
-      "featuredMediaId": 462,
-      "postId": 463,
-      "postUrl": "https://publicsentiment.news/2026/12/25/the-ai-leaderboard-standoff-why-traders-are-betting-against-a-2026-bre/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXLLM1-26DEC31-A-embed.html",
+      "featuredMediaId": 485,
+      "postId": 486,
+      "postUrl": "https://publicsentiment.news/2026/12/26/warship-sighting-off-cuban-coast-drives-spike-in-military-strike-odds/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-1107582-embed.html",
       "ok": true
     }
   ]
