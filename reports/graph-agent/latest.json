@@ -1,21 +1,21 @@
 {
   "agentId": "graph-agent",
   "agentName": "Graph Agent",
-  "dateET": "2026-12-26",
-  "generatedAtISO": "2026-12-26T11:17:32.561Z",
-  "generatedAtET": "Dec 26, 2026, 6:17 AM EST",
-  "sourceReportDateET": "2026-12-26",
+  "dateET": "2026-12-27",
+  "generatedAtISO": "2026-12-27T11:26:46.961Z",
+  "generatedAtET": "Dec 27, 2026, 6:26 AM EST",
+  "sourceReportDateET": "2026-12-27",
   "galleryUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/",
   "warnings": [],
   "charts": [
     {
       "storyIndex": 1,
-      "eventTitle": "Bitcoin above ___ on December 26?",
-      "question": "Will the price of Bitcoin be above $50,000 on December 26?",
-      "driverLabel": "50,000",
+      "eventTitle": "US gas prices this week",
+      "question": "Will average **gas prices** be above $3.3400?",
+      "driverLabel": "Above 3.3400",
       "category": "Finance",
       "platforms": [
-        "Polymarket"
+        "Kalshi"
       ],
       "isDualPlatform": false,
       "defaultTimeframe": "7d",
@@ -24,70 +24,70 @@
         "Polymarket (All Options)",
         "Kalshi (All Options)"
       ],
-      "polymarketSummary": {
-        "eventId": "1587490",
-        "url": "https://polymarket.com/event/bitcoin-above-on-december-26-2026",
-        "optionCount": 11,
-        "driverOption": "50,000",
-        "driverProb": 0.1545,
+      "polymarketSummary": null,
+      "kalshiSummary": {
+        "eventId": "KXAAAGASW-26DEC28",
+        "url": "https://kalshi.com/markets/kxaaagasw",
+        "optionCount": 25,
+        "driverOption": "Above 3.3400",
+        "driverProb": 0.09,
         "topOptions": [
           {
-            "marketId": "7926568",
-            "label": "38,000",
+            "marketId": "KXAAAGASW-26DEC28-3.1800",
+            "label": "Above 3.1800",
             "isDriver": false,
-            "currentProb": 0.9995,
-            "delta24hPts": 0.2
+            "currentProb": 0.995,
+            "delta24hPts": 0
           },
           {
-            "marketId": "7926570",
-            "label": "40,000",
+            "marketId": "KXAAAGASW-26DEC28-3.2000",
+            "label": "Above 3.2000",
             "isDriver": false,
-            "currentProb": 0.9995,
-            "delta24hPts": 0.2
+            "currentProb": 0.995,
+            "delta24hPts": 0
           },
           {
-            "marketId": "7926572",
-            "label": "42,000",
+            "marketId": "KXAAAGASW-26DEC28-3.2200",
+            "label": "Above 3.2200",
             "isDriver": false,
-            "currentProb": 0.9995,
-            "delta24hPts": 0.3
+            "currentProb": 0.995,
+            "delta24hPts": 0
           },
           {
-            "marketId": "7926573",
-            "label": "44,000",
+            "marketId": "KXAAAGASW-26DEC28-3.2400",
+            "label": "Above 3.2400",
             "isDriver": false,
-            "currentProb": 0.9995,
-            "delta24hPts": 0.6
+            "currentProb": 0.995,
+            "delta24hPts": 0
           },
           {
-            "marketId": "7926576",
-            "label": "46,000",
+            "marketId": "KXAAAGASW-26DEC28-3.2600",
+            "label": "Above 3.2600",
             "isDriver": false,
-            "currentProb": 0.997,
-            "delta24hPts": 1.2
+            "currentProb": 0.995,
+            "delta24hPts": 0
           },
           {
-            "marketId": "7926578",
-            "label": "48,000",
+            "marketId": "KXAAAGASW-26DEC28-3.2800",
+            "label": "Above 3.2800",
             "isDriver": false,
-            "currentProb": 0.973,
-            "delta24hPts": 4.8
+            "currentProb": 0.995,
+            "delta24hPts": 0
           }
         ]
       },
-      "kalshiSummary": null,
       "files": {
-        "embedHtml": "reports/graph-agent/charts/polymarket-7926580-embed.html"
+        "embedHtml": "reports/graph-agent/charts/kalshi-KXAAAGASW-26DEC28-3.3400-embed.html"
       },
       "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7926580-embed.html"
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXAAAGASW-26DEC28-3.3400-embed.html"
       }
     },
     {
       "storyIndex": 2,
-      "eventTitle": "Pro Football Champion",
-      "question": "Will Buffalo win the 2027 Pro Football Championship?",
-      "driverLabel": "Buffalo",
+      "eventTitle": "NFC East Division Winner",
+      "question": "Will Washington win the Pro Football NFC East Division?",
+      "driverLabel": "Washington",
       "category": "Sports",
       "platforms": [
         "Polymarket",
@@ -101,120 +101,64 @@
         "Kalshi (All Options)"
       ],
       "polymarketSummary": {
-        "eventId": "202857",
-        "url": "https://polymarket.com/event/pro-football-2027-champion-20260729185915366",
-        "optionCount": 18,
-        "driverOption": "Buffalo Bills",
-        "driverProb": 0.205,
+        "eventId": "232617",
+        "url": "https://polymarket.com/event/pro-football-nfc-east-champion",
+        "optionCount": 2,
+        "driverOption": "Washington Commanders",
+        "driverProb": 0.144,
         "topOptions": [
           {
-            "marketId": "1357398",
-            "label": "San Francisco 49ers",
+            "marketId": "1447965",
+            "label": "New York Giants",
             "isDriver": false,
-            "currentProb": 0.301,
-            "delta24hPts": -0.9
+            "currentProb": 0.855,
+            "delta24hPts": -9
           },
           {
-            "marketId": "1357374",
-            "label": "Buffalo Bills",
+            "marketId": "1447967",
+            "label": "Washington Commanders",
             "isDriver": true,
-            "currentProb": 0.205,
-            "delta24hPts": 3
-          },
-          {
-            "marketId": "1357376",
-            "label": "Chicago Bears",
-            "isDriver": false,
-            "currentProb": 0.0875,
-            "delta24hPts": -0.2
-          },
-          {
-            "marketId": "1357385",
-            "label": "Jacksonville Jaguars",
-            "isDriver": false,
-            "currentProb": 0.0765,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "1357399",
-            "label": "Seattle Seahawks",
-            "isDriver": false,
-            "currentProb": 0.067,
-            "delta24hPts": 1.4
-          },
-          {
-            "marketId": "1357386",
-            "label": "Kansas City Chiefs",
-            "isDriver": false,
-            "currentProb": 0.0595,
-            "delta24hPts": -0.1
+            "currentProb": 0.144,
+            "delta24hPts": 9.5
           }
         ]
       },
       "kalshiSummary": {
-        "eventId": "KXSB-27",
-        "url": "https://kalshi.com/markets/kxsb",
-        "optionCount": 18,
-        "driverOption": "Buffalo",
-        "driverProb": 0.2,
+        "eventId": "KXNFLNFCEAST-27",
+        "url": "https://kalshi.com/markets/kxnflnfceast",
+        "optionCount": 2,
+        "driverOption": "Washington",
+        "driverProb": 0.15,
         "topOptions": [
           {
-            "marketId": "KXSB-27-SF",
-            "label": "San Francisco",
+            "marketId": "KXNFLNFCEAST-27-NYG",
+            "label": "New York G",
             "isDriver": false,
-            "currentProb": 0.3,
-            "delta24hPts": -2
+            "currentProb": 0.85,
+            "delta24hPts": -9.5
           },
           {
-            "marketId": "KXSB-27-BUF",
-            "label": "Buffalo",
+            "marketId": "KXNFLNFCEAST-27-WAS",
+            "label": "Washington",
             "isDriver": true,
-            "currentProb": 0.2,
-            "delta24hPts": 4
-          },
-          {
-            "marketId": "KXSB-27-CHI",
-            "label": "Chicago",
-            "isDriver": false,
-            "currentProb": 0.09,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "KXSB-27-JAC",
-            "label": "Jacksonville",
-            "isDriver": false,
-            "currentProb": 0.09,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "KXSB-27-SEA",
-            "label": "Seattle",
-            "isDriver": false,
-            "currentProb": 0.07,
-            "delta24hPts": 1
-          },
-          {
-            "marketId": "KXSB-27-KC",
-            "label": "Kansas City",
-            "isDriver": false,
-            "currentProb": 0.06,
-            "delta24hPts": 0
+            "currentProb": 0.15,
+            "delta24hPts": 10.5
           }
         ]
       },
       "files": {
-        "embedHtml": "reports/graph-agent/charts/kalshi-KXSB-27-BUF-embed.html"
+        "embedHtml": "reports/graph-agent/charts/kalshi-KXNFLNFCEAST-27-WAS-embed.html"
       },
       "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXSB-27-BUF-embed.html"
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNFLNFCEAST-27-WAS-embed.html"
       }
     },
     {
       "storyIndex": 3,
-      "eventTitle": "Will the U.S. invade Cuba in 2026?",
-      "question": "Will the U.S. invade Cuba in 2026?",
-      "driverLabel": "Yes",
-      "category": "Politics",
+      "eventTitle": "Thunder vs. Rockets",
+      "question": "Thunder vs. Rockets",
+      "driverLabel": "Thunder",
+      "category": "Sports",
       "platforms": [
         "Polymarket"
       ],
@@ -226,42 +170,70 @@
         "Kalshi (All Options)"
       ],
       "polymarketSummary": {
-        "eventId": "143691",
-        "url": "https://polymarket.com/event/will-the-us-invade-cuba-in-2026",
-        "optionCount": 2,
-        "driverOption": "Yes",
-        "driverProb": 0.083,
+        "eventId": "1553165",
+        "url": "https://polymarket.com/event/nba-okc-hou-2026-12-27",
+        "optionCount": 40,
+        "driverOption": "Thunder",
+        "driverProb": 0.105,
         "topOptions": [
           {
-            "marketId": "1107878",
-            "label": "Yes",
-            "isDriver": true,
-            "currentProb": 0.083,
-            "delta24hPts": 5.4
+            "marketId": "8063898",
+            "label": "Aday Mara: Rebounds O/U 1.5",
+            "isDriver": false,
+            "currentProb": 0.95,
+            "delta24hPts": 45.5
           },
           {
-            "marketId": null,
-            "label": "No",
+            "marketId": "8060882",
+            "label": "O/U 195.5",
             "isDriver": false,
-            "currentProb": 0.917,
-            "delta24hPts": -5.4
+            "currentProb": 0.935,
+            "delta24hPts": 38.5
+          },
+          {
+            "marketId": "8063899",
+            "label": "Aday Mara: Rebounds O/U 3.5",
+            "isDriver": false,
+            "currentProb": 0.92,
+            "delta24hPts": 42.5
+          },
+          {
+            "marketId": "8060870",
+            "label": "O/U 197.5",
+            "isDriver": false,
+            "currentProb": 0.915,
+            "delta24hPts": 36.5
+          },
+          {
+            "marketId": "8060795",
+            "label": "Spread -1.5",
+            "isDriver": false,
+            "currentProb": 0.885,
+            "delta24hPts": 41.5
+          },
+          {
+            "marketId": "8060858",
+            "label": "O/U 199.5",
+            "isDriver": false,
+            "currentProb": 0.875,
+            "delta24hPts": 32.5
           }
         ]
       },
       "kalshiSummary": null,
       "files": {
-        "embedHtml": "reports/graph-agent/charts/polymarket-1107878-embed.html"
+        "embedHtml": "reports/graph-agent/charts/polymarket-7788142-embed.html"
       },
       "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-1107878-embed.html"
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7788142-embed.html"
       }
     },
     {
       "storyIndex": 4,
-      "eventTitle": "Florida Tech vs Florida Gulf Coast",
-      "question": "Florida Tech wins",
-      "driverLabel": "Florida Tech",
-      "category": "Sports",
+      "eventTitle": "Which bills will become law in 2026?",
+      "question": "Will Export-control chip security become law this year?",
+      "driverLabel": "Export-control chip security",
+      "category": "Politics",
       "platforms": [
         "Polymarket",
         "Kalshi"
@@ -274,68 +246,125 @@
         "Kalshi (All Options)"
       ],
       "polymarketSummary": {
-        "eventId": "1558539",
-        "url": "https://polymarket.com/event/cbb-fltech-flgc-2026-12-28",
-        "optionCount": 2,
-        "driverOption": "Florida Tech Panthers",
-        "driverProb": 0.02,
+        "eventId": "227701",
+        "url": "https://polymarket.com/event/which-bills-will-become-law-in-2026",
+        "optionCount": 13,
+        "driverOption": "Export-control chip security",
+        "driverProb": 0.1075,
         "topOptions": [
           {
-            "marketId": "7808443",
-            "label": "Florida Tech Panthers",
+            "marketId": "1426259",
+            "label": "Export-control chip security",
             "isDriver": true,
-            "currentProb": 0.02,
-            "delta24hPts": -22
+            "currentProb": 0.1075,
+            "delta24hPts": -62.2
           },
           {
-            "marketId": null,
-            "label": "Florida Gulf Coast Eagles",
+            "marketId": "1426260",
+            "label": "AI-chip export licensing",
             "isDriver": false,
-            "currentProb": 0.98,
-            "delta24hPts": 22
+            "currentProb": 0.098,
+            "delta24hPts": -50.3
+          },
+          {
+            "marketId": "1426251",
+            "label": "DEFIANCE Act",
+            "isDriver": false,
+            "currentProb": 0.005,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "4663527",
+            "label": "NO FAKES Act",
+            "isDriver": false,
+            "currentProb": 0.0045,
+            "delta24hPts": -0.1
+          },
+          {
+            "marketId": "1426263",
+            "label": "Trump Airport",
+            "isDriver": false,
+            "currentProb": 0.0045,
+            "delta24hPts": null
+          },
+          {
+            "marketId": "1426250",
+            "label": "$2.50 Coin",
+            "isDriver": false,
+            "currentProb": 0.0015,
+            "delta24hPts": null
           }
         ]
       },
       "kalshiSummary": {
-        "eventId": "KXNCAAMBGAME-26DEC28FITFGCU",
-        "url": "https://kalshi.com/markets/kxncaambgame",
-        "optionCount": 2,
-        "driverOption": "Florida Tech",
-        "driverProb": 0.02,
+        "eventId": "KXBILLS",
+        "url": "https://kalshi.com/markets/kxbills",
+        "optionCount": 30,
+        "driverOption": "AI-chip export licensing",
+        "driverProb": 0.0065,
         "topOptions": [
           {
-            "marketId": "KXNCAAMBGAME-26DEC28FITFGCU-FGCU",
-            "label": "Florida Gulf Coast",
+            "marketId": "KXBILLS-ADSB",
+            "label": "ADS-B revenue-use restriction",
             "isDriver": false,
-            "currentProb": 0.985,
-            "delta24hPts": -1
+            "currentProb": 0.8,
+            "delta24hPts": -1.5
           },
           {
-            "marketId": "KXNCAAMBGAME-26DEC28FITFGCU-FIT",
-            "label": "Florida Tech",
-            "isDriver": true,
-            "currentProb": 0.02,
-            "delta24hPts": 1
+            "marketId": "KXBILLS-ROTOR",
+            "label": "ROTOR Act",
+            "isDriver": false,
+            "currentProb": 0.78,
+            "delta24hPts": -5
+          },
+          {
+            "marketId": "KXBILLS-NIL",
+            "label": "Protect College Sports Act",
+            "isDriver": false,
+            "currentProb": 0.17,
+            "delta24hPts": 5
+          },
+          {
+            "marketId": "KXBILLS-DIGNITY",
+            "label": "Dignity Act",
+            "isDriver": false,
+            "currentProb": 0.01,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXBILLS-JSEC",
+            "label": "Jewish American security",
+            "isDriver": false,
+            "currentProb": 0.01,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXBILLS-BRAGG",
+            "label": "Fort Bragg → Fort Liberty",
+            "isDriver": false,
+            "currentProb": 0.01,
+            "delta24hPts": 0
           }
         ]
       },
       "files": {
-        "embedHtml": "reports/graph-agent/charts/kalshi-KXNCAAMBGAME-26DEC28FITFGCU-FIT-embed.html"
+        "embedHtml": "reports/graph-agent/charts/polymarket-1426259-embed.html"
       },
       "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNCAAMBGAME-26DEC28FITFGCU-FIT-embed.html"
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-1426259-embed.html"
       }
     },
     {
       "storyIndex": 5,
-      "eventTitle": "US strike on Cuba by...?",
-      "question": "US strike on Cuba by December 31?",
-      "driverLabel": "December 31",
+      "eventTitle": "Presidential Election Winner 2028",
+      "question": "Will John McEntee win the 2028 US Presidential Election?",
+      "driverLabel": "John McEntee",
       "category": "Politics",
       "platforms": [
-        "Polymarket"
+        "Polymarket",
+        "Kalshi"
       ],
-      "isDualPlatform": false,
+      "isDualPlatform": true,
       "defaultTimeframe": "7d",
       "views": [
         "Top Mover: Polymarket vs. Kalshi",
@@ -343,34 +372,112 @@
         "Kalshi (All Options)"
       ],
       "polymarketSummary": {
-        "eventId": "143669",
-        "url": "https://polymarket.com/event/us-strike-on-cuba-by",
-        "optionCount": 2,
-        "driverOption": "Yes",
-        "driverProb": 0.1445,
+        "eventId": "31552",
+        "url": "https://polymarket.com/event/presidential-election-winner-2028",
+        "optionCount": 40,
+        "driverOption": "John McEntee",
+        "driverProb": 0.0405,
         "topOptions": [
           {
-            "marketId": "1107582",
-            "label": "Yes",
-            "isDriver": true,
-            "currentProb": 0.1445,
-            "delta24hPts": 5.8
+            "marketId": "561261",
+            "label": "Jon Ossoff",
+            "isDriver": false,
+            "currentProb": 0.1525,
+            "delta24hPts": 0.2
           },
           {
-            "marketId": null,
-            "label": "No",
+            "marketId": "561234",
+            "label": "Marco Rubio",
             "isDriver": false,
-            "currentProb": 0.8555,
-            "delta24hPts": -5.8
+            "currentProb": 0.0885,
+            "delta24hPts": -0.4
+          },
+          {
+            "marketId": "561229",
+            "label": "JD Vance",
+            "isDriver": false,
+            "currentProb": 0.071,
+            "delta24hPts": 0.1
+          },
+          {
+            "marketId": "561230",
+            "label": "Gavin Newsom",
+            "isDriver": false,
+            "currentProb": 0.0645,
+            "delta24hPts": 0.1
+          },
+          {
+            "marketId": "561232",
+            "label": "Pete Buttigieg",
+            "isDriver": false,
+            "currentProb": 0.0465,
+            "delta24hPts": 0.1
+          },
+          {
+            "marketId": "561246",
+            "label": "Ron DeSantis",
+            "isDriver": false,
+            "currentProb": 0.0435,
+            "delta24hPts": -0.6
           }
         ]
       },
-      "kalshiSummary": null,
+      "kalshiSummary": {
+        "eventId": "KXPRESPERSON-28",
+        "url": "https://kalshi.com/markets/kxpresperson",
+        "optionCount": 40,
+        "driverOption": "John McEntee",
+        "driverProb": 0.045,
+        "topOptions": [
+          {
+            "marketId": "KXPRESPERSON-28-JOSS",
+            "label": "Jon Ossoff",
+            "isDriver": false,
+            "currentProb": 0.16,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXPRESPERSON-28-MRUB",
+            "label": "Marco Rubio",
+            "isDriver": false,
+            "currentProb": 0.095,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXPRESPERSON-28-JVAN",
+            "label": "J.D. Vance",
+            "isDriver": false,
+            "currentProb": 0.0845,
+            "delta24hPts": 0.1
+          },
+          {
+            "marketId": "KXPRESPERSON-28-GNEWS",
+            "label": "Gavin Newsom",
+            "isDriver": false,
+            "currentProb": 0.083,
+            "delta24hPts": -0.2
+          },
+          {
+            "marketId": "KXPRESPERSON-28-PBUT",
+            "label": "Pete Buttigieg",
+            "isDriver": false,
+            "currentProb": 0.0475,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXPRESPERSON-28-RDES",
+            "label": "Ron DeSantis",
+            "isDriver": false,
+            "currentProb": 0.0475,
+            "delta24hPts": 0.1
+          }
+        ]
+      },
       "files": {
-        "embedHtml": "reports/graph-agent/charts/polymarket-1107582-embed.html"
+        "embedHtml": "reports/graph-agent/charts/polymarket-561289-embed.html"
       },
       "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-1107582-embed.html"
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-561289-embed.html"
       }
     }
   ]
