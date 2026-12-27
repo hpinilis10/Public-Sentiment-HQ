@@ -1,7 +1,7 @@
 {
-  "dateET": "2026-12-26",
-  "ranAt": "2026-12-26T11:26:01.975Z",
-  "activeModel": "gemini-3.6-flash",
+  "dateET": "2026-12-27",
+  "ranAt": "2026-12-27T11:34:37.796Z",
+  "activeModel": "gemini-3.1-flash-lite",
   "storiesAttempted": 5,
   "storiesPublished": 5,
   "storiesPending": 0,
@@ -9,8 +9,8 @@
   "results": [
     {
       "storyIndex": 1,
-      "topic": "Bitcoin above ___ on December 26?",
-      "headline": "Christmas Rally Cools Off as Bitcoin Fails to Punch Through $50,000 Threshold",
+      "topic": "US gas prices this week",
+      "headline": "Pump Dump? Traders Slashed Odds on $3.34+ US Gas Prices Right After Christmas",
       "category": "Finance",
       "verdict": "APPROVED",
       "revisionRounds": 0,
@@ -22,98 +22,67 @@
       "featuredImageReviews": [
         {
           "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bitcoin_Blockchain_Cryptocurrency.jpg",
-          "outcome": "rejected",
-          "reason": "The image is a digital rendering/illustration rather than a real photograph or an authentic product screenshot. Editorial standards require real-world photography or actual interface screenshots."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bitcoin_Cryptocurrency_Laws_%26_Regulations.jpg",
-          "outcome": "rejected",
-          "reason": "This is a generic stock-style conceptual image rather than a real-world photograph of the specific market event, venue, or subject matter discussed in the article."
-        },
-        {
-          "kind": "photo",
-          "medium": "screenshot",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:An_actual_Bitcoin_transaction_from_the_Kraken_cryptocurrency_exchange_to_a_hardware_LedgerWallet.jpg",
-          "outcome": "rejected",
-          "reason": "The image is outdated (2017) and does not relate to the specific 2026 market event discussed in the article."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Devanture_-_Bitcoin_Avenue.png",
-          "outcome": "rejected",
-          "reason": "The image depicts a generic storefront that uses the name 'Bitcoin' but is not involved in the specific market event or the price action of Bitcoin discussed in the article."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Polymarket.jpg",
-          "outcome": "rejected",
-          "reason": "The article discusses a cryptocurrency prediction platform, while the image depicts an unrelated physical pop-up grocery store that happens to share the same name."
-        },
-        {
-          "kind": "photo",
           "outcome": "fallback",
           "reason": "No licensed photo passed the article match and quality checks."
         },
         {
           "kind": "illustration",
-          "subject": "A single physical Bitcoin coin",
           "outcome": "rejected",
-          "reason": "The image contains fake, distorted text on the small piece of paper, which violates the requirement to avoid synthetic or distorted text."
+          "reason": "The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary."
         },
         {
           "kind": "illustration",
-          "subject": "A single, heavy physical Bitcoin coin",
+          "outcome": "rejected",
+          "reason": "The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary."
+        },
+        {
+          "kind": "illustration",
+          "subject": "A single, weathered gasoline pump nozzle",
           "outcome": "selected",
-          "reason": "The image effectively uses the glass pane as a physical metaphor for the $50,000 resistance level mentioned in the article, illustrating the concept of a rally failing to break through."
+          "reason": "The image effectively uses the metaphor of a melting ice cube on a gas pump nozzle to represent the cooling of demand and the shift in market conditions described in the article."
         }
       ],
-      "featuredMediaId": 478,
-      "postId": 479,
-      "postUrl": "https://publicsentiment.news/2026/12/26/christmas-rally-cools-off-as-bitcoin-fails-to-punch-through-50000-thre/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7926580-embed.html",
+      "featuredMediaId": 501,
+      "postId": 502,
+      "postUrl": "https://publicsentiment.news/2026/12/27/pump-dump-traders-slashed-odds-on-334-us-gas-prices-right-after-christ/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXAAAGASW-26DEC28-3.3400-embed.html",
       "ok": true
     },
     {
       "storyIndex": 2,
-      "topic": "Pro Football Champion",
-      "headline": "Bills Mafia Rallies: Buffalo's 2027 Super Bowl Odds Surge on Kalshi",
+      "topic": "NFC East Division Winner",
+      "headline": "Commanders Surge in NFC East Odds as Playoff Math Gets Complicated",
       "category": "Sports",
       "verdict": "APPROVED",
       "revisionRounds": 0,
-      "modelUsed": "gemini-3.6-flash",
+      "modelUsed": "gemini-3.1-flash-lite",
       "wpStatus": "publish",
       "featuredImageStatus": "sourced",
       "featuredImageKind": "photo",
-      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Washington_Football_Team_at_Buffalo_Bills_(26_September_2021)_JMG_2031_(51530114465).jpg",
+      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Washington_Commanders_at_British_Embassy_Patrick_Arthur_%26_Ken_Harvey.jpg",
       "featuredImageReviews": [
         {
           "kind": "photo",
           "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Washington_Football_Team_at_Buffalo_Bills_(26_September_2021)_JMG_2031_(51530114465).jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Washington_Commanders_at_British_Embassy_Patrick_Arthur_%26_Ken_Harvey.jpg",
           "outcome": "selected",
-          "reason": "The image is a high-quality, authentic action photograph of the Buffalo Bills, which is the central subject of the article. It provides clear context for the team mentioned in the prediction market analysis."
+          "reason": "The image features key representatives of the Washington Commanders organization in a professional setting, providing relevant context for an article about the team's season performance."
         }
       ],
-      "featuredMediaId": 480,
-      "postId": 481,
-      "postUrl": "https://publicsentiment.news/2026/12/26/bills-mafia-rallies-buffalos-2027-super-bowl-odds-surge-on-kalshi/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXSB-27-BUF-embed.html",
+      "featuredMediaId": 503,
+      "postId": 504,
+      "postUrl": "https://publicsentiment.news/2026/12/27/commanders-surge-in-nfc-east-odds-as-playoff-math-gets-complicated/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNFLNFCEAST-27-WAS-embed.html",
       "ok": true
     },
     {
       "storyIndex": 3,
-      "topic": "Will the U.S. invade Cuba in 2026?",
-      "headline": "U.S. Military Threat Against Cuba Drives Spike in Invasion Odds",
-      "category": "Politics",
+      "topic": "Thunder vs. Rockets",
+      "headline": "Thunder Roster Meltdown Sends Betting Markets Into Tailspin",
+      "category": "Sports",
       "verdict": "APPROVED",
       "revisionRounds": 0,
-      "modelUsed": "gemini-3.6-flash",
+      "modelUsed": "gemini-3.1-flash-lite",
       "wpStatus": "publish",
       "featuredImageStatus": "fallback",
       "featuredImageKind": "category",
@@ -122,16 +91,36 @@
         {
           "kind": "photo",
           "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Autopista_Havana%E2%80%93Mariel_(OpenStreetMap).png",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shai_Gilgeous-Alexander_2.jpg",
           "outcome": "rejected",
-          "reason": "The image is a generic map rather than a photograph or relevant screenshot of the subject matter discussed in the article, which focuses on geopolitical tensions and potential military intervention."
+          "reason": "The image depicts Shai Gilgeous-Alexander in a Los Angeles Clippers uniform, which is unrelated to his current role with the Oklahoma City Thunder as discussed in the article."
+        },
+        {
+          "kind": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grizzlies_vs._Thunder,_March_2025.png",
+          "outcome": "unavailable",
+          "reason": "The operation was aborted due to timeout"
         },
         {
           "kind": "photo",
           "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pentagon-1024SL1.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oklahoma_City_Thunder_vs._Fenerbah%C3%A7e_%C3%9Clker_-_12613886034.jpg",
           "outcome": "rejected",
-          "reason": "The image depicts a vintage home computer motherboard, which is completely unrelated to the United States Department of Defense (the Pentagon) discussed in the article."
+          "reason": "The image depicts a game from 2013 against a different opponent, which is not relevant to the current news story about a specific roster issue involving the Houston Rockets."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oklahoma_City_Thunder_vs._Fenerbah%C3%A7e_%C3%9Clker.jpg",
+          "outcome": "rejected",
+          "reason": "The image depicts a specific exhibition game from 2013 against a different opponent, which is unrelated to the current news story regarding a roster meltdown for a game against the Houston Rockets. The scoreboard and branding are specific to the 2013 event."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_%C3%9Clker_Sports_Arena_prior_to_the_Oklahoma_City_Thunder_vs._Fenerbah%C3%A7e_%C3%9Clker_game.jpg",
+          "outcome": "rejected",
+          "reason": "The image depicts a 2013 exhibition game against a different opponent (Fenerbahçe) in a different country, which is not relevant to the current article about a Thunder vs. Rockets matchup."
         },
         {
           "kind": "photo",
@@ -140,15 +129,9 @@
         },
         {
           "kind": "illustration",
-          "subject": "A heavy, weathered steel naval compass",
+          "subject": "A basketball jersey with the Thunder logo",
           "outcome": "rejected",
-          "reason": "The image fails to convey the specific story subject of U.S. military intervention in Cuba. The scrap of paper is an abstract shape that does not represent the geography of Cuba, and the compass is a generic prop that does not communicate the tension or the diplomatic ultimatum described in the arti"
-        },
-        {
-          "kind": "illustration",
-          "subject": "A large, hand-drawn map of Cuba rendered in ink and gouache on heavy, cream-colored paper",
-          "outcome": "rejected",
-          "reason": "The image is an abstract representation that fails to convey the specific story subject of U.S. officials presenting demands to Cuban leadership. It lacks the necessary context to be recognizable as the requested geopolitical scenario."
+          "reason": "The image contains fake, garbled text on the jersey that does not correctly spell the team name, and the jersey design itself is distorted and unrealistic."
         },
         {
           "kind": "category",
@@ -157,71 +140,44 @@
         }
       ],
       "featuredMediaId": null,
-      "postId": 482,
-      "postUrl": "https://publicsentiment.news/2026/12/26/us-military-threat-against-cuba-drives-spike-in-invasion-odds/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-1107878-embed.html",
+      "postId": 505,
+      "postUrl": "https://publicsentiment.news/2026/12/27/thunder-roster-meltdown-sends-betting-markets-into-tailspin/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7788142-embed.html",
       "ok": true
     },
     {
       "storyIndex": 4,
-      "topic": "Florida Tech vs Florida Gulf Coast",
-      "headline": "Prediction Markets See Heavy Trading as FGCU Prepares to Host Florida Tech",
-      "category": "Sports",
-      "verdict": "APPROVED",
-      "revisionRounds": 0,
-      "modelUsed": "gemini-3.6-flash",
-      "wpStatus": "publish",
-      "featuredImageStatus": "sourced",
-      "featuredImageKind": "photo",
-      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Alico_Arena_eagle_statue.jpg",
-      "featuredImageReviews": [
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alico_Arena_eagle_statue.jpg",
-          "outcome": "selected",
-          "reason": "The image provides a clear, recognizable, and contextually relevant visual of the venue hosting the game discussed in the article."
-        }
-      ],
-      "featuredMediaId": 483,
-      "postId": 484,
-      "postUrl": "https://publicsentiment.news/2026/12/26/prediction-markets-see-heavy-trading-as-fgcu-prepares-to-host-florida/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNCAAMBGAME-26DEC28FITFGCU-FIT-embed.html",
-      "ok": true
-    },
-    {
-      "storyIndex": 5,
-      "topic": "US strike on Cuba by...?",
-      "headline": "Warship Sighting Off Cuban Coast Drives Spike in Military Strike Odds",
+      "topic": "Which bills will become law in 2026?",
+      "headline": "The Legislative Clock Runs Out: AI-Chip Export Bill Bets Collapse",
       "category": "Politics",
       "verdict": "APPROVED",
       "revisionRounds": 0,
-      "modelUsed": "gemini-3.6-flash",
+      "modelUsed": "gemini-3.1-flash-lite",
       "wpStatus": "publish",
-      "featuredImageStatus": "generated",
-      "featuredImageKind": "illustration",
+      "featuredImageStatus": "none",
+      "featuredImageKind": "none",
       "featuredImageSource": null,
       "featuredImageReviews": [
         {
           "kind": "photo",
           "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:02.Trinidad_(59).JPG",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bill_Quay_Community_Farm_-_geograph.org.uk_-_4492034.jpg",
           "outcome": "rejected",
-          "reason": "The image is a generic travel photograph of a street in Trinidad, Cuba. It does not provide any relevant context to the article's subject of U.S.-Cuba geopolitical tensions or military activity."
+          "reason": "The article discusses federal legislative policy and a 'Farm Bill' in the context of US government, whereas the image depicts a local community farm in the UK. This is a semantic mismatch and does not represent the subject of the article."
         },
         {
           "kind": "photo",
           "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cuba_-_Cayo_Coco.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Farm_track_to_Wilmar_Farm_and_Roeside_Farm_-_geograph.org.uk_-_7189980.jpg",
           "outcome": "rejected",
-          "reason": "The image is a generic landscape photo of a beach that does not provide any relevant context to the article's subject of geopolitical tension and military activity."
+          "reason": "The image depicts a generic rural farm track and is unrelated to the legislative process or the specific Farm Bill mentioned in the article."
         },
         {
           "kind": "photo",
           "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chucho_Vald%C3%A9s_%26_The_Afro-Cuban_Messengers_-_29.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rusting_hulk_at_Tir_Bill_Farm_-_geograph.org.uk_-_3189155.jpg",
           "outcome": "rejected",
-          "reason": "The image depicts a musician at a concert in Madrid and is completely unrelated to the article's subject of geopolitical tensions and potential military action involving Cuba."
+          "reason": "The image depicts a piece of farm equipment at a location named 'Tir Bill Farm,' which is unrelated to the legislative 'Farm Bill' discussed in the article. Using this image would be misleading as it conflates a literal farm with federal legislation."
         },
         {
           "kind": "photo",
@@ -230,21 +186,106 @@
         },
         {
           "kind": "illustration",
-          "subject": "A single, sharp-edged silhouette of a U.S. naval warship",
+          "subject": "A single, high-end silicon microchip",
           "outcome": "rejected",
-          "reason": "The image depicts an aggressive, kinetic action (a projectile or beam striking a target) which implies a settled outcome of a military strike, contradicting the article's focus on unconfirmed speculation and strategic posturing."
+          "reason": "The image contains distorted and nonsensical elements, specifically the clock hands protruding directly from the center of a computer chip, which creates a surreal and confusing visual that does not accurately represent the legislative context."
         },
         {
           "kind": "illustration",
-          "subject": "A U.S. naval warship silhouette",
-          "outcome": "selected",
-          "reason": "The image effectively uses symbolic imagery to represent the U.S. naval presence and the geopolitical tension regarding Cuba, aligning with the article's focus on military posturing."
+          "outcome": "rejected",
+          "reason": "The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary."
+        },
+        {
+          "kind": "illustration",
+          "outcome": "rejected",
+          "reason": "The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary."
+        },
+        {
+          "kind": "illustration",
+          "outcome": "none",
+          "reason": "Generated image did not pass editorial image review: The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary."
         }
       ],
-      "featuredMediaId": 485,
-      "postId": 486,
-      "postUrl": "https://publicsentiment.news/2026/12/26/warship-sighting-off-cuban-coast-drives-spike-in-military-strike-odds/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-1107582-embed.html",
+      "featuredMediaId": null,
+      "postId": 506,
+      "postUrl": "https://publicsentiment.news/2026/12/27/the-legislative-clock-runs-out-ai-chip-export-bill-bets-collapse/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-1426259-embed.html",
+      "ok": true
+    },
+    {
+      "storyIndex": 5,
+      "topic": "Presidential Election Winner 2028",
+      "headline": "The 'Wildcard' Bet: Why Traders Are Suddenly Watching John McEntee for 2028",
+      "category": "Politics",
+      "verdict": "APPROVED",
+      "revisionRounds": 0,
+      "modelUsed": "gemini-3.1-flash-lite",
+      "wpStatus": "publish",
+      "featuredImageStatus": "generated",
+      "featuredImageKind": "illustration",
+      "featuredImageSource": null,
+      "featuredImageReviews": [
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gerald_McEntee_and_John_Sweeney_2008.jpg",
+          "outcome": "rejected",
+          "reason": "The image depicts Gerald McEntee, not John McEntee, the subject of the article. Using this photo would imply the wrong person."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gerald_McEntee_2008_cropped.jpg",
+          "outcome": "rejected",
+          "reason": "The image depicts Gerald McEntee, a labor union leader, whereas the article is about John McEntee, a former White House aide. Using this photo would be misleading."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wawadit%27la(Mungo_Martin_House)_a_Kwakwaka%27wakw_big_house.jpg",
+          "outcome": "rejected",
+          "reason": "The image depicts a Kwakwaka'wakw big house in Canada and is completely unrelated to the article, which discusses John McEntee and US presidential election prediction markets."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:H%C3%A9rault_River,_Agde_09.jpg",
+          "outcome": "rejected",
+          "reason": "The image depicts a river scene in France and has no connection to the subject of the article, John McEntee, or the White House."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kew_Gardens_Palm_House,_London_-_July_2009.jpg",
+          "outcome": "rejected",
+          "reason": "The image depicts a botanical garden in London and has no relevance to the subject of the article, which concerns John McEntee and U.S. presidential election prediction markets."
+        },
+        {
+          "kind": "photo",
+          "outcome": "fallback",
+          "reason": "No licensed photo passed the article match and quality checks."
+        },
+        {
+          "kind": "illustration",
+          "outcome": "rejected",
+          "reason": "The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary."
+        },
+        {
+          "kind": "illustration",
+          "outcome": "rejected",
+          "reason": "The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary."
+        },
+        {
+          "kind": "illustration",
+          "subject": "John McEntee",
+          "outcome": "selected",
+          "reason": "The image effectively uses the 'wildcard' metaphor to represent the speculative nature of the subject's potential candidacy, aligning with the article's focus on outsider political betting."
+        }
+      ],
+      "featuredMediaId": 507,
+      "postId": 508,
+      "postUrl": "https://publicsentiment.news/2026/12/27/the-wildcard-bet-why-traders-are-suddenly-watching-john-mcentee-for-20/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-561289-embed.html",
       "ok": true
     }
   ]

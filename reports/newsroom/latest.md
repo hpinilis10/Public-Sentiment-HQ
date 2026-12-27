@@ -1,13 +1,13 @@
-# Morning Newsroom Run (2026-12-26)
+# Morning Newsroom Run (2026-12-27)
 
-- **Completed:** 2026-12-26T11:26:01.975Z
-- **Model Used:** `gemini-3.6-flash`
+- **Completed:** 2026-12-27T11:34:37.796Z
+- **Model Used:** `gemini-3.1-flash-lite`
 - **Published:** 5/5 stories
 - **Saved as Drafts:** 0 stories
 
 ## Stories
-1. **Christmas Rally Cools Off as Bitcoin Fails to Punch Through $50,000 Threshold** (Finance) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/26/christmas-rally-cools-off-as-bitcoin-fails-to-punch-through-50000-thre/)
-2. **Bills Mafia Rallies: Buffalo's 2027 Super Bowl Odds Surge on Kalshi** (Sports) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/26/bills-mafia-rallies-buffalos-2027-super-bowl-odds-surge-on-kalshi/)
-3. **U.S. Military Threat Against Cuba Drives Spike in Invasion Odds** (Politics) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/26/us-military-threat-against-cuba-drives-spike-in-invasion-odds/)
-4. **Prediction Markets See Heavy Trading as FGCU Prepares to Host Florida Tech** (Sports) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/26/prediction-markets-see-heavy-trading-as-fgcu-prepares-to-host-florida/)
-5. **Warship Sighting Off Cuban Coast Drives Spike in Military Strike Odds** (Politics) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/26/warship-sighting-off-cuban-coast-drives-spike-in-military-strike-odds/)
+1. **Pump Dump? Traders Slashed Odds on $3.34+ US Gas Prices Right After Christmas** (Finance) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/27/pump-dump-traders-slashed-odds-on-334-us-gas-prices-right-after-christ/)
+2. **Commanders Surge in NFC East Odds as Playoff Math Gets Complicated** (Sports) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/27/commanders-surge-in-nfc-east-odds-as-playoff-math-gets-complicated/)
+3. **Thunder Roster Meltdown Sends Betting Markets Into Tailspin** (Sports) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/27/thunder-roster-meltdown-sends-betting-markets-into-tailspin/)
+4. **The Legislative Clock Runs Out: AI-Chip Export Bill Bets Collapse** (Politics) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/27/the-legislative-clock-runs-out-ai-chip-export-bill-bets-collapse/)
+5. **The 'Wildcard' Bet: Why Traders Are Suddenly Watching John McEntee for 2028** (Politics) — Verdict: `APPROVED` · Revision rounds: 0 · WordPress: `publish` · [Open Post](https://publicsentiment.news/2026/12/27/the-wildcard-bet-why-traders-are-suddenly-watching-john-mcentee-for-20/)
