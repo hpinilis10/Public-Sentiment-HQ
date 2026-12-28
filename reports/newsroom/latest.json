@@ -1,6 +1,6 @@
 {
-  "dateET": "2026-12-27",
-  "ranAt": "2026-12-27T11:34:37.796Z",
+  "dateET": "2026-12-28",
+  "ranAt": "2026-12-28T11:48:07.505Z",
   "activeModel": "gemini-3.1-flash-lite",
   "storiesAttempted": 5,
   "storiesPublished": 5,
@@ -9,77 +9,144 @@
   "results": [
     {
       "storyIndex": 1,
-      "topic": "US gas prices this week",
-      "headline": "Pump Dump? Traders Slashed Odds on $3.34+ US Gas Prices Right After Christmas",
-      "category": "Finance",
+      "topic": "Israel military action against Lebanon on...?",
+      "headline": "Odds Shift for December 29 Military Action in Lebanon as Denials and Timelines Shift Traders' Focus",
+      "category": "Politics",
       "verdict": "APPROVED",
       "revisionRounds": 0,
       "modelUsed": "gemini-3.6-flash",
       "wpStatus": "publish",
-      "featuredImageStatus": "generated",
-      "featuredImageKind": "illustration",
-      "featuredImageSource": null,
-      "featuredImageReviews": [
-        {
-          "kind": "photo",
-          "outcome": "fallback",
-          "reason": "No licensed photo passed the article match and quality checks."
-        },
-        {
-          "kind": "illustration",
-          "outcome": "rejected",
-          "reason": "The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary."
-        },
-        {
-          "kind": "illustration",
-          "outcome": "rejected",
-          "reason": "The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary."
-        },
-        {
-          "kind": "illustration",
-          "subject": "A single, weathered gasoline pump nozzle",
-          "outcome": "selected",
-          "reason": "The image effectively uses the metaphor of a melting ice cube on a gas pump nozzle to represent the cooling of demand and the shift in market conditions described in the article."
-        }
-      ],
-      "featuredMediaId": 501,
-      "postId": 502,
-      "postUrl": "https://publicsentiment.news/2026/12/27/pump-dump-traders-slashed-odds-on-334-us-gas-prices-right-after-christ/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXAAAGASW-26DEC28-3.3400-embed.html",
-      "ok": true
-    },
-    {
-      "storyIndex": 2,
-      "topic": "NFC East Division Winner",
-      "headline": "Commanders Surge in NFC East Odds as Playoff Math Gets Complicated",
-      "category": "Sports",
-      "verdict": "APPROVED",
-      "revisionRounds": 0,
-      "modelUsed": "gemini-3.1-flash-lite",
-      "wpStatus": "publish",
       "featuredImageStatus": "sourced",
       "featuredImageKind": "photo",
-      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Washington_Commanders_at_British_Embassy_Patrick_Arthur_%26_Ken_Harvey.jpg",
+      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Graves_of_killed_Hezbollah_members.jpg",
       "featuredImageReviews": [
         {
           "kind": "photo",
           "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Washington_Commanders_at_British_Embassy_Patrick_Arthur_%26_Ken_Harvey.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_landscape_of_Lebanon_with_its_famous_tree_cedar_of_Lebanon_(FL63289542).jpg",
+          "outcome": "rejected",
+          "reason": "The image provided is a historical black and white photograph of a group of men, which does not depict the current geopolitical events or the specific military actions in Lebanon discussed in the article."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_landscape_of_Lebanon_with_its_famous_tree_cedar_of_Lebanon_(FL63288841).jpg",
+          "outcome": "rejected",
+          "reason": "The image does not depict the subject of the article, which concerns specific geopolitical tensions and military actions in Lebanon. The photo is a generic landscape shot that does not provide context for the reported events."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_landscape_of_Lebanon_with_its_famous_tree_cedar_of_Lebanon_(FL63288616).jpg",
+          "outcome": "rejected",
+          "reason": "The image is a generic landscape photo that does not provide context for the specific geopolitical events, military actions, or the timeline discussed in the article."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Graves_of_killed_Hezbollah_members.jpg",
           "outcome": "selected",
-          "reason": "The image features key representatives of the Washington Commanders organization in a professional setting, providing relevant context for an article about the team's season performance."
+          "reason": "The image provides relevant visual context for the article's discussion of regional tensions and the impact of military actions involving Hezbollah, showing a site associated with the group's members."
         }
       ],
-      "featuredMediaId": 503,
-      "postId": 504,
-      "postUrl": "https://publicsentiment.news/2026/12/27/commanders-surge-in-nfc-east-odds-as-playoff-math-gets-complicated/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNFLNFCEAST-27-WAS-embed.html",
+      "featuredMediaId": 523,
+      "postId": 524,
+      "postUrl": "https://publicsentiment.news/2026/12/28/odds-shift-for-december-29-military-action-in-lebanon-as-denials-and-t/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7492171-embed.html",
+      "ok": true
+    },
+    {
+      "storyIndex": 2,
+      "topic": "Pro Football Champion",
+      "headline": "Chiefs Championship Odds Surge as Late-December Betting Volume Spikes",
+      "category": "Sports",
+      "verdict": "APPROVED",
+      "revisionRounds": 0,
+      "modelUsed": "gemini-3.6-flash",
+      "wpStatus": "publish",
+      "featuredImageStatus": "sourced",
+      "featuredImageKind": "photo",
+      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Arrowhead_Stadium_(Kansas_City).jpg",
+      "featuredImageReviews": [
+        {
+          "kind": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:NFL2021_-_Washington_Football_Team_vs._Kansas_City_Chiefs_173_(51614638557).jpg",
+          "outcome": "unavailable",
+          "reason": "The operation was aborted due to timeout"
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arrowhead_Stadium_(Kansas_City).jpg",
+          "outcome": "selected",
+          "reason": "The image provides a clear, high-quality, and contextually relevant wide shot of the home stadium of the Kansas City Chiefs, which is the central subject of the article."
+        }
+      ],
+      "featuredMediaId": 525,
+      "postId": 526,
+      "postUrl": "https://publicsentiment.news/2026/12/28/chiefs-championship-odds-surge-as-late-december-betting-volume-spikes/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXSB-27-KC-embed.html",
       "ok": true
     },
     {
       "storyIndex": 3,
-      "topic": "Thunder vs. Rockets",
-      "headline": "Thunder Roster Meltdown Sends Betting Markets Into Tailspin",
+      "topic": "Australia vs New Zealand",
+      "headline": "Aussies in a Corner: Australia’s Win Probability Plummets at the MCG",
       "category": "Sports",
+      "verdict": "APPROVED",
+      "revisionRounds": 0,
+      "modelUsed": "gemini-3.6-flash",
+      "wpStatus": "publish",
+      "featuredImageStatus": "sourced",
+      "featuredImageKind": "photo",
+      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Melbourne_(AU),_View_from_Eureka_Tower,_Melbourne_Cricket_Ground_--_2019_--_1450.jpg",
+      "featuredImageReviews": [
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melbourne_(AU),_View_from_Eureka_Tower,_Melbourne_Cricket_Ground_--_2019_--_1450.jpg",
+          "outcome": "selected",
+          "reason": "This is a clear, high-quality wide-angle photograph of the Melbourne Cricket Ground, which is the central venue for the event described in the article."
+        }
+      ],
+      "featuredMediaId": 527,
+      "postId": 528,
+      "postUrl": "https://publicsentiment.news/2026/12/28/aussies-in-a-corner-australias-win-probability-plummets-at-the-mcg/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXTESTMATCH-26DEC251830NZAUS-AUS-embed.html",
+      "ok": true
+    },
+    {
+      "storyIndex": 4,
+      "topic": "Houthis capture Taiz by...? (castle)",
+      "headline": "Houthi Takeover Odds Collapse in Taiz as Defensive Stand Halts Advance",
+      "category": "Politics",
+      "verdict": "APPROVED",
+      "revisionRounds": 0,
+      "modelUsed": "gemini-3.6-flash",
+      "wpStatus": "publish",
+      "featuredImageStatus": "sourced",
+      "featuredImageKind": "photo",
+      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Taiz_city_from_AlQahirah_Castle.jpg",
+      "featuredImageReviews": [
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Taiz_city_from_AlQahirah_Castle.jpg",
+          "outcome": "selected",
+          "reason": "This is a high-quality, authentic photograph that provides essential geographical context for the article by showing the city of Taiz, which is the central subject of the reported military conflict."
+        }
+      ],
+      "featuredMediaId": 529,
+      "postId": 530,
+      "postUrl": "https://publicsentiment.news/2026/12/28/houthi-takeover-odds-collapse-in-taiz-as-defensive-stand-halts-advance/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-6018065-embed.html",
+      "ok": true
+    },
+    {
+      "storyIndex": 5,
+      "topic": "Bitcoin price at the end of 2026",
+      "headline": "Bitcoin Year-End Odds Settle Near $46,000–$49,000 Range as $50,000 Rally Fades",
+      "category": "Finance",
       "verdict": "APPROVED",
       "revisionRounds": 0,
       "modelUsed": "gemini-3.1-flash-lite",
@@ -90,202 +157,24 @@
       "featuredImageReviews": [
         {
           "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shai_Gilgeous-Alexander_2.jpg",
-          "outcome": "rejected",
-          "reason": "The image depicts Shai Gilgeous-Alexander in a Los Angeles Clippers uniform, which is unrelated to his current role with the Oklahoma City Thunder as discussed in the article."
-        },
-        {
-          "kind": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grizzlies_vs._Thunder,_March_2025.png",
           "outcome": "unavailable",
           "reason": "The operation was aborted due to timeout"
         },
         {
           "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oklahoma_City_Thunder_vs._Fenerbah%C3%A7e_%C3%9Clker_-_12613886034.jpg",
-          "outcome": "rejected",
-          "reason": "The image depicts a game from 2013 against a different opponent, which is not relevant to the current news story about a specific roster issue involving the Houston Rockets."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oklahoma_City_Thunder_vs._Fenerbah%C3%A7e_%C3%9Clker.jpg",
-          "outcome": "rejected",
-          "reason": "The image depicts a specific exhibition game from 2013 against a different opponent, which is unrelated to the current news story regarding a roster meltdown for a game against the Houston Rockets. The scoreboard and branding are specific to the 2013 event."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_%C3%9Clker_Sports_Arena_prior_to_the_Oklahoma_City_Thunder_vs._Fenerbah%C3%A7e_%C3%9Clker_game.jpg",
-          "outcome": "rejected",
-          "reason": "The image depicts a 2013 exhibition game against a different opponent (Fenerbahçe) in a different country, which is not relevant to the current article about a Thunder vs. Rockets matchup."
-        },
-        {
-          "kind": "photo",
           "outcome": "fallback",
           "reason": "No licensed photo passed the article match and quality checks."
-        },
-        {
-          "kind": "illustration",
-          "subject": "A basketball jersey with the Thunder logo",
-          "outcome": "rejected",
-          "reason": "The image contains fake, garbled text on the jersey that does not correctly spell the team name, and the jersey design itself is distorted and unrealistic."
         },
         {
           "kind": "category",
           "outcome": "fallback",
-          "reason": "The operation was aborted due to timeout"
+          "reason": "Gemini image editor returned HTTP 503"
         }
       ],
       "featuredMediaId": null,
-      "postId": 505,
-      "postUrl": "https://publicsentiment.news/2026/12/27/thunder-roster-meltdown-sends-betting-markets-into-tailspin/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7788142-embed.html",
-      "ok": true
-    },
-    {
-      "storyIndex": 4,
-      "topic": "Which bills will become law in 2026?",
-      "headline": "The Legislative Clock Runs Out: AI-Chip Export Bill Bets Collapse",
-      "category": "Politics",
-      "verdict": "APPROVED",
-      "revisionRounds": 0,
-      "modelUsed": "gemini-3.1-flash-lite",
-      "wpStatus": "publish",
-      "featuredImageStatus": "none",
-      "featuredImageKind": "none",
-      "featuredImageSource": null,
-      "featuredImageReviews": [
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bill_Quay_Community_Farm_-_geograph.org.uk_-_4492034.jpg",
-          "outcome": "rejected",
-          "reason": "The article discusses federal legislative policy and a 'Farm Bill' in the context of US government, whereas the image depicts a local community farm in the UK. This is a semantic mismatch and does not represent the subject of the article."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Farm_track_to_Wilmar_Farm_and_Roeside_Farm_-_geograph.org.uk_-_7189980.jpg",
-          "outcome": "rejected",
-          "reason": "The image depicts a generic rural farm track and is unrelated to the legislative process or the specific Farm Bill mentioned in the article."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rusting_hulk_at_Tir_Bill_Farm_-_geograph.org.uk_-_3189155.jpg",
-          "outcome": "rejected",
-          "reason": "The image depicts a piece of farm equipment at a location named 'Tir Bill Farm,' which is unrelated to the legislative 'Farm Bill' discussed in the article. Using this image would be misleading as it conflates a literal farm with federal legislation."
-        },
-        {
-          "kind": "photo",
-          "outcome": "fallback",
-          "reason": "No licensed photo passed the article match and quality checks."
-        },
-        {
-          "kind": "illustration",
-          "subject": "A single, high-end silicon microchip",
-          "outcome": "rejected",
-          "reason": "The image contains distorted and nonsensical elements, specifically the clock hands protruding directly from the center of a computer chip, which creates a surreal and confusing visual that does not accurately represent the legislative context."
-        },
-        {
-          "kind": "illustration",
-          "outcome": "rejected",
-          "reason": "The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary."
-        },
-        {
-          "kind": "illustration",
-          "outcome": "rejected",
-          "reason": "The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary."
-        },
-        {
-          "kind": "illustration",
-          "outcome": "none",
-          "reason": "Generated image did not pass editorial image review: The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary."
-        }
-      ],
-      "featuredMediaId": null,
-      "postId": 506,
-      "postUrl": "https://publicsentiment.news/2026/12/27/the-legislative-clock-runs-out-ai-chip-export-bill-bets-collapse/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-1426259-embed.html",
-      "ok": true
-    },
-    {
-      "storyIndex": 5,
-      "topic": "Presidential Election Winner 2028",
-      "headline": "The 'Wildcard' Bet: Why Traders Are Suddenly Watching John McEntee for 2028",
-      "category": "Politics",
-      "verdict": "APPROVED",
-      "revisionRounds": 0,
-      "modelUsed": "gemini-3.1-flash-lite",
-      "wpStatus": "publish",
-      "featuredImageStatus": "generated",
-      "featuredImageKind": "illustration",
-      "featuredImageSource": null,
-      "featuredImageReviews": [
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gerald_McEntee_and_John_Sweeney_2008.jpg",
-          "outcome": "rejected",
-          "reason": "The image depicts Gerald McEntee, not John McEntee, the subject of the article. Using this photo would imply the wrong person."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gerald_McEntee_2008_cropped.jpg",
-          "outcome": "rejected",
-          "reason": "The image depicts Gerald McEntee, a labor union leader, whereas the article is about John McEntee, a former White House aide. Using this photo would be misleading."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wawadit%27la(Mungo_Martin_House)_a_Kwakwaka%27wakw_big_house.jpg",
-          "outcome": "rejected",
-          "reason": "The image depicts a Kwakwaka'wakw big house in Canada and is completely unrelated to the article, which discusses John McEntee and US presidential election prediction markets."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:H%C3%A9rault_River,_Agde_09.jpg",
-          "outcome": "rejected",
-          "reason": "The image depicts a river scene in France and has no connection to the subject of the article, John McEntee, or the White House."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kew_Gardens_Palm_House,_London_-_July_2009.jpg",
-          "outcome": "rejected",
-          "reason": "The image depicts a botanical garden in London and has no relevance to the subject of the article, which concerns John McEntee and U.S. presidential election prediction markets."
-        },
-        {
-          "kind": "photo",
-          "outcome": "fallback",
-          "reason": "No licensed photo passed the article match and quality checks."
-        },
-        {
-          "kind": "illustration",
-          "outcome": "rejected",
-          "reason": "The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary."
-        },
-        {
-          "kind": "illustration",
-          "outcome": "rejected",
-          "reason": "The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary."
-        },
-        {
-          "kind": "illustration",
-          "subject": "John McEntee",
-          "outcome": "selected",
-          "reason": "The image effectively uses the 'wildcard' metaphor to represent the speculative nature of the subject's potential candidacy, aligning with the article's focus on outsider political betting."
-        }
-      ],
-      "featuredMediaId": 507,
-      "postId": 508,
-      "postUrl": "https://publicsentiment.news/2026/12/27/the-wildcard-bet-why-traders-are-suddenly-watching-john-mcentee-for-20/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-561289-embed.html",
+      "postId": 531,
+      "postUrl": "https://publicsentiment.news/2026/12/28/bitcoin-year-end-odds-settle-near-46000-49000-range-as-50000-rally-fad/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXBTCY-27JAN0100-B47500-embed.html",
       "ok": true
     }
   ]
