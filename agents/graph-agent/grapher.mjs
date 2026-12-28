@@ -1501,9 +1501,9 @@ export function renderMarketEmbed(payload) {
       return pts[lo];
     }
 
-    hit.addEventListener('mousemove', e => {
+    function updateScrub(clientX) {
       const rect = svg.getBoundingClientRect();
-      const svgX = ((e.clientX - rect.left) / rect.width) * W;
+      const svgX = ((clientX - rect.left) / rect.width) * W;
       const clampedX = Math.max(pad.left, Math.min(W - pad.right, svgX));
       const hoverT = minT + ((clampedX - pad.left) / pw) * spanT;
 
@@ -1539,13 +1539,31 @@ export function renderMarketEmbed(payload) {
       const posX = leftPx + tipW + 18 > wrapRect.width ? Math.max(4, leftPx - tipW - 14) : leftPx + 14;
       tooltip.style.left = posX + 'px';
       tooltip.style.top = '12px';
-    });
+    }
 
-    hit.addEventListener('mouseleave', () => {
+    function hideScrub() {
       cross.style.display = 'none';
       dotsG.innerHTML = '';
       tooltip.style.display = 'none';
-    });
+    }
+
+    hit.style.touchAction = 'none';
+    hit.addEventListener('mousemove', e => updateScrub(e.clientX));
+    hit.addEventListener('mouseleave', hideScrub);
+    hit.addEventListener('touchstart', e => {
+      if (e.touches && e.touches[0]) {
+        e.preventDefault();
+        updateScrub(e.touches[0].clientX);
+      }
+    }, { passive: false });
+    hit.addEventListener('touchmove', e => {
+      if (e.touches && e.touches[0]) {
+        e.preventDefault();
+        updateScrub(e.touches[0].clientX);
+      }
+    }, { passive: false });
+    hit.addEventListener('touchend', hideScrub);
+    hit.addEventListener('touchcancel', hideScrub);
   }
 
   function render() {
