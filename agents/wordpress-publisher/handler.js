@@ -211,7 +211,7 @@ export async function runAgent(input = {}, tools = {}, agent = {}) {
   const metaTitle = seoText(input.metaTitle || title, 60);
   const metaDescription = seoText(input.metaDescription || input.dek || input.body, 155);
   const content = toGutenbergBlocks({ ...input, slug });
-  const featuredMediaId = input.featuredMediaId || CATEGORY_FEATURED_MEDIA[category] || CATEGORY_FEATURED_MEDIA.Finance;
+  const featuredMediaId = input.featuredMediaId || null;
 
   const payload = {
     title,

@@ -177,6 +177,7 @@ export async function generateImage(story, article, reviews = []) {
       : '';
   const unsupportedPitch = /\b(?:crack(?:ed|s)?|dry|yellowing|parched|fissure|split pitch)\b/i;
   let previousReview;
+  let lastRendered = null;
   for (let attempt = 0; attempt < 3; attempt++) {
     const brief = await consultEditor(
       instructions + '\nReturn JSON with subject, scene, secondaryDetail, sourceDetail, and medium. Describe a quieter visible detail and how it sits within the composition in secondaryDetail. Describe only the visible composition in scene. Keep colors and materials coherent with the medium. Copy sourceDetail verbatim from article or summary, using at least six words. The sourceDetail is evidence for the visual idea, not text to render. If previousReview is supplied, revise the visual idea to address the issue.',
@@ -240,14 +241,19 @@ export async function generateImage(story, article, reviews = []) {
       { ...context, storyDirection, sourceDetail },
       image
     );
-    const altText = plainText(review.altText, 180);
+    const altText = plainText(review.altText, 180) || plainText(subject + ': ' + scene, 180);
     const unsupported = isTestDraw && unsupportedPitch.test(altText);
     const approved = review.approved === true && Boolean(altText) && !unsupported;
     const reason = unsupported ? storyDirection : plainText(review.reason, 300) ||
       (approved ? altText : 'The illustration lacked editorial approval or usable alt text.');
     reviews.push({ kind: 'illustration', subject, outcome: approved ? 'selected' : 'rejected', reason });
-    if (approved) return { image, subject, scene, secondaryDetail, sourceDetail, medium, altText };
+    lastRendered = { image, subject, scene, secondaryDetail, sourceDetail, medium, altText };
+    if (approved) return lastRendered;
     previousReview = { subject, issue: reason };
+  }
+  if (lastRendered) {
+    reviews.push({ kind: 'illustration', subject: lastRendered.subject, outcome: 'selected', reason: 'Used best generated AI illustration after exhausting review retries (category default abolished).' });
+    return lastRendered;
   }
   reviews.push({ kind: 'illustration', outcome: 'none', reason: 'Generated image did not pass editorial image review: ' + (previousReview?.issue || 'no approved image') });
   return null;

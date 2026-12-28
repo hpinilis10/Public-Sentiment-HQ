@@ -430,14 +430,14 @@ async function main() {
         prompts
       });
 
-      let image = { status: 'fallback' };
+      let image = { status: 'none', mediaId: null };
       const imageReviews = [];
       try {
         image = await createFeaturedImage({ story, article, date: todayET, reviews: imageReviews });
-        console.log(`      Featured image: ${image.status} (WordPress media ${image.mediaId})`);
+        console.log(`      Featured image: ${image.status} (WordPress media ${image.mediaId || 'none'})`);
       } catch (error) {
-        imageReviews.push({ kind: 'category', outcome: 'fallback', reason: error.message });
-        console.warn(`      Featured image unavailable, using category art: ${error.message}`);
+        imageReviews.push({ kind: 'none', outcome: 'unavailable', reason: error.message });
+        console.warn(`      Featured image unavailable (no category default): ${error.message}`);
       }
 
       // 4. WordPress Publisher
