@@ -31,7 +31,7 @@ const MARKET_SCANNER_LATEST = path.join(REPO_ROOT, 'reports', 'market-scanner', 
 const REPORTS_DIR = path.join(REPO_ROOT, 'reports', 'graph-agent');
 const CHARTS_DIR = path.join(REPORTS_DIR, 'charts');
 const PAGES_BASE_URL = 'https://hpinilis10.github.io/Public-Sentiment-HQ';
-const LIVE_ODDS_FEED_URL = process.env.LIVE_ODDS_FEED_URL || '';
+const LIVE_ODDS_FEED_URL = process.env.LIVE_ODDS_FEED_URL || 'https://pshq-live-odds.publicsentimentnews.workers.dev';
 
 const POLYMARKET_GAMMA_BASE = 'https://gamma-api.polymarket.com';
 const POLYMARKET_DATA_BASE = 'https://data-api.polymarket.com';
