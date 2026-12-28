@@ -1,50 +1,5 @@
 [
   {
-    "dateET": "2026-12-20",
-    "platform": "Polymarket",
-    "eventId": "73130",
-    "marketId": "665374",
-    "eventTitle": "Will the U.S. invade Iran before 2027?",
-    "yesProb": 0.0095,
-    "vsAvgMultiple": 75.74
-  },
-  {
-    "dateET": "2026-12-20",
-    "platform": "Kalshi",
-    "eventId": "KXBILLS",
-    "marketId": "KXBILLS-NIL",
-    "eventTitle": "Which bills will become law in 2026?",
-    "yesProb": 0.24,
-    "vsAvgMultiple": 150.78
-  },
-  {
-    "dateET": "2026-12-20",
-    "platform": "Kalshi",
-    "eventId": "KXRT-AVE",
-    "marketId": "KXRT-AVE-39",
-    "eventTitle": "Avengers: Doomsday: Rotten Tomatoes score",
-    "yesProb": 0.85,
-    "vsAvgMultiple": 53.38
-  },
-  {
-    "dateET": "2026-12-20",
-    "platform": "Polymarket",
-    "eventId": "1488034",
-    "marketId": "7819379",
-    "eventTitle": "What price will Bitcoin hit in December?",
-    "yesProb": 0.821,
-    "vsAvgMultiple": 23.18
-  },
-  {
-    "dateET": "2026-12-20",
-    "platform": "Kalshi",
-    "eventId": "KXTOPAI-27",
-    "marketId": "KXTOPAI-27-JAN01-OPEN",
-    "eventTitle": "Which companies will have a top-ranked AI model this year?",
-    "yesProb": 0.42,
-    "vsAvgMultiple": 33.13
-  },
-  {
     "dateET": "2026-12-21",
     "platform": "Polymarket",
     "eventId": "906699",
@@ -358,5 +313,50 @@
     "eventTitle": "Presidential Election Winner 2028",
     "yesProb": 0.0405,
     "vsAvgMultiple": 62.76
+  },
+  {
+    "dateET": "2026-12-28",
+    "platform": "Polymarket",
+    "eventId": "1487271",
+    "marketId": "7492171",
+    "eventTitle": "Israel military action against Lebanon on...?",
+    "yesProb": 0.435,
+    "vsAvgMultiple": 79.59
+  },
+  {
+    "dateET": "2026-12-28",
+    "platform": "Kalshi",
+    "eventId": "KXSB-27",
+    "marketId": "KXSB-27-KC",
+    "eventTitle": "Pro Football Champion",
+    "yesProb": 0.07,
+    "vsAvgMultiple": 638.85
+  },
+  {
+    "dateET": "2026-12-28",
+    "platform": "Kalshi",
+    "eventId": "KXTESTMATCH-26DEC251830NZAUS",
+    "marketId": "KXTESTMATCH-26DEC251830NZAUS-AUS",
+    "eventTitle": "Australia vs New Zealand",
+    "yesProb": 0.05,
+    "vsAvgMultiple": 109.92
+  },
+  {
+    "dateET": "2026-12-28",
+    "platform": "Polymarket",
+    "eventId": "1230652",
+    "marketId": "6018065",
+    "eventTitle": "Houthis capture Taiz by...? (castle)",
+    "yesProb": 0.2585,
+    "vsAvgMultiple": 18.01
+  },
+  {
+    "dateET": "2026-12-28",
+    "platform": "Kalshi",
+    "eventId": "KXBTCY-27JAN0100",
+    "marketId": "KXBTCY-27JAN0100-B47500",
+    "eventTitle": "Bitcoin price at the end of 2026",
+    "yesProb": 0.572,
+    "vsAvgMultiple": 74.93
   }
 ]
