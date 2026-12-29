@@ -1,50 +1,5 @@
 [
   {
-    "dateET": "2026-12-21",
-    "platform": "Polymarket",
-    "eventId": "906699",
-    "marketId": "3860600",
-    "eventTitle": "Will Russia announce a new forced mobilization by...?",
-    "yesProb": 0.0275,
-    "vsAvgMultiple": 84.09
-  },
-  {
-    "dateET": "2026-12-21",
-    "platform": "Kalshi",
-    "eventId": "KXNFLNFCNORTH-27",
-    "marketId": "KXNFLNFCNORTH-27-MIN",
-    "eventTitle": "NFC North Division Winner",
-    "yesProb": 0.12,
-    "vsAvgMultiple": 75.48
-  },
-  {
-    "dateET": "2026-12-21",
-    "platform": "Polymarket",
-    "eventId": "1488034",
-    "marketId": "7819379",
-    "eventTitle": "What price will Bitcoin hit in December?",
-    "yesProb": 0.619,
-    "vsAvgMultiple": 25.01
-  },
-  {
-    "dateET": "2026-12-21",
-    "platform": "Kalshi",
-    "eventId": "KXSB-27",
-    "marketId": "KXSB-27-CHI",
-    "eventTitle": "Pro Football Champion",
-    "yesProb": 0.08,
-    "vsAvgMultiple": 622.16
-  },
-  {
-    "dateET": "2026-12-21",
-    "platform": "Polymarket",
-    "eventId": "153719",
-    "marketId": "1144471",
-    "eventTitle": "Will Satoshi move any Bitcoin by...?",
-    "yesProb": 0.031,
-    "vsAvgMultiple": 78.37
-  },
-  {
     "dateET": "2026-12-22",
     "platform": "Polymarket",
     "eventId": "655483",
@@ -358,5 +313,50 @@
     "eventTitle": "Bitcoin price at the end of 2026",
     "yesProb": 0.572,
     "vsAvgMultiple": 74.93
+  },
+  {
+    "dateET": "2026-12-29",
+    "platform": "Kalshi",
+    "eventId": "KXTESTMATCH-26DEC251830NZAUS",
+    "marketId": "KXTESTMATCH-26DEC251830NZAUS-TIE",
+    "eventTitle": "Australia vs New Zealand",
+    "yesProb": 0.82,
+    "vsAvgMultiple": 109.43
+  },
+  {
+    "dateET": "2026-12-29",
+    "platform": "Polymarket",
+    "eventId": "259355",
+    "marketId": "1553591",
+    "eventTitle": "Cuban regime falls by...?",
+    "yesProb": 0.0085,
+    "vsAvgMultiple": 85.45
+  },
+  {
+    "dateET": "2026-12-29",
+    "platform": "Kalshi",
+    "eventId": "KXTESTMATCH-26DEC260300ENGSA",
+    "marketId": "KXTESTMATCH-26DEC260300ENGSA-SA",
+    "eventTitle": "South Africa vs England",
+    "yesProb": 0.96,
+    "vsAvgMultiple": 69.89
+  },
+  {
+    "dateET": "2026-12-29",
+    "platform": "Polymarket",
+    "eventId": "770451",
+    "marketId": "3215013",
+    "eventTitle": "Fed Decision in January?",
+    "yesProb": 0.865,
+    "vsAvgMultiple": 79.81
+  },
+  {
+    "dateET": "2026-12-29",
+    "platform": "Polymarket",
+    "eventId": "1492177",
+    "marketId": "7518571",
+    "eventTitle": "Next Grok Model (4.8+) released on...?",
+    "yesProb": 0.0795,
+    "vsAvgMultiple": 10.58
   }
 ]

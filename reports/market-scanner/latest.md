@@ -1,194 +1,160 @@
-# Market Scanner — Morning 5-Article Brief (2026-12-28)
+# Market Scanner — Morning 5-Article Brief (2026-12-29)
 
-- **Generated:** Monday, December 28, 2026 at 6:34 AM EST
+- **Generated:** Tuesday, December 29, 2026 at 6:34 AM EST
 - **Daily Target:** Top 5 moving markets (1 brief per morning article) + full option breakdown + cross-platform High-match check
 - **Focus Categories:** Politics, Culture, Finance, Tech, Sports
-- **Polymarket Baseline (24h):** Avg $8.7K | Median $1.0K (4,710 active markets scanned)
-- **Kalshi Baseline (24h):** Avg 2.4K contracts | Median 96 contracts (111,498 active markets scanned)
+- **Polymarket Baseline (24h):** Avg $7.8K | Median $760 (6,197 active markets scanned)
+- **Kalshi Baseline (24h):** Avg 2.0K contracts | Median 95 contracts (112,255 active markets scanned)
 
 ## At-a-Glance: Today's 5 Stories
 
 | # | Category | Story (Top-Moving Option) | Primary Platform Odds | Options Tracked | Other Platform Equivalent | Odds Spread |
 | ---: | --- | --- | --- | ---: | --- | ---: |
-| 1 | Politics | [Israel military action against Lebanon on...? (December 29)](https://polymarket.com/event/israel-military-action-against-lebanon-on-december-2026) | Polymarket: **43.5%** (-34.5 pts) | 7 | _None on Kalshi_ | — |
-| 2 | Sports | [Pro Football Champion (Kansas City)](https://kalshi.com/markets/kxsb) | Kalshi: **7.0%** (+2.0 pts) | 18 | [Polymarket: **8.3%**](https://polymarket.com/event/pro-football-2027-champion-20260729185915366) | 1.3 pts |
-| 3 | Sports | [Australia vs New Zealand (Australia)](https://kalshi.com/markets/kxtestmatch) | Kalshi: **5.0%** (-20.0 pts) | 3 | [Polymarket: **4.3%**](https://polymarket.com/event/crint-aus-nzl-2026-12-25) | 0.8 pts |
-| 4 | Politics | [Houthis capture Taiz by...? (castle) (December 31, 2026)](https://polymarket.com/event/houthis-capture-taiz-byptptpt-castle) | Polymarket: **25.9%** (-33.5 pts) | 3 | _None on Kalshi_ | — |
-| 5 | Finance | [Bitcoin price at the end of 2026 (45,000 to 49,999.99)](https://kalshi.com/markets/kxbtcy) | Kalshi: **57.2%** (+13.8 pts) | 28 | [Polymarket: **97.5%**](https://polymarket.com/event/bitcoin-above-on-december-28-2026) | 40.4 pts |
+| 1 | Sports | [Australia vs New Zealand (Draw/Tie)](https://kalshi.com/markets/kxtestmatch) | Kalshi: **82.0%** (+41.0 pts) | 3 | [Polymarket: **81.5%**](https://polymarket.com/event/crint-aus-nzl-2026-12-25) | 0.5 pts |
+| 2 | Politics | [Cuban regime falls by...? (December 31, 2026)](https://polymarket.com/event/cuban-regime-falls-in-2026) | Polymarket: **0.9%** (-1.1 pts) | 5 | _None on Kalshi_ | — |
+| 3 | Sports | [South Africa vs England (South Africa)](https://kalshi.com/markets/kxtestmatch) | Kalshi: **96.0%** (+25.0 pts) | 3 | [Polymarket: **97.9%**](https://polymarket.com/event/crint-zaf-gbr-2026-12-26) | 1.9 pts |
+| 4 | Politics | [Fed Decision in January? (25 bps increase)](https://polymarket.com/event/fed-decision-in-january-20260729233815502) | Polymarket: **86.5%** (-1.0 pts) | 5 | [Kalshi: **88.0%**](https://kalshi.com/markets/kxfeddecision) | 1.5 pts |
+| 5 | Tech | [Next Grok Model (4.8+) released on...? (December 29)](https://polymarket.com/event/next-grok-model-4pt8-released-onptptpt-20261201) | Polymarket: **8.0%** (-60.6 pts) | 30 | _None on Kalshi_ | — |
 
 ## Detailed Story Briefs (Articles 1–5)
 
-### 1. [Politics] Israel military action against Lebanon on...? — _Top Mover: December 29_
-- **Primary Source:** Polymarket | **Signal:** Breakout (Heavy Money + Sharp Swing)
-- **Top-Moving Option:** December 29 — **43.5%** (**24h Move:** -34.5 pts)
-- **24h Activity (Top Mover):** $691.2K (**79.6x** platform average)
-- **Why It Flagged:** Heavy Activity (79.6x platform avg) • Sharp Odds Swing (-34.5 pts in 24h)
-- **Primary Link:** https://polymarket.com/event/israel-military-action-against-lebanon-on-december-2026
-- **Equivalent on Kalshi:** _No direct equivalent market found on Kalshi today._
-
-#### All Options on Polymarket (7 active options)
-| Option | Current Odds | 24h Move | 24h Activity |
-| --- | ---: | ---: | ---: |
-| December 28 | 77.4% | -7.1 pts | $1.3K |
-| December 30 | 75.5% | -2.0 pts | $0 |
-| December 31 | 45.5% | -32.0 pts | $0 |
-| **December 29 ⭐ Top Mover** | 43.5% | -34.5 pts | $691.2K |
-| December 10 | 40.0% | — | $0 |
-| December 9 | 26.5% | — | $0 |
-| December 16 | 16.1% | — | $0 |
-
-### 2. [Sports] Pro Football Champion — _Top Mover: Kansas City_
-- **Primary Source:** Kalshi | **Signal:** Heavy Betting Activity
-- **Top-Moving Option:** Kansas City — **7.0%** (**24h Move:** +2.0 pts)
-- **24h Activity (Top Mover):** 1.52M contracts (**638.9x** platform average)
-- **Why It Flagged:** Heavy Activity (638.9x platform avg) • Material Update (13.0 pt shift since 2026-12-26)
-- **Primary Link:** https://kalshi.com/markets/kxsb
-- **Equivalent on Polymarket:** Pro Football: 2027 Champion — _Kansas City Chiefs_ (High match)
-  - **Polymarket Odds:** 8.3% (**24h Move:** +3.5 pts) | **24h Activity:** $10.9K
-  - **Cross-Platform Spread:** Kalshi 7.0% vs. Polymarket 8.3% (**1.3 pt difference**)
-  - **Polymarket Link:** https://polymarket.com/event/pro-football-2027-champion-20260729185915366
-
-#### All Options on Kalshi (18 active options)
-| Option | Current Odds | 24h Move | 24h Activity |
-| --- | ---: | ---: | ---: |
-| San Francisco | 28.0% | -3.0 pts | 709.9K contracts |
-| Buffalo | 20.0% | +1.0 pts | 279.7K contracts |
-| Chicago | 9.0% | 0.0 pts | 217.7K contracts |
-| Jacksonville | 8.0% | -1.0 pts | 244.8K contracts |
-| Seattle | 8.0% | +1.0 pts | 437.8K contracts |
-| **Kansas City ⭐ Top Mover** | 7.0% | +2.0 pts | 1.52M contracts |
-| Cincinnati | 4.0% | -1.0 pts | 367.9K contracts |
-| Denver | 4.0% | 0.0 pts | 157.0K contracts |
-| Detroit | 4.0% | -1.0 pts | 155.3K contracts |
-| Minnesota | 3.0% | +1.0 pts | 72.9K contracts |
-| Carolina | 2.0% | +1.0 pts | 255.1K contracts |
-| Cleveland | 1.0% | 0.0 pts | 19.6K contracts |
-| Green Bay | 1.0% | 0.0 pts | 7.4K contracts |
-| Los Angeles R | 1.0% | 0.0 pts | 43.5K contracts |
-| New England | 1.0% | -1.0 pts | 998.7K contracts |
-| New York G | 1.0% | 0.0 pts | 177.5K contracts |
-| Pittsburgh | 1.0% | 0.0 pts | 209.0K contracts |
-| Washington | 1.0% | 0.0 pts | 3.4K contracts |
-
-#### All Options on Polymarket Equivalent (18 active options)
-| Option | Current Odds | 24h Move | 24h Activity |
-| --- | ---: | ---: | ---: |
-| San Francisco 49ers | 27.9% | -1.3 pts | $9.3K |
-| Buffalo Bills | 19.5% | — | $3.5K |
-| Chicago Bears | 9.7% | +0.1 pts | $257 |
-| **Kansas City Chiefs ⭐ Matched Option** | 8.3% | +3.5 pts | $10.9K |
-| Seattle Seahawks | 7.8% | +0.9 pts | $9.5K |
-| Jacksonville Jaguars | 7.5% | -0.1 pts | $11.8K |
-| Detroit Lions | 4.7% | +0.4 pts | $1.8K |
-| Cincinnati Bengals | 4.5% | +0.2 pts | $501 |
-| Denver Broncos | 4.0% | -0.3 pts | $4.1K |
-| Minnesota Vikings | 2.9% | -0.1 pts | $1.8K |
-| Carolina Panthers | 1.9% | — | $3.9K |
-| New England Patriots | 1.1% | -0.5 pts | $7.9K |
-| New York Giants | 1.1% | +0.1 pts | $2.6K |
-| Pittsburgh Steelers | 0.5% | -0.1 pts | $0 |
-| Los Angeles Rams | 0.4% | -0.3 pts | $4.9K |
-| Cleveland Browns | 0.3% | — | $4.3K |
-| Green Bay Packers | 0.3% | — | $490 |
-| Washington Commanders | 0.1% | -0.1 pts | $3.8K |
-
-### 3. [Sports] Australia vs New Zealand — _Top Mover: Australia_
+### 1. [Sports] Australia vs New Zealand — _Top Mover: Draw/Tie_
 - **Primary Source:** Kalshi | **Signal:** Breakout (Heavy Money + Sharp Swing)
-- **Top-Moving Option:** Australia — **5.0%** (**24h Move:** -20.0 pts)
-- **24h Activity (Top Mover):** 261.7K contracts (**109.9x** platform average)
-- **Why It Flagged:** Heavy Activity (109.9x platform avg) • Sharp Odds Swing (-20.0 pts in 24h)
+- **Top-Moving Option:** Draw/Tie — **82.0%** (**24h Move:** +41.0 pts)
+- **24h Activity (Top Mover):** 217.4K contracts (**109.4x** platform average)
+- **Why It Flagged:** Heavy Activity (109.4x platform avg) • Sharp Odds Swing (+41.0 pts in 24h) • Material Update (77.0 pt shift since 2026-12-28)
 - **Primary Link:** https://kalshi.com/markets/kxtestmatch
-- **Equivalent on Polymarket:** Test Match: Australia vs New Zealand — _Australia_ (High match)
-  - **Polymarket Odds:** 4.3% (**24h Move:** -20.8 pts) | **24h Activity:** $27.5K
-  - **Cross-Platform Spread:** Kalshi 5.0% vs. Polymarket 4.3% (**0.8 pt difference**)
+- **Equivalent on Polymarket:** Test Match: Australia vs New Zealand — _Draw_ (High match)
+  - **Polymarket Odds:** 81.5% (**24h Move:** +39.0 pts) | **24h Activity:** $7.4K
+  - **Cross-Platform Spread:** Kalshi 82.0% vs. Polymarket 81.5% (**0.5 pt difference**)
   - **Polymarket Link:** https://polymarket.com/event/crint-aus-nzl-2026-12-25
 
 #### All Options on Kalshi (3 active options)
 | Option | Current Odds | 24h Move | 24h Activity |
 | --- | ---: | ---: | ---: |
-| New Zealand | 55.0% | +12.0 pts | 106.2K contracts |
-| Draw/Tie | 41.0% | +10.0 pts | 111.1K contracts |
-| **Australia ⭐ Top Mover** | 5.0% | -20.0 pts | 261.7K contracts |
+| **Draw/Tie ⭐ Top Mover** | 82.0% | +41.0 pts | 217.4K contracts |
+| New Zealand | 17.0% | -38.0 pts | 216.4K contracts |
+| Australia | 3.0% | -2.0 pts | 583.8K contracts |
 
 #### All Options on Polymarket Equivalent (3 active options)
 | Option | Current Odds | 24h Move | 24h Activity |
 | --- | ---: | ---: | ---: |
-| New Zealand | 54.0% | +9.0 pts | $1.5K |
-| Draw | 42.5% | +11.0 pts | $9.0K |
-| **Australia ⭐ Matched Option** | 4.3% | -21.2 pts | $27.5K |
+| **Draw ⭐ Matched Option** | 81.5% | +39.5 pts | $7.4K |
+| New Zealand | 15.5% | -38.0 pts | $4.7K |
+| Australia | 2.5% | -1.1 pts | $4.0K |
 
-### 4. [Politics] Houthis capture Taiz by...? (castle) — _Top Mover: December 31, 2026_
-- **Primary Source:** Polymarket | **Signal:** Breakout (Heavy Money + Sharp Swing)
-- **Top-Moving Option:** December 31, 2026 — **25.9%** (**24h Move:** -33.5 pts)
-- **24h Activity (Top Mover):** $156.4K (**18.0x** platform average)
-- **Why It Flagged:** Heavy Activity (18.0x platform avg) • Sharp Odds Swing (-33.5 pts in 24h)
-- **Primary Link:** https://polymarket.com/event/houthis-capture-taiz-byptptpt-castle
+### 2. [Politics] Cuban regime falls by...? — _Top Mover: December 31, 2026_
+- **Primary Source:** Polymarket | **Signal:** Heavy Betting Activity
+- **Top-Moving Option:** December 31, 2026 — **0.9%** (**24h Move:** -1.1 pts)
+- **24h Activity (Top Mover):** $662.5K (**85.5x** platform average)
+- **Why It Flagged:** Heavy Activity (85.4x platform avg)
+- **Primary Link:** https://polymarket.com/event/cuban-regime-falls-in-2026
 - **Equivalent on Kalshi:** _No direct equivalent market found on Kalshi today._
 
-#### All Options on Polymarket (3 active options)
+#### All Options on Polymarket (5 active options)
 | Option | Current Odds | 24h Move | 24h Activity |
 | --- | ---: | ---: | ---: |
-| March 31, 2027 | 81.4% | -6.0 pts | $3.4K |
-| January 31, 2027 | 71.5% | -13.0 pts | $13.5K |
-| **December 31, 2026 ⭐ Top Mover** | 25.9% | -18.4 pts | $156.4K |
+| December 31, 2027 | 32.5% | -0.5 pts | $135.1K |
+| June 30, 2027 | 22.5% | -4.0 pts | $66.3K |
+| March 31, 2027 | 11.5% | -5.0 pts | $43.4K |
+| January 31, 2027 | 6.5% | -2.0 pts | $125.1K |
+| **December 31, 2026 ⭐ Top Mover** | 0.9% | -1.0 pts | $661.6K |
 
-### 5. [Finance] Bitcoin price at the end of 2026 — _Top Mover: 45,000 to 49,999.99_
+### 3. [Sports] South Africa vs England — _Top Mover: South Africa_
 - **Primary Source:** Kalshi | **Signal:** Breakout (Heavy Money + Sharp Swing)
-- **Top-Moving Option:** 45,000 to 49,999.99 — **57.2%** (**24h Move:** +13.8 pts)
-- **24h Activity (Top Mover):** 178.4K contracts (**74.9x** platform average)
-- **Why It Flagged:** Heavy Activity (74.9x platform avg) • Sharp Odds Swing (+13.8 pts in 24h)
-- **Primary Link:** https://kalshi.com/markets/kxbtcy
-- **Equivalent on Polymarket:** Bitcoin above ___ on December 28? — _46,000_ (High match)
-  - **Polymarket Odds:** 97.5% (**24h Move:** -0.3 pts) | **24h Activity:** $68.3K
-  - **Cross-Platform Spread:** Kalshi 57.2% vs. Polymarket 97.5% (**40.4 pt difference**)
-  - **Polymarket Link:** https://polymarket.com/event/bitcoin-above-on-december-28-2026
+- **Top-Moving Option:** South Africa — **96.0%** (**24h Move:** +25.0 pts)
+- **24h Activity (Top Mover):** 138.9K contracts (**69.9x** platform average)
+- **Why It Flagged:** Heavy Activity (69.9x platform avg) • Sharp Odds Swing (+25.0 pts in 24h)
+- **Primary Link:** https://kalshi.com/markets/kxtestmatch
+- **Equivalent on Polymarket:** Test Match: South Africa vs England — _South Africa_ (High match)
+  - **Polymarket Odds:** 97.9% (**24h Move:** +29.3 pts) | **24h Activity:** $10.5K
+  - **Cross-Platform Spread:** Kalshi 96.0% vs. Polymarket 97.9% (**1.9 pt difference**)
+  - **Polymarket Link:** https://polymarket.com/event/crint-zaf-gbr-2026-12-26
 
-#### All Options on Kalshi (28 active options)
+#### All Options on Kalshi (3 active options)
 | Option | Current Odds | 24h Move | 24h Activity |
 | --- | ---: | ---: | ---: |
-| **45,000 to 49,999.99 ⭐ Top Mover** | 57.2% | +13.8 pts | 178.4K contracts |
-| 50,000 to 54,999.99 | 24.9% | -14.8 pts | 137.8K contracts |
-| 40,000 to 44,999.99 | 11.0% | +3.4 pts | 154.3K contracts |
-| 55,000 to 59,999.99 | 2.4% | -3.3 pts | 297.1K contracts |
-| 35,000 to 39,999.99 | 1.9% | +0.4 pts | 95.6K contracts |
-| 75,000 to 79,999.99 | 0.7% | +0.3 pts | 9.2K contracts |
-| 25,000 to 29,999.99 | 0.3% | +0.2 pts | 57.6K contracts |
-| 30,000 to 34,999.99 | 0.3% | -0.2 pts | 25.4K contracts |
-| 60,000 to 64,999.99 | 0.3% | -1.7 pts | 94.1K contracts |
-| 65,000 to 69,999.99 | 0.3% | -0.2 pts | 64.0K contracts |
-| 90,000 to 94,999.99 | 0.3% | +0.2 pts | 2.7K contracts |
-| 95,000 to 99,999.99 | 0.3% | 0.0 pts | 2.9K contracts |
-| 20,000 to 24,999.99 | 0.2% | +0.1 pts | 25.0K contracts |
-| 85,000 to 89,999.99 | 0.2% | +0.1 pts | 15.0K contracts |
-| 100,000 to 104,999.99 | 0.2% | +0.1 pts | 1.2K contracts |
-| 19,999.99 or below | 0.1% | 0.0 pts | 2.9K contracts |
-| 70,000 to 74,999.99 | 0.1% | 0.0 pts | 29.1K contracts |
-| 80,000 to 84,999.99 | 0.1% | 0.0 pts | 4.4K contracts |
-| 105,000 to 109,999.99 | 0.1% | 0.0 pts | 1.2K contracts |
-| 110,000 to 114,999.99 | 0.1% | 0.0 pts | 1.2K contracts |
-| 115,000 to 119,999.99 | 0.1% | 0.0 pts | 1.4K contracts |
-| 120,000 to 124,999.99 | 0.1% | 0.0 pts | 2.2K contracts |
-| 125,000 to 129,999.99 | 0.1% | 0.0 pts | 2.2K contracts |
-| 130,000 to 134,999.99 | 0.1% | 0.0 pts | 2.2K contracts |
-| 135,000 to 139,999.99 | 0.1% | 0.0 pts | 2.2K contracts |
-| 140,000 to 144,999.99 | 0.1% | 0.0 pts | 2.2K contracts |
-| 145,000 to 149,999.99 | 0.1% | 0.0 pts | 2.2K contracts |
-| 150,000 or above | 0.1% | 0.0 pts | 2.2K contracts |
+| **South Africa ⭐ Top Mover** | 96.0% | +25.0 pts | 138.9K contracts |
+| England | 3.0% | -18.0 pts | 158.1K contracts |
+| Draw/Tie | 1.0% | -12.0 pts | 223.3K contracts |
 
-#### All Options on Polymarket Equivalent (11 active options)
+#### All Options on Polymarket Equivalent (3 active options)
 | Option | Current Odds | 24h Move | 24h Activity |
 | --- | ---: | ---: | ---: |
-| 36,000 | 100.0% | +0.1 pts | $1.8K |
-| 38,000 | 100.0% | +0.1 pts | $1.0K |
-| 40,000 | 99.9% | — | $30.1K |
-| 42,000 | 99.8% | — | $23.4K |
-| 44,000 | 99.7% | +0.4 pts | $35.5K |
-| **46,000 ⭐ Matched Option** | 97.3% | -0.9 pts | $68.1K |
-| 48,000 | 67.0% | -20.5 pts | $68.3K |
-| 50,000 | 4.1% | -45.4 pts | $59.6K |
-| 52,000 | 0.4% | -13.3 pts | $47.0K |
-| 54,000 | 0.1% | -2.5 pts | $40.0K |
-| 56,000 | 0.1% | -0.5 pts | $27.8K |
+| **South Africa ⭐ Matched Option** | 97.4% | +30.3 pts | $10.6K |
+| England | 3.0% | -22.0 pts | $11.0K |
+| Draw | 0.7% | -7.3 pts | $26.8K |
+
+### 4. [Politics] Fed Decision in January? — _Top Mover: 25 bps increase_
+- **Primary Source:** Polymarket | **Signal:** Heavy Betting Activity
+- **Top-Moving Option:** 25 bps increase — **86.5%** (**24h Move:** -1.0 pts)
+- **24h Activity (Top Mover):** $618.7K (**79.8x** platform average)
+- **Why It Flagged:** Heavy Activity (79.8x platform avg)
+- **Primary Link:** https://polymarket.com/event/fed-decision-in-january-20260729233815502
+- **Equivalent on Kalshi:** Fed decision in Jan 2027? — _Hike 25bps_ (High match)
+  - **Kalshi Odds:** 88.0% (**24h Move:** -1.0 pts) | **24h Activity:** 190.7K contracts
+  - **Cross-Platform Spread:** Polymarket 86.5% vs. Kalshi 88.0% (**1.5 pt difference**)
+  - **Kalshi Link:** https://kalshi.com/markets/kxfeddecision
+
+#### All Options on Polymarket (5 active options)
+| Option | Current Odds | 24h Move | 24h Activity |
+| --- | ---: | ---: | ---: |
+| **25 bps increase ⭐ Top Mover** | 86.5% | -2.0 pts | $618.7K |
+| No change | 12.5% | +2.0 pts | $500.9K |
+| 50+ bps increase | 0.7% | — | $300.7K |
+| 50+ bps decrease | 0.4% | — | $181.0K |
+| 25 bps decrease | 0.4% | — | $393.6K |
+
+#### All Options on Kalshi Equivalent (5 active options)
+| Option | Current Odds | 24h Move | 24h Activity |
+| --- | ---: | ---: | ---: |
+| **Hike 25bps ⭐ Matched Option** | 88.0% | -1.0 pts | 190.7K contracts |
+| Fed maintains rate | 11.0% | 0.0 pts | 169.9K contracts |
+| Hike >25bps | 2.0% | 0.0 pts | 27.5K contracts |
+| Cut >25bps | 1.0% | 0.0 pts | 777 contracts |
+| Cut 25bps | 1.0% | 0.0 pts | 55.5K contracts |
+
+### 5. [Tech] Next Grok Model (4.8+) released on...? — _Top Mover: December 29_
+- **Primary Source:** Polymarket | **Signal:** Breakout (Heavy Money + Sharp Swing)
+- **Top-Moving Option:** December 29 — **8.0%** (**24h Move:** -60.6 pts)
+- **24h Activity (Top Mover):** $82.0K (**10.6x** platform average)
+- **Why It Flagged:** Heavy Activity (10.6x platform avg) • Sharp Odds Swing (-60.6 pts in 24h)
+- **Primary Link:** https://polymarket.com/event/next-grok-model-4pt8-released-onptptpt-20261201
+- **Equivalent on Kalshi:** _No direct equivalent market found on Kalshi today._
+
+#### All Options on Polymarket (30 active options)
+| Option | Current Odds | 24h Move | 24h Activity |
+| --- | ---: | ---: | ---: |
+| No release by December 31 | 78.8% | +66.8 pts | $29.8K |
+| December 30 | 8.5% | +5.0 pts | $23.4K |
+| December 31 | 8.3% | +7.7 pts | $26.9K |
+| **December 29 ⭐ Top Mover** | 7.8% | -63.9 pts | $75.5K |
+| On or prior to December 3 | 0.1% | — | $0 |
+| December 4 | 0.1% | — | $0 |
+| December 5 | 0.1% | — | $0 |
+| December 6 | 0.1% | — | $0 |
+| December 7 | 0.1% | — | $0 |
+| December 8 | 0.1% | — | $0 |
+| December 9 | 0.1% | — | $0 |
+| December 10 | 0.1% | — | $0 |
+| December 11 | 0.1% | — | $0 |
+| December 12 | 0.1% | — | $0 |
+| December 13 | 0.1% | — | $0 |
+| December 14 | 0.1% | — | $0 |
+| December 15 | 0.1% | — | $0 |
+| December 16 | 0.1% | — | $0 |
+| December 17 | 0.1% | — | $0 |
+| December 18 | 0.1% | — | $0 |
+| December 19 | 0.1% | — | $0 |
+| December 20 | 0.1% | — | $0 |
+| December 21 | 0.1% | — | $0 |
+| December 22 | 0.1% | — | $0 |
+| December 23 | 0.1% | — | $0 |
+| December 24 | 0.1% | — | $0 |
+| December 25 | 0.1% | — | $3 |
+| December 26 | 0.1% | — | $0 |
+| December 27 | 0.1% | -0.2 pts | $47 |
+| December 28 | 0.1% | -18.3 pts | $18.0K |
 
 ---
 _Automated by **Market Scanner** (`agents/market-scanner/`) for Public Sentiment HQ. News Researcher, Graph Agent, Lead Journalist, Fact-Checker & WordPress Publisher read structured JSON (including full option arrays `allOptions`) at `reports/market-scanner/latest.json`._
