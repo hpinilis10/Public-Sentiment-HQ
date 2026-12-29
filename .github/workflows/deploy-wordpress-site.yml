@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'scripts/deploy-flow-preview.mjs'
+      - 'agents/wordpress-publisher/seo.mjs'
       - 'scripts/backup-original-site.mjs'
       - 'wordpress-flow/**'
       - '.github/workflows/deploy-wordpress-site.yml'
@@ -32,6 +33,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+
+      - name: Test publication safeguards (no live writes)
+        run: node --test tests/seo.test.mjs
 
       - name: Capture authenticated raw backup of original WordPress pages before deployment
         env:

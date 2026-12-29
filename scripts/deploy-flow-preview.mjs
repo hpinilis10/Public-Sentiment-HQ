@@ -26,6 +26,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { chartResizeScript, CHART_FALLBACK_HEIGHT } from '../agents/graph-agent/resize-embed.js';
+import { saveYoastMeta, SEO_UTILITY_PAGES } from '../agents/wordpress-publisher/seo.mjs';
+import { pathToFileURL } from 'node:url';
 
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, 'wordpress-flow');
@@ -802,11 +804,24 @@ function matchingPublishedStory(scanner, newsroom, story, index) {
 function tickerArticlePath(link) {
   try {
     const url = new URL(link);
-    if (url.origin === 'https://publicsentiment.news' && url.pathname !== '/') return url.pathname;
+    if (url.origin === 'https://publicsentiment.news' && url.pathname !== '/' &&
+        !/^\/(?:flow-(?:article|home|markets)|search-results)\/?$/.test(url.pathname)) return url.pathname;
   } catch {
     // A market with no published article does not go in the ribbon.
   }
   return '';
+}
+
+// A market is not an article. Only link it to a WordPress permalink when an
+// actual published post is known; never guess a date or send crawlers to the
+// reusable /flow-article/?post= reader. This also runs in the browser.
+function marketArticlePath(market = {}, posts = [], fallback = '/markets/') {
+  const direct = tickerArticlePath(market.postUrl);
+  if (direct) return direct;
+  const match = posts.find(post =>
+    (market.postId != null && post.id === market.postId) ||
+    (market.postSlug && post.slug === market.postSlug));
+  return tickerArticlePath(match?.link) || fallback;
 }
 
 function buildTickerItemsMarkup(markets = [], hiddenClone = false) {
@@ -992,6 +1007,8 @@ function buildSharedBootScript(pageType, seed) {
 (function(){
   var SEED = ${safeJsonForScript(seed)};
   var PAGE_TYPE = ${JSON.stringify(pageType)};
+  var tickerArticlePath = ${tickerArticlePath.toString()};
+  var marketArticlePath = ${marketArticlePath.toString()};
 
   function esc(str){
     return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1085,7 +1102,7 @@ function buildSharedBootScript(pageType, seed) {
         var pct = Math.round((m.yesProb || 0.5) * 100);
         var d = fmtDelta(m.delta24hPts);
         var cls = Number(m.delta24hPts || 0) >= 0 ? 'text-market-up' : 'text-market-down';
-        var href = m.postSlug ? '/flow-article/?post=' + encodeURIComponent(m.postSlug) : '/markets/';
+        var href = marketArticlePath(m, SEED.posts || []);
         html += '<a href="' + href + '" class="block py-3 hover:bg-light-surface-container-low px-2 rounded-sm">' +
           '<div class="flex items-center justify-between gap-2"><span class="font-label text-label-md uppercase text-light-on-surface-variant">' + esc(m.platform) + ' · Market</span><span class="font-mono text-mono-sm ' + cls + ' tabular-nums">' + pct + '% (' + d + ')</span></div>' +
           '<div class="font-title text-title-sm text-light-on-surface mt-0.5">' + esc(m.eventTitle) + '</div></a>';
@@ -1236,6 +1253,7 @@ function buildSharedBootScript(pageType, seed) {
     COVERS: ${safeJsonForScript(COVER_MAP)},
     IMAGE_POOL: ${safeJsonForScript(STORY_IMAGE_POOL)},
     oddsText: browserOddsText,
+    marketArticlePath: marketArticlePath,
     refreshOdds: refreshOdds
   };
 
@@ -1271,7 +1289,6 @@ function buildSharedBootScript(pageType, seed) {
 
   // Refresh live Polymarket & Kalshi ticker + stories from GitHub Pages reports whenever new agent runs finish
   var matchingPublishedStory = ${matchingPublishedStory.toString()};
-  var tickerArticlePath = ${tickerArticlePath.toString()};
   var tickerVersion = '';
   var loadingReports = false;
   async function refreshMarketReports() {
@@ -1366,8 +1383,7 @@ function buildHomepage(seed) {
 
   const pulseCardLimit = 4;
   const pulseCardsHtml = (seed.markets || []).map((m, index) => {
-    const slug = m.postSlug || leadPost.slug || '';
-    const href = slug ? `/flow-article/?post=${encodeURIComponent(slug)}` : '/markets/';
+    const href = marketArticlePath(m, seed.posts || []);
     const pct = Math.max(2, Math.min(99, Math.round((m.yesProb || 0.5) * 100)));
     const delta = Number(m.delta24hPts || 0);
     const deltaCls = delta >= 0 ? 'text-market-up' : 'text-market-down';
@@ -1786,7 +1802,7 @@ function buildHomepage(seed) {
             '<img src="' + U.esc(img) + '" alt="' + U.esc(title) + '" class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-200"></a>' +
             '<div class="p-gutter-lg flex flex-col justify-between flex-1 gap-gutter-md"><div class="flex flex-col gap-gutter-sm">' +
             '<header class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md uppercase tracking-wider text-accent">' + U.esc(U.beatLabel(cat)) + '</span>' +
-            '<h3 class="font-headline text-headline-sm text-light-on-surface text-balance"><a href="/flow-article/?post=' + encodeURIComponent(p.slug) + '" class="text-light-on-surface hover:text-accent transition-colors">' + U.esc(title) + '</a></h3>' +
+            '<h3 class="font-headline text-headline-sm text-light-on-surface text-balance"><a href="' + U.esc(p.link || '/sentiments/') + '" class="text-light-on-surface hover:text-accent transition-colors">' + U.esc(title) + '</a></h3>' +
             '<p class="font-body text-body-sm text-light-on-surface-variant">' + U.esc(dStr) + ' · Public Sentiment Desk</p></header>' +
             '<p class="font-body text-body-md text-light-on-surface-variant text-pretty">' + U.esc(excerpt) + '</p></div>' +
             '<div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-2">' +
@@ -1836,7 +1852,7 @@ function buildArticlePage(seed) {
     const rPct = Math.round((rm.yesProb ?? 0.5) * 100);
     const rDelta = Number(rm.delta24hPts || 0);
     const rCls = rDelta >= 0 ? 'text-market-up' : 'text-market-down';
-    const rHref = rm.postSlug ? `/flow-article/?post=${encodeURIComponent(rm.postSlug)}` : '/markets/';
+    const rHref = marketArticlePath(rm, seed.posts || []);
     return `
       <a href="${rHref}" class="group flex items-center justify-between gap-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-md hover:bg-light-surface-container-lowest hover:border-light-outline transition-colors duration-state-change">
         <div class="flex flex-col gap-gutter-xs">
@@ -2263,7 +2279,7 @@ function buildMarketsDashboard(seed) {
     const catalyst = formatCatalystLabel(m);
     const articleTitle = m.postTitle || post.title || m.eventTitle;
     const articleShort = articleTitle.slice(0, 32) + (articleTitle.length > 32 ? '…' : '');
-    const href = m.postSlug ? `/flow-article/?post=${encodeURIComponent(m.postSlug)}` : '/sentiments/';
+    const href = marketArticlePath(m, seed.posts || [], '/sentiments/');
     const summary = post.excerpt || (m.reasons || []).join(' · ') || 'Live crowd-implied probability shift tracked across order books.';
     const dStr = post.date ? new Date(post.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : seed.dateLabel;
     return {
@@ -2292,7 +2308,7 @@ function buildMarketsDashboard(seed) {
     const d = Number(r.delta24hPts || 0);
     const dCls = d >= 0 ? 'text-market-up' : 'text-market-down';
     const bs = getBeatSlug(r.category);
-    const readHref = r.postSlug ? `/flow-article/?post=${encodeURIComponent(r.postSlug)}` : (r.url || '/');
+    const readHref = marketArticlePath(r, seed.posts || [], r.url || '/markets/');
     const searchStr = `${r.eventTitle} ${r.outcomeLabel || ''} ${r.platform} ${r.category} ${r.subLabel || ''}`.toLowerCase();
 
     return `
@@ -2322,7 +2338,7 @@ function buildMarketsDashboard(seed) {
   const breakoutHtml = (seed.markets || []).slice(0, 3).map((m, idx) => {
     const d = Number(m.delta24hPts || 0);
     const dCls = d >= 0 ? 'text-ticker-up' : 'text-dark-secondary';
-    const href = m.postSlug ? `/flow-article/?post=${encodeURIComponent(m.postSlug)}` : '/sentiments/';
+    const href = marketArticlePath(m, seed.posts || [], '/sentiments/');
     const borderCls = idx < 2 ? 'pb-gutter-md border-b border-dark-outline-variant' : '';
     return `
       <a href="${href}" class="group flex flex-col gap-gutter-xs ${borderCls}">
@@ -2905,7 +2921,7 @@ function buildCategoryArchivePage(seed, defaultBeat = 'all', pageVariant = 'disp
     const dCls = delta >= 0 ? 'text-market-up' : 'text-market-down';
     const barCls = delta >= 0 ? 'bg-light-primary' : 'bg-light-secondary';
     const bs = getBeatSlug(m.category);
-    const href = m.postSlug ? `/flow-article/?post=${encodeURIComponent(m.postSlug)}` : '/markets/';
+    const href = marketArticlePath(m, seed.posts || []);
 
     return `
       <article data-beat="${bs}" class="archive-contract bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-sm">
@@ -3634,7 +3650,7 @@ function buildSubscribePage(seed) {
     const borderCls = i < markets.length - 1 ? 'border-b border-light-outline-variant' : '';
     return `
       <div class="flex items-center justify-between gap-4 py-gutter-xs ${borderCls}">
-        <a href="/flow-article/?post=${encodeURIComponent(m.postSlug || '')}" class="font-body text-body-md text-light-on-surface hover:text-light-primary hover:underline">${escapeHtml(m.eventTitle)}${m.outcomeLabel ? ` (${escapeHtml(m.outcomeLabel)})` : ''}</a>
+        <a href="${escapeHtml(marketArticlePath(m, seed.posts || []))}" class="font-body text-body-md text-light-on-surface hover:text-light-primary hover:underline">${escapeHtml(m.eventTitle)}${m.outcomeLabel ? ` (${escapeHtml(m.outcomeLabel)})` : ''}</a>
         <span class="font-mono text-mono-md ${cls} tabular-nums shrink-0">${pct}% (${dSign})</span>
       </div>`;
   }).join('\n');
@@ -3923,7 +3939,7 @@ function buildSearchPage(seed) {
               var d = Number(m.delta24hPts || 0);
               var cls = d >= 0 ? 'text-market-up' : 'text-market-down';
               var bar = d >= 0 ? 'bg-light-primary' : 'bg-light-secondary';
-              var href = m.postSlug ? ('/flow-article/?post=' + encodeURIComponent(m.postSlug)) : '/markets/';
+              var href = U.marketArticlePath(m, U.SEED.posts || []);
               return '<article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-sm">' +
                 '<div class="flex items-start justify-between gap-gutter-md"><h3 class="font-title text-title-sm text-light-on-surface">' + U.esc(m.eventTitle) + '</h3>' +
                 '<div class="flex flex-col items-end shrink-0"><span class="font-mono text-title-lg text-light-on-surface tabular-nums">' + U.oddsText(m, pct) + '</span>' +
@@ -3979,7 +3995,7 @@ const pageSeo = {
   'flow-markets': ['Prediction Market Dashboard | Public Sentiment', 'Explore the Public Sentiment dashboard for Polymarket and Kalshi odds.'],
   'flow-article': ['Interactive Market Dispatch | Public Sentiment', 'Explore an interactive chart and market context for a Public Sentiment dispatch.']
 };
-const utilityPages = new Set(['search-results', 'flow-home', 'flow-markets', 'flow-article']);
+const utilityPages = new Set(SEO_UTILITY_PAGES);
 
 async function upsertWordPressPage({ pageId: knownId, slug, title, content, authHeader }) {
   let pageId = knownId || null;
@@ -4024,7 +4040,13 @@ async function upsertWordPressPage({ pageId: knownId, slug, title, content, auth
   if (!saveRes.ok) {
     throw new Error(`Failed saving page /${slug}/ (${saveRes.status}): ${JSON.stringify(saved).slice(0, 300)}`);
   }
-  return { id: saved.id, slug: saved.slug, link: saved.link, updated: Boolean(pageId) };
+  const seo = await saveYoastMeta({
+    siteUrl: WP_SITE_URL, kind: 'pages', id: saved.id, authHeader,
+    title: seoTitle, description,
+    ...(utilityPages.has(slug) ? { noindex: true } : {})
+  });
+  if (!seo.ok) console.warn(`Yoast metadata for /${slug}/: ${seo.issues.join(' ')}`);
+  return { id: saved.id, slug: saved.slug, link: saved.link, updated: Boolean(pageId), seo };
 }
 
 async function main() {
@@ -4081,6 +4103,7 @@ async function main() {
         ...preset,
         postId: post.id,
         postSlug: post.slug,
+        postUrl: post.link,
         postTitle: post.title
       });
     } else {
@@ -4103,6 +4126,7 @@ async function main() {
           reasons: [`Flagged at ${rp.vsAvgMultiple}x platform volume average on ${rp.dateET}`],
           postId: post.id,
           postSlug: post.slug,
+          postUrl: post.link,
           postTitle: post.title
         });
       }
@@ -4133,6 +4157,7 @@ async function main() {
         volume24h: parent.volume24h * 0.45,
         volume24hUnit: 'usd',
         postSlug: parent.postSlug,
+        postUrl: parent.postUrl,
         url: polySummary.url
       })));
     }
@@ -4151,6 +4176,7 @@ async function main() {
         volume24h: parent.volume24h * 0.55,
         volume24hUnit: 'contracts',
         postSlug: parent.postSlug,
+        postUrl: parent.postUrl,
         url: kalshiSummary.url
       });
     }
@@ -4231,7 +4257,14 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error('Failed:', err);
-  process.exit(1);
-});
+// Exports keep the build testable without deploying to live WordPress.
+export { tickerArticlePath, marketArticlePath, buildHomepage, buildArticlePage,
+  buildMarketsDashboard, buildCategoryArchivePage, buildSubscribePage, buildSearchPage,
+  upsertWordPressPage, utilityPages };
+
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  main().catch((err) => {
+    console.error('Failed:', err);
+    process.exit(1);
+  });
+}

@@ -52,6 +52,11 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Test publishing and SEO safeguards (no live writes)
+        id: seo_tests
+        if: steps.time_check.outputs.should_run == 'true'
+        run: node --test tests/seo.test.mjs
+
       - name: Scan Polymarket & Kalshi top moving markets
         if: steps.time_check.outputs.should_run == 'true'
         run: node agents/market-scanner/scanner.mjs
@@ -75,6 +80,7 @@ jobs:
           fi
 
       - name: Run newsroom, select featured images, and publish to WordPress
+        id: newsroom
         if: steps.time_check.outputs.should_run == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -86,13 +92,20 @@ jobs:
         run: node scripts/run-morning-newsroom.mjs
 
       - name: Update Public Sentiment WordPress pages with latest dispatches & market data
-        if: (success() || failure()) && steps.time_check.outputs.should_run == 'true'
+        if: (success() || failure()) && steps.time_check.outputs.should_run == 'true' && steps.seo_tests.outcome == 'success'
         env:
           LIVE_ODDS_FEED_URL: ${{ vars.LIVE_ODDS_FEED_URL }}
           WP_SITE_URL: ${{ secrets.WP_SITE_URL }}
           WP_USERNAME: ${{ secrets.WP_USERNAME }}
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
         run: node scripts/deploy-flow-preview.mjs
+
+      - name: Verify published article SEO and sitemap coverage
+        if: ${{ !cancelled() && steps.time_check.outputs.should_run == 'true' && (steps.newsroom.outcome == 'success' || steps.newsroom.outcome == 'failure') }}
+        continue-on-error: true
+        env:
+          WP_SITE_URL: ${{ secrets.WP_SITE_URL }}
+        run: node scripts/check-published-seo.mjs
 
       - name: Save morning newsroom publish report & updated WordPress templates to GitHub
         if: (success() || failure()) && steps.time_check.outputs.should_run == 'true'

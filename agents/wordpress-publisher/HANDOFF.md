@@ -1,6 +1,6 @@
 # WordPress Publisher — Chat Handoff (`wordpress-publisher`)
 
-- **Last Updated:** 2026-12-14 | **Status:** `idle` | **Role:** CMS Packaging & Distribution
+- **Last Updated:** 2026-12-28 | **Status:** `completed` | **Role:** CMS Packaging & Distribution
 - **Reports To:** Lead Journalist (`lead-journalist`) | **Direct Reports:** None | **Configured Model:** `Gemini 2.5 Flash`
 
 ## Token-Saving Context Rule
@@ -17,7 +17,14 @@ Read **only** `agents/wordpress-publisher/HANDOFF.md`, `agents/wordpress-publish
 
 ## Key Decisions & Guardrails
 - Never publish articles without a `Fact-Checker` `APPROVED` verdict — hold flagged drafts as **Pending Review**.
-- Package verified copy into WordPress Gutenberg blocks with URL slug, SEO meta title (≤60 chars), meta description (≤155 chars), `NewsArticle` JSON-LD schema, and ticker/topic tags.
+- Package verified copy into WordPress Gutenberg blocks with a stable WordPress permalink, SEO title (≤60 chars), description (≤155 chars), and `NewsArticle` structured data.
 - Articles open directly with story text. The previous Interactive Market Terminal banner and telemetry heading are no longer inserted.
 
 New chart embeds use a taller initial height and accept resize messages from the project chart host only. Existing native WordPress articles need the updated chart block to resize automatically.
+
+## SEO publishing safeguards — 2026-12-28
+- `seo.mjs` writes Yoast 29+ registered WordPress REST fields separately from content. Confirms saved values; permission or network warnings do not create duplicate posts.
+- Published articles use the confirmed WordPress permalink as canonical; keep existing published slugs. Drafts remain non-public.
+- `scripts/deploy-flow-preview.mjs` links markets and reader cards to real article URLs and sets Yoast noindex on the four search/duplicate utility pages. Keep the functional reader; do not point public article links to it.
+- `scripts/check-published-seo.mjs` checks public HTML, robots directives, canonical, metadata, article schema and both live sitemaps; daily run records warnings in newsroom JSON/Markdown and Actions summary. No indexing API or paid service.
+- Run `node --test tests/seo.test.mjs` (mocked, no writes) and `node scripts/check-published-seo.mjs --check-only` (read-only live check). Use next normal newsroom run to verify new metadata; never rerun live publishing just to test SEO.

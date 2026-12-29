@@ -23,3 +23,10 @@ Open the interactive org chart in any browser:
 - `agents.config.json` — Master org chart index (loaded automatically when you open the live dashboard).
 - `AGENTS.md` — Automatic project rules loaded by Antigravity in every chat inside this project.
 - `agents/<agent-id>/agent.md`, `handler.js`, & `HANDOFF.md` — Individual specification, code, and session handoff files for each agent.
+
+### SEO verification
+The morning newsroom writes approved articles to WordPress using Yoast SEO's registered REST fields. It preserves permanent article URLs and links to those URLs from the site. The dynamic article reader and other utility pages remain available but are marked noindex. The daily workflow then checks each published article's public URL, robots directives, canonical URL, SEO title/description, article structured data, and membership in the existing Yoast and Jetpack sitemaps. Warnings are recorded in `reports/newsroom/latest.json`, `reports/newsroom/latest.md`, and the GitHub Actions summary; publishing is not repeated to fix a warning.
+
+- Tests (no network or publishing): `node --test tests/seo.test.mjs`
+- Read-only live audit (does not change reports): `node scripts/check-published-seo.mjs --check-only`
+- The audit does not request indexing or guarantee search placement. Google chooses when to index eligible pages.

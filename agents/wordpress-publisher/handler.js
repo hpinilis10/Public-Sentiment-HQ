@@ -11,6 +11,7 @@
 
 import { chartResizeScript, CHART_FALLBACK_HEIGHT } from '../graph-agent/resize-embed.js';
 import { photoCreditHtml } from '../image-generator/commons-photos.js';
+import { saveYoastMeta, yoastMetaGroups } from './seo.mjs';
 
 const CATEGORIES = ['Politics', 'Culture', 'Finance', 'Tech', 'Sports'];
 const DEFAULT_CATEGORY = 'Finance';
@@ -224,6 +225,7 @@ export async function runAgent(input = {}, tools = {}, agent = {}) {
     meta: {
       seoTitle: metaTitle,
       seoDescription: metaDescription,
+      yoast: yoastMetaGroups({ title: metaTitle, description: metaDescription, newsArticle: true, ...(isApproved ? { noindex: false } : {}) }),
       tickers: input.tickers || []
     }
   };
@@ -324,13 +326,9 @@ export async function runAgent(input = {}, tools = {}, agent = {}) {
 
   const requestBody = JSON.stringify({
     title: payload.title,
-    slug: payload.slug,
+    // Keep the permalink of an existing article stable even if its headline changes.
+    slug: existingPost?.status === 'publish' && existingPost.slug ? existingPost.slug : payload.slug,
     excerpt: payload.excerpt,
-    meta: {
-      ...(payload.meta.seoTitle ? { jetpack_seo_html_title: payload.meta.seoTitle } : {}),
-      ...(payload.meta.seoDescription ? { advanced_seo_description: payload.meta.seoDescription } : {}),
-      jetpack_seo_schema_type: 'article'
-    },
     content: payload.content,
     status: payload.status,
     ...(payload.featured_media ? { featured_media: payload.featured_media } : {}),
@@ -368,8 +366,27 @@ export async function runAgent(input = {}, tools = {}, agent = {}) {
     return { ok: false, status: postRes?.status || 'error', error: postData, payload };
   }
 
+  // Only apply index settings to articles actually published by the fact-check gate.
+  // WordPress drafts/pending posts remain non-public. Use its returned permalink,
+  // not the requested slug (WordPress can alter slugs or permalink settings).
+  const published = postData.status === 'publish' && isApproved;
+  let canonical;
+  if (published && postData.link) {
+    try {
+      const url = new URL(postData.link);
+      if (url.protocol === 'https:' && url.origin === new URL(siteUrl).origin) canonical = url.href;
+    } catch { /* The post-publish audit will report missing/invalid permalinks. */ }
+  }
+  const seoMetadata = await saveYoastMeta({
+    siteUrl, kind: 'posts', id: postData.id, authHeader,
+    title: payload.meta.seoTitle, description: payload.meta.seoDescription,
+    newsArticle: true, ...(published ? { noindex: false, canonical } : {})
+  });
+  if (!seoMetadata.ok) console.warn('Yoast metadata verification:', seoMetadata.issues.join(' '));
+
   return {
     ok: true,
+    seoMetadata,
     updatedExisting: Boolean(existingPostId),
     postId: postData.id,
     link: postData.link,
