@@ -1,13 +1,13 @@
 # Article Writer — Chat Handoff (`article-writer`)
 
-- **Last Updated:** 2026-12-28 | **Status:** `completed` | **Role:** Journalist
-- **Reports To:** Fact-Checker (`fact-checker`) | **Direct Reports:** None | **Configured Model:** `Gemini 2.5 Flash`
+- **Last Updated:** 2026-12-29 | **Status:** `completed` | **Role:** Journalist
+- **Reports To:** Fact-Checker (`fact-checker`) | **Direct Reports:** None | **Configured Model:** `Gemini 4 Neon (Medium)`
 
 ## Token-Saving Context Rule
 Read **only** `agents/article-writer/HANDOFF.md`, `agents/article-writer/agent.md`, `agents/article-writer/handler.js`, and `"article-writer"` in `agents.config.json` first. **Skip** `index.html`, `reports/` HTML chart embeds, and unrelated agent folders unless directly needed.
 
 ## What Is Already Built & Working
-- Runs live every morning in `scripts/run-morning-newsroom.mjs` using Gemini, paired with `agents/article-writer/agent.md`.
+- Runs live every morning in `scripts/run-morning-newsroom.mjs`, defaulting to `gemini-4-neon` at `medium` thinking effort (with automatic fallback if unavailable on a free-tier key or temporarily busy), paired with `agents/article-writer/agent.md`.
 - **Editorial style (updated 2026-12-28):** Narrative-first WSJ/Morning Brew style using prediction markets as a lens for "reading the future" (at least one market reference per article + `[CHART]` embed), prioritizing the real-world timeline and context leading up to the current state and flowing into `## Public Chatter`.
 
 ## Key Decisions & Guardrails

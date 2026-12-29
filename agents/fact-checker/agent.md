@@ -5,7 +5,7 @@
 - **Status:** `completed`
 - **Reports To:** Lead Journalist (`lead-journalist`)
 - **Direct Reports:** News Researcher (`news-researcher`), Article Writer (`article-writer`)
-- **AI Model:** `Gemini 2.5 Pro`
+- **AI Model:** `Gemini 4 Neon (Medium)`
 
 ## Attached Tools
 - [x] Primary Source Cross-Ref

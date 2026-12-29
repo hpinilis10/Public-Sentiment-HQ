@@ -1,14 +1,15 @@
 # Fact-Checker — Chat Handoff (`fact-checker`)
 
-- **Last Updated:** 2026-12-14 | **Status:** `needs_review` | **Role:** Standards & Verification Editor
-- **Reports To:** Lead Journalist (`lead-journalist`) | **Direct Reports:** None | **Configured Model:** `Gemini 2.5 Pro`
+- **Last Updated:** 2026-12-29 | **Status:** `completed` | **Role:** Standards & Verification Editor
+- **Reports To:** Lead Journalist (`lead-journalist`) | **Direct Reports:** News Researcher (`news-researcher`), Article Writer (`article-writer`) | **Configured Model:** `Gemini 4 Neon (Medium)`
 
 ## Token-Saving Context Rule
 Read **only** `agents/fact-checker/HANDOFF.md`, `agents/fact-checker/agent.md`, `agents/fact-checker/handler.js`, and `"fact-checker"` in `agents.config.json` first. **Skip** `index.html`, `reports/graph-agent/charts/*.html`, and other agents' large `.mjs` files unless directly needed.
 
 ## What Is Already Built & Working
+- Runs live every morning in `scripts/run-morning-newsroom.mjs`, defaulting to `gemini-4-neon` at `medium` thinking effort (with automatic fallback if unavailable on a free-tier key or temporarily busy), paired with `agents/fact-checker/agent.md`.
 - Verification rubric in `agents/fact-checker/agent.md` with all 4 tools active (`Primary Source Cross-Ref`, `Math & Delta Calculator`, `Quote Exact-Match Diff`, `Compliance & Legal Guard`).
-- **Code status:** `agents/fact-checker/handler.js` is currently a `null` stub — automated verification logic is not built yet. Current status is `needs_review` from initial dashboard state.
+- **Code status:** `agents/fact-checker/handler.js` is currently a `null` stub; live automated verification runs inside `scripts/run-morning-newsroom.mjs`.
 
 ## Key Files & Upstream / Downstream Links
 - **Agent files:** `agents/fact-checker/agent.md`, `agents/fact-checker/handler.js`

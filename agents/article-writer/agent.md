@@ -5,7 +5,7 @@
 - **Status:** `completed`
 - **Reports To:** Fact-Checker (`fact-checker`)
 - **Direct Reports:** None
-- **AI Model:** `Gemini 2.5 Flash`
+- **AI Model:** `Gemini 4 Neon (Medium)`
 
 ## Attached Tools
 - (No tools attached yet)

@@ -506,6 +506,7 @@
           <div class="space-y-1">
             <label for="new-agent-model" class="font-medium text-[var(--foreground)]">AI Model</label>
             <select id="new-agent-model" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+              <option value="Gemini 4 Neon (Medium)">Gemini 4 Neon (Medium)</option>
               <option value="Gemini 2.5 Flash">Gemini 2.5 Flash</option>
               <option value="Gemini 2.5 Pro">Gemini 2.5 Pro</option>
               <option value="Claude 3.7 Sonnet">Claude 3.7 Sonnet</option>
@@ -680,6 +681,7 @@
             <label class="flex items-center gap-1 text-[var(--muted-foreground)]">
               Model:
               <select id="drawer-model-select" class="text-xs rounded-md px-2 py-1 bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+                <option value="Gemini 4 Neon (Medium)">Gemini 4 Neon (Medium)</option>
                 <option value="Gemini 2.5 Flash">Gemini 2.5 Flash</option>
                 <option value="Gemini 2.5 Pro">Gemini 2.5 Pro</option>
                 <option value="Claude 3.7 Sonnet">Claude 3.7 Sonnet</option>
@@ -1902,7 +1904,14 @@
 
         populateParentDropdown(document.getElementById('drawer-parent-select'), agent.id, agent.parentId);
         document.getElementById('drawer-status-select').value = agent.status || 'idle';
-        document.getElementById('drawer-model-select').value = agent.model;
+        const modelSelect = document.getElementById('drawer-model-select');
+        if (agent.model && !Array.from(modelSelect.options).some(opt => opt.value === agent.model)) {
+          const opt = document.createElement('option');
+          opt.value = agent.model;
+          opt.textContent = agent.model;
+          modelSelect.appendChild(opt);
+        }
+        modelSelect.value = agent.model;
 
         setDrawerTab(state.activeTab);
 

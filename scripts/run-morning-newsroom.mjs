@@ -15,6 +15,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { runAgent as createFeaturedImage } from '../agents/image-generator/handler.js';
 import { runAgent as publishToWordPress } from '../agents/wordpress-publisher/handler.js';
 
@@ -22,14 +23,20 @@ const ROOT = process.cwd();
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 const MAX_REVISION_ROUNDS = 3;
 
-// Start with gemini-3.6-flash, with instant failover to fast/high-quota gemini-3.1-flash-lite on 503/429/404.
-const MODEL_CANDIDATES = [
+// Start with Gemini 4 Neon at medium effort, with automatic failover if unavailable on the API plan or temporarily busy.
+export const MODEL_CANDIDATES = [
   ...(process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : []),
+  'gemini-4-neon',
+  'gemini-4-hydrogen',
   'gemini-3.6-flash',
-  'gemini-3.1-flash-lite',
-  'gemini-3.8-flash',
-  'gemini-3.5-flash-lite'
+  'gemini-3.5-flash-lite',
+  'gemini-3.1-flash-lite'
 ].filter((m, idx, arr) => m && arr.indexOf(m) === idx);
+
+const VALID_THINKING_LEVELS = new Set(['MINIMAL', 'LOW', 'MEDIUM', 'HIGH', 'XHIGH']);
+const requestedThinkingLevel = String(process.env.GEMINI_THINKING_LEVEL || 'medium').trim().toUpperCase();
+export const THINKING_LEVEL = VALID_THINKING_LEVELS.has(requestedThinkingLevel) ? requestedThinkingLevel : 'MEDIUM';
+const REQUEST_TIMEOUT_MS = Number(process.env.GEMINI_TIMEOUT_MS || 180000);
 
 let activeModel = MODEL_CANDIDATES[0];
 const noThinkingModels = new Set();
@@ -118,26 +125,32 @@ function extractJson(rawText) {
   }
 }
 
-async function callGeminiSingle(model, systemPrompt, userPrompt) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
-  const useThinking = !noThinkingModels.has(model);
+export function buildGeminiPayload(systemPrompt, userPrompt, { useThinking = true } = {}) {
   const generationConfig = {
-    temperature: 0.35,
-    maxOutputTokens: 8192,
+    maxOutputTokens: 32768,
     responseMimeType: 'application/json',
-    ...(useThinking ? { thinkingConfig: { thinkingLevel: 'low' } } : {})
+    ...(useThinking ? { thinkingConfig: { thinkingLevel: THINKING_LEVEL } } : {})
   };
-  const payload = {
+  return {
     system_instruction: { parts: [{ text: systemPrompt }] },
     contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
     generationConfig
   };
+}
 
-  const res = await fetch(url, {
+export async function callGeminiSingle(model, systemPrompt, userPrompt, { fetchImpl = fetch, apiKey = GEMINI_API_KEY } = {}) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  const useThinking = !noThinkingModels.has(model);
+  const payload = buildGeminiPayload(systemPrompt, userPrompt, { useThinking });
+
+  const res = await fetchImpl(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'x-goog-api-key': apiKey
+    },
     body: JSON.stringify(payload),
-    signal: AbortSignal.timeout(90000)
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
   });
 
   const textBody = await res.text();
@@ -151,14 +164,14 @@ async function callGeminiSingle(model, systemPrompt, userPrompt) {
   if (!res.ok) {
     const message = data?.error?.message || JSON.stringify(data);
     // If a model does not accept thinkingConfig, disable it for this model and retry once cleanly.
-    if (res.status === 400 && useThinking && /thinking|unknown name|invalid json payload/i.test(message)) {
+    if (res.status === 400 && useThinking && !/free.?tier|paid.?tier|billing/i.test(message) && /thinking|unknown name|invalid json payload/i.test(message)) {
       console.log(`${model} does not support thinkingConfig, retrying with standard config...`);
       noThinkingModels.add(model);
-      return callGeminiSingle(model, systemPrompt, userPrompt);
+      return callGeminiSingle(model, systemPrompt, userPrompt, { fetchImpl, apiKey });
     }
     const err = new Error(`Gemini API error (${res.status}) on ${model}: ${message}`);
     err.status = res.status;
-    err.isHardQuotaZero = /limit:\s*0|quota.*billing|exceeded your current quota/i.test(message);
+    err.isHardQuotaZero = /limit:\s*0|quota.*billing|exceeded your current quota|free.?tier|paid.?tier|billing/i.test(message);
     throw err;
   }
 
@@ -204,15 +217,15 @@ async function callGemini(systemPrompt, userPrompt) {
         const isTimeout = err.name === 'TimeoutError' || err.name === 'AbortError';
 
         // Model retired or not enabled on this API plan -> move to next model immediately
-        if (status === 404 || (status === 429 && err.isHardQuotaZero)) {
-          console.log(`${model} unavailable on this plan (${status}), trying next Gemini model...`);
+        if (status === 404 || status === 403 || ((status === 429 || status === 400) && err.isHardQuotaZero)) {
+          console.log(`${model} unavailable on this plan (${status}): ${err.message.slice(0, 180)} — trying next Gemini model...`);
           break;
         }
 
         // Timeout -> retry once, then fail over to next model
         if (isTimeout) {
           if (attempt < 2) {
-            console.log(`${model} timed out after 90s, retrying once...`);
+            console.log(`${model} timed out after ${Math.round(REQUEST_TIMEOUT_MS / 1000)}s, retrying once...`);
             await sleep(3000);
             continue;
           }
@@ -480,6 +493,7 @@ async function main() {
         verdict,
         revisionRounds,
         modelUsed: activeModel,
+        thinkingLevel: THINKING_LEVEL.toLowerCase(),
         wpStatus: wpResult.status,
         updatedExisting: wpResult.updatedExisting || false,
         seoMetadata: wpResult.seoMetadata || null,
@@ -516,6 +530,7 @@ async function main() {
     dateET: todayET,
     ranAt: new Date().toISOString(),
     activeModel,
+    thinkingLevel: THINKING_LEVEL.toLowerCase(),
     storiesAttempted: stories.length,
     storiesPublished: results.filter((r) => r.wpStatus === 'publish').length,
     storiesPending: results.filter((r) => r.wpStatus === 'pending').length,
@@ -528,7 +543,7 @@ async function main() {
     `# Morning Newsroom Run (${todayET})`,
     '',
     `- **Completed:** ${summary.ranAt}`,
-    `- **Model Used:** \`${activeModel}\``,
+    `- **Model Used:** \`${activeModel}\` (thinking effort: \`${THINKING_LEVEL.toLowerCase()}\`)`,
     `- **Published:** ${summary.storiesPublished}/${stories.length} stories`,
     `- **Saved as Drafts:** ${summary.storiesDrafted} stories`,
     '',
@@ -548,7 +563,10 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error('Pipeline failed:', err.message || err);
-  process.exit(1);
-});
+const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isDirectRun) {
+  main().catch((err) => {
+    console.error('Pipeline failed:', err.message || err);
+    process.exit(1);
+  });
+}

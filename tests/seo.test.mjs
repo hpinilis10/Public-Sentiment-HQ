@@ -7,6 +7,7 @@ import { marketArticlePath, tickerArticlePath, buildHomepage, buildMarketsDashbo
   buildCategoryArchivePage, buildArticlePage, buildSubscribePage, buildSearchPage,
   upsertWordPressPage, utilityPages } from '../scripts/deploy-flow-preview.mjs';
 import { inspectHead, robotsAllows, sitemapEntries, collectSitemap, auditReport, appendAuditMarkdown } from '../scripts/check-published-seo.mjs';
+import { MODEL_CANDIDATES, THINKING_LEVEL, buildGeminiPayload, callGeminiSingle } from '../scripts/run-morning-newsroom.mjs';
 
 const domain = 'https://publicsentiment.news';
 const permalink = domain + '/2026/12/28/example-market/';
@@ -197,4 +198,40 @@ test('daily audit reports genuine public article failures and utility exclusions
   assert.match(audit.articles[1].issues.join(' '), /sitemap: missing/);
   const md = appendAuditMarkdown('# Report', audit);
   assert.equal(appendAuditMarkdown(md, audit), md);
+});
+
+test('morning newsroom defaults to gemini-4-neon at medium thinking effort with header auth', async () => {
+  assert.equal(MODEL_CANDIDATES[0], 'gemini-4-neon');
+  assert.equal(THINKING_LEVEL, 'MEDIUM');
+
+  const payload = buildGeminiPayload('sys', 'user');
+  assert.equal(payload.generationConfig.thinkingConfig.thinkingLevel, 'MEDIUM');
+  assert.equal(payload.generationConfig.maxOutputTokens, 32768);
+  assert.equal(payload.generationConfig.responseMimeType, 'application/json');
+  assert.equal(payload.generationConfig.temperature, undefined);
+
+  let capturedUrl = '';
+  let capturedInit = null;
+  const fetchImpl = async (url, init) => {
+    capturedUrl = url;
+    capturedInit = init;
+    return Response.json({
+      candidates: [{
+        content: {
+          parts: [
+            { thought: true, text: 'internal reasoning' },
+            { text: '{"headline":"Test headline"}' }
+          ]
+        }
+      }]
+    });
+  };
+
+  const result = await callGeminiSingle('gemini-4-neon', 'sys', 'user', { apiKey: 'test-key', fetchImpl });
+  assert.equal(capturedUrl, 'https://generativelanguage.googleapis.com/v1beta/models/gemini-4-neon:generateContent');
+  assert.equal(capturedUrl.includes('test-key'), false);
+  assert.equal(capturedInit.headers['x-goog-api-key'], 'test-key');
+  const sentBody = JSON.parse(capturedInit.body);
+  assert.equal(sentBody.generationConfig.thinkingConfig.thinkingLevel, 'MEDIUM');
+  assert.deepEqual(result, { headline: 'Test headline' });
 });
