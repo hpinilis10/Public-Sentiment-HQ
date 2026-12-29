@@ -1,7 +1,8 @@
 {
-  "dateET": "2026-12-28",
-  "ranAt": "2026-12-28T11:48:07.505Z",
-  "activeModel": "gemini-3.1-flash-lite",
+  "dateET": "2026-12-29",
+  "ranAt": "2026-12-29T12:13:25.651Z",
+  "activeModel": "gemini-3.6-flash",
+  "thinkingLevel": "medium",
   "storiesAttempted": 5,
   "storiesPublished": 5,
   "storiesPending": 0,
@@ -9,154 +10,235 @@
   "results": [
     {
       "storyIndex": 1,
-      "topic": "Israel military action against Lebanon on...?",
-      "headline": "Odds Shift for December 29 Military Action in Lebanon as Denials and Timelines Shift Traders' Focus",
-      "category": "Politics",
-      "verdict": "APPROVED",
-      "revisionRounds": 0,
-      "modelUsed": "gemini-3.6-flash",
-      "wpStatus": "publish",
-      "featuredImageStatus": "sourced",
-      "featuredImageKind": "photo",
-      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Graves_of_killed_Hezbollah_members.jpg",
-      "featuredImageReviews": [
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_landscape_of_Lebanon_with_its_famous_tree_cedar_of_Lebanon_(FL63289542).jpg",
-          "outcome": "rejected",
-          "reason": "The image provided is a historical black and white photograph of a group of men, which does not depict the current geopolitical events or the specific military actions in Lebanon discussed in the article."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_landscape_of_Lebanon_with_its_famous_tree_cedar_of_Lebanon_(FL63288841).jpg",
-          "outcome": "rejected",
-          "reason": "The image does not depict the subject of the article, which concerns specific geopolitical tensions and military actions in Lebanon. The photo is a generic landscape shot that does not provide context for the reported events."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_landscape_of_Lebanon_with_its_famous_tree_cedar_of_Lebanon_(FL63288616).jpg",
-          "outcome": "rejected",
-          "reason": "The image is a generic landscape photo that does not provide context for the specific geopolitical events, military actions, or the timeline discussed in the article."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Graves_of_killed_Hezbollah_members.jpg",
-          "outcome": "selected",
-          "reason": "The image provides relevant visual context for the article's discussion of regional tensions and the impact of military actions involving Hezbollah, showing a site associated with the group's members."
-        }
-      ],
-      "featuredMediaId": 523,
-      "postId": 524,
-      "postUrl": "https://publicsentiment.news/2026/12/28/odds-shift-for-december-29-military-action-in-lebanon-as-denials-and-t/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7492171-embed.html",
-      "ok": true
-    },
-    {
-      "storyIndex": 2,
-      "topic": "Pro Football Champion",
-      "headline": "Chiefs Championship Odds Surge as Late-December Betting Volume Spikes",
+      "topic": "Australia vs New Zealand",
+      "headline": "Australia’s Boxing Day Test Teeters on the Brink of a Fifth-Day Stalemate",
       "category": "Sports",
       "verdict": "APPROVED",
       "revisionRounds": 0,
       "modelUsed": "gemini-3.6-flash",
+      "thinkingLevel": "medium",
       "wpStatus": "publish",
+      "updatedExisting": false,
+      "seoMetadata": {
+        "ok": true,
+        "issues": []
+      },
       "featuredImageStatus": "sourced",
       "featuredImageKind": "photo",
-      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Arrowhead_Stadium_(Kansas_City).jpg",
+      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Steve_Smith_hooks.jpg",
       "featuredImageReviews": [
         {
           "kind": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:NFL2021_-_Washington_Football_Team_vs._Kansas_City_Chiefs_173_(51614638557).jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Steve_Smith_drives_to_the_off_side.jpg",
           "outcome": "unavailable",
           "reason": "The operation was aborted due to timeout"
         },
         {
           "kind": "photo",
           "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arrowhead_Stadium_(Kansas_City).jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Steve_Smith_leg_side_shot.jpg",
+          "outcome": "rejected",
+          "reason": "The image depicts a match between Australia and England from 2018, which is unrelated to the current Australia vs New Zealand Boxing Day Test series discussed in the article."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Steve_Smith_hooks.jpg",
           "outcome": "selected",
-          "reason": "The image provides a clear, high-quality, and contextually relevant wide shot of the home stadium of the Kansas City Chiefs, which is the central subject of the article."
+          "reason": "The image clearly shows the subject, Steve Smith, in a relevant cricket match context, which supports the article's focus on his role as a batter."
         }
       ],
-      "featuredMediaId": 525,
-      "postId": 526,
-      "postUrl": "https://publicsentiment.news/2026/12/28/chiefs-championship-odds-surge-as-late-december-betting-volume-spikes/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXSB-27-KC-embed.html",
+      "featuredMediaId": 567,
+      "postId": 568,
+      "postUrl": "https://publicsentiment.news/2026/12/29/australias-boxing-day-test-teeters-on-the-brink-of-a-fifth-day-stalema/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXTESTMATCH-26DEC251830NZAUS-TIE-embed.html",
+      "ok": true
+    },
+    {
+      "storyIndex": 2,
+      "topic": "Cuban regime falls by...?",
+      "headline": "As U.S. Strikes on Cuba Draw Global Scrutiny, What Comes Next for Havana?",
+      "category": "Politics",
+      "verdict": "APPROVED",
+      "revisionRounds": 0,
+      "modelUsed": "gemini-4-hydrogen",
+      "thinkingLevel": "medium",
+      "wpStatus": "publish",
+      "updatedExisting": false,
+      "seoMetadata": {
+        "ok": true,
+        "issues": []
+      },
+      "featuredImageStatus": "sourced",
+      "featuredImageKind": "photo",
+      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:02.Trinidad_(59).JPG",
+      "featuredImageReviews": [
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Autopista_Havana%E2%80%93Mariel_(OpenStreetMap).png",
+          "outcome": "rejected",
+          "reason": "The image is a map, not a photograph or a relevant software interface. It does not provide editorial context for the article's subject matter regarding political events in Havana."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:02.Trinidad_(59).JPG",
+          "outcome": "selected",
+          "reason": "The image provides a clear, high-quality, and contextually relevant wide shot of a location in Cuba, which serves as a neutral and authentic visual representation for an article discussing the current political situation in the country."
+        }
+      ],
+      "featuredMediaId": 570,
+      "postId": 571,
+      "postUrl": "https://publicsentiment.news/2026/12/29/as-us-strikes-on-cuba-draw-global-scrutiny-what-comes-next-for-havana/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-1553591-embed.html",
       "ok": true
     },
     {
       "storyIndex": 3,
-      "topic": "Australia vs New Zealand",
-      "headline": "Aussies in a Corner: Australia’s Win Probability Plummets at the MCG",
+      "topic": "South Africa vs England",
+      "headline": "After a Stunning Turnaround, England Faces a Mountainous 409-Run Chase Against South Africa",
       "category": "Sports",
       "verdict": "APPROVED",
       "revisionRounds": 0,
-      "modelUsed": "gemini-3.6-flash",
+      "modelUsed": "gemini-4-hydrogen",
+      "thinkingLevel": "medium",
       "wpStatus": "publish",
-      "featuredImageStatus": "sourced",
-      "featuredImageKind": "photo",
-      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Melbourne_(AU),_View_from_Eureka_Tower,_Melbourne_Cricket_Ground_--_2019_--_1450.jpg",
-      "featuredImageReviews": [
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melbourne_(AU),_View_from_Eureka_Tower,_Melbourne_Cricket_Ground_--_2019_--_1450.jpg",
-          "outcome": "selected",
-          "reason": "This is a clear, high-quality wide-angle photograph of the Melbourne Cricket Ground, which is the central venue for the event described in the article."
-        }
-      ],
-      "featuredMediaId": 527,
-      "postId": 528,
-      "postUrl": "https://publicsentiment.news/2026/12/28/aussies-in-a-corner-australias-win-probability-plummets-at-the-mcg/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXTESTMATCH-26DEC251830NZAUS-AUS-embed.html",
-      "ok": true
-    },
-    {
-      "storyIndex": 4,
-      "topic": "Houthis capture Taiz by...? (castle)",
-      "headline": "Houthi Takeover Odds Collapse in Taiz as Defensive Stand Halts Advance",
-      "category": "Politics",
-      "verdict": "APPROVED",
-      "revisionRounds": 0,
-      "modelUsed": "gemini-3.6-flash",
-      "wpStatus": "publish",
-      "featuredImageStatus": "sourced",
-      "featuredImageKind": "photo",
-      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Taiz_city_from_AlQahirah_Castle.jpg",
-      "featuredImageReviews": [
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Taiz_city_from_AlQahirah_Castle.jpg",
-          "outcome": "selected",
-          "reason": "This is a high-quality, authentic photograph that provides essential geographical context for the article by showing the city of Taiz, which is the central subject of the reported military conflict."
-        }
-      ],
-      "featuredMediaId": 529,
-      "postId": 530,
-      "postUrl": "https://publicsentiment.news/2026/12/28/houthi-takeover-odds-collapse-in-taiz-as-defensive-stand-halts-advance/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-6018065-embed.html",
-      "ok": true
-    },
-    {
-      "storyIndex": 5,
-      "topic": "Bitcoin price at the end of 2026",
-      "headline": "Bitcoin Year-End Odds Settle Near $46,000–$49,000 Range as $50,000 Rally Fades",
-      "category": "Finance",
-      "verdict": "APPROVED",
-      "revisionRounds": 0,
-      "modelUsed": "gemini-3.1-flash-lite",
-      "wpStatus": "publish",
-      "featuredImageStatus": "fallback",
-      "featuredImageKind": "category",
+      "updatedExisting": false,
+      "seoMetadata": {
+        "ok": true,
+        "issues": []
+      },
+      "featuredImageStatus": "generated",
+      "featuredImageKind": "illustration",
       "featuredImageSource": null,
       "featuredImageReviews": [
         {
           "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:St_Andrew%27s_church_Bedingham_Norfolk_(681606031).jpg",
+          "outcome": "rejected",
+          "reason": "The image is of a church window in Bedingham, Norfolk, and is completely unrelated to the cricketer David Bedingham or the cricket match described in the article."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:St_Andrew%27s_church_Bedingham_Norfolk_(682468946).jpg",
+          "outcome": "rejected",
+          "reason": "The image depicts a historical ledger stone in a church in Norfolk, England, and is completely unrelated to the cricketer David Bedingham mentioned in the article."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:St_Andrew%27s_church_Bedingham_Norfolk_(681608259).jpg",
+          "outcome": "rejected",
+          "reason": "The image depicts a church in Bedingham, Norfolk, and is completely unrelated to the cricketer David Bedingham or the cricket match described in the article."
+        },
+        {
+          "kind": "photo",
+          "outcome": "fallback",
+          "reason": "No licensed photo passed the article match and quality checks."
+        },
+        {
+          "kind": "illustration",
+          "subject": "A weathered cricket ball",
+          "outcome": "rejected",
+          "reason": "The image depicts a cricket ball on a mound of dirt rather than a cricket pitch or match context, failing to convey the story of a dramatic mid-match surge or the specific cricket test match event."
+        },
+        {
+          "kind": "illustration",
+          "subject": "A single, worn red leather cricket ball",
+          "outcome": "rejected",
+          "reason": "The image uses a metaphorical representation of a 'crack' in the ground to symbolize the match outcome, which is an abstract concept rather than a direct depiction of the story subject (the cricket match, the players, or the game's development). The composition relies on a visual pun that does not c"
+        },
+        {
+          "kind": "illustration",
+          "subject": "A weathered, white-stitched red cricket ball",
+          "outcome": "rejected",
+          "reason": "The image depicts a generic cricket ball on artificial turf, which does not convey the specific narrative of South Africa's dramatic mid-match surge or the high-stakes context of the 409-run chase described in the article."
+        },
+        {
+          "kind": "illustration",
+          "subject": "A weathered, white-stitched red cricket ball",
+          "outcome": "selected",
+          "reason": "Used best generated AI illustration after exhausting review retries (category default abolished)."
+        }
+      ],
+      "featuredMediaId": 573,
+      "postId": 574,
+      "postUrl": "https://publicsentiment.news/2026/12/29/after-a-stunning-turnaround-england-faces-a-mountainous-409-run-chase/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXTESTMATCH-26DEC260300ENGSA-SA-embed.html",
+      "ok": true
+    },
+    {
+      "storyIndex": 4,
+      "topic": "Fed Decision in January?",
+      "headline": "Trump’s Clash With the Fed Escalates Ahead of a Crucial January Rate Call",
+      "category": "Politics",
+      "verdict": "APPROVED",
+      "revisionRounds": 0,
+      "modelUsed": "gemini-3.5-flash-lite",
+      "thinkingLevel": "medium",
+      "wpStatus": "publish",
+      "updatedExisting": false,
+      "seoMetadata": {
+        "ok": true,
+        "issues": []
+      },
+      "featuredImageStatus": "sourced",
+      "featuredImageKind": "photo",
+      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Marriner_S._Eccles_Federal_Reserve_Board_Building.jpg",
+      "featuredImageReviews": [
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marriner_S._Eccles_Federal_Reserve_Board_Building.jpg",
+          "outcome": "selected",
+          "reason": "This is a high-quality, clear photograph of the Federal Reserve's headquarters, which provides essential visual context for an article discussing the institution's policy decisions."
+        }
+      ],
+      "featuredMediaId": 576,
+      "postId": 577,
+      "postUrl": "https://publicsentiment.news/2026/12/29/trumps-clash-with-the-fed-escalates-ahead-of-a-crucial-january-rate-ca/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-3215013-embed.html",
+      "ok": true
+    },
+    {
+      "storyIndex": 5,
+      "topic": "Next Grok Model (4.8+) released on...?",
+      "headline": "Waiting on Grok: xAI’s Anticipated 4.8+ Model Launch Slips as Year-End AI Sprint Reaches Its Peak",
+      "category": "Tech",
+      "verdict": "APPROVED",
+      "revisionRounds": 0,
+      "modelUsed": "gemini-3.6-flash",
+      "thinkingLevel": "medium",
+      "wpStatus": "publish",
+      "updatedExisting": false,
+      "seoMetadata": {
+        "ok": true,
+        "issues": []
+      },
+      "featuredImageStatus": "generated",
+      "featuredImageKind": "illustration",
+      "featuredImageSource": null,
+      "featuredImageReviews": [
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shiva_shrine,_Gangabal_Lake.jpg",
+          "outcome": "rejected",
+          "reason": "The image is completely unrelated to the article, which discusses xAI and the Grok AI model. The photo depicts a religious site in the Himalayas."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dichroitisches_Prisma_--_2020_--_5123.jpg",
+          "outcome": "rejected",
+          "reason": "The image is a scientific demonstration of light refraction and is completely unrelated to xAI, Grok, or the subject of artificial intelligence development."
+        },
+        {
+          "kind": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:NGC_300_X-1_in_the_spiral_galaxy_NGC_300_(ESO_1004b).jpg",
           "outcome": "unavailable",
           "reason": "The operation was aborted due to timeout"
         },
@@ -166,16 +248,228 @@
           "reason": "No licensed photo passed the article match and quality checks."
         },
         {
-          "kind": "category",
-          "outcome": "fallback",
-          "reason": "Gemini image editor returned HTTP 503"
+          "kind": "illustration",
+          "subject": "A large, heavy-duty server rack cabinet standing in a dark, high-ceilinged data center.",
+          "outcome": "selected",
+          "reason": "The image effectively captures the infrastructure-heavy context of the article, illustrating the physical reality of the compute clusters mentioned as a potential cause for the delayed model release."
         }
       ],
-      "featuredMediaId": null,
-      "postId": 531,
-      "postUrl": "https://publicsentiment.news/2026/12/28/bitcoin-year-end-odds-settle-near-46000-49000-range-as-50000-rally-fad/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXBTCY-27JAN0100-B47500-embed.html",
+      "featuredMediaId": 579,
+      "postId": 580,
+      "postUrl": "https://publicsentiment.news/2026/12/29/waiting-on-grok-xais-anticipated-48-model-launch-slips-as-year-end-ai/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7518571-embed.html",
       "ok": true
     }
-  ]
+  ],
+  "seoAudit": {
+    "checkedAt": "2026-12-29T12:14:08.991Z",
+    "articlesChecked": 5,
+    "articlesPassed": 0,
+    "articlesWithWarnings": 5,
+    "utilityPagesWithWarnings": 4,
+    "sitemaps": {
+      "jetpack": {
+        "root": "https://publicsentiment.news/sitemap.xml",
+        "urls": 133,
+        "issues": []
+      },
+      "yoast": {
+        "root": "https://publicsentiment.news/sitemap_index.xml",
+        "urls": 92,
+        "issues": []
+      }
+    },
+    "articles": [
+      {
+        "postId": 568,
+        "url": "https://publicsentiment.news/2026/12/29/australias-boxing-day-test-teeters-on-the-brink-of-a-fifth-day-stalema/",
+        "status": "warning",
+        "issues": [
+          "Jetpack sitemap: missing; sitemap updates may lag publication."
+        ],
+        "sitemap": {
+          "jetpack": "missing",
+          "yoast": "present"
+        },
+        "details": {
+          "title": "Australia’s Boxing Day Test Teeters on the Brink of a",
+          "description": "After Steve Smith’s late Day Four survival and an unexpected stoppage, Australia enters the final day of the third Test against New Zealand with a",
+          "canonical": [
+            "https://publicsentiment.news/2026/12/29/australias-boxing-day-test-teeters-on-the-brink-of-a-fifth-day-stalema/"
+          ],
+          "indexBlocked": false,
+          "ogTitle": "Australia’s Boxing Day Test Teeters on the Brink of a",
+          "ogDescription": "After Steve Smith’s late Day Four survival and an unexpected stoppage, Australia enters the final day of the third Test against New Zealand with a",
+          "articleType": "NewsArticle",
+          "hasHeadline": true,
+          "hasAuthor": true,
+          "hasImage": true,
+          "hasPublishedDate": true,
+          "hasModifiedDate": true
+        }
+      },
+      {
+        "postId": 571,
+        "url": "https://publicsentiment.news/2026/12/29/as-us-strikes-on-cuba-draw-global-scrutiny-what-comes-next-for-havana/",
+        "status": "warning",
+        "issues": [
+          "Jetpack sitemap: missing; sitemap updates may lag publication."
+        ],
+        "sitemap": {
+          "jetpack": "missing",
+          "yoast": "present"
+        },
+        "details": {
+          "title": "As U.S. Strikes on Cuba Draw Global Scrutiny, What Comes",
+          "description": "International headlines point to escalating military pressure under President Trump, but with two days left in 2026, observers see little sign of an",
+          "canonical": [
+            "https://publicsentiment.news/2026/12/29/as-us-strikes-on-cuba-draw-global-scrutiny-what-comes-next-for-havana/"
+          ],
+          "indexBlocked": false,
+          "ogTitle": "As U.S. Strikes on Cuba Draw Global Scrutiny, What Comes",
+          "ogDescription": "International headlines point to escalating military pressure under President Trump, but with two days left in 2026, observers see little sign of an",
+          "articleType": "NewsArticle",
+          "hasHeadline": true,
+          "hasAuthor": true,
+          "hasImage": true,
+          "hasPublishedDate": true,
+          "hasModifiedDate": true
+        }
+      },
+      {
+        "postId": 574,
+        "url": "https://publicsentiment.news/2026/12/29/after-a-stunning-turnaround-england-faces-a-mountainous-409-run-chase/",
+        "status": "warning",
+        "issues": [
+          "Jetpack sitemap: missing; sitemap updates may lag publication."
+        ],
+        "sitemap": {
+          "jetpack": "missing",
+          "yoast": "present"
+        },
+        "details": {
+          "title": "After a Stunning Turnaround, England Faces a Mountainous",
+          "description": "South Africa erased an early deficit behind David Bedingham's 182, leaving England on the ropes on Day 4—and already looking ahead to Cape Town.",
+          "canonical": [
+            "https://publicsentiment.news/2026/12/29/after-a-stunning-turnaround-england-faces-a-mountainous-409-run-chase/"
+          ],
+          "indexBlocked": false,
+          "ogTitle": "After a Stunning Turnaround, England Faces a Mountainous",
+          "ogDescription": "South Africa erased an early deficit behind David Bedingham's 182, leaving England on the ropes on Day 4—and already looking ahead to Cape Town.",
+          "articleType": "NewsArticle",
+          "hasHeadline": true,
+          "hasAuthor": true,
+          "hasImage": true,
+          "hasPublishedDate": true,
+          "hasModifiedDate": true
+        }
+      },
+      {
+        "postId": 577,
+        "url": "https://publicsentiment.news/2026/12/29/trumps-clash-with-the-fed-escalates-ahead-of-a-crucial-january-rate-ca/",
+        "status": "warning",
+        "issues": [
+          "Jetpack sitemap: missing; sitemap updates may lag publication."
+        ],
+        "sitemap": {
+          "jetpack": "missing",
+          "yoast": "present"
+        },
+        "details": {
+          "title": "Trump’s Clash With the Fed Escalates Ahead of a Crucial",
+          "description": "Stubborn inflation has put another interest-rate hike squarely on the table for January—setting up a high-stakes test of central bank independence in 2027.",
+          "canonical": [
+            "https://publicsentiment.news/2026/12/29/trumps-clash-with-the-fed-escalates-ahead-of-a-crucial-january-rate-ca/"
+          ],
+          "indexBlocked": false,
+          "ogTitle": "Trump’s Clash With the Fed Escalates Ahead of a Crucial",
+          "ogDescription": "Stubborn inflation has put another interest-rate hike squarely on the table for January—setting up a high-stakes test of central bank independence in 2027.",
+          "articleType": "NewsArticle",
+          "hasHeadline": true,
+          "hasAuthor": true,
+          "hasImage": true,
+          "hasPublishedDate": true,
+          "hasModifiedDate": true
+        }
+      },
+      {
+        "postId": 580,
+        "url": "https://publicsentiment.news/2026/12/29/waiting-on-grok-xais-anticipated-48-model-launch-slips-as-year-end-ai/",
+        "status": "warning",
+        "issues": [
+          "Jetpack sitemap: missing; sitemap updates may lag publication."
+        ],
+        "sitemap": {
+          "jetpack": "missing",
+          "yoast": "present"
+        },
+        "details": {
+          "title": "Waiting on Grok: xAI’s Anticipated 4.8+ Model Launch Slips",
+          "description": "As December 29 passes without an official deployment, expectations for an immediate drop from Elon Musk’s AI startup recalibrate toward early 2027.",
+          "canonical": [
+            "https://publicsentiment.news/2026/12/29/waiting-on-grok-xais-anticipated-48-model-launch-slips-as-year-end-ai/"
+          ],
+          "indexBlocked": false,
+          "ogTitle": "Waiting on Grok: xAI’s Anticipated 4.8+ Model Launch Slips",
+          "ogDescription": "As December 29 passes without an official deployment, expectations for an immediate drop from Elon Musk’s AI startup recalibrate toward early 2027.",
+          "articleType": "NewsArticle",
+          "hasHeadline": true,
+          "hasAuthor": true,
+          "hasImage": true,
+          "hasPublishedDate": true,
+          "hasModifiedDate": true
+        }
+      }
+    ],
+    "utilityPages": [
+      {
+        "slug": "search-results",
+        "url": "https://publicsentiment.news/search-results/",
+        "status": "warning",
+        "issues": [
+          "Utility page is still listed in the jetpack sitemap."
+        ],
+        "sitemap": {
+          "jetpack": "present",
+          "yoast": "missing"
+        }
+      },
+      {
+        "slug": "flow-home",
+        "url": "https://publicsentiment.news/flow-home/",
+        "status": "warning",
+        "issues": [
+          "Utility page is still listed in the jetpack sitemap."
+        ],
+        "sitemap": {
+          "jetpack": "present",
+          "yoast": "missing"
+        }
+      },
+      {
+        "slug": "flow-markets",
+        "url": "https://publicsentiment.news/flow-markets/",
+        "status": "warning",
+        "issues": [
+          "Utility page is still listed in the jetpack sitemap."
+        ],
+        "sitemap": {
+          "jetpack": "present",
+          "yoast": "missing"
+        }
+      },
+      {
+        "slug": "flow-article",
+        "url": "https://publicsentiment.news/flow-article/",
+        "status": "warning",
+        "issues": [
+          "Utility page is still listed in the jetpack sitemap."
+        ],
+        "sitemap": {
+          "jetpack": "present",
+          "yoast": "missing"
+        }
+      }
+    ]
+  }
 }
