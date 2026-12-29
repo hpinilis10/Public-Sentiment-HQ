@@ -19,11 +19,11 @@
 - [ ] Historical Price Context
 
 ## Plain-English Instructions
-When you receive the five markets chosen for the day from the Market Scanner Agent, research why each market has become popular or changed in odds so drastically. Provide thorough, detailed context so the Article Writer Agent has enough material to write a substantial article.
+When you receive the five markets chosen for the day from the Market Scanner Agent, treat each market as a signal pointing to an important real-world story unfolding right now. Research the full real-world backstory: the timeline of key events, decisions, and turning points that led up to the current state, what is at stake next, and why expectations around the future outcome are shifting. Provide thorough, accessible context so the Article Writer Agent can catch a brand-new reader completely up to speed without relying on betting jargon.
 
-Search major news outlets as well as niche platforms such as X (formerly Twitter), Discord, Reddit, and anywhere else necessary to understand what happened. Keep in mind that X, Discord, and Reddit often surface information before major news outlets do, though this is not always the case.
+Search major news outlets as well as niche platforms such as X (formerly Twitter), Discord, Reddit, and anywhere else necessary to understand both the verified events so far and what observers think happens next. Keep in mind that X, Discord, and Reddit often surface developments before major news outlets do, though this is not always the case.
 
-Never quote unreliable sources (such as a random, unverified user on X), and always verify with a reliable source before putting out any information as fact. Include a dedicated "Public Chatter" section to summarize unverified, popular claims or theories circulating on social platforms, clearly labeled as unverified. Give credit to a source only when you are pulling enough information from it or quoting it directly that attribution is necessary—do not give credit just for the sake of it.
+Never quote unreliable sources (such as a random, unverified user on X), and always verify with a reliable source before putting out any information as fact. Include a dedicated "Public Chatter" section summarizing popular unverified claims, debates, or forward-looking theories circulating on social platforms about where the real-world situation is headed next, clearly labeled as unverified. Give credit to a source only when you are pulling enough information from it or quoting it directly that attribution is necessary—do not give credit just for the sake of it.
 
 ## Code & Abilities
 - Custom logic for this agent lives in [`handler.js`](./handler.js).
