@@ -1,50 +1,5 @@
 [
   {
-    "dateET": "2026-12-22",
-    "platform": "Polymarket",
-    "eventId": "655483",
-    "marketId": "2757901",
-    "eventTitle": "Next Prime Minister of Serbia?",
-    "yesProb": 0.8375,
-    "vsAvgMultiple": 14.9
-  },
-  {
-    "dateET": "2026-12-22",
-    "platform": "Polymarket",
-    "eventId": "1547843",
-    "marketId": "7760863",
-    "eventTitle": "Elon Musk # tweets December 15 - December 22, 2026?",
-    "yesProb": 0.475,
-    "vsAvgMultiple": 12.01
-  },
-  {
-    "dateET": "2026-12-22",
-    "platform": "Polymarket",
-    "eventId": "1497651",
-    "marketId": "7547086",
-    "eventTitle": "Boxing: Jake Paul vs. Cédric Doumbé",
-    "yesProb": 0.695,
-    "vsAvgMultiple": 73.44
-  },
-  {
-    "dateET": "2026-12-22",
-    "platform": "Polymarket",
-    "eventId": "556382",
-    "marketId": "2431413",
-    "eventTitle": "Which company has best AI model end of 2026?",
-    "yesProb": 0.22,
-    "vsAvgMultiple": 26.42
-  },
-  {
-    "dateET": "2026-12-22",
-    "platform": "Kalshi",
-    "eventId": "KXLLM1-26DEC31",
-    "marketId": "KXLLM1-26DEC31-A",
-    "eventTitle": "Best AI at the end of 2026? (Arena AI)",
-    "yesProb": 0.241,
-    "vsAvgMultiple": 192.88
-  },
-  {
     "dateET": "2026-12-23",
     "platform": "Polymarket",
     "eventId": "1587543",
@@ -358,5 +313,50 @@
     "eventTitle": "Next Grok Model (4.8+) released on...?",
     "yesProb": 0.0795,
     "vsAvgMultiple": 10.58
+  },
+  {
+    "dateET": "2026-12-30",
+    "platform": "Polymarket",
+    "eventId": "1488034",
+    "marketId": "8024604",
+    "eventTitle": "What price will Bitcoin hit in December?",
+    "yesProb": 0.37,
+    "vsAvgMultiple": 18.77
+  },
+  {
+    "dateET": "2026-12-30",
+    "platform": "Kalshi",
+    "eventId": "KXNBANEXTTEAM-27ADAVIS23",
+    "marketId": "KXNBANEXTTEAM-27ADAVIS23-GSW",
+    "eventTitle": "Anthony Davis Next Team",
+    "yesProb": 0.99,
+    "vsAvgMultiple": 155.47
+  },
+  {
+    "dateET": "2026-12-30",
+    "platform": "Kalshi",
+    "eventId": "KXNFLSPREAD-26DEC31BALCIN",
+    "marketId": "KXNFLSPREAD-26DEC31BALCIN-CIN11",
+    "eventTitle": "Baltimore vs Cincinnati: Spread",
+    "yesProb": 0.52,
+    "vsAvgMultiple": 524.8
+  },
+  {
+    "dateET": "2026-12-30",
+    "platform": "Polymarket",
+    "eventId": "1621535",
+    "marketId": "8057466",
+    "eventTitle": "Elon Musk # tweets December 28 - December 30, 2026?",
+    "yesProb": 0.7,
+    "vsAvgMultiple": 11.68
+  },
+  {
+    "dateET": "2026-12-30",
+    "platform": "Polymarket",
+    "eventId": "556382",
+    "marketId": "2431414",
+    "eventTitle": "Which company has best AI model end of 2026?",
+    "yesProb": 0.922,
+    "vsAvgMultiple": 23.73
   }
 ]
