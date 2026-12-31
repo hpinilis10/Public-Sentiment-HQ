@@ -1,50 +1,5 @@
 [
   {
-    "dateET": "2026-12-23",
-    "platform": "Polymarket",
-    "eventId": "1587543",
-    "marketId": "7926733",
-    "eventTitle": "Elon Musk # tweets December 21 - December 23, 2026?",
-    "yesProb": 0.364,
-    "vsAvgMultiple": 14.98
-  },
-  {
-    "dateET": "2026-12-23",
-    "platform": "Polymarket",
-    "eventId": "1572329",
-    "marketId": "7866395",
-    "eventTitle": "Bitcoin above ___ on December 23?",
-    "yesProb": 0.886,
-    "vsAvgMultiple": 15.29
-  },
-  {
-    "dateET": "2026-12-23",
-    "platform": "Kalshi",
-    "eventId": "KXPRESNOMR-28",
-    "marketId": "KXPRESNOMR-28-JMCE",
-    "eventTitle": "2028 Republican presidential nominee",
-    "yesProb": 0.088,
-    "vsAvgMultiple": 552.49
-  },
-  {
-    "dateET": "2026-12-23",
-    "platform": "Polymarket",
-    "eventId": "89502",
-    "marketId": "1339768",
-    "eventTitle": "What price will Bitcoin hit in 2026?",
-    "yesProb": 0.146,
-    "vsAvgMultiple": 53.25
-  },
-  {
-    "dateET": "2026-12-23",
-    "platform": "Polymarket",
-    "eventId": "385825",
-    "marketId": "2000377",
-    "eventTitle": "Which movie has biggest opening week in 2026?",
-    "yesProb": 0.0305,
-    "vsAvgMultiple": 12.71
-  },
-  {
     "dateET": "2026-12-24",
     "platform": "Polymarket",
     "eventId": "73902",
@@ -358,5 +313,50 @@
     "eventTitle": "Which company has best AI model end of 2026?",
     "yesProb": 0.922,
     "vsAvgMultiple": 23.73
+  },
+  {
+    "dateET": "2026-12-31",
+    "platform": "Polymarket",
+    "eventId": "1486517",
+    "marketId": "7488575",
+    "eventTitle": "US-Iran effective ceasefire continues through...?",
+    "yesProb": 0.1255,
+    "vsAvgMultiple": 140.49
+  },
+  {
+    "dateET": "2026-12-31",
+    "platform": "Kalshi",
+    "eventId": "KXNCAAF-27",
+    "marketId": "KXNCAAF-27-UTAH",
+    "eventTitle": "College Football National Championship Winner",
+    "yesProb": 0.12,
+    "vsAvgMultiple": 580.37
+  },
+  {
+    "dateET": "2026-12-31",
+    "platform": "Polymarket",
+    "eventId": "1488034",
+    "marketId": "8024604",
+    "eventTitle": "What price will Bitcoin hit in December?",
+    "yesProb": 0.025,
+    "vsAvgMultiple": 26.2
+  },
+  {
+    "dateET": "2026-12-31",
+    "platform": "Kalshi",
+    "eventId": "KXNFLNEXTTEAM-27ARODGERS8",
+    "marketId": "KXNFLNEXTTEAM-27ARODGERS8-NYG",
+    "eventTitle": "Aaron Rodgers Next Team",
+    "yesProb": 0.24,
+    "vsAvgMultiple": 148.31
+  },
+  {
+    "dateET": "2026-12-31",
+    "platform": "Polymarket",
+    "eventId": "1375151",
+    "marketId": "6999516",
+    "eventTitle": "How many Jensen Huang affairs will be reported by December 31?",
+    "yesProb": 0.655,
+    "vsAvgMultiple": 28.76
   }
 ]
