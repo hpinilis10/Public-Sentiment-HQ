@@ -1,6 +1,6 @@
 {
-  "dateET": "2026-12-30",
-  "ranAt": "2026-12-30T12:11:03.591Z",
+  "dateET": "2026-12-31",
+  "ranAt": "2026-12-31T11:51:55.411Z",
   "activeModel": "gemini-3.6-flash",
   "thinkingLevel": "medium",
   "storiesAttempted": 5,
@@ -10,216 +10,8 @@
   "results": [
     {
       "storyIndex": 1,
-      "topic": "What price will Bitcoin hit in December?",
-      "headline": "Bitcoin Steadies Above $47,500 as a Bruising Year Draws to a Close",
-      "category": "Finance",
-      "verdict": "APPROVED",
-      "revisionRounds": 0,
-      "modelUsed": "gemini-4-hydrogen",
-      "thinkingLevel": "medium",
-      "wpStatus": "publish",
-      "updatedExisting": false,
-      "seoMetadata": {
-        "ok": true,
-        "issues": []
-      },
-      "featuredImageStatus": "generated",
-      "featuredImageKind": "illustration",
-      "featuredImageSource": null,
-      "featuredImageReviews": [
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Devanture_-_Bitcoin_Avenue.png",
-          "outcome": "rejected",
-          "reason": "The image depicts a local storefront that is not directly involved in the market analysis or the specific events discussed in the article. It serves as a generic illustration of a business using the name 'Bitcoin' rather than providing context for the market movements or institutional activity descr"
-        },
-        {
-          "kind": "photo",
-          "medium": "screenshot",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:An_actual_Bitcoin_transaction_from_the_Kraken_cryptocurrency_exchange_to_a_hardware_LedgerWallet.jpg",
-          "outcome": "rejected",
-          "reason": "The image is outdated, dating from 2017, and does not provide relevant context for the current 2026 market analysis discussed in the article."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cryptocurrency_Theft_and_Scams.jpg",
-          "outcome": "rejected",
-          "reason": "The image is a conceptual illustration/render rather than a real-world photograph or relevant interface screenshot. It does not depict the actual subject matter of the article, which concerns Bitcoin market price trends and institutional trading."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cryptocurrency_mining_machine.jpg",
-          "outcome": "rejected",
-          "reason": "The image is a generic detail shot of mining hardware. It lacks the necessary context of the specific market events, venues, or individuals discussed in the article, and does not provide a meaningful editorial connection to the price action of Bitcoin."
-        },
-        {
-          "kind": "photo",
-          "outcome": "fallback",
-          "reason": "No licensed photo passed the article match and quality checks."
-        },
-        {
-          "kind": "illustration",
-          "subject": "A large, physical Bitcoin coin resting on a flat, industrial-grade steel surface.",
-          "outcome": "selected",
-          "reason": "The image clearly depicts a Bitcoin token, which is the subject of the article, and the inclusion of a hand-drawn graph on the paper provides a relevant secondary detail that supports the theme of market analysis and stabilization mentioned in the text."
-        }
-      ],
-      "featuredMediaId": 596,
-      "postId": 597,
-      "postUrl": "https://publicsentiment.news/2026/12/30/bitcoin-steadies-above-47500-as-a-bruising-year-draws-to-a-close/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-8024604-embed.html",
-      "ok": true
-    },
-    {
-      "storyIndex": 2,
-      "topic": "Anthony Davis Next Team",
-      "headline": "The Warriors Reportedly Landed Anthony Davis. Now Comes the Hard Part.",
-      "category": "Sports",
-      "verdict": "APPROVED",
-      "revisionRounds": 0,
-      "modelUsed": "gemini-4-hydrogen",
-      "thinkingLevel": "medium",
-      "wpStatus": "publish",
-      "updatedExisting": false,
-      "seoMetadata": {
-        "ok": true,
-        "issues": []
-      },
-      "featuredImageStatus": "sourced",
-      "featuredImageKind": "photo",
-      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:David_Lee_Andrea_Bargnani.jpg",
-      "featuredImageReviews": [
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Some_People_With_Severe_Depression_-_People_With_Mental_Illnesses_Who_Enrich_Or_Have_Enriched_Our_Lives_(22741192277).jpg",
-          "outcome": "rejected",
-          "reason": "The image is completely unrelated to the article about Anthony Davis and the Golden State Warriors."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Evan_Mobley_and_Anthony_Davis.jpg",
-          "outcome": "rejected",
-          "reason": "The image depicts Anthony Davis in a Los Angeles Lakers uniform, which contradicts the article's subject matter regarding a trade to the Golden State Warriors. Using a photo of the player in a different team's jersey would be misleading to the reader."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jarrett_Allen_and_Anthony_Davis.jpg",
-          "outcome": "rejected",
-          "reason": "The image depicts Anthony Davis in a Los Angeles Lakers uniform, which contradicts the article's subject matter regarding a trade to the Golden State Warriors. Using a photo of him in his former team's jersey would be misleading in the context of this specific news."
-        },
-        {
-          "kind": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Draymond_Green_(51913848277).jpg",
-          "outcome": "unavailable",
-          "reason": "The operation was aborted due to timeout"
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:David_Lee_Andrea_Bargnani.jpg",
-          "outcome": "selected",
-          "reason": "The photo clearly depicts Draymond Green, a central figure in the reported trade, in his context as a Golden State Warriors player. It is a high-quality, authentic photograph that provides relevant historical context for the player mentioned in the article."
-        }
-      ],
-      "featuredMediaId": 599,
-      "postId": 600,
-      "postUrl": "https://publicsentiment.news/2026/12/30/the-warriors-reportedly-landed-anthony-davis-now-comes-the-hard-part/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNBANEXTTEAM-27ADAVIS23-GSW-embed.html",
-      "ok": true
-    },
-    {
-      "storyIndex": 3,
-      "topic": "Baltimore vs Cincinnati: Spread",
-      "headline": "New Year's Eve Showdown: Can the Bengals Pull Away From the Ravens in Week 17?",
-      "category": "Sports",
-      "verdict": "APPROVED",
-      "revisionRounds": 0,
-      "modelUsed": "gemini-4-hydrogen",
-      "thinkingLevel": "medium",
-      "wpStatus": "publish",
-      "updatedExisting": false,
-      "seoMetadata": {
-        "ok": true,
-        "issues": []
-      },
-      "featuredImageStatus": "generated",
-      "featuredImageKind": "illustration",
-      "featuredImageSource": null,
-      "featuredImageReviews": [
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Randy_Bullock_Browns_vs_Bengals_DEC2019.jpg",
-          "outcome": "rejected",
-          "reason": "The image depicts a game between the Cincinnati Bengals and the Cleveland Browns from 2019, which is unrelated to the article's subject of a 2026 matchup between the Cincinnati Bengals and the Baltimore Ravens."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_Commanders_vs_Bengals_-_Odafe_Oweh.jpg",
-          "outcome": "rejected",
-          "reason": "The image depicts a player from the Washington Commanders, which is unrelated to the article's subject of a Cincinnati Bengals versus Baltimore Ravens game."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ricky_Seals-Jones_Browns_vs_Bengals_DEC2019.jpg",
-          "outcome": "rejected",
-          "reason": "The image depicts a game between the Cincinnati Bengals and the Cleveland Browns from 2019, which is unrelated to the article's subject of a 2026 matchup between the Cincinnati Bengals and the Baltimore Ravens."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cincinnati_Bengals_Uniforms_(2024).png",
-          "outcome": "rejected",
-          "reason": "The image is a digital illustration or render of uniforms rather than a real-world photograph of the team, venue, or event as required by the editorial guidelines."
-        },
-        {
-          "kind": "photo",
-          "outcome": "fallback",
-          "reason": "No licensed photo passed the article match and quality checks."
-        },
-        {
-          "kind": "illustration",
-          "subject": "A single, regulation-sized American football resting on a sharp, metallic edge of a stadium bleacher.",
-          "outcome": "rejected",
-          "reason": "The image depicts a football in a physically impossible, floating position, as it is balanced on a sharp corner without any visible support or logical contact point, which violates the requirement for objects to have a clear cause for their placement."
-        },
-        {
-          "kind": "illustration",
-          "subject": "A regulation-sized American football",
-          "outcome": "rejected",
-          "reason": "The image fails to convey the specific narrative of a competitive spread or the tension of the Bengals versus Ravens matchup; it is a generic sports image that does not represent the 'knife's edge' or the specific divisional showdown described in the source detail."
-        },
-        {
-          "kind": "illustration",
-          "subject": "A pair of heavy, professional-grade football helmets—one Bengals orange and one Ravens purple—resting on a polished, dark wooden conference table.",
-          "outcome": "rejected",
-          "reason": "The image includes fake, distorted text on the paper slip attached to the helmet, which violates the requirement to avoid fake text."
-        },
-        {
-          "kind": "illustration",
-          "subject": "A pair of heavy, professional-grade football helmets—one Bengals orange and one Ravens purple—resting on a polished, dark wooden conference table.",
-          "outcome": "selected",
-          "reason": "Used best generated AI illustration after exhausting review retries (category default abolished)."
-        }
-      ],
-      "featuredMediaId": 602,
-      "postId": 603,
-      "postUrl": "https://publicsentiment.news/2026/12/30/new-years-eve-showdown-can-the-bengals-pull-away-from-the-ravens-in-we/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNFLSPREAD-26DEC31BALCIN-CIN11-embed.html",
-      "ok": true
-    },
-    {
-      "storyIndex": 4,
-      "topic": "Elon Musk # tweets December 28 - December 30, 2026?",
-      "headline": "From Courtrooms to Starship: What Elon Musk's Year-End Blitz Signals for 2027",
+      "topic": "US-Iran effective ceasefire continues through...?",
+      "headline": "A Fragile Peace Disintegrates: How Months of Gulf Tensions Fractured the U.S.-Iran Ceasefire",
       "category": "Politics",
       "verdict": "APPROVED",
       "revisionRounds": 0,
@@ -237,39 +29,31 @@
       "featuredImageReviews": [
         {
           "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trump-Musk-Putin.jpg",
-          "outcome": "rejected",
-          "reason": "The image is a composite triptych, which is rejected as it is a collage rather than a standard editorial photograph of the subject in a relevant context."
-        },
-        {
-          "kind": "photo",
           "outcome": "fallback",
           "reason": "No licensed photo passed the article match and quality checks."
         },
         {
           "kind": "illustration",
-          "subject": "A smartphone screen displaying a dense, vertical feed of X posts",
           "outcome": "rejected",
-          "reason": "The image contains distorted, fake text on the smartphone screen, which is explicitly prohibited by the instructions."
+          "reason": "The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary."
         },
         {
           "kind": "none",
           "outcome": "unavailable",
-          "reason": "The operation was aborted due to timeout"
+          "reason": "Gemini image editor returned HTTP 503"
         }
       ],
       "featuredMediaId": null,
-      "postId": 605,
-      "postUrl": "https://publicsentiment.news/2026/12/30/from-courtrooms-to-starship-what-elon-musks-year-end-blitz-signals-for/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-8057466-embed.html",
+      "postId": 626,
+      "postUrl": "https://publicsentiment.news/2026/12/31/a-fragile-peace-disintegrates-how-months-of-gulf-tensions-fractured-th/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7488575-embed.html",
       "ok": true
     },
     {
-      "storyIndex": 5,
-      "topic": "Which company has best AI model end of 2026?",
-      "headline": "OpenAI Enters Year-End on Top, But the Next Frontier of AI Leadership Is Fragmenting",
-      "category": "Tech",
+      "storyIndex": 2,
+      "topic": "College Football National Championship Winner",
+      "headline": "Twenty Years of Vindication: Utah’s Playoff Run Rewrites College Football’s Hierarchy",
+      "category": "Sports",
       "verdict": "APPROVED",
       "revisionRounds": 0,
       "modelUsed": "gemini-3.6-flash",
@@ -282,31 +66,183 @@
       },
       "featuredImageStatus": "sourced",
       "featuredImageKind": "photo",
-      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:1515_Third_Street.jpg",
+      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:UteFansRush.JPG",
       "featuredImageReviews": [
         {
           "kind": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pioneer_Building,_San_Francisco_(2019)_-1.jpg",
-          "outcome": "unavailable",
-          "reason": "The operation was aborted due to timeout"
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:UteFansRush.JPG",
+          "outcome": "selected",
+          "reason": "This photo provides historical context for the article's discussion of Utah's long-standing program history and its evolution from an underdog to a playoff contender."
+        }
+      ],
+      "featuredMediaId": 628,
+      "postId": 629,
+      "postUrl": "https://publicsentiment.news/2026/12/31/twenty-years-of-vindication-utahs-playoff-run-rewrites-college-footbal/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNCAAF-27-UTAH-embed.html",
+      "ok": true
+    },
+    {
+      "storyIndex": 3,
+      "topic": "What price will Bitcoin hit in December?",
+      "headline": "Bitcoin Tops $51,000 in Year-End Surge as Short Squeeze Sparks $777 Million Liquidation Wave",
+      "category": "Finance",
+      "verdict": "APPROVED",
+      "revisionRounds": 0,
+      "modelUsed": "gemini-3.6-flash",
+      "thinkingLevel": "medium",
+      "wpStatus": "publish",
+      "updatedExisting": false,
+      "seoMetadata": {
+        "ok": true,
+        "issues": []
+      },
+      "featuredImageStatus": "generated",
+      "featuredImageKind": "illustration",
+      "featuredImageSource": null,
+      "featuredImageReviews": [
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Woman_holding_a_Bitcoin_physical_coin_and_showing_thumbs_up.jpg",
+          "outcome": "rejected",
+          "reason": "The image is a generic stock-style photo that does not provide context or relevance to the specific market events and institutional dynamics discussed in the article."
         },
         {
           "kind": "photo",
           "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:1515_Third_Street.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Young_kid_pointing_light_at_the_Bitcoin_physical_coin.jpg",
+          "outcome": "rejected",
+          "reason": "This is a staged, symbolic stock-style image rather than an editorial photograph of the actual market event, venue, or subject matter discussed in the article."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Woman_holding_a_Bitcoin_physical_coin_with_blurry_background.jpg",
+          "outcome": "rejected",
+          "reason": "This is a generic stock-style photo that does not depict the specific events, people, or venues discussed in the article."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Devanture_-_Bitcoin_Avenue.png",
+          "outcome": "rejected",
+          "reason": "The article discusses global institutional market movements, ETF inflows, and derivative liquidations. This image depicts a local retail storefront that is not involved in the reported market events, making it irrelevant to the specific subject matter of the article."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:An_actual_Bitcoin_transaction_from_the_Kraken_cryptocurrency_exchange_to_a_hardware_LedgerWallet.jpg",
+          "outcome": "rejected",
+          "reason": "The image is outdated, dating from 2017, and does not provide relevant visual context for the 2026 market events described in the article."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cryptocurrency_Theft_and_Scams.jpg",
+          "outcome": "rejected",
+          "reason": "The image is a conceptual illustration rather than a real photograph or authentic interface screenshot. It does not depict the specific market events or subjects discussed in the article."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cryptocurrency_mining_machine.jpg",
+          "outcome": "rejected",
+          "reason": "The image is a generic detail shot of computer hardware that does not provide context for the specific market events, Bitcoin price action, or institutional activity discussed in the article."
+        },
+        {
+          "kind": "photo",
+          "outcome": "fallback",
+          "reason": "No licensed photo passed the article match and quality checks."
+        },
+        {
+          "kind": "illustration",
+          "subject": "A physical, heavy-gauge Bitcoin coin resting on a flat, polished obsidian surface.",
+          "outcome": "rejected",
+          "reason": "The image uses a separate, elevated black platform to support the coin, which contradicts the instruction to use the visible supporting surface itself as the metaphor and to avoid separate blocks or ledges."
+        },
+        {
+          "kind": "illustration",
+          "subject": "A large, heavy-gauge physical Bitcoin coin",
           "outcome": "selected",
-          "reason": "This is a high-quality, authentic photograph of the headquarters of the subject company, providing clear visual context for the article."
+          "reason": "The image clearly depicts the Bitcoin symbol resting directly on a solid surface, effectively serving as a visual metaphor for a price floor as requested."
         }
       ],
-      "featuredMediaId": 607,
-      "postId": 608,
-      "postUrl": "https://publicsentiment.news/2026/12/30/openai-enters-year-end-on-top-but-the-next-frontier-of-ai-leadership-i/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-2431414-embed.html",
+      "featuredMediaId": 631,
+      "postId": 632,
+      "postUrl": "https://publicsentiment.news/2026/12/31/bitcoin-tops-51000-in-year-end-surge-as-short-squeeze-sparks-777-milli/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-8024604-embed.html",
+      "ok": true
+    },
+    {
+      "storyIndex": 4,
+      "topic": "Aaron Rodgers Next Team",
+      "headline": "Aaron Rodgers’ Next Move: New York Giants Emerge as Top Landing Spot as Career Crossroads Looms",
+      "category": "Sports",
+      "verdict": "APPROVED",
+      "revisionRounds": 0,
+      "modelUsed": "gemini-3.6-flash",
+      "thinkingLevel": "medium",
+      "wpStatus": "publish",
+      "updatedExisting": false,
+      "seoMetadata": {
+        "ok": true,
+        "issues": []
+      },
+      "featuredImageStatus": "sourced",
+      "featuredImageKind": "photo",
+      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Quarterback_Aaron_Rodgers_(12)_and_the_Packers_break_the_huddle..jpg",
+      "featuredImageReviews": [
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Quarterback_Aaron_Rodgers_(12)_and_the_Packers_break_the_huddle..jpg",
+          "outcome": "selected",
+          "reason": "The image is a high-quality, authentic photograph of the subject, Aaron Rodgers, in a relevant professional context. It clearly identifies the subject and provides a useful, wide-angle view of the action."
+        }
+      ],
+      "featuredMediaId": 634,
+      "postId": 635,
+      "postUrl": "https://publicsentiment.news/2026/12/31/aaron-rodgers-next-move-new-york-giants-emerge-as-top-landing-spot-as/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNFLNEXTTEAM-27ARODGERS8-NYG-embed.html",
+      "ok": true
+    },
+    {
+      "storyIndex": 5,
+      "topic": "How many Jensen Huang affairs will be reported by December 31?",
+      "headline": "Silicon Valley’s High-Stakes Soap Opera: The Personal Scandal and Security Questions Encircling Nvidia’s CEO",
+      "category": "Culture",
+      "verdict": "APPROVED",
+      "revisionRounds": 0,
+      "modelUsed": "gemini-3.6-flash",
+      "thinkingLevel": "medium",
+      "wpStatus": "publish",
+      "updatedExisting": false,
+      "seoMetadata": {
+        "ok": true,
+        "issues": []
+      },
+      "featuredImageStatus": "sourced",
+      "featuredImageKind": "photo",
+      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Director_L%C3%AA_Nguy%E1%BB%85n_Thi%C3%AAn_Nga_and_NVIDIA_Founder_and_CEO_Jensen_Huang.jpg",
+      "featuredImageReviews": [
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Director_L%C3%AA_Nguy%E1%BB%85n_Thi%C3%AAn_Nga_and_NVIDIA_Founder_and_CEO_Jensen_Huang.jpg",
+          "outcome": "selected",
+          "reason": "The image is a clear, well-composed photograph of the article's subject, Jensen Huang, in a relevant professional setting at his company's headquarters, providing appropriate context for an editorial piece."
+        }
+      ],
+      "featuredMediaId": 637,
+      "postId": 638,
+      "postUrl": "https://publicsentiment.news/2026/12/31/silicon-valleys-high-stakes-soap-opera-the-personal-scandal-and-securi/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-6999516-embed.html",
       "ok": true
     }
   ],
   "seoAudit": {
-    "checkedAt": "2026-12-30T12:11:40.601Z",
+    "checkedAt": "2026-12-31T11:52:27.329Z",
     "articlesChecked": 5,
     "articlesPassed": 0,
     "articlesWithWarnings": 5,
@@ -314,155 +250,175 @@
     "sitemaps": {
       "jetpack": {
         "root": "https://publicsentiment.news/sitemap.xml",
-        "urls": 143,
+        "urls": 133,
         "issues": []
       },
       "yoast": {
         "root": "https://publicsentiment.news/sitemap_index.xml",
-        "urls": 97,
+        "urls": 92,
         "issues": []
       }
     },
     "articles": [
       {
-        "postId": 597,
-        "url": "https://publicsentiment.news/2026/12/30/bitcoin-steadies-above-47500-as-a-bruising-year-draws-to-a-close/",
+        "postId": 626,
+        "url": "https://publicsentiment.news/2026/12/31/a-fragile-peace-disintegrates-how-months-of-gulf-tensions-fractured-th/",
         "status": "warning",
         "issues": [
+          "Public page returned HTTP 429.",
+          "Missing meta description.",
+          "Missing, duplicate or mismatched canonical URL.",
+          "Missing social share title or description.",
+          "No article structured data.",
+          "Missing article structured-data fields: headline, author, image, publication date.",
+          "Yoast sitemap: missing; sitemap updates may lag publication.",
           "Jetpack sitemap: missing; sitemap updates may lag publication."
         ],
         "sitemap": {
           "jetpack": "missing",
-          "yoast": "present"
+          "yoast": "missing"
         },
         "details": {
-          "title": "Bitcoin Steadies Above $47,500 as a Bruising Year Draws to a",
-          "description": "After weeks of gloomy forecasts and institutional target cuts, the world's largest cryptocurrency is finding its footing—though a quick return to $50,000",
-          "canonical": [
-            "https://publicsentiment.news/2026/12/30/bitcoin-steadies-above-47500-as-a-bruising-year-draws-to-a-close/"
-          ],
+          "title": "429 Too Many Requests",
+          "description": "",
+          "canonical": [],
           "indexBlocked": false,
-          "ogTitle": "Bitcoin Steadies Above $47,500 as a Bruising Year Draws to a",
-          "ogDescription": "After weeks of gloomy forecasts and institutional target cuts, the world's largest cryptocurrency is finding its footing—though a quick return to $50,000",
-          "articleType": "NewsArticle",
-          "hasHeadline": true,
-          "hasAuthor": true,
-          "hasImage": true,
-          "hasPublishedDate": true,
-          "hasModifiedDate": true
-        }
-      },
-      {
-        "postId": 600,
-        "url": "https://publicsentiment.news/2026/12/30/the-warriors-reportedly-landed-anthony-davis-now-comes-the-hard-part/",
-        "status": "warning",
-        "issues": [
-          "Jetpack sitemap: missing; sitemap updates may lag publication."
-        ],
-        "sitemap": {
-          "jetpack": "missing",
-          "yoast": "present"
-        },
-        "details": {
-          "title": "The Warriors Reportedly Landed Anthony Davis. Now Comes the",
-          "description": "After weeks of league-wide trade rumors, an ESPN report linking Golden State to the Washington Wizards star for Draymond Green signals a seismic shift in",
-          "canonical": [
-            "https://publicsentiment.news/2026/12/30/the-warriors-reportedly-landed-anthony-davis-now-comes-the-hard-part/"
-          ],
-          "indexBlocked": false,
-          "ogTitle": "The Warriors Reportedly Landed Anthony Davis. Now Comes the",
-          "ogDescription": "After weeks of league-wide trade rumors, an ESPN report linking Golden State to the Washington Wizards star for Draymond Green signals a seismic shift in",
-          "articleType": "NewsArticle",
-          "hasHeadline": true,
-          "hasAuthor": true,
-          "hasImage": true,
-          "hasPublishedDate": true,
-          "hasModifiedDate": true
-        }
-      },
-      {
-        "postId": 603,
-        "url": "https://publicsentiment.news/2026/12/30/new-years-eve-showdown-can-the-bengals-pull-away-from-the-ravens-in-we/",
-        "status": "warning",
-        "issues": [
-          "Jetpack sitemap: missing; sitemap updates may lag publication."
-        ],
-        "sitemap": {
-          "jetpack": "missing",
-          "yoast": "present"
-        },
-        "details": {
-          "title": "New Year's Eve Showdown: Can the Bengals Pull Away From the",
-          "description": "Ahead of Thursday Night Football on December 31, expectations are building around whether Cincinnati can turn a late-season AFC North clash into a decisive",
-          "canonical": [
-            "https://publicsentiment.news/2026/12/30/new-years-eve-showdown-can-the-bengals-pull-away-from-the-ravens-in-we/"
-          ],
-          "indexBlocked": false,
-          "ogTitle": "New Year's Eve Showdown: Can the Bengals Pull Away From the",
-          "ogDescription": "Ahead of Thursday Night Football on December 31, expectations are building around whether Cincinnati can turn a late-season AFC North clash into a decisive",
-          "articleType": "NewsArticle",
-          "hasHeadline": true,
-          "hasAuthor": true,
-          "hasImage": true,
-          "hasPublishedDate": true,
-          "hasModifiedDate": true
-        }
-      },
-      {
-        "postId": 605,
-        "url": "https://publicsentiment.news/2026/12/30/from-courtrooms-to-starship-what-elon-musks-year-end-blitz-signals-for/",
-        "status": "warning",
-        "issues": [
-          "Missing article structured-data fields: image.",
-          "Jetpack sitemap: missing; sitemap updates may lag publication."
-        ],
-        "sitemap": {
-          "jetpack": "missing",
-          "yoast": "present"
-        },
-        "details": {
-          "title": "From Courtrooms to Starship: What Elon Musk's Year-End Blitz",
-          "description": "As legal rulings, SpaceX milestones, and Tesla debates converge on December 30, Musk's late-December posting pace offers a window into what he's",
-          "canonical": [
-            "https://publicsentiment.news/2026/12/30/from-courtrooms-to-starship-what-elon-musks-year-end-blitz-signals-for/"
-          ],
-          "indexBlocked": false,
-          "ogTitle": "From Courtrooms to Starship: What Elon Musk's Year-End Blitz",
-          "ogDescription": "As legal rulings, SpaceX milestones, and Tesla debates converge on December 30, Musk's late-December posting pace offers a window into what he's",
-          "articleType": "NewsArticle",
-          "hasHeadline": true,
-          "hasAuthor": true,
+          "ogTitle": "",
+          "ogDescription": "",
+          "articleType": null,
+          "hasHeadline": false,
+          "hasAuthor": false,
           "hasImage": false,
-          "hasPublishedDate": true,
-          "hasModifiedDate": true
+          "hasPublishedDate": false,
+          "hasModifiedDate": false
         }
       },
       {
-        "postId": 608,
-        "url": "https://publicsentiment.news/2026/12/30/openai-enters-year-end-on-top-but-the-next-frontier-of-ai-leadership-i/",
+        "postId": 629,
+        "url": "https://publicsentiment.news/2026/12/31/twenty-years-of-vindication-utahs-playoff-run-rewrites-college-footbal/",
         "status": "warning",
         "issues": [
+          "Public page returned HTTP 429.",
+          "Missing meta description.",
+          "Missing, duplicate or mismatched canonical URL.",
+          "Missing social share title or description.",
+          "No article structured data.",
+          "Missing article structured-data fields: headline, author, image, publication date.",
+          "Yoast sitemap: missing; sitemap updates may lag publication.",
           "Jetpack sitemap: missing; sitemap updates may lag publication."
         ],
         "sitemap": {
           "jetpack": "missing",
-          "yoast": "present"
+          "yoast": "missing"
         },
         "details": {
-          "title": "OpenAI Enters Year-End on Top, But the Next Frontier of AI",
-          "description": "As 2026 draws to a close, OpenAI holds a commanding lead in overall model supremacy—yet specialized technical races suggest a far tighter battle ahead.",
+          "title": "429 Too Many Requests",
+          "description": "",
+          "canonical": [],
+          "indexBlocked": false,
+          "ogTitle": "",
+          "ogDescription": "",
+          "articleType": null,
+          "hasHeadline": false,
+          "hasAuthor": false,
+          "hasImage": false,
+          "hasPublishedDate": false,
+          "hasModifiedDate": false
+        }
+      },
+      {
+        "postId": 632,
+        "url": "https://publicsentiment.news/2026/12/31/bitcoin-tops-51000-in-year-end-surge-as-short-squeeze-sparks-777-milli/",
+        "status": "warning",
+        "issues": [
+          "Public page returned HTTP 429.",
+          "Missing meta description.",
+          "Missing, duplicate or mismatched canonical URL.",
+          "Missing social share title or description.",
+          "No article structured data.",
+          "Missing article structured-data fields: headline, author, image, publication date.",
+          "Yoast sitemap: missing; sitemap updates may lag publication.",
+          "Jetpack sitemap: missing; sitemap updates may lag publication."
+        ],
+        "sitemap": {
+          "jetpack": "missing",
+          "yoast": "missing"
+        },
+        "details": {
+          "title": "429 Too Many Requests",
+          "description": "",
+          "canonical": [],
+          "indexBlocked": false,
+          "ogTitle": "",
+          "ogDescription": "",
+          "articleType": null,
+          "hasHeadline": false,
+          "hasAuthor": false,
+          "hasImage": false,
+          "hasPublishedDate": false,
+          "hasModifiedDate": false
+        }
+      },
+      {
+        "postId": 635,
+        "url": "https://publicsentiment.news/2026/12/31/aaron-rodgers-next-move-new-york-giants-emerge-as-top-landing-spot-as/",
+        "status": "warning",
+        "issues": [
+          "Yoast sitemap: missing; sitemap updates may lag publication.",
+          "Jetpack sitemap: missing; sitemap updates may lag publication."
+        ],
+        "sitemap": {
+          "jetpack": "missing",
+          "yoast": "missing"
+        },
+        "details": {
+          "title": "Aaron Rodgers’ Next Move: New York Giants Emerge as Top",
+          "description": "Following his departure from Pittsburgh, media reports tie the veteran quarterback to Big Blue—though public expectation still leans toward retirement.",
           "canonical": [
-            "https://publicsentiment.news/2026/12/30/openai-enters-year-end-on-top-but-the-next-frontier-of-ai-leadership-i/"
+            "https://publicsentiment.news/2026/12/31/aaron-rodgers-next-move-new-york-giants-emerge-as-top-landing-spot-as/"
           ],
           "indexBlocked": false,
-          "ogTitle": "OpenAI Enters Year-End on Top, But the Next Frontier of AI",
-          "ogDescription": "As 2026 draws to a close, OpenAI holds a commanding lead in overall model supremacy—yet specialized technical races suggest a far tighter battle ahead.",
+          "ogTitle": "Aaron Rodgers’ Next Move: New York Giants Emerge as Top",
+          "ogDescription": "Following his departure from Pittsburgh, media reports tie the veteran quarterback to Big Blue—though public expectation still leans toward retirement.",
           "articleType": "NewsArticle",
           "hasHeadline": true,
           "hasAuthor": true,
           "hasImage": true,
           "hasPublishedDate": true,
           "hasModifiedDate": true
+        }
+      },
+      {
+        "postId": 638,
+        "url": "https://publicsentiment.news/2026/12/31/silicon-valleys-high-stakes-soap-opera-the-personal-scandal-and-securi/",
+        "status": "warning",
+        "issues": [
+          "Public page returned HTTP 429.",
+          "Missing meta description.",
+          "Missing, duplicate or mismatched canonical URL.",
+          "Missing social share title or description.",
+          "No article structured data.",
+          "Missing article structured-data fields: headline, author, image, publication date.",
+          "Yoast sitemap: missing; sitemap updates may lag publication.",
+          "Jetpack sitemap: missing; sitemap updates may lag publication."
+        ],
+        "sitemap": {
+          "jetpack": "missing",
+          "yoast": "missing"
+        },
+        "details": {
+          "title": "429 Too Many Requests",
+          "description": "",
+          "canonical": [],
+          "indexBlocked": false,
+          "ogTitle": "",
+          "ogDescription": "",
+          "articleType": null,
+          "hasHeadline": false,
+          "hasAuthor": false,
+          "hasImage": false,
+          "hasPublishedDate": false,
+          "hasModifiedDate": false
         }
       }
     ],
@@ -472,6 +428,8 @@
         "url": "https://publicsentiment.news/search-results/",
         "status": "warning",
         "issues": [
+          "Utility page returned HTTP 429.",
+          "Utility page is still indexable.",
           "Utility page is still listed in the jetpack sitemap."
         ],
         "sitemap": {
@@ -484,6 +442,8 @@
         "url": "https://publicsentiment.news/flow-home/",
         "status": "warning",
         "issues": [
+          "Utility page returned HTTP 429.",
+          "Utility page is still indexable.",
           "Utility page is still listed in the jetpack sitemap."
         ],
         "sitemap": {
@@ -496,6 +456,8 @@
         "url": "https://publicsentiment.news/flow-markets/",
         "status": "warning",
         "issues": [
+          "Utility page returned HTTP 429.",
+          "Utility page is still indexable.",
           "Utility page is still listed in the jetpack sitemap."
         ],
         "sitemap": {
@@ -508,6 +470,8 @@
         "url": "https://publicsentiment.news/flow-article/",
         "status": "warning",
         "issues": [
+          "Utility page returned HTTP 429.",
+          "Utility page is still indexable.",
           "Utility page is still listed in the jetpack sitemap."
         ],
         "sitemap": {
