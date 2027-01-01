@@ -1,6 +1,6 @@
 {
-  "dateET": "2026-12-31",
-  "ranAt": "2026-12-31T11:51:55.411Z",
+  "dateET": "2027-01-01",
+  "ranAt": "2027-01-01T11:57:36.499Z",
   "activeModel": "gemini-3.6-flash",
   "thinkingLevel": "medium",
   "storiesAttempted": 5,
@@ -10,49 +10,8 @@
   "results": [
     {
       "storyIndex": 1,
-      "topic": "US-Iran effective ceasefire continues through...?",
-      "headline": "A Fragile Peace Disintegrates: How Months of Gulf Tensions Fractured the U.S.-Iran Ceasefire",
-      "category": "Politics",
-      "verdict": "APPROVED",
-      "revisionRounds": 0,
-      "modelUsed": "gemini-3.6-flash",
-      "thinkingLevel": "medium",
-      "wpStatus": "publish",
-      "updatedExisting": false,
-      "seoMetadata": {
-        "ok": true,
-        "issues": []
-      },
-      "featuredImageStatus": "none",
-      "featuredImageKind": "category",
-      "featuredImageSource": null,
-      "featuredImageReviews": [
-        {
-          "kind": "photo",
-          "outcome": "fallback",
-          "reason": "No licensed photo passed the article match and quality checks."
-        },
-        {
-          "kind": "illustration",
-          "outcome": "rejected",
-          "reason": "The brief needs a recognizable subject, visible composition, a secondary visual detail, and an exact quotation of at least six words from the supplied article or summary."
-        },
-        {
-          "kind": "none",
-          "outcome": "unavailable",
-          "reason": "Gemini image editor returned HTTP 503"
-        }
-      ],
-      "featuredMediaId": null,
-      "postId": 626,
-      "postUrl": "https://publicsentiment.news/2026/12/31/a-fragile-peace-disintegrates-how-months-of-gulf-tensions-fractured-th/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7488575-embed.html",
-      "ok": true
-    },
-    {
-      "storyIndex": 2,
-      "topic": "College Football National Championship Winner",
-      "headline": "Twenty Years of Vindication: Utah’s Playoff Run Rewrites College Football’s Hierarchy",
+      "topic": "Philadelphia vs San Francisco: Touchdowns",
+      "headline": "A Week 17 Mystery in the Red Zone: Kaelon Black Takes Center Stage in Eagles-49ers Showdown",
       "category": "Sports",
       "verdict": "APPROVED",
       "revisionRounds": 0,
@@ -66,26 +25,116 @@
       },
       "featuredImageStatus": "sourced",
       "featuredImageKind": "photo",
-      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:UteFansRush.JPG",
+      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Lincoln_Financial_Field,_Philadelphia.jpg",
       "featuredImageReviews": [
         {
           "kind": "photo",
           "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:UteFansRush.JPG",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lincoln_Financial_Field,_Philadelphia.jpg",
           "outcome": "selected",
-          "reason": "This photo provides historical context for the article's discussion of Utah's long-standing program history and its evolution from an underdog to a playoff contender."
+          "reason": "The image provides a clear, high-quality, and contextually relevant wide shot of the venue where the game discussed in the article is taking place."
         }
       ],
-      "featuredMediaId": 628,
-      "postId": 629,
-      "postUrl": "https://publicsentiment.news/2026/12/31/twenty-years-of-vindication-utahs-playoff-run-rewrites-college-footbal/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNCAAF-27-UTAH-embed.html",
+      "featuredMediaId": 654,
+      "postId": 655,
+      "postUrl": "https://publicsentiment.news/2027/01/01/a-week-17-mystery-in-the-red-zone-kaelon-black-takes-center-stage-in-e/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNFLTD-27JAN03PHISF-SFKBLACK26-1-embed.html",
+      "ok": true
+    },
+    {
+      "storyIndex": 2,
+      "topic": "Elon Musk # tweets December 25 - January 1, 2027?",
+      "headline": "Beyond the Midnight Countdown: Elon Musk Rings in 2027 With Big AI Promises and Heavy Posting",
+      "category": "Politics",
+      "verdict": "APPROVED",
+      "revisionRounds": 0,
+      "modelUsed": "gemini-3.6-flash",
+      "thinkingLevel": "medium",
+      "wpStatus": "publish",
+      "updatedExisting": false,
+      "seoMetadata": {
+        "ok": true,
+        "issues": []
+      },
+      "featuredImageStatus": "generated",
+      "featuredImageKind": "illustration",
+      "featuredImageSource": null,
+      "featuredImageReviews": [
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trump-Musk-Putin.jpg",
+          "outcome": "rejected",
+          "reason": "The image is a collage, which is explicitly rejected by the editorial guidelines. It also lacks the necessary context of a real-world event or setting."
+        },
+        {
+          "kind": "photo",
+          "outcome": "fallback",
+          "reason": "No licensed photo passed the article match and quality checks."
+        },
+        {
+          "kind": "illustration",
+          "subject": "A smartphone screen displaying a dense, rapidly scrolling feed of text posts",
+          "outcome": "rejected",
+          "reason": "The image fails to convey the specific story subject of Elon Musk's tweet volume. The content on the screen is illegible, and the composition does not represent the data-driven consensus or the context of the article, making it impossible for a reader to connect the visual to the headline or the spe"
+        },
+        {
+          "kind": "illustration",
+          "subject": "A mechanical digital counter",
+          "outcome": "selected",
+          "reason": "A mechanical counter displaying the number 3236 sits on a dark, reflective surface next to a yellow sticky note featuring a hand-drawn upward-trending arrow."
+        }
+      ],
+      "featuredMediaId": 657,
+      "postId": 658,
+      "postUrl": "https://publicsentiment.news/2027/01/01/beyond-the-midnight-countdown-elon-musk-rings-in-2027-with-big-ai-prom/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7978154-embed.html",
       "ok": true
     },
     {
       "storyIndex": 3,
-      "topic": "What price will Bitcoin hit in December?",
-      "headline": "Bitcoin Tops $51,000 in Year-End Surge as Short Squeeze Sparks $777 Million Liquidation Wave",
+      "topic": "MVP Winner?",
+      "headline": "The NFL MVP Race Enters Its Final Act—And a Quiet Late-Season Spark Has Eyes on Joe Burrow",
+      "category": "Sports",
+      "verdict": "APPROVED",
+      "revisionRounds": 0,
+      "modelUsed": "gemini-3.6-flash",
+      "thinkingLevel": "medium",
+      "wpStatus": "publish",
+      "updatedExisting": false,
+      "seoMetadata": {
+        "ok": true,
+        "issues": []
+      },
+      "featuredImageStatus": "sourced",
+      "featuredImageKind": "photo",
+      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Joe_Burrow_2020_(50677063863).jpg",
+      "featuredImageReviews": [
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020-0113-OrgeronBurrowQueen.PNG",
+          "outcome": "rejected",
+          "reason": "The image depicts Joe Burrow during his college career at LSU in 2020, which is not relevant to the article's focus on his 2026-2027 NFL season performance and MVP candidacy."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joe_Burrow_2020_(50677063863).jpg",
+          "outcome": "selected",
+          "reason": "The image clearly depicts the subject of the article, Joe Burrow, in a professional, high-quality action shot that provides clear context of his role as an NFL quarterback."
+        }
+      ],
+      "featuredMediaId": 660,
+      "postId": 661,
+      "postUrl": "https://publicsentiment.news/2027/01/01/the-nfl-mvp-race-enters-its-final-act-and-a-quiet-late-season-spark-ha/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNFLMVP-27-JBUR-embed.html",
+      "ok": true
+    },
+    {
+      "storyIndex": 4,
+      "topic": "Bitcoin above ___ on January 1?",
+      "headline": "Bitcoin Tests $50,000 Benchmark as New European Tax Rules Take Effect on New Year's Day",
       "category": "Finance",
       "verdict": "APPROVED",
       "revisionRounds": 0,
@@ -104,51 +153,51 @@
         {
           "kind": "photo",
           "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Woman_holding_a_Bitcoin_physical_coin_and_showing_thumbs_up.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bitcoin_Cryptocurrency_Laws_%26_Regulations.jpg",
           "outcome": "rejected",
-          "reason": "The image is a generic stock-style photo that does not provide context or relevance to the specific market events and institutional dynamics discussed in the article."
+          "reason": "This image is a staged, conceptual stock photo rather than a real-world photograph of the subject, event, or interface discussed in the article."
+        },
+        {
+          "kind": "photo",
+          "medium": "screenshot",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:An_actual_Bitcoin_transaction_from_the_Kraken_cryptocurrency_exchange_to_a_hardware_LedgerWallet.jpg",
+          "outcome": "rejected",
+          "reason": "The image is outdated, dating back to 2017, and does not provide relevant context for the 2027 market events discussed in the article."
         },
         {
           "kind": "photo",
           "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Young_kid_pointing_light_at_the_Bitcoin_physical_coin.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Green_Cryptocurrency_-_Sustainable_Bitcoin_Mining_Concept_Image.jpg",
           "outcome": "rejected",
-          "reason": "This is a staged, symbolic stock-style image rather than an editorial photograph of the actual market event, venue, or subject matter discussed in the article."
-        },
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Woman_holding_a_Bitcoin_physical_coin_with_blurry_background.jpg",
-          "outcome": "rejected",
-          "reason": "This is a generic stock-style photo that does not depict the specific events, people, or venues discussed in the article."
+          "reason": "The image is a digital concept illustration rather than a real-world photograph or a relevant software screenshot, which does not meet the requirement for editorial authenticity."
         },
         {
           "kind": "photo",
           "medium": "photo",
           "sourceUrl": "https://commons.wikimedia.org/wiki/File:Devanture_-_Bitcoin_Avenue.png",
           "outcome": "rejected",
-          "reason": "The article discusses global institutional market movements, ETF inflows, and derivative liquidations. This image depicts a local retail storefront that is not involved in the reported market events, making it irrelevant to the specific subject matter of the article."
+          "reason": "The image depicts a local physical storefront for a business that is not directly involved in the article's discussion of Bitcoin market price volatility, European DAC8 regulatory compliance, or the specific trading platforms mentioned. It is a generic business location and does not provide relevant"
         },
         {
           "kind": "photo",
           "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:An_actual_Bitcoin_transaction_from_the_Kraken_cryptocurrency_exchange_to_a_hardware_LedgerWallet.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Behind_the_hedge,_Robinhood_End_-_geograph.org.uk_-_5341793.jpg",
           "outcome": "rejected",
-          "reason": "The image is outdated, dating from 2017, and does not provide relevant visual context for the 2026 market events described in the article."
+          "reason": "The image depicts a rural landscape and is unrelated to the financial services company Robinhood mentioned in the article."
         },
         {
           "kind": "photo",
           "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cryptocurrency_Theft_and_Scams.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entering_Robinhood_End_-_geograph.org.uk_-_5632418.jpg",
           "outcome": "rejected",
-          "reason": "The image is a conceptual illustration rather than a real photograph or authentic interface screenshot. It does not depict the specific market events or subjects discussed in the article."
+          "reason": "The image depicts a rural road and is completely unrelated to the financial technology company Robinhood mentioned in the article."
         },
         {
           "kind": "photo",
           "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cryptocurrency_mining_machine.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Robinhood_Farm_-_geograph.org.uk_-_4004858.jpg",
           "outcome": "rejected",
-          "reason": "The image is a generic detail shot of computer hardware that does not provide context for the specific market events, Bitcoin price action, or institutional activity discussed in the article."
+          "reason": "The image depicts a residential farm property and is completely unrelated to the financial services company Robinhood Markets, which is the subject of the article."
         },
         {
           "kind": "photo",
@@ -157,61 +206,22 @@
         },
         {
           "kind": "illustration",
-          "subject": "A physical, heavy-gauge Bitcoin coin resting on a flat, polished obsidian surface.",
-          "outcome": "rejected",
-          "reason": "The image uses a separate, elevated black platform to support the coin, which contradicts the instruction to use the visible supporting surface itself as the metaphor and to avoid separate blocks or ledges."
-        },
-        {
-          "kind": "illustration",
-          "subject": "A large, heavy-gauge physical Bitcoin coin",
+          "subject": "A single, heavy Bitcoin coin resting on a thin, fragile glass surface",
           "outcome": "selected",
-          "reason": "The image clearly depicts the Bitcoin symbol resting directly on a solid surface, effectively serving as a visual metaphor for a price floor as requested."
+          "reason": "The image effectively uses the cracked glass as a visual metaphor for the 'intense test' and pressure facing the $50,000 Bitcoin benchmark described in the article."
         }
       ],
-      "featuredMediaId": 631,
-      "postId": 632,
-      "postUrl": "https://publicsentiment.news/2026/12/31/bitcoin-tops-51000-in-year-end-surge-as-short-squeeze-sparks-777-milli/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-8024604-embed.html",
-      "ok": true
-    },
-    {
-      "storyIndex": 4,
-      "topic": "Aaron Rodgers Next Team",
-      "headline": "Aaron Rodgers’ Next Move: New York Giants Emerge as Top Landing Spot as Career Crossroads Looms",
-      "category": "Sports",
-      "verdict": "APPROVED",
-      "revisionRounds": 0,
-      "modelUsed": "gemini-3.6-flash",
-      "thinkingLevel": "medium",
-      "wpStatus": "publish",
-      "updatedExisting": false,
-      "seoMetadata": {
-        "ok": true,
-        "issues": []
-      },
-      "featuredImageStatus": "sourced",
-      "featuredImageKind": "photo",
-      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Quarterback_Aaron_Rodgers_(12)_and_the_Packers_break_the_huddle..jpg",
-      "featuredImageReviews": [
-        {
-          "kind": "photo",
-          "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Quarterback_Aaron_Rodgers_(12)_and_the_Packers_break_the_huddle..jpg",
-          "outcome": "selected",
-          "reason": "The image is a high-quality, authentic photograph of the subject, Aaron Rodgers, in a relevant professional context. It clearly identifies the subject and provides a useful, wide-angle view of the action."
-        }
-      ],
-      "featuredMediaId": 634,
-      "postId": 635,
-      "postUrl": "https://publicsentiment.news/2026/12/31/aaron-rodgers-next-move-new-york-giants-emerge-as-top-landing-spot-as/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNFLNEXTTEAM-27ARODGERS8-NYG-embed.html",
+      "featuredMediaId": 663,
+      "postId": 664,
+      "postUrl": "https://publicsentiment.news/2027/01/01/bitcoin-tests-50000-benchmark-as-new-european-tax-rules-take-effect-on/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-8039305-embed.html",
       "ok": true
     },
     {
       "storyIndex": 5,
-      "topic": "How many Jensen Huang affairs will be reported by December 31?",
-      "headline": "Silicon Valley’s High-Stakes Soap Opera: The Personal Scandal and Security Questions Encircling Nvidia’s CEO",
-      "category": "Culture",
+      "topic": "Israel x Iran ceasefire continues through...?",
+      "headline": "Against the Odds, the Israel-Iran Ceasefire Reaches Its New Year Milestone",
+      "category": "Politics",
       "verdict": "APPROVED",
       "revisionRounds": 0,
       "modelUsed": "gemini-3.6-flash",
@@ -222,27 +232,45 @@
         "ok": true,
         "issues": []
       },
-      "featuredImageStatus": "sourced",
-      "featuredImageKind": "photo",
-      "featuredImageSource": "https://commons.wikimedia.org/wiki/File:Director_L%C3%AA_Nguy%E1%BB%85n_Thi%C3%AAn_Nga_and_NVIDIA_Founder_and_CEO_Jensen_Huang.jpg",
+      "featuredImageStatus": "generated",
+      "featuredImageKind": "illustration",
+      "featuredImageSource": null,
       "featuredImageReviews": [
         {
           "kind": "photo",
           "medium": "photo",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Director_L%C3%AA_Nguy%E1%BB%85n_Thi%C3%AAn_Nga_and_NVIDIA_Founder_and_CEO_Jensen_Huang.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Persian-gulf-dubai-mus.JPG",
+          "outcome": "rejected",
+          "reason": "The image is a historical artifact that does not provide relevant context to the current geopolitical ceasefire between Israel and Iran. It is a detail shot of a map rather than a depiction of the events, locations, or figures involved in the article."
+        },
+        {
+          "kind": "photo",
+          "medium": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Persian_Gulf_EN.PNG",
+          "outcome": "rejected",
+          "reason": "The image is a generic map rather than a photograph or screenshot of the specific event, person, or interface discussed in the article."
+        },
+        {
+          "kind": "photo",
+          "outcome": "fallback",
+          "reason": "No licensed photo passed the article match and quality checks."
+        },
+        {
+          "kind": "illustration",
+          "subject": "A heavy, weathered steel shipping container door",
           "outcome": "selected",
-          "reason": "The image is a clear, well-composed photograph of the article's subject, Jensen Huang, in a relevant professional setting at his company's headquarters, providing appropriate context for an editorial piece."
+          "reason": "The image effectively uses the metaphor of a shipping container—representing the maritime and trade-related tensions mentioned in the article—to symbolize the fragile but intact ceasefire reaching the 2027 milestone."
         }
       ],
-      "featuredMediaId": 637,
-      "postId": 638,
-      "postUrl": "https://publicsentiment.news/2026/12/31/silicon-valleys-high-stakes-soap-opera-the-personal-scandal-and-securi/",
-      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-6999516-embed.html",
+      "featuredMediaId": 666,
+      "postId": 667,
+      "postUrl": "https://publicsentiment.news/2027/01/01/against-the-odds-the-israel-iran-ceasefire-reaches-its-new-year-milest/",
+      "chartEmbedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-8139999-embed.html",
       "ok": true
     }
   ],
   "seoAudit": {
-    "checkedAt": "2026-12-31T11:52:27.329Z",
+    "checkedAt": "2027-01-01T11:58:18.017Z",
     "articlesChecked": 5,
     "articlesPassed": 0,
     "articlesWithWarnings": 5,
@@ -250,136 +278,36 @@
     "sitemaps": {
       "jetpack": {
         "root": "https://publicsentiment.news/sitemap.xml",
-        "urls": 133,
+        "urls": 161,
         "issues": []
       },
       "yoast": {
         "root": "https://publicsentiment.news/sitemap_index.xml",
-        "urls": 92,
+        "urls": 107,
         "issues": []
       }
     },
     "articles": [
       {
-        "postId": 626,
-        "url": "https://publicsentiment.news/2026/12/31/a-fragile-peace-disintegrates-how-months-of-gulf-tensions-fractured-th/",
+        "postId": 655,
+        "url": "https://publicsentiment.news/2027/01/01/a-week-17-mystery-in-the-red-zone-kaelon-black-takes-center-stage-in-e/",
         "status": "warning",
         "issues": [
-          "Public page returned HTTP 429.",
-          "Missing meta description.",
-          "Missing, duplicate or mismatched canonical URL.",
-          "Missing social share title or description.",
-          "No article structured data.",
-          "Missing article structured-data fields: headline, author, image, publication date.",
-          "Yoast sitemap: missing; sitemap updates may lag publication.",
           "Jetpack sitemap: missing; sitemap updates may lag publication."
         ],
         "sitemap": {
           "jetpack": "missing",
-          "yoast": "missing"
+          "yoast": "present"
         },
         "details": {
-          "title": "429 Too Many Requests",
-          "description": "",
-          "canonical": [],
-          "indexBlocked": false,
-          "ogTitle": "",
-          "ogDescription": "",
-          "articleType": null,
-          "hasHeadline": false,
-          "hasAuthor": false,
-          "hasImage": false,
-          "hasPublishedDate": false,
-          "hasModifiedDate": false
-        }
-      },
-      {
-        "postId": 629,
-        "url": "https://publicsentiment.news/2026/12/31/twenty-years-of-vindication-utahs-playoff-run-rewrites-college-footbal/",
-        "status": "warning",
-        "issues": [
-          "Public page returned HTTP 429.",
-          "Missing meta description.",
-          "Missing, duplicate or mismatched canonical URL.",
-          "Missing social share title or description.",
-          "No article structured data.",
-          "Missing article structured-data fields: headline, author, image, publication date.",
-          "Yoast sitemap: missing; sitemap updates may lag publication.",
-          "Jetpack sitemap: missing; sitemap updates may lag publication."
-        ],
-        "sitemap": {
-          "jetpack": "missing",
-          "yoast": "missing"
-        },
-        "details": {
-          "title": "429 Too Many Requests",
-          "description": "",
-          "canonical": [],
-          "indexBlocked": false,
-          "ogTitle": "",
-          "ogDescription": "",
-          "articleType": null,
-          "hasHeadline": false,
-          "hasAuthor": false,
-          "hasImage": false,
-          "hasPublishedDate": false,
-          "hasModifiedDate": false
-        }
-      },
-      {
-        "postId": 632,
-        "url": "https://publicsentiment.news/2026/12/31/bitcoin-tops-51000-in-year-end-surge-as-short-squeeze-sparks-777-milli/",
-        "status": "warning",
-        "issues": [
-          "Public page returned HTTP 429.",
-          "Missing meta description.",
-          "Missing, duplicate or mismatched canonical URL.",
-          "Missing social share title or description.",
-          "No article structured data.",
-          "Missing article structured-data fields: headline, author, image, publication date.",
-          "Yoast sitemap: missing; sitemap updates may lag publication.",
-          "Jetpack sitemap: missing; sitemap updates may lag publication."
-        ],
-        "sitemap": {
-          "jetpack": "missing",
-          "yoast": "missing"
-        },
-        "details": {
-          "title": "429 Too Many Requests",
-          "description": "",
-          "canonical": [],
-          "indexBlocked": false,
-          "ogTitle": "",
-          "ogDescription": "",
-          "articleType": null,
-          "hasHeadline": false,
-          "hasAuthor": false,
-          "hasImage": false,
-          "hasPublishedDate": false,
-          "hasModifiedDate": false
-        }
-      },
-      {
-        "postId": 635,
-        "url": "https://publicsentiment.news/2026/12/31/aaron-rodgers-next-move-new-york-giants-emerge-as-top-landing-spot-as/",
-        "status": "warning",
-        "issues": [
-          "Yoast sitemap: missing; sitemap updates may lag publication.",
-          "Jetpack sitemap: missing; sitemap updates may lag publication."
-        ],
-        "sitemap": {
-          "jetpack": "missing",
-          "yoast": "missing"
-        },
-        "details": {
-          "title": "Aaron Rodgers’ Next Move: New York Giants Emerge as Top",
-          "description": "Following his departure from Pittsburgh, media reports tie the veteran quarterback to Big Blue—though public expectation still leans toward retirement.",
+          "title": "A Week 17 Mystery in the Red Zone: Kaelon Black Takes Center",
+          "description": "As Philadelphia and San Francisco prepare for a critical late-season clash, sharp shifts in public expectations point toward an expanded goal-line role for",
           "canonical": [
-            "https://publicsentiment.news/2026/12/31/aaron-rodgers-next-move-new-york-giants-emerge-as-top-landing-spot-as/"
+            "https://publicsentiment.news/2027/01/01/a-week-17-mystery-in-the-red-zone-kaelon-black-takes-center-stage-in-e/"
           ],
           "indexBlocked": false,
-          "ogTitle": "Aaron Rodgers’ Next Move: New York Giants Emerge as Top",
-          "ogDescription": "Following his departure from Pittsburgh, media reports tie the veteran quarterback to Big Blue—though public expectation still leans toward retirement.",
+          "ogTitle": "A Week 17 Mystery in the Red Zone: Kaelon Black Takes Center",
+          "ogDescription": "As Philadelphia and San Francisco prepare for a critical late-season clash, sharp shifts in public expectations point toward an expanded goal-line role for",
           "articleType": "NewsArticle",
           "hasHeadline": true,
           "hasAuthor": true,
@@ -389,36 +317,115 @@
         }
       },
       {
-        "postId": 638,
-        "url": "https://publicsentiment.news/2026/12/31/silicon-valleys-high-stakes-soap-opera-the-personal-scandal-and-securi/",
+        "postId": 658,
+        "url": "https://publicsentiment.news/2027/01/01/beyond-the-midnight-countdown-elon-musk-rings-in-2027-with-big-ai-prom/",
         "status": "warning",
         "issues": [
-          "Public page returned HTTP 429.",
-          "Missing meta description.",
-          "Missing, duplicate or mismatched canonical URL.",
-          "Missing social share title or description.",
-          "No article structured data.",
-          "Missing article structured-data fields: headline, author, image, publication date.",
-          "Yoast sitemap: missing; sitemap updates may lag publication.",
           "Jetpack sitemap: missing; sitemap updates may lag publication."
         ],
         "sitemap": {
           "jetpack": "missing",
-          "yoast": "missing"
+          "yoast": "present"
         },
         "details": {
-          "title": "429 Too Many Requests",
-          "description": "",
-          "canonical": [],
+          "title": "Beyond the Midnight Countdown: Elon Musk Rings in 2027 With",
+          "description": "As xAI rolls out the Grok 5 Beta and pivots hardware architectures, public tracking highlights how the tech mogul's holiday activity signals a pivotal year",
+          "canonical": [
+            "https://publicsentiment.news/2027/01/01/beyond-the-midnight-countdown-elon-musk-rings-in-2027-with-big-ai-prom/"
+          ],
           "indexBlocked": false,
-          "ogTitle": "",
-          "ogDescription": "",
-          "articleType": null,
-          "hasHeadline": false,
-          "hasAuthor": false,
-          "hasImage": false,
-          "hasPublishedDate": false,
-          "hasModifiedDate": false
+          "ogTitle": "Beyond the Midnight Countdown: Elon Musk Rings in 2027 With",
+          "ogDescription": "As xAI rolls out the Grok 5 Beta and pivots hardware architectures, public tracking highlights how the tech mogul's holiday activity signals a pivotal year",
+          "articleType": "NewsArticle",
+          "hasHeadline": true,
+          "hasAuthor": true,
+          "hasImage": true,
+          "hasPublishedDate": true,
+          "hasModifiedDate": true
+        }
+      },
+      {
+        "postId": 661,
+        "url": "https://publicsentiment.news/2027/01/01/the-nfl-mvp-race-enters-its-final-act-and-a-quiet-late-season-spark-ha/",
+        "status": "warning",
+        "issues": [
+          "Jetpack sitemap: missing; sitemap updates may lag publication."
+        ],
+        "sitemap": {
+          "jetpack": "missing",
+          "yoast": "present"
+        },
+        "details": {
+          "title": "The NFL MVP Race Enters Its Final Act—And a Quiet",
+          "description": "As Josh Allen anchors executive consensus heading into the regular-season finale, late speculative shifts hint at the narrative twists still looming before",
+          "canonical": [
+            "https://publicsentiment.news/2027/01/01/the-nfl-mvp-race-enters-its-final-act-and-a-quiet-late-season-spark-ha/"
+          ],
+          "indexBlocked": false,
+          "ogTitle": "The NFL MVP Race Enters Its Final Act—And a Quiet",
+          "ogDescription": "As Josh Allen anchors executive consensus heading into the regular-season finale, late speculative shifts hint at the narrative twists still looming before",
+          "articleType": "NewsArticle",
+          "hasHeadline": true,
+          "hasAuthor": true,
+          "hasImage": true,
+          "hasPublishedDate": true,
+          "hasModifiedDate": true
+        }
+      },
+      {
+        "postId": 664,
+        "url": "https://publicsentiment.news/2027/01/01/bitcoin-tests-50000-benchmark-as-new-european-tax-rules-take-effect-on/",
+        "status": "warning",
+        "issues": [
+          "Jetpack sitemap: missing; sitemap updates may lag publication."
+        ],
+        "sitemap": {
+          "jetpack": "missing",
+          "yoast": "present"
+        },
+        "details": {
+          "title": "Bitcoin Tests $50,000 Benchmark as New European Tax Rules",
+          "description": "A combination of European DAC8 compliance hurdles and thin holiday liquidity puts crypto's psychological threshold under pressure to start 2027.",
+          "canonical": [
+            "https://publicsentiment.news/2027/01/01/bitcoin-tests-50000-benchmark-as-new-european-tax-rules-take-effect-on/"
+          ],
+          "indexBlocked": false,
+          "ogTitle": "Bitcoin Tests $50,000 Benchmark as New European Tax Rules",
+          "ogDescription": "A combination of European DAC8 compliance hurdles and thin holiday liquidity puts crypto's psychological threshold under pressure to start 2027.",
+          "articleType": "NewsArticle",
+          "hasHeadline": true,
+          "hasAuthor": true,
+          "hasImage": true,
+          "hasPublishedDate": true,
+          "hasModifiedDate": true
+        }
+      },
+      {
+        "postId": 667,
+        "url": "https://publicsentiment.news/2027/01/01/against-the-odds-the-israel-iran-ceasefire-reaches-its-new-year-milest/",
+        "status": "warning",
+        "issues": [
+          "Jetpack sitemap: missing; sitemap updates may lag publication."
+        ],
+        "sitemap": {
+          "jetpack": "missing",
+          "yoast": "present"
+        },
+        "details": {
+          "title": "Against the Odds, the Israel-Iran Ceasefire Reaches Its New",
+          "description": "Despite maritime clashes in the Strait of Hormuz and repeated diplomatic friction, the uneasy truce held firm into 2027.",
+          "canonical": [
+            "https://publicsentiment.news/2027/01/01/against-the-odds-the-israel-iran-ceasefire-reaches-its-new-year-milest/"
+          ],
+          "indexBlocked": false,
+          "ogTitle": "Against the Odds, the Israel-Iran Ceasefire Reaches Its New",
+          "ogDescription": "Despite maritime clashes in the Strait of Hormuz and repeated diplomatic friction, the uneasy truce held firm into 2027.",
+          "articleType": "NewsArticle",
+          "hasHeadline": true,
+          "hasAuthor": true,
+          "hasImage": true,
+          "hasPublishedDate": true,
+          "hasModifiedDate": true
         }
       }
     ],
@@ -428,8 +435,6 @@
         "url": "https://publicsentiment.news/search-results/",
         "status": "warning",
         "issues": [
-          "Utility page returned HTTP 429.",
-          "Utility page is still indexable.",
           "Utility page is still listed in the jetpack sitemap."
         ],
         "sitemap": {
@@ -442,8 +447,6 @@
         "url": "https://publicsentiment.news/flow-home/",
         "status": "warning",
         "issues": [
-          "Utility page returned HTTP 429.",
-          "Utility page is still indexable.",
           "Utility page is still listed in the jetpack sitemap."
         ],
         "sitemap": {
@@ -456,8 +459,6 @@
         "url": "https://publicsentiment.news/flow-markets/",
         "status": "warning",
         "issues": [
-          "Utility page returned HTTP 429.",
-          "Utility page is still indexable.",
           "Utility page is still listed in the jetpack sitemap."
         ],
         "sitemap": {
@@ -470,8 +471,6 @@
         "url": "https://publicsentiment.news/flow-article/",
         "status": "warning",
         "issues": [
-          "Utility page returned HTTP 429.",
-          "Utility page is still indexable.",
           "Utility page is still listed in the jetpack sitemap."
         ],
         "sitemap": {
