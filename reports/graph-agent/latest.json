@@ -1,18 +1,369 @@
 {
   "agentId": "graph-agent",
   "agentName": "Graph Agent",
-  "dateET": "2026-12-31",
-  "generatedAtISO": "2026-12-31T11:32:40.339Z",
-  "generatedAtET": "Dec 31, 2026, 6:32 AM EST",
-  "sourceReportDateET": "2026-12-31",
+  "dateET": "2027-01-01",
+  "generatedAtISO": "2027-01-01T11:31:42.371Z",
+  "generatedAtET": "Jan 1, 2027, 6:31 AM EST",
+  "sourceReportDateET": "2027-01-01",
   "galleryUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/",
   "warnings": [],
   "charts": [
     {
       "storyIndex": 1,
-      "eventTitle": "US-Iran effective ceasefire continues through...?",
-      "question": "US x Iran effective ceasefire continues through December 31, 2026?",
-      "driverLabel": "December 31, 2026",
+      "eventTitle": "Philadelphia vs San Francisco: Touchdowns",
+      "question": "Kaelon Black: 1+ touchdowns",
+      "driverLabel": "Kaelon Black: 1+",
+      "category": "Sports",
+      "platforms": [
+        "Kalshi"
+      ],
+      "isDualPlatform": false,
+      "defaultTimeframe": "7d",
+      "views": [
+        "Top Mover: Polymarket vs. Kalshi",
+        "Polymarket (All Options)",
+        "Kalshi (All Options)"
+      ],
+      "polymarketSummary": null,
+      "kalshiSummary": {
+        "eventId": "KXNFLTD-27JAN03PHISF",
+        "url": "https://kalshi.com/markets/kxnfltd",
+        "optionCount": 40,
+        "driverOption": "Kaelon Black: 1+",
+        "driverProb": 0.6,
+        "topOptions": [
+          {
+            "marketId": "KXNFLTD-27JAN03PHISF-SFCMCCAFFREY23-1",
+            "label": "Christian McCaffrey: 1+",
+            "isDriver": false,
+            "currentProb": 0.64,
+            "delta24hPts": -4.5
+          },
+          {
+            "marketId": "KXNFLTD-27JAN03PHISF-SFKBLACK26-1",
+            "label": "Kaelon Black: 1+",
+            "isDriver": true,
+            "currentProb": 0.6,
+            "delta24hPts": 35
+          },
+          {
+            "marketId": "KXNFLTD-27JAN03PHISF-SFGKITTLE85-1",
+            "label": "George Kittle: 1+",
+            "isDriver": false,
+            "currentProb": 0.43,
+            "delta24hPts": 0.5
+          },
+          {
+            "marketId": "KXNFLTD-27JAN03PHISF-SFKALLEN10-1",
+            "label": "Keenan Allen: 1+",
+            "isDriver": false,
+            "currentProb": 0.315,
+            "delta24hPts": 3
+          },
+          {
+            "marketId": "KXNFLTD-27JAN03PHISF-SFCMCCAFFREY23-2",
+            "label": "Christian McCaffrey: 2+",
+            "isDriver": false,
+            "currentProb": 0.315,
+            "delta24hPts": 2.5
+          },
+          {
+            "marketId": "KXNFLTD-27JAN03PHISF-SFDROBINSON11-1",
+            "label": "Demarcus Robinson: 1+",
+            "isDriver": false,
+            "currentProb": 0.255,
+            "delta24hPts": 0
+          }
+        ]
+      },
+      "files": {
+        "embedHtml": "reports/graph-agent/charts/kalshi-KXNFLTD-27JAN03PHISF-SFKBLACK26-1-embed.html"
+      },
+      "urls": {
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNFLTD-27JAN03PHISF-SFKBLACK26-1-embed.html"
+      }
+    },
+    {
+      "storyIndex": 2,
+      "eventTitle": "Elon Musk # tweets December 25 - January 1, 2027?",
+      "question": "Will Elon Musk post 320-339 tweets from December 25 to January 1, 2027?",
+      "driverLabel": "320-339",
+      "category": "Politics",
+      "platforms": [
+        "Polymarket",
+        "Kalshi"
+      ],
+      "isDualPlatform": true,
+      "defaultTimeframe": "7d",
+      "views": [
+        "Top Mover: Polymarket vs. Kalshi",
+        "Polymarket (All Options)",
+        "Kalshi (All Options)"
+      ],
+      "polymarketSummary": {
+        "eventId": "1600262",
+        "url": "https://polymarket.com/event/elon-musk-of-tweets-december-25-january-1-2027",
+        "optionCount": 14,
+        "driverOption": "320-339",
+        "driverProb": 0.8205,
+        "topOptions": [
+          {
+            "marketId": "7978154",
+            "label": "320-339",
+            "isDriver": true,
+            "currentProb": 0.8205,
+            "delta24hPts": 78.3
+          },
+          {
+            "marketId": "7978155",
+            "label": "340-359",
+            "isDriver": false,
+            "currentProb": 0.1605,
+            "delta24hPts": 15.2
+          },
+          {
+            "marketId": "7978156",
+            "label": "360-379",
+            "isDriver": false,
+            "currentProb": 0.0195,
+            "delta24hPts": 1.7
+          },
+          {
+            "marketId": "7978157",
+            "label": "380-399",
+            "isDriver": false,
+            "currentProb": 0.0025,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "7978158",
+            "label": "400-419",
+            "isDriver": false,
+            "currentProb": 0.0005,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "7978159",
+            "label": "420-439",
+            "isDriver": false,
+            "currentProb": 0.0005,
+            "delta24hPts": 0
+          }
+        ]
+      },
+      "kalshiSummary": {
+        "eventId": "KXTRUMPMEETING-28JAN01",
+        "url": "https://kalshi.com/markets/kxtrumpmeeting",
+        "optionCount": 29,
+        "driverOption": "Elon Musk",
+        "driverProb": 0.99,
+        "topOptions": [
+          {
+            "marketId": "KXTRUMPMEETING-28JAN01-EMUS",
+            "label": "Elon Musk",
+            "isDriver": true,
+            "currentProb": 0.99,
+            "delta24hPts": 7
+          },
+          {
+            "marketId": "KXTRUMPMEETING-28JAN01-XJIN",
+            "label": "Xi Jinping",
+            "isDriver": false,
+            "currentProb": 0.965,
+            "delta24hPts": 3
+          },
+          {
+            "marketId": "KXTRUMPMEETING-28JAN01-MCAR",
+            "label": "Mark Carney",
+            "isDriver": false,
+            "currentProb": 0.935,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXTRUMPMEETING-28JAN01-ABUR",
+            "label": "Andy Burnham",
+            "isDriver": false,
+            "currentProb": 0.93,
+            "delta24hPts": 1
+          },
+          {
+            "marketId": "KXTRUMPMEETING-28JAN01-CSHE",
+            "label": "Claudia Sheinbaum",
+            "isDriver": false,
+            "currentProb": 0.93,
+            "delta24hPts": 2.5
+          },
+          {
+            "marketId": "KXTRUMPMEETING-28JAN01-NMOD",
+            "label": "Narendra Modi",
+            "isDriver": false,
+            "currentProb": 0.92,
+            "delta24hPts": 0
+          }
+        ]
+      },
+      "files": {
+        "embedHtml": "reports/graph-agent/charts/polymarket-7978154-embed.html"
+      },
+      "urls": {
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7978154-embed.html"
+      }
+    },
+    {
+      "storyIndex": 3,
+      "eventTitle": "MVP Winner?",
+      "question": "Will Joe Burrow win the MVP?",
+      "driverLabel": "Joe Burrow",
+      "category": "Sports",
+      "platforms": [
+        "Kalshi"
+      ],
+      "isDualPlatform": false,
+      "defaultTimeframe": "7d",
+      "views": [
+        "Top Mover: Polymarket vs. Kalshi",
+        "Polymarket (All Options)",
+        "Kalshi (All Options)"
+      ],
+      "polymarketSummary": null,
+      "kalshiSummary": {
+        "eventId": "KXNFLMVP-27",
+        "url": "https://kalshi.com/markets/kxnflmvp",
+        "optionCount": 40,
+        "driverOption": "Joe Burrow",
+        "driverProb": 0.05,
+        "topOptions": [
+          {
+            "marketId": "KXNFLMVP-27-BPUR",
+            "label": "Brock Purdy",
+            "isDriver": false,
+            "currentProb": 0.63,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXNFLMVP-27-JALL",
+            "label": "Josh Allen",
+            "isDriver": false,
+            "currentProb": 0.18,
+            "delta24hPts": -4
+          },
+          {
+            "marketId": "KXNFLMVP-27-JSMI",
+            "label": "Jaxon Smith-Njigba",
+            "isDriver": false,
+            "currentProb": 0.13,
+            "delta24hPts": 0
+          },
+          {
+            "marketId": "KXNFLMVP-27-JBUR",
+            "label": "Joe Burrow",
+            "isDriver": true,
+            "currentProb": 0.05,
+            "delta24hPts": 4
+          },
+          {
+            "marketId": "KXNFLMVP-27-JGIB",
+            "label": "Jahmyr Gibbs",
+            "isDriver": false,
+            "currentProb": 0.01,
+            "delta24hPts": -2
+          },
+          {
+            "marketId": "KXNFLMVP-27-AJEA",
+            "label": "Ashton Jeanty",
+            "isDriver": false,
+            "currentProb": 0.005,
+            "delta24hPts": 0
+          }
+        ]
+      },
+      "files": {
+        "embedHtml": "reports/graph-agent/charts/kalshi-KXNFLMVP-27-JBUR-embed.html"
+      },
+      "urls": {
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNFLMVP-27-JBUR-embed.html"
+      }
+    },
+    {
+      "storyIndex": 4,
+      "eventTitle": "Bitcoin above ___ on January 1?",
+      "question": "Will the price of Bitcoin be above $50,000 on January 1?",
+      "driverLabel": "50,000",
+      "category": "Finance",
+      "platforms": [
+        "Polymarket"
+      ],
+      "isDualPlatform": false,
+      "defaultTimeframe": "7d",
+      "views": [
+        "Top Mover: Polymarket vs. Kalshi",
+        "Polymarket (All Options)",
+        "Kalshi (All Options)"
+      ],
+      "polymarketSummary": {
+        "eventId": "1616885",
+        "url": "https://polymarket.com/event/bitcoin-above-on-january-1-2027",
+        "optionCount": 11,
+        "driverOption": "50,000",
+        "driverProb": 0.2,
+        "topOptions": [
+          {
+            "marketId": "8039277",
+            "label": "40,000",
+            "isDriver": false,
+            "currentProb": 0.9995,
+            "delta24hPts": 0.1
+          },
+          {
+            "marketId": "8039289",
+            "label": "42,000",
+            "isDriver": false,
+            "currentProb": 0.9995,
+            "delta24hPts": 0.2
+          },
+          {
+            "marketId": "8039291",
+            "label": "44,000",
+            "isDriver": false,
+            "currentProb": 0.999,
+            "delta24hPts": 0.4
+          },
+          {
+            "marketId": "8039292",
+            "label": "46,000",
+            "isDriver": false,
+            "currentProb": 0.9985,
+            "delta24hPts": 0.8
+          },
+          {
+            "marketId": "8039294",
+            "label": "48,000",
+            "isDriver": false,
+            "currentProb": 0.987,
+            "delta24hPts": 1.3
+          },
+          {
+            "marketId": "8039305",
+            "label": "50,000",
+            "isDriver": true,
+            "currentProb": 0.2,
+            "delta24hPts": -56.5
+          }
+        ]
+      },
+      "kalshiSummary": null,
+      "files": {
+        "embedHtml": "reports/graph-agent/charts/polymarket-8039305-embed.html"
+      },
+      "urls": {
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-8039305-embed.html"
+      }
+    },
+    {
+      "storyIndex": 5,
+      "eventTitle": "Israel x Iran ceasefire continues through...?",
+      "question": "Israel x Iran ceasefire continues through January 1, 2027?",
+      "driverLabel": "January 1, 2027",
       "category": "Politics",
       "platforms": [
         "Polymarket"
@@ -25,501 +376,62 @@
         "Kalshi (All Options)"
       ],
       "polymarketSummary": {
-        "eventId": "1486517",
-        "url": "https://polymarket.com/event/us-iran-effective-ceasefire-continues-throughptptpt-20261130",
-        "optionCount": 6,
-        "driverOption": "December 31, 2026",
-        "driverProb": 0.1255,
+        "eventId": "1525658",
+        "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-throughptptpt-20261126",
+        "optionCount": 16,
+        "driverOption": "January 1, 2027",
+        "driverProb": 0.9565,
         "topOptions": [
           {
-            "marketId": "7745901",
+            "marketId": "8139999",
+            "label": "January 1, 2027",
+            "isDriver": true,
+            "currentProb": 0.9565,
+            "delta24hPts": 4.1
+          },
+          {
+            "marketId": "8139997",
+            "label": "January 2, 2027",
+            "isDriver": false,
+            "currentProb": 0.825,
+            "delta24hPts": 1.5
+          },
+          {
+            "marketId": "8139994",
+            "label": "January 3, 2027",
+            "isDriver": false,
+            "currentProb": 0.77,
+            "delta24hPts": 1.5
+          },
+          {
+            "marketId": "8139995",
+            "label": "January 4, 2027",
+            "isDriver": false,
+            "currentProb": 0.77,
+            "delta24hPts": 2
+          },
+          {
+            "marketId": "8113831",
+            "label": "January 5, 2027",
+            "isDriver": false,
+            "currentProb": 0.76,
+            "delta24hPts": 1
+          },
+          {
+            "marketId": "8113832",
             "label": "January 8, 2027",
             "isDriver": false,
-            "currentProb": 0.395,
-            "delta24hPts": -35
-          },
-          {
-            "marketId": "8140020",
-            "label": "February 28, 2027",
-            "isDriver": false,
-            "currentProb": 0.2,
-            "delta24hPts": -30
-          },
-          {
-            "marketId": "8140019",
-            "label": "March 31, 2027",
-            "isDriver": false,
-            "currentProb": 0.155,
-            "delta24hPts": -34.5
-          },
-          {
-            "marketId": "7488575",
-            "label": "December 31, 2026",
-            "isDriver": true,
-            "currentProb": 0.1255,
-            "delta24hPts": -81
-          },
-          {
-            "marketId": "7503885",
-            "label": "January 15, 2027",
-            "isDriver": false,
-            "currentProb": 0.085,
-            "delta24hPts": -52
-          },
-          {
-            "marketId": "7488576",
-            "label": "January 31, 2027",
-            "isDriver": false,
-            "currentProb": 0.0655,
-            "delta24hPts": -37
+            "currentProb": 0.74,
+            "delta24hPts": 5
           }
         ]
       },
       "kalshiSummary": null,
       "files": {
-        "embedHtml": "reports/graph-agent/charts/polymarket-7488575-embed.html"
+        "embedHtml": "reports/graph-agent/charts/polymarket-8139999-embed.html"
       },
       "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7488575-embed.html"
-      }
-    },
-    {
-      "storyIndex": 2,
-      "eventTitle": "College Football National Championship Winner",
-      "question": "Will Utah win the College Football Playoff National Championship?",
-      "driverLabel": "Utah",
-      "category": "Sports",
-      "platforms": [
-        "Polymarket",
-        "Kalshi"
-      ],
-      "isDualPlatform": true,
-      "defaultTimeframe": "7d",
-      "views": [
-        "Top Mover: Polymarket vs. Kalshi",
-        "Polymarket (All Options)",
-        "Kalshi (All Options)"
-      ],
-      "polymarketSummary": {
-        "eventId": "801515",
-        "url": "https://polymarket.com/event/ncaa-football-team-to-make-national-championship-20260804160450277",
-        "optionCount": 6,
-        "driverOption": "Utah",
-        "driverProb": 0.378,
-        "topOptions": [
-          {
-            "marketId": "3361046",
-            "label": "Georgia",
-            "isDriver": false,
-            "currentProb": 0.67,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "3361041",
-            "label": "Notre Dame",
-            "isDriver": false,
-            "currentProb": 0.545,
-            "delta24hPts": 3
-          },
-          {
-            "marketId": "3361062",
-            "label": "Utah",
-            "isDriver": true,
-            "currentProb": 0.378,
-            "delta24hPts": 19.7
-          },
-          {
-            "marketId": "3361048",
-            "label": "Texas",
-            "isDriver": false,
-            "currentProb": 0.18,
-            "delta24hPts": -2.5
-          },
-          {
-            "marketId": "3361068",
-            "label": "Iowa",
-            "isDriver": false,
-            "currentProb": 0.0985,
-            "delta24hPts": 1.2
-          },
-          {
-            "marketId": "3361055",
-            "label": "BYU",
-            "isDriver": false,
-            "currentProb": 0.0505,
-            "delta24hPts": -0.2
-          }
-        ]
-      },
-      "kalshiSummary": {
-        "eventId": "KXNCAAF-27",
-        "url": "https://kalshi.com/markets/kxncaaf",
-        "optionCount": 7,
-        "driverOption": "Utah",
-        "driverProb": 0.12,
-        "topOptions": [
-          {
-            "marketId": "KXNCAAF-27-UGA",
-            "label": "Georgia",
-            "isDriver": false,
-            "currentProb": 0.49,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "KXNCAAF-27-ND",
-            "label": "Notre Dame",
-            "isDriver": false,
-            "currentProb": 0.22,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "KXNCAAF-27-UTAH",
-            "label": "Utah",
-            "isDriver": true,
-            "currentProb": 0.12,
-            "delta24hPts": 8
-          },
-          {
-            "marketId": "KXNCAAF-27-TEX",
-            "label": "Texas",
-            "isDriver": false,
-            "currentProb": 0.1,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "KXNCAAF-27-WAKE",
-            "label": "Wake Forest",
-            "isDriver": false,
-            "currentProb": 0.05,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "KXNCAAF-27-IOWA",
-            "label": "Iowa",
-            "isDriver": false,
-            "currentProb": 0.03,
-            "delta24hPts": 0.5
-          }
-        ]
-      },
-      "files": {
-        "embedHtml": "reports/graph-agent/charts/kalshi-KXNCAAF-27-UTAH-embed.html"
-      },
-      "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNCAAF-27-UTAH-embed.html"
-      }
-    },
-    {
-      "storyIndex": 3,
-      "eventTitle": "What price will Bitcoin hit in December?",
-      "question": "Will Bitcoin dip to $47,500 in December?",
-      "driverLabel": "↓ 47,500",
-      "category": "Finance",
-      "platforms": [
-        "Polymarket",
-        "Kalshi"
-      ],
-      "isDualPlatform": true,
-      "defaultTimeframe": "7d",
-      "views": [
-        "Top Mover: Polymarket vs. Kalshi",
-        "Polymarket (All Options)",
-        "Kalshi (All Options)"
-      ],
-      "polymarketSummary": {
-        "eventId": "1488034",
-        "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026",
-        "optionCount": 22,
-        "driverOption": "↓ 47,500",
-        "driverProb": 0.026,
-        "topOptions": [
-          {
-            "marketId": "7580708",
-            "label": "↑ 52,500",
-            "isDriver": false,
-            "currentProb": 0.2315,
-            "delta24hPts": 17
-          },
-          {
-            "marketId": "8024604",
-            "label": "↓ 47,500",
-            "isDriver": true,
-            "currentProb": 0.026,
-            "delta24hPts": -34.9
-          },
-          {
-            "marketId": "7561663",
-            "label": "↑ 55,000",
-            "isDriver": false,
-            "currentProb": 0.0235,
-            "delta24hPts": 1.2
-          },
-          {
-            "marketId": "8013825",
-            "label": "↓ 45,000",
-            "isDriver": false,
-            "currentProb": 0.006,
-            "delta24hPts": -4.4
-          },
-          {
-            "marketId": "7561665",
-            "label": "↑ 57,500",
-            "isDriver": false,
-            "currentProb": 0.004,
-            "delta24hPts": -0.2
-          },
-          {
-            "marketId": "7612069",
-            "label": "↓ 42,500",
-            "isDriver": false,
-            "currentProb": 0.0035,
-            "delta24hPts": -0.7
-          }
-        ]
-      },
-      "kalshiSummary": {
-        "eventId": "KXBTCD-27JAN0117",
-        "url": "https://kalshi.com/markets/kxbtcd",
-        "optionCount": 40,
-        "driverOption": "$47,500 or above",
-        "driverProb": 0.97,
-        "topOptions": [
-          {
-            "marketId": "KXBTCD-27JAN0117-T37499.99",
-            "label": "$37,500 or above",
-            "isDriver": false,
-            "currentProb": 0.99,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "KXBTCD-27JAN0117-T37999.99",
-            "label": "$38,000 or above",
-            "isDriver": false,
-            "currentProb": 0.99,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "KXBTCD-27JAN0117-T38999.99",
-            "label": "$39,000 or above",
-            "isDriver": false,
-            "currentProb": 0.99,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "KXBTCD-27JAN0117-T39499.99",
-            "label": "$39,500 or above",
-            "isDriver": false,
-            "currentProb": 0.99,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "KXBTCD-27JAN0117-T41499.99",
-            "label": "$41,500 or above",
-            "isDriver": false,
-            "currentProb": 0.99,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "KXBTCD-27JAN0117-T41999.99",
-            "label": "$42,000 or above",
-            "isDriver": false,
-            "currentProb": 0.99,
-            "delta24hPts": 0
-          }
-        ]
-      },
-      "files": {
-        "embedHtml": "reports/graph-agent/charts/polymarket-8024604-embed.html"
-      },
-      "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-8024604-embed.html"
-      }
-    },
-    {
-      "storyIndex": 4,
-      "eventTitle": "Aaron Rodgers Next Team",
-      "question": "Aaron Rodgers' next team before Jan 11, 2027: New York G",
-      "driverLabel": "New York G",
-      "category": "Sports",
-      "platforms": [
-        "Polymarket",
-        "Kalshi"
-      ],
-      "isDualPlatform": true,
-      "defaultTimeframe": "7d",
-      "views": [
-        "Top Mover: Polymarket vs. Kalshi",
-        "Polymarket (All Options)",
-        "Kalshi (All Options)"
-      ],
-      "polymarketSummary": {
-        "eventId": "1460473",
-        "url": "https://polymarket.com/event/pro-football-aaron-rodgers-next-team-2026",
-        "optionCount": 33,
-        "driverOption": "New York Giants",
-        "driverProb": 0.2255,
-        "topOptions": [
-          {
-            "marketId": "7357417",
-            "label": "No Team",
-            "isDriver": false,
-            "currentProb": 0.755,
-            "delta24hPts": -9.5
-          },
-          {
-            "marketId": "7357408",
-            "label": "New York Giants",
-            "isDriver": true,
-            "currentProb": 0.2255,
-            "delta24hPts": 12.3
-          },
-          {
-            "marketId": "7357411",
-            "label": "Pittsburgh Steelers",
-            "isDriver": false,
-            "currentProb": 0.01,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "7357375",
-            "label": "Baltimore Ravens",
-            "isDriver": false,
-            "currentProb": 0.005,
-            "delta24hPts": -0.5
-          },
-          {
-            "marketId": "7357381",
-            "label": "Chicago Bears",
-            "isDriver": false,
-            "currentProb": 0.005,
-            "delta24hPts": -0.2
-          },
-          {
-            "marketId": "7357388",
-            "label": "Denver Broncos",
-            "isDriver": false,
-            "currentProb": 0.005,
-            "delta24hPts": -0.3
-          }
-        ]
-      },
-      "kalshiSummary": {
-        "eventId": "KXNFLNEXTTEAM-27ARODGERS8",
-        "url": "https://kalshi.com/markets/kxnflnextteam",
-        "optionCount": 33,
-        "driverOption": "New York G",
-        "driverProb": 0.23,
-        "topOptions": [
-          {
-            "marketId": "KXNFLNEXTTEAM-27ARODGERS8-NONE",
-            "label": "Retires / No Team",
-            "isDriver": false,
-            "currentProb": 0.775,
-            "delta24hPts": -10
-          },
-          {
-            "marketId": "KXNFLNEXTTEAM-27ARODGERS8-NYG",
-            "label": "New York G",
-            "isDriver": true,
-            "currentProb": 0.23,
-            "delta24hPts": 13
-          },
-          {
-            "marketId": "KXNFLNEXTTEAM-27ARODGERS8-PIT",
-            "label": "Pittsburgh",
-            "isDriver": false,
-            "currentProb": 0.01,
-            "delta24hPts": 0.5
-          },
-          {
-            "marketId": "KXNFLNEXTTEAM-27ARODGERS8-ARI",
-            "label": "Arizona",
-            "isDriver": false,
-            "currentProb": 0.005,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "KXNFLNEXTTEAM-27ARODGERS8-ATL",
-            "label": "Atlanta",
-            "isDriver": false,
-            "currentProb": 0.005,
-            "delta24hPts": 0
-          },
-          {
-            "marketId": "KXNFLNEXTTEAM-27ARODGERS8-BAL",
-            "label": "Baltimore",
-            "isDriver": false,
-            "currentProb": 0.005,
-            "delta24hPts": 0
-          }
-        ]
-      },
-      "files": {
-        "embedHtml": "reports/graph-agent/charts/kalshi-KXNFLNEXTTEAM-27ARODGERS8-NYG-embed.html"
-      },
-      "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNFLNEXTTEAM-27ARODGERS8-NYG-embed.html"
-      }
-    },
-    {
-      "storyIndex": 5,
-      "eventTitle": "How many Jensen Huang affairs will be reported by December 31?",
-      "question": "Will 4 Jensen Huang affairs be reported by December 31?",
-      "driverLabel": "4",
-      "category": "Culture",
-      "platforms": [
-        "Polymarket"
-      ],
-      "isDualPlatform": false,
-      "defaultTimeframe": "7d",
-      "views": [
-        "Top Mover: Polymarket vs. Kalshi",
-        "Polymarket (All Options)",
-        "Kalshi (All Options)"
-      ],
-      "polymarketSummary": {
-        "eventId": "1375151",
-        "url": "https://polymarket.com/event/how-many-jensen-huang-affairs-will-be-reported-by-december-31",
-        "optionCount": 4,
-        "driverOption": "4",
-        "driverProb": 0.65,
-        "topOptions": [
-          {
-            "marketId": "6999516",
-            "label": "4",
-            "isDriver": true,
-            "currentProb": 0.65,
-            "delta24hPts": -13.5
-          },
-          {
-            "marketId": "6999517",
-            "label": "5",
-            "isDriver": false,
-            "currentProb": 0.3035,
-            "delta24hPts": 10.3
-          },
-          {
-            "marketId": "6999519",
-            "label": "7+",
-            "isDriver": false,
-            "currentProb": 0.018,
-            "delta24hPts": -0.2
-          },
-          {
-            "marketId": "6999518",
-            "label": "6",
-            "isDriver": false,
-            "currentProb": 0.015,
-            "delta24hPts": 0.9
-          }
-        ]
-      },
-      "kalshiSummary": null,
-      "files": {
-        "embedHtml": "reports/graph-agent/charts/polymarket-6999516-embed.html"
-      },
-      "urls": {
-        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-6999516-embed.html"
+        "embedUrl": "https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-8139999-embed.html"
       }
     }
   ]

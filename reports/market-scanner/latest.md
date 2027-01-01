@@ -1,264 +1,250 @@
-# Market Scanner — Morning 5-Article Brief (2026-12-31)
+# Market Scanner — Morning 5-Article Brief (2027-01-01)
 
-- **Generated:** Thursday, December 31, 2026 at 6:32 AM EST
+- **Generated:** Friday, January 1, 2027 at 6:31 AM EST
 - **Daily Target:** Top 5 moving markets (1 brief per morning article) + full option breakdown + cross-platform High-match check
 - **Focus Categories:** Politics, Culture, Finance, Tech, Sports
-- **Polymarket Baseline (24h):** Avg $8.7K | Median $879 (7,303 active markets scanned)
-- **Kalshi Baseline (24h):** Avg 1.8K contracts | Median 78 contracts (116,400 active markets scanned)
+- **Polymarket Baseline (24h):** Avg $6.1K | Median $683 (6,690 active markets scanned)
+- **Kalshi Baseline (24h):** Avg 1.8K contracts | Median 71 contracts (119,629 active markets scanned)
 
 ## At-a-Glance: Today's 5 Stories
 
 | # | Category | Story (Top-Moving Option) | Primary Platform Odds | Options Tracked | Other Platform Equivalent | Odds Spread |
 | ---: | --- | --- | --- | ---: | --- | ---: |
-| 1 | Politics | [US-Iran effective ceasefire continues through...? (December 31, 2026](https://polymarket.com/event/us-iran-effective-ceasefire-continues-throughptptpt-20261130) | Polymarket: **12.6%** (-81.0 pts) | 6 | _None on Kalshi_ | — |
-| 2 | Sports | [College Football National Championship Winner (Utah)](https://kalshi.com/markets/kxncaaf) | Kalshi: **12.0%** (+7.0 pts) | 7 | [Polymarket: **37.8%**](https://polymarket.com/event/ncaa-football-team-to-make-national-championship-20260804160450277) | 25.8 pts |
-| 3 | Finance | [What price will Bitcoin hit in December? (↓ 47,500)](https://polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026) | Polymarket: **2.5%** (-35.0 pts) | 22 | [Kalshi: **96.0%**](https://kalshi.com/markets/kxbtcd) | 93.5 pts |
-| 4 | Sports | [Aaron Rodgers Next Team (New York G)](https://kalshi.com/markets/kxnflnextteam) | Kalshi: **24.0%** (+18.0 pts) | 33 | [Polymarket: **22.6%**](https://polymarket.com/event/pro-football-aaron-rodgers-next-team-2026) | 1.4 pts |
-| 5 | Culture | [How many Jensen Huang affairs will be reported by December 31? (4)](https://polymarket.com/event/how-many-jensen-huang-affairs-will-be-reported-by-december-31) | Polymarket: **65.5%** (-12.5 pts) | 4 | _None on Kalshi_ | — |
+| 1 | Sports | [Philadelphia vs San Francisco: Touchdowns (Kaelon Black: 1+)](https://kalshi.com/markets/kxnfltd) | Kalshi: **60.0%** (+35.0 pts) | 42 | _None on Polymarket_ | — |
+| 2 | Politics | [Elon Musk # tweets December 25 - January 1, 2027? (320-339)](https://polymarket.com/event/elon-musk-of-tweets-december-25-january-1-2027) | Polymarket: **80.8%** (+77.0 pts) | 14 | [Kalshi: **99.0%**](https://kalshi.com/markets/kxtrumpmeeting) | 18.3 pts |
+| 3 | Sports | [MVP Winner? (Joe Burrow)](https://kalshi.com/markets/kxnflmvp) | Kalshi: **4.0%** (+3.0 pts) | 49 | _None on Polymarket_ | — |
+| 4 | Finance | [Bitcoin above ___ on January 1? (50,000)](https://polymarket.com/event/bitcoin-above-on-january-1-2027) | Polymarket: **21.5%** (-55.0 pts) | 11 | _None on Kalshi_ | — |
+| 5 | Politics | [Israel x Iran ceasefire continues through...? (January 1, 2027)](https://polymarket.com/event/israel-x-iran-ceasefire-continues-throughptptpt-20261126) | Polymarket: **95.5%** (+4.0 pts) | 16 | _None on Kalshi_ | — |
 
 ## Detailed Story Briefs (Articles 1–5)
 
-### 1. [Politics] US-Iran effective ceasefire continues through...? — _Top Mover: December 31, 2026_
-- **Primary Source:** Polymarket | **Signal:** Breakout (Heavy Money + Sharp Swing)
-- **Top-Moving Option:** December 31, 2026 — **12.6%** (**24h Move:** -81.0 pts)
-- **24h Activity (Top Mover):** $1.22M (**140.5x** platform average)
-- **Why It Flagged:** Heavy Activity (140.5x platform avg) • Sharp Odds Swing (-81.0 pts in 24h)
-- **Primary Link:** https://polymarket.com/event/us-iran-effective-ceasefire-continues-throughptptpt-20261130
-- **Equivalent on Kalshi:** _No direct equivalent market found on Kalshi today._
-
-#### All Options on Polymarket (6 active options)
-| Option | Current Odds | 24h Move | 24h Activity |
-| --- | ---: | ---: | ---: |
-| January 8, 2027 | 39.0% | -35.5 pts | $304.6K |
-| February 28, 2027 | 20.0% | — | $17.5K |
-| March 31, 2027 | 15.0% | — | $4.3K |
-| **December 31, 2026 ⭐ Top Mover** | 12.6% | -81.0 pts | $1.22M |
-| January 15, 2027 | 8.5% | -52.0 pts | $144.9K |
-| January 31, 2027 | 6.6% | -37.0 pts | $132.9K |
-
-### 2. [Sports] College Football National Championship Winner — _Top Mover: Utah_
-- **Primary Source:** Kalshi | **Signal:** Heavy Betting Activity
-- **Top-Moving Option:** Utah — **12.0%** (**24h Move:** +7.0 pts)
-- **24h Activity (Top Mover):** 1.06M contracts (**580.4x** platform average)
-- **Why It Flagged:** Heavy Activity (580.4x platform avg)
-- **Primary Link:** https://kalshi.com/markets/kxncaaf
-- **Equivalent on Polymarket:** NCAA Football: Team to Make National Championship — _Utah_ (High match)
-  - **Polymarket Odds:** 37.8% (**24h Move:** +19.7 pts) | **24h Activity:** $131
-  - **Cross-Platform Spread:** Kalshi 12.0% vs. Polymarket 37.8% (**25.8 pt difference**)
-  - **Polymarket Link:** https://polymarket.com/event/ncaa-football-team-to-make-national-championship-20260804160450277
-
-#### All Options on Kalshi (7 active options)
-| Option | Current Odds | 24h Move | 24h Activity |
-| --- | ---: | ---: | ---: |
-| Georgia | 50.0% | +1.0 pts | 113.7K contracts |
-| Notre Dame | 21.0% | -1.0 pts | 117.6K contracts |
-| **Utah ⭐ Top Mover** | 12.0% | +7.0 pts | 1.06M contracts |
-| Texas | 10.0% | 0.0 pts | 126.9K contracts |
-| Wake Forest | 5.0% | 0.0 pts | 158.6K contracts |
-| Iowa | 3.0% | 0.0 pts | 91.8K contracts |
-| BYU | 1.0% | -1.0 pts | 369.9K contracts |
-
-#### All Options on Polymarket Equivalent (6 active options)
-| Option | Current Odds | 24h Move | 24h Activity |
-| --- | ---: | ---: | ---: |
-| Georgia | 67.0% | — | $28 |
-| Notre Dame | 55.0% | +3.5 pts | $765 |
-| **Utah ⭐ Matched Option** | 37.8% | +19.7 pts | $131 |
-| Texas | 18.0% | -2.5 pts | $138 |
-| Iowa | 9.8% | +1.1 pts | $2.0K |
-| BYU | 5.1% | -0.3 pts | $110 |
-
-### 3. [Finance] What price will Bitcoin hit in December? — _Top Mover: ↓ 47,500_
-- **Primary Source:** Polymarket | **Signal:** Breakout (Heavy Money + Sharp Swing)
-- **Top-Moving Option:** ↓ 47,500 — **2.5%** (**24h Move:** -35.0 pts)
-- **24h Activity (Top Mover):** $228.0K (**26.2x** platform average)
-- **Why It Flagged:** Heavy Activity (26.2x platform avg) • Sharp Odds Swing (-35.0 pts in 24h) • Material Update (34.5 pt shift since 2026-12-30)
-- **Primary Link:** https://polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026
-- **Equivalent on Kalshi:** BTC price on Jan 1, 2027 at 5pm EST? — _$47,500 or above_ (High match)
-  - **Kalshi Odds:** 96.0% (**24h Move:** +20.0 pts) | **24h Activity:** 7.5K contracts
-  - **Cross-Platform Spread:** Polymarket 2.5% vs. Kalshi 96.0% (**93.5 pt difference**)
-  - **Kalshi Link:** https://kalshi.com/markets/kxbtcd
-
-#### All Options on Polymarket (22 active options)
-| Option | Current Odds | 24h Move | 24h Activity |
-| --- | ---: | ---: | ---: |
-| ↑ 52,500 | 22.7% | +17.8 pts | $223.3K |
-| **↓ 47,500 ⭐ Top Mover** | 2.6% | -42.9 pts | $228.7K |
-| ↑ 55,000 | 2.4% | +1.4 pts | $265.6K |
-| ↓ 45,000 | 0.7% | -4.9 pts | $47.0K |
-| ↑ 57,500 | 0.4% | -0.2 pts | $106.2K |
-| ↓ 42,500 | 0.4% | -0.7 pts | $67.0K |
-| ↓ 37,500 | 0.3% | -0.1 pts | $10.2K |
-| ↑ 65,000 | 0.3% | -0.1 pts | $1.6K |
-| ↑ 62,500 | 0.3% | -0.1 pts | $8.3K |
-| ↑ 60,000 | 0.3% | -0.1 pts | $23.5K |
-| ↓ 35,000 | 0.3% | -0.1 pts | $28.8K |
-| ↓ 40,000 | 0.1% | -0.4 pts | $31.5K |
-| ↓ 32,500 | 0.1% | -0.3 pts | $30.4K |
-| ↓ 30,000 | 0.1% | — | $135 |
-| ↑ 100,000 | 0.1% | +0.1 pts | $0 |
-| ↑ 80,000 | 0.1% | — | $0 |
-| ↑ 77,500 | 0.1% | — | $0 |
-| ↑ 75,000 | 0.1% | -0.1 pts | $249 |
-| ↑ 67,500 | 0.1% | -0.1 pts | $767 |
-| ↑ 82,500 | 0.1% | -0.1 pts | $2.5K |
-| ↑ 72,500 | 0.1% | -0.2 pts | $1.5K |
-| ↑ 70,000 | 0.1% | -0.1 pts | $32.2K |
-
-#### All Options on Kalshi Equivalent (50 active options)
-| Option | Current Odds | 24h Move | 24h Activity |
-| --- | ---: | ---: | ---: |
-| $37,500 or above | 99.0% | -0.5 pts | 0 contracts |
-| $38,000 or above | 99.0% | 0.0 pts | 0 contracts |
-| $39,000 or above | 99.0% | 0.0 pts | 0 contracts |
-| $39,500 or above | 99.0% | 0.0 pts | 0 contracts |
-| $41,500 or above | 99.0% | +1.0 pts | 1 contracts |
-| $42,000 or above | 99.0% | +2.0 pts | 468 contracts |
-| $42,500 or above | 99.0% | +3.0 pts | 3.0K contracts |
-| $43,000 or above | 99.0% | +2.0 pts | 12.2K contracts |
-| $43,500 or above | 99.0% | +2.0 pts | 2 contracts |
-| $45,000 or above | 99.0% | +3.0 pts | 7.0K contracts |
-| $45,500 or above | 99.0% | +14.0 pts | 7.1K contracts |
-| $47,000 or above | 99.0% | +16.0 pts | 16.5K contracts |
-| $40,000 or above | 98.0% | 0.0 pts | 0 contracts |
-| $40,500 or above | 98.0% | 0.0 pts | 0 contracts |
-| $41,000 or above | 98.0% | 0.0 pts | 0 contracts |
-| $44,000 or above | 98.0% | 0.0 pts | 6.4K contracts |
-| $46,500 or above | 98.0% | +11.0 pts | 17.0K contracts |
-| $38,500 or above | 97.0% | 0.0 pts | 0 contracts |
-| $44,500 or above | 97.0% | +2.0 pts | 5.9K contracts |
-| $46,000 or above | 97.0% | +5.0 pts | 11.5K contracts |
-| **$47,500 or above ⭐ Matched Option** | 96.0% | +20.0 pts | 7.5K contracts |
-| $48,000 or above | 96.0% | +28.0 pts | 16.6K contracts |
-| $48,500 or above | 93.0% | +34.0 pts | 21.9K contracts |
-| $49,000 or above | 88.0% | +43.0 pts | 16.9K contracts |
-| $49,500 or above | 79.0% | +44.0 pts | 6.7K contracts |
-| $50,000 or above | 75.0% | +49.0 pts | 20.2K contracts |
-| $50,500 or above | 55.0% | +37.0 pts | 7.9K contracts |
-| $51,000 or above | 48.0% | +35.0 pts | 21.5K contracts |
-| $51,500 or above | 34.0% | +24.0 pts | 12.5K contracts |
-| $52,000 or above | 19.0% | +12.0 pts | 23.0K contracts |
-| $52,500 or above | 17.0% | +13.0 pts | 7.1K contracts |
-| $53,000 or above | 12.0% | +9.0 pts | 17.5K contracts |
-| $53,500 or above | 10.0% | +7.0 pts | 6.9K contracts |
-| $54,500 or above | 9.0% | +7.0 pts | 11.9K contracts |
-| $54,000 or above | 6.0% | +4.0 pts | 5.3K contracts |
-| $55,000 or above | 5.0% | +4.0 pts | 27.5K contracts |
-| $55,500 or above | 5.0% | +4.0 pts | 7.7K contracts |
-| $56,500 or above | 5.0% | +4.0 pts | 94 contracts |
-| $57,000 or above | 5.0% | +4.0 pts | 1.1K contracts |
-| $56,000 or above | 4.0% | +3.0 pts | 485 contracts |
-| $57,500 or above | 2.0% | +1.0 pts | 2.9K contracts |
-| $58,000 or above | 2.0% | +1.0 pts | 7.0K contracts |
-| $58,500 or above | 2.0% | +1.0 pts | 3.5K contracts |
-| $59,000 or above | 2.0% | +1.0 pts | 440 contracts |
-| $59,500 or above | 2.0% | +1.0 pts | 234 contracts |
-| $60,000 or above | 2.0% | +1.0 pts | 158 contracts |
-| $62,000 or above | 2.0% | +1.0 pts | 11 contracts |
-| $60,500 or above | 1.0% | 0.0 pts | 0 contracts |
-| $61,000 or above | 1.0% | +0.5 pts | 0 contracts |
-| $61,500 or above | 1.0% | +0.5 pts | 0 contracts |
-
-### 4. [Sports] Aaron Rodgers Next Team — _Top Mover: New York G_
+### 1. [Sports] Philadelphia vs San Francisco: Touchdowns — _Top Mover: Kaelon Black: 1+_
 - **Primary Source:** Kalshi | **Signal:** Breakout (Heavy Money + Sharp Swing)
-- **Top-Moving Option:** New York G — **24.0%** (**24h Move:** +18.0 pts)
-- **24h Activity (Top Mover):** 272.0K contracts (**148.3x** platform average)
-- **Why It Flagged:** Heavy Activity (148.3x platform avg) • Sharp Odds Swing (+18.0 pts in 24h)
-- **Primary Link:** https://kalshi.com/markets/kxnflnextteam
-- **Equivalent on Polymarket:** Pro Football: Aaron Rodgers Next Team — _New York Giants_ (High match)
-  - **Polymarket Odds:** 22.6% (**24h Move:** +12.3 pts) | **24h Activity:** $3.2K
-  - **Cross-Platform Spread:** Kalshi 24.0% vs. Polymarket 22.6% (**1.4 pt difference**)
-  - **Polymarket Link:** https://polymarket.com/event/pro-football-aaron-rodgers-next-team-2026
+- **Top-Moving Option:** Kaelon Black: 1+ — **60.0%** (**24h Move:** +35.0 pts)
+- **24h Activity (Top Mover):** 169.0K contracts (**92.7x** platform average)
+- **Why It Flagged:** Heavy Activity (92.7x platform avg) • Sharp Odds Swing (+35.0 pts in 24h)
+- **Primary Link:** https://kalshi.com/markets/kxnfltd
+- **Equivalent on Polymarket:** _No direct equivalent market found on Polymarket today._
 
-#### All Options on Kalshi (33 active options)
+#### All Options on Kalshi (42 active options)
 | Option | Current Odds | 24h Move | 24h Activity |
 | --- | ---: | ---: | ---: |
-| Retires / No Team | 77.0% | -9.0 pts | 51.6K contracts |
-| **New York G ⭐ Top Mover** | 24.0% | +18.0 pts | 272.0K contracts |
-| Arizona | 1.0% | 0.0 pts | 4.0K contracts |
-| Atlanta | 1.0% | 0.0 pts | 0 contracts |
-| Baltimore | 1.0% | 0.0 pts | 281 contracts |
-| Buffalo | 1.0% | 0.0 pts | 0 contracts |
-| Carolina | 1.0% | +0.5 pts | 94 contracts |
-| Chicago | 1.0% | 0.0 pts | 0 contracts |
-| Cincinnati | 1.0% | 0.0 pts | 2 contracts |
-| Cleveland | 1.0% | 0.0 pts | 94 contracts |
-| Dallas | 1.0% | 0.0 pts | 0 contracts |
-| Denver | 1.0% | 0.0 pts | 0 contracts |
-| Detroit | 1.0% | 0.0 pts | 94 contracts |
-| Green Bay | 1.0% | 0.0 pts | 7.0K contracts |
-| Houston | 1.0% | 0.0 pts | 0 contracts |
-| Indianapolis | 1.0% | 0.0 pts | 0 contracts |
-| Jacksonville | 1.0% | 0.0 pts | 94 contracts |
-| Kansas City | 1.0% | 0.0 pts | 0 contracts |
-| Las Vegas | 1.0% | 0.0 pts | 0 contracts |
-| Los Angeles C | 1.0% | 0.0 pts | 0 contracts |
-| Los Angeles R | 1.0% | 0.0 pts | 0 contracts |
-| Miami | 1.0% | 0.0 pts | 187 contracts |
-| Minnesota | 1.0% | 0.0 pts | 94 contracts |
-| New England | 1.0% | 0.0 pts | 1.8K contracts |
-| New Orleans | 1.0% | 0.0 pts | 0 contracts |
-| New York J | 1.0% | +0.5 pts | 2 contracts |
-| Philadelphia | 1.0% | 0.0 pts | 187 contracts |
-| Pittsburgh | 1.0% | 0.0 pts | 16.8K contracts |
-| San Francisco | 1.0% | 0.0 pts | 0 contracts |
-| Seattle | 1.0% | 0.0 pts | 0 contracts |
-| Tampa Bay | 1.0% | 0.0 pts | 0 contracts |
-| Tennessee | 1.0% | 0.0 pts | 0 contracts |
-| Washington | 1.0% | 0.0 pts | 0 contracts |
+| Christian McCaffrey: 1+ | 64.0% | -5.0 pts | 32.8K contracts |
+| **Kaelon Black: 1+ ⭐ Top Mover** | 60.0% | +35.0 pts | 169.0K contracts |
+| George Kittle: 1+ | 43.0% | 0.0 pts | 1.0K contracts |
+| Keenan Allen: 1+ | 33.0% | +4.0 pts | 2.2K contracts |
+| Demarcus Robinson: 1+ | 27.0% | +1.5 pts | 140 contracts |
+| Jordan James: 1+ | 27.0% | — | 423 contracts |
+| Christian McCaffrey: 2+ | 25.0% | -7.0 pts | 2.2K contracts |
+| Kaelon Black: 2+ | 25.0% | +22.0 pts | 102.1K contracts |
+| DeVonta Smith: 1+ | 24.0% | +1.0 pts | 317 contracts |
+| Tank Bigsby: 1+ | 21.0% | -3.0 pts | 708 contracts |
+| Brock Purdy: 1+ | 17.0% | 0.0 pts | 3.4K contracts |
+| Kyle Juszczyk: 1+ | 15.0% | +3.0 pts | 24.7K contracts |
+| Dallas Goedert: 1+ | 14.0% | +2.5 pts | 148 contracts |
+| AJ Dillon: 1+ | 14.0% | — | 0 contracts |
+| Makai Lemon: 1+ | 13.0% | +2.0 pts | 73 contracts |
+| SF 49ers D/ST: 1+ | 12.0% | 0.0 pts | 38.9K contracts |
+| Jordan Watkins: 1+ | 12.0% | -3.0 pts | 532 contracts |
+| PHI Eagles D/ST: 1+ | 11.0% | +2.0 pts | 961 contracts |
+| George Kittle: 2+ | 11.0% | +2.0 pts | 3.8K contracts |
+| Christian McCaffrey: 3+ | 11.0% | — | 0 contracts |
+| Jordan James: 2+ | 8.0% | — | 59 contracts |
+| Kaelon Black: 3+ | 7.0% | — | 4.2K contracts |
+| Keenan Allen: 2+ | 7.0% | +3.0 pts | 764 contracts |
+| Elijah Moore: 1+ | 6.0% | 0.0 pts | 0 contracts |
+| Eli Stowers: 1+ | 6.0% | +1.5 pts | 5 contracts |
+| Brandin Cooks: 1+ | 6.0% | -1.0 pts | 167 contracts |
+| Tanner McKee: 1+ | 6.0% | +2.0 pts | 1.3K contracts |
+| Demarcus Robinson: 2+ | 3.5% | 0.0 pts | 0 contracts |
+| Tank Bigsby: 2+ | 2.5% | -0.5 pts | 0 contracts |
+| George Kittle: 3+ | 2.0% | — | 12 contracts |
+| Brock Purdy: 2+ | 2.0% | 0.0 pts | 1.2K contracts |
+| Kyle Juszczyk: 2+ | 2.0% | +0.5 pts | 507 contracts |
+| DeVonta Smith: 2+ | 2.0% | -0.5 pts | 0 contracts |
+| Jordan Watkins: 2+ | 2.0% | +0.5 pts | 655 contracts |
+| AJ Dillon: 2+ | 2.0% | — | 0 contracts |
+| Dallas Goedert: 2+ | 1.5% | 0.0 pts | 0 contracts |
+| Makai Lemon: 2+ | 1.5% | 0.0 pts | 0 contracts |
+| Tank Bigsby: 3+ | 1.0% | — | 206 contracts |
+| Elijah Moore: 2+ | 1.0% | — | 6 contracts |
+| Keenan Allen: 3+ | 1.0% | — | 206 contracts |
+| Demarcus Robinson: 3+ | 1.0% | — | 206 contracts |
+| Jordan James: 3+ | 1.0% | — | 6 contracts |
 
-#### All Options on Polymarket Equivalent (33 active options)
-| Option | Current Odds | 24h Move | 24h Activity |
-| --- | ---: | ---: | ---: |
-| No Team | 75.5% | -9.5 pts | $5.7K |
-| **New York Giants ⭐ Matched Option** | 22.6% | +12.3 pts | $3.2K |
-| Pittsburgh Steelers | 1.0% | — | $571 |
-| Baltimore Ravens | 0.5% | -0.5 pts | $0 |
-| Chicago Bears | 0.5% | -0.2 pts | $0 |
-| Denver Broncos | 0.5% | -0.3 pts | $50 |
-| Kansas City Chiefs | 0.5% | -0.4 pts | $0 |
-| Miami Dolphins | 0.5% | -0.5 pts | $0 |
-| New England Patriots | 0.5% | -0.3 pts | $50 |
-| New Orleans Saints | 0.5% | -0.4 pts | $0 |
-| Tennessee Titans | 0.5% | -0.3 pts | $0 |
-| Washington Commanders | 0.5% | -0.5 pts | $0 |
-| Indianapolis Colts | 0.4% | -0.4 pts | $0 |
-| Los Angeles Rams | 0.4% | — | $0 |
-| San Francisco 49ers | 0.4% | — | $0 |
-| Tampa Bay Buccaneers | 0.4% | -0.1 pts | $0 |
-| Arizona Cardinals | 0.4% | — | $0 |
-| Jacksonville Jaguars | 0.4% | -0.1 pts | $0 |
-| Las Vegas Raiders | 0.4% | — | $0 |
-| Minnesota Vikings | 0.4% | — | $0 |
-| Detroit Lions | 0.4% | — | $0 |
-| Green Bay Packers | 0.4% | — | $366 |
-| Los Angeles Chargers | 0.3% | — | $0 |
-| New York Jets | 0.3% | — | $0 |
-| Dallas Cowboys | 0.3% | — | $0 |
-| Cincinnati Bengals | 0.2% | — | $0 |
-| Philadelphia Eagles | 0.2% | — | $0 |
-| Carolina Panthers | 0.1% | -0.1 pts | $0 |
-| Houston Texans | 0.1% | — | $0 |
-| Seattle Seahawks | 0.1% | -0.5 pts | $0 |
-| Atlanta Falcons | 0.1% | — | $0 |
-| Buffalo Bills | 0.1% | — | $0 |
-| Cleveland Browns | 0.1% | — | $0 |
-
-### 5. [Culture] How many Jensen Huang affairs will be reported by December 31? — _Top Mover: 4_
+### 2. [Politics] Elon Musk # tweets December 25 - January 1, 2027? — _Top Mover: 320-339_
 - **Primary Source:** Polymarket | **Signal:** Breakout (Heavy Money + Sharp Swing)
-- **Top-Moving Option:** 4 — **65.5%** (**24h Move:** -12.5 pts)
-- **24h Activity (Top Mover):** $250.3K (**28.8x** platform average)
-- **Why It Flagged:** Heavy Activity (28.8x platform avg) • Sharp Odds Swing (-12.5 pts in 24h)
-- **Primary Link:** https://polymarket.com/event/how-many-jensen-huang-affairs-will-be-reported-by-december-31
+- **Top-Moving Option:** 320-339 — **80.8%** (**24h Move:** +77.0 pts)
+- **24h Activity (Top Mover):** $106.2K (**17.3x** platform average)
+- **Why It Flagged:** Heavy Activity (17.3x platform avg) • Sharp Odds Swing (+77.0 pts in 24h)
+- **Primary Link:** https://polymarket.com/event/elon-musk-of-tweets-december-25-january-1-2027
+- **Equivalent on Kalshi:** Who will Donald Trump meet in 2027? — _Elon Musk_ (High match)
+  - **Kalshi Odds:** 99.0% (**24h Move:** +6.0 pts) | **24h Activity:** 281 contracts
+  - **Cross-Platform Spread:** Polymarket 80.8% vs. Kalshi 99.0% (**18.3 pt difference**)
+  - **Kalshi Link:** https://kalshi.com/markets/kxtrumpmeeting
+
+#### All Options on Polymarket (14 active options)
+| Option | Current Odds | 24h Move | 24h Activity |
+| --- | ---: | ---: | ---: |
+| **320-339 ⭐ Top Mover** | 81.0% | +77.2 pts | $106.8K |
+| 340-359 | 16.4% | +15.6 pts | $123.1K |
+| 360-379 | 1.9% | +1.7 pts | $131.2K |
+| 380-399 | 0.3% | +0.1 pts | $135.9K |
+| 400-419 | 0.1% | +0.1 pts | $80.2K |
+| 420-439 | 0.1% | — | $37.4K |
+| 440-459 | 0.1% | — | $20.6K |
+| 460-479 | 0.1% | — | $20.6K |
+| 480-499 | 0.1% | — | $2.2K |
+| 500-519 | 0.1% | — | $2.6K |
+| 520-539 | 0.1% | — | $1.2K |
+| 540-559 | 0.1% | — | $1.2K |
+| 560-579 | 0.1% | — | $1.2K |
+| 580+ | 0.1% | — | $1.2K |
+
+#### All Options on Kalshi Equivalent (29 active options)
+| Option | Current Odds | 24h Move | 24h Activity |
+| --- | ---: | ---: | ---: |
+| Xi Jinping | 99.0% | +8.0 pts | 157 contracts |
+| **Elon Musk ⭐ Matched Option** | 99.0% | +6.0 pts | 281 contracts |
+| Mark Carney | 95.0% | 0.0 pts | 0 contracts |
+| Gadi Eisenkot | 94.0% | 0.0 pts | 0 contracts |
+| Narendra Modi | 92.0% | 0.0 pts | 0 contracts |
+| Andy Burnham | 92.0% | 0.0 pts | 0 contracts |
+| Volodymyr Zelenskyy | 90.0% | 0.0 pts | 0 contracts |
+| Claudia Sheinbaum | 90.0% | 0.0 pts | 0 contracts |
+| Recep Tayyip Erdoğan | 86.0% | 0.0 pts | 0 contracts |
+| Gavin Newsom | 83.0% | 0.0 pts | 0 contracts |
+| Barack Obama | 76.0% | 0.0 pts | 0 contracts |
+| Zohran Mamdani | 75.0% | 0.0 pts | 0 contracts |
+| Kevin Warsh | 75.0% | 0.0 pts | 0 contracts |
+| Abdul El-Sayed | 73.0% | 0.0 pts | 0 contracts |
+| Jensen Huang | 73.0% | 0.0 pts | 0 contracts |
+| Nikol Pashinyan | 71.0% | 0.0 pts | 0 contracts |
+| Mohammed bin Salman | 67.0% | 0.0 pts | 0 contracts |
+| Vladimir Putin | 60.0% | 0.0 pts | 0 contracts |
+| Kim Jong Un | 45.0% | +7.0 pts | 105 contracts |
+| Luiz Inácio Lula da Silva | 45.0% | 0.0 pts | 0 contracts |
+| Pope Leo XIV | 38.0% | 0.0 pts | 0 contracts |
+| Peter Thiel | 30.0% | -18.0 pts | 0 contracts |
+| Delcy Rodríguez | 26.0% | 0.0 pts | 0 contracts |
+| Benjamin Netanyahu | 22.0% | -26.0 pts | 777 contracts |
+| Alexandria Ocasio-Cortez | 21.0% | +8.0 pts | 90 contracts |
+| Reza Pahlavi | 11.0% | 0.0 pts | 0 contracts |
+| Mojtaba Khamenei | 4.5% | -45.5 pts | 0 contracts |
+| Taylor Swift | 4.5% | -0.5 pts | 0 contracts |
+| Lai Ching-te | 4.0% | 0.0 pts | 0 contracts |
+
+### 3. [Sports] MVP Winner? — _Top Mover: Joe Burrow_
+- **Primary Source:** Kalshi | **Signal:** Heavy Betting Activity
+- **Top-Moving Option:** Joe Burrow — **4.0%** (**24h Move:** +3.0 pts)
+- **24h Activity (Top Mover):** 753.1K contracts (**413.3x** platform average)
+- **Why It Flagged:** Heavy Activity (413.3x platform avg)
+- **Primary Link:** https://kalshi.com/markets/kxnflmvp
+- **Equivalent on Polymarket:** _No direct equivalent market found on Polymarket today._
+
+#### All Options on Kalshi (49 active options)
+| Option | Current Odds | 24h Move | 24h Activity |
+| --- | ---: | ---: | ---: |
+| Brock Purdy | 63.0% | -1.0 pts | 84.0K contracts |
+| Josh Allen | 18.0% | -4.0 pts | 32.9K contracts |
+| Jaxon Smith-Njigba | 15.0% | +2.0 pts | 215.4K contracts |
+| **Joe Burrow ⭐ Top Mover** | 4.0% | +3.0 pts | 753.1K contracts |
+| Jahmyr Gibbs | 2.0% | -1.0 pts | 267.4K contracts |
+| Ashton Jeanty | 1.0% | 0.0 pts | 3 contracts |
+| Lamar Jackson | 1.0% | 0.0 pts | 0 contracts |
+| Patrick Mahomes | 1.0% | 0.0 pts | 0 contracts |
+| Jayden Daniels | 1.0% | 0.0 pts | 0 contracts |
+| Justin Herbert | 1.0% | 0.0 pts | 0 contracts |
+| Jalen Hurts | 1.0% | 0.0 pts | 0 contracts |
+| CJ Stroud | 1.0% | 0.0 pts | 0 contracts |
+| Jared Goff | 1.0% | 0.0 pts | 0 contracts |
+| Caleb Williams | 1.0% | 0.0 pts | 80 contracts |
+| Jordan Love | 1.0% | 0.0 pts | 0 contracts |
+| Baker Mayfield | 1.0% | 0.0 pts | 0 contracts |
+| Dak Prescott | 1.0% | 0.0 pts | 0 contracts |
+| Matthew Stafford | 1.0% | 0.0 pts | 0 contracts |
+| Trevor Lawrence | 1.0% | 0.0 pts | 0 contracts |
+| Bijan Robinson | 1.0% | 0.0 pts | 0 contracts |
+| Kyler Murray | 1.0% | 0.0 pts | 0 contracts |
+| Tua Tagovailoa | 1.0% | 0.0 pts | 0 contracts |
+| Drake Maye | 1.0% | 0.0 pts | 0 contracts |
+| Sam Darnold | 1.0% | 0.0 pts | 0 contracts |
+| Bryce Young | 1.0% | 0.0 pts | 4.6K contracts |
+| Jonathan Taylor | 1.0% | 0.0 pts | 0 contracts |
+| Bo Nix | 1.0% | 0.0 pts | 0 contracts |
+| Michael Penix Jr | 1.0% | 0.0 pts | 0 contracts |
+| Aaron Rodgers | 1.0% | 0.0 pts | 935 contracts |
+| JJ McCarthy | 1.0% | 0.0 pts | 0 contracts |
+| Justin Jefferson | 1.0% | 0.0 pts | 0 contracts |
+| Ja'Marr Chase | 1.0% | 0.0 pts | 0 contracts |
+| Saquon Barkley | 1.0% | 0.0 pts | 0 contracts |
+| Cam Ward | 1.0% | 0.0 pts | 0 contracts |
+| Puka Nacua | 1.0% | 0.0 pts | 0 contracts |
+| Christian McCaffrey | 1.0% | 0.0 pts | 25 contracts |
+| Myles Garrett | 1.0% | 0.0 pts | 0 contracts |
+| Micah Parsons | 1.0% | 0.0 pts | 0 contracts |
+| Jaxson Dart | 1.0% | 0.0 pts | 0 contracts |
+| Tyler Shough | 1.0% | 0.0 pts | 0 contracts |
+| A.J. Brown | 1.0% | 0.0 pts | 0 contracts |
+| Josh Jacobs | 1.0% | 0.0 pts | 0 contracts |
+| CeeDee Lamb | 1.0% | 0.0 pts | 0 contracts |
+| Daniel Jones | 1.0% | 0.0 pts | 0 contracts |
+| Tie/Co-Winners | 1.0% | 0.0 pts | 5.2K contracts |
+| Kenneth Walker | 1.0% | 0.0 pts | 94 contracts |
+| Derrick Henry | 1.0% | 0.0 pts | 0 contracts |
+| Deshaun Watson | 1.0% | 0.0 pts | 0 contracts |
+| Kirk Cousins | 1.0% | 0.0 pts | 1.0K contracts |
+
+### 4. [Finance] Bitcoin above ___ on January 1? — _Top Mover: 50,000_
+- **Primary Source:** Polymarket | **Signal:** Breakout (Heavy Money + Sharp Swing)
+- **Top-Moving Option:** 50,000 — **21.5%** (**24h Move:** -55.0 pts)
+- **24h Activity (Top Mover):** $95.5K (**15.6x** platform average)
+- **Why It Flagged:** Heavy Activity (15.6x platform avg) • Sharp Odds Swing (-55.0 pts in 24h)
+- **Primary Link:** https://polymarket.com/event/bitcoin-above-on-january-1-2027
 - **Equivalent on Kalshi:** _No direct equivalent market found on Kalshi today._
 
-#### All Options on Polymarket (4 active options)
+#### All Options on Polymarket (11 active options)
 | Option | Current Odds | 24h Move | 24h Activity |
 | --- | ---: | ---: | ---: |
-| **4 ⭐ Top Mover** | 65.0% | -12.0 pts | $250.6K |
-| 5 | 30.3% | +10.8 pts | $14.0K |
-| 7+ | 1.8% | -0.1 pts | $13.8K |
-| 6 | 1.5% | +0.6 pts | $12.1K |
+| 40,000 | 100.0% | +0.1 pts | $17.3K |
+| 42,000 | 100.0% | +0.1 pts | $13.4K |
+| 44,000 | 99.9% | +0.4 pts | $40.7K |
+| 46,000 | 99.9% | +0.8 pts | $49.2K |
+| 48,000 | 98.8% | +1.5 pts | $117.2K |
+| **50,000 ⭐ Top Mover** | 21.0% | -55.5 pts | $95.6K |
+| 52,000 | 0.5% | -25.9 pts | $79.4K |
+| 58,000 | 0.1% | -0.4 pts | $2.9K |
+| 54,000 | 0.1% | -5.5 pts | $34.2K |
+| 56,000 | 0.1% | -1.7 pts | $13.3K |
+| 60,000 | 0.1% | -0.3 pts | $8.0K |
+
+### 5. [Politics] Israel x Iran ceasefire continues through...? — _Top Mover: January 1, 2027_
+- **Primary Source:** Polymarket | **Signal:** Heavy Betting Activity
+- **Top-Moving Option:** January 1, 2027 — **95.5%** (**24h Move:** +4.0 pts)
+- **24h Activity (Top Mover):** $537.9K (**87.7x** platform average)
+- **Why It Flagged:** Heavy Activity (87.7x platform avg)
+- **Primary Link:** https://polymarket.com/event/israel-x-iran-ceasefire-continues-throughptptpt-20261126
+- **Equivalent on Kalshi:** _No direct equivalent market found on Kalshi today._
+
+#### All Options on Polymarket (16 active options)
+| Option | Current Odds | 24h Move | 24h Activity |
+| --- | ---: | ---: | ---: |
+| **January 1, 2027 ⭐ Top Mover** | 95.8% | +7.8 pts | $538.5K |
+| January 2, 2027 | 82.5% | +3.5 pts | $419.3K |
+| January 3, 2027 | 78.5% | +3.0 pts | $215.9K |
+| January 4, 2027 | 77.0% | +5.5 pts | $110.5K |
+| January 5, 2027 | 76.0% | +6.5 pts | $88.9K |
+| January 8, 2027 | 73.5% | +7.5 pts | $49.1K |
+| January 10, 2027 | 70.0% | +2.0 pts | $28.3K |
+| January 12, 2027 | 69.0% | +1.5 pts | $11.9K |
+| January 15, 2027 | 66.0% | +1.5 pts | $21.6K |
+| January 22, 2027 | 60.5% | -2.5 pts | $23.6K |
+| January 31, 2027 | 52.5% | -9.5 pts | $138.1K |
+| February 28, 2027 | 47.5% | -3.0 pts | $59.8K |
+| March 31, 2027 | 41.0% | -2.0 pts | $19.7K |
+| June 30, 2027 | 33.5% | — | $7.6K |
+| September 30, 2027 | 28.0% | -1.0 pts | $4.2K |
+| December 31, 2027 | 24.5% | -2.0 pts | $9.4K |
 
 ---
 _Automated by **Market Scanner** (`agents/market-scanner/`) for Public Sentiment HQ. News Researcher, Graph Agent, Lead Journalist, Fact-Checker & WordPress Publisher read structured JSON (including full option arrays `allOptions`) at `reports/market-scanner/latest.json`._
