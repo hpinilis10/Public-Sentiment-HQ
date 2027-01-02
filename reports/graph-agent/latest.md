@@ -1,6 +1,6 @@
-# Graph Agent — Daily Interactive Article Charts (2027-01-01)
+# Graph Agent — Daily Interactive Article Charts (2027-01-02)
 
-- **Generated:** Jan 1, 2027, 6:31 AM EST
+- **Generated:** Jan 2, 2027, 10:55 AM EST
 - **Source Brief:** `reports/market-scanner/latest.json` (5 stories)
 - **Live Interactive Gallery:** [Preview & Copy All 5 Interactive Charts](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/)
 
@@ -11,66 +11,66 @@ Each chart below is an interactive WordPress-ready graph with **3 toggleable vie
 
 ---
 
-## 1. Philadelphia vs San Francisco: Touchdowns
-- **Category:** Sports | **Top Mover (Main Driver):** Kaelon Black: 1+
-- **Platforms Included:** Kalshi
-- **Polymarket:** No direct matching market listed today
-- **Kalshi (40 live options):** Christian McCaffrey: 1+ (64.0%), ★ Kaelon Black: 1+ (60.0%), George Kittle: 1+ (43.0%), Keenan Allen: 1+ (31.5%), Christian McCaffrey: 2+ (31.5%), Demarcus Robinson: 1+ (25.5%) — [View on Kalshi](https://kalshi.com/markets/kxnfltd)
-- **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNFLTD-27JAN03PHISF-SFKBLACK26-1-embed.html)
+## 1. Iran leadership change by...?
+- **Category:** Politics | **Top Mover (Main Driver):** January 31, 2027
+- **Platforms Included:** Polymarket
+- **Polymarket (5 live options):** December 31, 2027 (82.0%), June 30, 2027 (81.0%), March 31, 2027 (79.0%), February 28, 2027 (78.0%), ★ January 31, 2027 (74.2%) — [View on Polymarket](https://polymarket.com/event/iran-leadership-change-by)
+- **Kalshi:** No direct matching market listed today
+- **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-8114514-embed.html)
 - **WordPress Custom HTML Embed:**
 ```html
-<iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNFLTD-27JAN03PHISF-SFKBLACK26-1-embed.html" style="width:100%;height:1040px;border:0;border-radius:14px;" loading="lazy" title="Philadelphia vs San Francisco: Touchdowns interactive chart"></iframe>
+<iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-8114514-embed.html" style="width:100%;height:1040px;border:0;border-radius:14px;" loading="lazy" title="Iran leadership change by...? interactive chart"></iframe>
 ```
 
 ---
 
-## 2. Elon Musk # tweets December 25 - January 1, 2027?
-- **Category:** Politics | **Top Mover (Main Driver):** 320-339
+## 2. Aaron Rodgers Next Team
+- **Category:** Sports | **Top Mover (Main Driver):** New York G
 - **Platforms Included:** Polymarket & Kalshi
-- **Polymarket (14 live options):** ★ 320-339 (82.0%), 340-359 (16.1%), 360-379 (1.9%), 380-399 (0.3%), 400-419 (0.1%), 420-439 (0.1%) — [View on Polymarket](https://polymarket.com/event/elon-musk-of-tweets-december-25-january-1-2027)
-- **Kalshi (29 live options):** ★ Elon Musk (99.0%), Xi Jinping (96.5%), Mark Carney (93.5%), Andy Burnham (93.0%), Claudia Sheinbaum (93.0%), Narendra Modi (92.0%) — [View on Kalshi](https://kalshi.com/markets/kxtrumpmeeting)
-- **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7978154-embed.html)
+- **Polymarket (33 live options):** No Team (50.8%), ★ New York Giants (39.5%), New England Patriots (1.3%), Green Bay Packers (0.4%), Pittsburgh Steelers (0.1%), Arizona Cardinals (0.1%) — [View on Polymarket](https://polymarket.com/event/pro-football-aaron-rodgers-next-team-2026)
+- **Kalshi (33 live options):** Retires / No Team (81.0%), ★ New York G (19.0%), Pittsburgh (1.0%), Arizona (0.5%), Atlanta (0.5%), Baltimore (0.5%) — [View on Kalshi](https://kalshi.com/markets/kxnflnextteam)
+- **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNFLNEXTTEAM-27ARODGERS8-NYG-embed.html)
 - **WordPress Custom HTML Embed:**
 ```html
-<iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7978154-embed.html" style="width:100%;height:1040px;border:0;border-radius:14px;" loading="lazy" title="Elon Musk # tweets December 25 - January 1, 2027? interactive chart"></iframe>
+<iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNFLNEXTTEAM-27ARODGERS8-NYG-embed.html" style="width:100%;height:1040px;border:0;border-radius:14px;" loading="lazy" title="Aaron Rodgers Next Team interactive chart"></iframe>
 ```
 
 ---
 
-## 3. MVP Winner?
-- **Category:** Sports | **Top Mover (Main Driver):** Joe Burrow
-- **Platforms Included:** Kalshi
-- **Polymarket:** No direct matching market listed today
-- **Kalshi (40 live options):** Brock Purdy (63.0%), Josh Allen (18.0%), Jaxon Smith-Njigba (13.0%), ★ Joe Burrow (5.0%), Jahmyr Gibbs (1.0%), Ashton Jeanty (0.5%) — [View on Kalshi](https://kalshi.com/markets/kxnflmvp)
-- **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNFLMVP-27-JBUR-embed.html)
+## 3. College Football National Championship Winner
+- **Category:** Sports | **Top Mover (Main Driver):** Georgia
+- **Platforms Included:** Polymarket & Kalshi
+- **Polymarket (4 live options):** ★ Georgia (77.5%), Notre Dame (68.5%), Utah (34.1%), Texas (17.0%) — [View on Polymarket](https://polymarket.com/event/ncaa-football-team-to-make-national-championship-20260804160450277)
+- **Kalshi (5 live options):** ★ Georgia (56.0%), Notre Dame (26.0%), Texas (10.0%), Utah (9.0%), Wake Forest (4.0%) — [View on Kalshi](https://kalshi.com/markets/kxncaaf)
+- **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNCAAF-27-UGA-embed.html)
 - **WordPress Custom HTML Embed:**
 ```html
-<iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNFLMVP-27-JBUR-embed.html" style="width:100%;height:1040px;border:0;border-radius:14px;" loading="lazy" title="MVP Winner? interactive chart"></iframe>
+<iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNCAAF-27-UGA-embed.html" style="width:100%;height:1040px;border:0;border-radius:14px;" loading="lazy" title="College Football National Championship Winner interactive chart"></iframe>
 ```
 
 ---
 
-## 4. Bitcoin above ___ on January 1?
-- **Category:** Finance | **Top Mover (Main Driver):** 50,000
+## 4. Will the Iranian regime fall by March 31, 2027?
+- **Category:** Politics | **Top Mover (Main Driver):** Yes
 - **Platforms Included:** Polymarket
-- **Polymarket (11 live options):** 40,000 (100.0%), 42,000 (100.0%), 44,000 (99.9%), 46,000 (99.9%), 48,000 (98.7%), ★ 50,000 (20.0%) — [View on Polymarket](https://polymarket.com/event/bitcoin-above-on-january-1-2027)
+- **Polymarket (2 live options):** ★ Yes (6.9%), No (93.2%) — [View on Polymarket](https://polymarket.com/event/will-the-iranian-regime-fall-by-march-31-2027)
 - **Kalshi:** No direct matching market listed today
-- **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-8039305-embed.html)
+- **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7182826-embed.html)
 - **WordPress Custom HTML Embed:**
 ```html
-<iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-8039305-embed.html" style="width:100%;height:1040px;border:0;border-radius:14px;" loading="lazy" title="Bitcoin above ___ on January 1? interactive chart"></iframe>
+<iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7182826-embed.html" style="width:100%;height:1040px;border:0;border-radius:14px;" loading="lazy" title="Will the Iranian regime fall by March 31, 2027? interactive chart"></iframe>
 ```
 
 ---
 
-## 5. Israel x Iran ceasefire continues through...?
-- **Category:** Politics | **Top Mover (Main Driver):** January 1, 2027
-- **Platforms Included:** Polymarket
-- **Polymarket (16 live options):** ★ January 1, 2027 (95.7%), January 2, 2027 (82.5%), January 3, 2027 (77.0%), January 4, 2027 (77.0%), January 5, 2027 (76.0%), January 8, 2027 (74.0%) — [View on Polymarket](https://polymarket.com/event/israel-x-iran-ceasefire-continues-throughptptpt-20261126)
-- **Kalshi:** No direct matching market listed today
-- **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-8139999-embed.html)
+## 5. Pendulum · Rotten Tomatoes score
+- **Category:** Culture | **Top Mover (Main Driver):** Above 15
+- **Platforms Included:** Polymarket & Kalshi
+- **Polymarket (8 live options):** ★ 82+ (99.7%), 84+ (98.4%), 86+ (97.0%), 88+ (82.5%), 90+ (59.5%), 92+ (15.1%) — [View on Polymarket](https://polymarket.com/event/artificial-rotten-tomatoes-score-20270111)
+- **Kalshi (22 live options):** Above 5 (99.5%), Above 7 (99.5%), Above 10 (99.5%), Above 12 (99.0%), ★ Above 15 (98.0%), Above 17 (75.0%) — [View on Kalshi](https://kalshi.com/markets/kxrt)
+- **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXRT-PEN-15-embed.html)
 - **WordPress Custom HTML Embed:**
 ```html
-<iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-8139999-embed.html" style="width:100%;height:1040px;border:0;border-radius:14px;" loading="lazy" title="Israel x Iran ceasefire continues through...? interactive chart"></iframe>
+<iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXRT-PEN-15-embed.html" style="width:100%;height:1040px;border:0;border-radius:14px;" loading="lazy" title="Pendulum · Rotten Tomatoes score interactive chart"></iframe>
 ```
 

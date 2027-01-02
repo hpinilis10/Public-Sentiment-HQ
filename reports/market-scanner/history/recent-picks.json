@@ -1,50 +1,5 @@
 [
   {
-    "dateET": "2026-12-25",
-    "platform": "Polymarket",
-    "eventId": "1582802",
-    "marketId": "7905910",
-    "eventTitle": "Bitcoin above ___ on December 25?",
-    "yesProb": 0.981,
-    "vsAvgMultiple": 18
-  },
-  {
-    "dateET": "2026-12-25",
-    "platform": "Kalshi",
-    "eventId": "KXBILLS",
-    "marketId": "KXBILLS-CHIP",
-    "eventTitle": "Which bills will become law in 2026?",
-    "yesProb": 0.74,
-    "vsAvgMultiple": 37.15
-  },
-  {
-    "dateET": "2026-12-25",
-    "platform": "Polymarket",
-    "eventId": "1488034",
-    "marketId": "7580708",
-    "eventTitle": "What price will Bitcoin hit in December?",
-    "yesProb": 0.525,
-    "vsAvgMultiple": 19.4
-  },
-  {
-    "dateET": "2026-12-25",
-    "platform": "Polymarket",
-    "eventId": "1602851",
-    "marketId": "7987396",
-    "eventTitle": "Will Trump veto the chip export bill?",
-    "yesProb": 0.125,
-    "vsAvgMultiple": 12.4
-  },
-  {
-    "dateET": "2026-12-25",
-    "platform": "Kalshi",
-    "eventId": "KXLLM1-26DEC31",
-    "marketId": "KXLLM1-26DEC31-A",
-    "eventTitle": "Best AI at the end of 2026? (Arena AI)",
-    "yesProb": 0.021,
-    "vsAvgMultiple": 115.54
-  },
-  {
     "dateET": "2026-12-26",
     "platform": "Polymarket",
     "eventId": "1587490",
@@ -358,5 +313,50 @@
     "eventTitle": "Israel x Iran ceasefire continues through...?",
     "yesProb": 0.955,
     "vsAvgMultiple": 87.72
+  },
+  {
+    "dateET": "2027-01-02",
+    "platform": "Polymarket",
+    "eventId": "255195",
+    "marketId": "8114514",
+    "eventTitle": "Iran leadership change by...?",
+    "yesProb": 0.7425,
+    "vsAvgMultiple": 237.77
+  },
+  {
+    "dateET": "2027-01-02",
+    "platform": "Kalshi",
+    "eventId": "KXNFLNEXTTEAM-27ARODGERS8",
+    "marketId": "KXNFLNEXTTEAM-27ARODGERS8-NYG",
+    "eventTitle": "Aaron Rodgers Next Team",
+    "yesProb": 0.44,
+    "vsAvgMultiple": 211.78
+  },
+  {
+    "dateET": "2027-01-02",
+    "platform": "Kalshi",
+    "eventId": "KXNCAAF-27",
+    "marketId": "KXNCAAF-27-UGA",
+    "eventTitle": "College Football National Championship Winner",
+    "yesProb": 0.55,
+    "vsAvgMultiple": 512.69
+  },
+  {
+    "dateET": "2027-01-02",
+    "platform": "Polymarket",
+    "eventId": "1427657",
+    "marketId": "7182826",
+    "eventTitle": "Will the Iranian regime fall by March 31, 2027?",
+    "yesProb": 0.07,
+    "vsAvgMultiple": 63.11
+  },
+  {
+    "dateET": "2027-01-02",
+    "platform": "Kalshi",
+    "eventId": "KXRT-PEN",
+    "marketId": "KXRT-PEN-15",
+    "eventTitle": "Pendulum · Rotten Tomatoes score",
+    "yesProb": 0.98,
+    "vsAvgMultiple": 33.25
   }
 ]
