@@ -160,6 +160,7 @@ export function toGutenbergBlocks(article = {}) {
   }
   blocks.push(`<!-- wp:paragraph -->\n<p>${marketLink}<a href="${site}/why-it-works/">How prediction market odds work</a> · <a href="${site}/kalshi-vs-polymarket/">How to compare Kalshi and Polymarket</a></p>\n<!-- /wp:paragraph -->`);
 
+  blocks.push('<!-- wp:paragraph -->\n<p><strong>The Morning Sentiment</strong> — Get balanced reporting, market-implied probabilities, and what to watch next. <a href="https://publicsentiment.news/subscribe/">Subscribe free.</a></p>\n<!-- /wp:paragraph -->');
   return blocks.join('\n\n');
 }
 

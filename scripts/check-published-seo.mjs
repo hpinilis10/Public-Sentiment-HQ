@@ -148,7 +148,7 @@ export async function collectSitemap(root, fetchImpl = fetch) {
       if (!res.ok || new URL(res.url).origin !== origin) throw new Error(`HTTP ${res.status} or unexpected redirect`);
       const parsed = sitemapEntries(res.text);
       if (parsed.index) {
-        await Promise.all(parsed.entries.map(child => visit(child)));
+        for (const child of parsed.entries) await visit(child);
       } else {
         for (const entry of parsed.entries) if (urlKey(entry)) urls.add(urlKey(entry));
       }
@@ -170,11 +170,9 @@ function membership(sitemaps, key) {
 export async function auditReport(report, { siteUrl = 'https://publicsentiment.news', fetchImpl = fetch } = {}) {
   const base = siteUrl.replace(/\/$/, '');
   const origin = new URL(base).origin;
-  const [jetpack, yoast, robots] = await Promise.all([
-    collectSitemap(base + '/sitemap.xml', fetchImpl),
-    collectSitemap(base + '/sitemap_index.xml', fetchImpl),
-    readPublic(base + '/robots.txt', fetchImpl).catch(() => null)
-  ]);
+  const jetpack = await collectSitemap(base + '/sitemap.xml', fetchImpl);
+  const yoast = await collectSitemap(base + '/sitemap_index.xml', fetchImpl);
+  const robots = await readPublic(base + '/robots.txt', fetchImpl).catch(() => null);
   const sitemaps = { jetpack, yoast };
   const published = (report.results || []).filter(row => row.wpStatus === 'publish');
   async function checkArticle(row) {
@@ -187,8 +185,10 @@ export async function auditReport(report, { siteUrl = 'https://publicsentiment.n
     let details = {};
     try {
       const res = await readPublic(url, fetchImpl);
+      if (res.status !== 200) {
+        issues.push(`Public page returned HTTP ${res.status}; on-page SEO could not be verified.`);
+      } else {
       details = inspectHead(res.text, res.headers?.get('x-robots-tag') || '');
-      if (res.status !== 200) issues.push(`Public page returned HTTP ${res.status}.`);
       if (urlKey(res.url) !== key) issues.push('Article redirects away from the recorded permalink.');
       if (details.indexBlocked) issues.push('A robots meta tag or HTTP header blocks indexing.');
       if (!details.title) issues.push('Missing SEO title.');
@@ -201,6 +201,7 @@ export async function auditReport(report, { siteUrl = 'https://publicsentiment.n
         const missing = [['headline', details.hasHeadline], ['author', details.hasAuthor], ['image', details.hasImage],
           ['publication date', details.hasPublishedDate], ['modified date for an updated article', !row.updatedExisting || details.hasModifiedDate]].filter(([, ok]) => !ok).map(([name]) => name);
         issues.push(`Missing article structured-data fields: ${missing.join(', ')}.`);
+      }
       }
     } catch {
       issues.push('Could not fetch or inspect the public article.');
@@ -218,9 +219,11 @@ export async function auditReport(report, { siteUrl = 'https://publicsentiment.n
     const issues = [];
     try {
       const res = await readPublic(url, fetchImpl);
-      if (!res.ok) issues.push(`Utility page returned HTTP ${res.status}.`);
-      if (urlKey(res.url) !== key) issues.push('Utility page redirects away from its expected URL.');
-      if (!inspectHead(res.text, res.headers?.get('x-robots-tag') || '').indexBlocked) issues.push('Utility page is still indexable.');
+      if (!res.ok) issues.push(`Utility page returned HTTP ${res.status}; indexability could not be verified.`);
+      else {
+        if (urlKey(res.url) !== key) issues.push('Utility page redirects away from its expected URL.');
+        if (!inspectHead(res.text, res.headers?.get('x-robots-tag') || '').indexBlocked) issues.push('Utility page is still indexable.');
+      }
     } catch { issues.push('Could not inspect utility page.'); }
     const sitemap = membership(sitemaps, key);
     for (const [name, status] of Object.entries(sitemap)) {
@@ -229,10 +232,10 @@ export async function auditReport(report, { siteUrl = 'https://publicsentiment.n
     }
     return { slug, url, status: issues.length ? 'warning' : 'pass', issues, sitemap };
   }
-  const [articles, utilityPages] = await Promise.all([
-    Promise.all(published.map(checkArticle)),
-    Promise.all(SEO_UTILITY_PAGES.map(checkUtility))
-  ]);
+  // Sequential requests reduce load on the site's existing rate limiter. Never retry a denied page.
+  const articles = [], utilityPages = [];
+  for (const row of published) articles.push(await checkArticle(row));
+  for (const slug of SEO_UTILITY_PAGES) utilityPages.push(await checkUtility(slug));
   return {
     checkedAt: new Date().toISOString(),
     articlesChecked: articles.length,

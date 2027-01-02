@@ -56,7 +56,7 @@ jobs:
       - name: Test publishing and SEO safeguards (no live writes)
         id: seo_tests
         if: steps.time_check.outputs.should_run == 'true'
-        run: node --test tests/seo.test.mjs tests/market-comparability.test.mjs
+        run: node --test tests/seo.test.mjs tests/market-comparability.test.mjs tests/newsletter.test.mjs
 
       - name: Scan Polymarket & Kalshi top moving markets
         if: steps.time_check.outputs.should_run == 'true'

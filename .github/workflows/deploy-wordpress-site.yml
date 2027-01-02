@@ -35,7 +35,7 @@ jobs:
           node-version: '22'
 
       - name: Test publication safeguards (no live writes)
-        run: node --test tests/seo.test.mjs
+        run: node --test tests/seo.test.mjs tests/newsletter.test.mjs
 
       - name: Capture authenticated raw backup of original WordPress pages before deployment
         env:

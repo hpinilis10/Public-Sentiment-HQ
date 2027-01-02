@@ -1,6 +1,6 @@
 # WordPress Publisher — Chat Handoff (`wordpress-publisher`)
 
-- **Last Updated:** 2026-12-28 | **Status:** `completed` | **Role:** CMS Packaging & Distribution
+- **Last Updated:** 2027-01-02 | **Status:** `completed` | **Role:** CMS Packaging & Distribution
 - **Reports To:** Lead Journalist (`lead-journalist`) | **Direct Reports:** None | **Configured Model:** `Gemini 2.5 Flash`
 
 ## Token-Saving Context Rule
@@ -28,3 +28,7 @@ New chart embeds use a taller initial height and accept resize messages from the
 - `scripts/deploy-flow-preview.mjs` links markets and reader cards to real article URLs and sets Yoast noindex on the four search/duplicate utility pages. Keep the functional reader; do not point public article links to it.
 - `scripts/check-published-seo.mjs` checks public HTML, robots directives, canonical, metadata, article schema and both live sitemaps; daily run records warnings in newsroom JSON/Markdown and Actions summary. No indexing API or paid service.
 - Run `node --test tests/seo.test.mjs` (mocked, no writes) and `node scripts/check-published-seo.mjs --check-only` (read-only live check). Use next normal newsroom run to verify new metadata; never rerun live publishing just to test SEO.
+
+## Newsletter funnel — 2027-01-02
+- Native article footer links to `/subscribe/`; shared site templates use that verified route. Jetpack custom signup is revealed only after provider form validation, with a visible native fallback. No confirmed signups inferred from attempt events; newsletter auto-post remains off.
+- SEO checks now distinguish non-200 responses from missing metadata and fetch sequentially. Run `node --test tests/newsletter.test.mjs` before deployment. Verify mobile opt-in and delivery using a controlled email before launch.

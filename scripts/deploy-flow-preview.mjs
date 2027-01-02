@@ -16,7 +16,7 @@
  *   - /future/         (slug: future)         — 4:11 AM Caracas Case Study & Guide
  *   - /about/          (slug: about)          — About Public Sentiment & Mission
  *   - /faq-1/          (slug: faq-1)          — Frequently Asked Questions
- *   - /new-page/       (slug: new-page)       — The Morning Sentiment Newsletter Subscribe
+ *   - /subscribe/       (slug: subscribe)       — The Morning Sentiment Newsletter Subscribe
  *   - /search-results/ (slug: search-results) — Interactive Search Results Page
  *   - /flow-home/      (slug: flow-home)      — Homepage alias
  *   - /flow-markets/   (slug: flow-markets)   — Live Markets alias
@@ -867,7 +867,7 @@ function buildHeaderHtml(activeKey, seed) {
     ? 'class="flow-nav-link font-label text-label-lg text-light-primary whitespace-nowrap" aria-current="page"'
     : 'class="flow-nav-link font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change whitespace-nowrap"';
 
-  const nlTarget = activeKey === 'article' ? '#article-newsletter' : activeKey === 'home' ? '#newsletter' : '/new-page/';
+  const nlTarget = activeKey === 'article' ? '#article-newsletter' : activeKey === 'home' ? '#newsletter' : '/subscribe/';
 
   return `${buildTickerHtml(seed)}
     <!-- Masthead & Navigation -->
@@ -979,14 +979,14 @@ function buildFooterHtml() {
             <a href="/about/" class="font-body text-body-sm text-light-on-primary hover:underline">About</a>
             <a href="/future/" class="font-body text-body-sm text-light-on-primary hover:underline">Caracas Case Study</a>
             <a href="/faq-1/" class="font-body text-body-sm text-light-on-primary hover:underline">FAQ</a>
-            <a href="/new-page/" class="font-body text-body-sm text-light-on-primary hover:underline">Subscribe</a>
+            <a href="/subscribe/" class="font-body text-body-sm text-light-on-primary hover:underline">Subscribe</a>
           </div>
           <div class="col-span-12 md:col-span-3 flex flex-col gap-gutter-sm">
             <span class="font-label text-label-md uppercase text-light-on-primary-container">Editorial Desk</span>
             <p class="font-body text-body-sm text-light-on-primary-container">
               Tips, corrections, and market anomalies: <a href="mailto:desk@publicsentiment.news" class="text-dark-tertiary hover:underline">desk@publicsentiment.news</a>
             </p>
-            <a href="/new-page/" class="mt-2 inline-flex items-center gap-1 font-mono text-mono-sm text-light-on-primary hover:text-dark-tertiary">
+            <a href="/subscribe/" class="mt-2 inline-flex items-center gap-1 font-mono text-mono-sm text-light-on-primary hover:text-dark-tertiary">
               Subscribe to The Morning Sentiment →
             </a>
           </div>
@@ -1054,11 +1054,23 @@ function buildSharedBootScript(pageType, seed) {
   function wireJetpackForms(){
     var jpSrc = document.getElementById('flow-jp-source');
     var wpForm = jpSrc ? jpSrc.querySelector('form') : null;
-    if (!wpForm) return;
-    var action = wpForm.getAttribute('action') || 'https://wordpress.com/email-subscriptions';
+    if (!wpForm) {
+      if (jpSrc) jpSrc.insertAdjacentHTML('beforeend', '<p>Signup is temporarily unavailable. Please try again later.</p>');
+      return;
+    }
+    var rawAction = wpForm.getAttribute('action');
+    var action;
+    try {
+      action = new URL(rawAction, window.location.href);
+      if (!rawAction || action.origin !== 'https://wordpress.com' || action.pathname.replace(/\\/$/, '') !== '/email-subscriptions') return;
+    } catch (_) { return; }
     var hiddens = Array.prototype.slice.call(wpForm.querySelectorAll('input[type="hidden"]'));
-    document.querySelectorAll('.flow-nl-form').forEach(function(form){
-      form.setAttribute('action', action);
+    var required = ['action', 'blog_id', '_wpnonce'];
+    if (!required.every(function(name){ return hiddens.some(function(inp){ return inp.name === name && inp.value; }); })) return;
+    var forms = document.querySelectorAll('.flow-nl-form');
+    if (!forms.length) return;
+    forms.forEach(function(form){
+      form.setAttribute('action', action.href);
       form.setAttribute('method', 'post');
       hiddens.forEach(function(inp){
         if (!form.querySelector('input[name="' + inp.name + '"]')) {
@@ -1067,7 +1079,13 @@ function buildSharedBootScript(pageType, seed) {
           form.appendChild(clone);
         }
       });
+      form.addEventListener('submit', function(){
+        // An attempt is NOT a confirmed subscription. No email or PII is sent to analytics.
+        if (typeof window.gtag === 'function') window.gtag('event', 'newsletter_signup_attempt', { signup_placement: form.id || PAGE_TYPE });
+      });
+      form.hidden = false;
     });
+    jpSrc.hidden = true;
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wireJetpackForms);
   else wireJetpackForms();
@@ -1603,24 +1621,24 @@ function buildHomepage(seed) {
         <div class="grid grid-cols-12 gap-gutter-xl items-center">
           <div class="col-span-12 lg:col-span-7 flex flex-col gap-gutter-xs">
             <span class="font-label text-label-md uppercase tracking-wider text-accent">The Morning Sentiment</span>
-            <h2 class="font-headline text-headline-lg text-light-on-surface text-balance">Sign up to read the news before it happens.</h2>
+            <h2 class="font-headline text-headline-lg text-light-on-surface text-balance">Know what happened. Understand what might happen next.</h2>
             <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
-              We use your email address to send the Public Sentiment newsletter — daily probability swings, catalyst breakdowns, and zero punditry. We never sell your information.
+              Get the stories that matter, what prediction markets are signaling, and the next developments to watch. Free to subscribe.
             </p>
           </div>
           <div class="col-span-12 lg:col-span-5">
-            <form id="newsletter-form" class="flow-nl-form flex flex-col sm:flex-row items-stretch sm:items-end gap-gutter-sm" action="https://wordpress.com/email-subscriptions" method="post">
+            <form hidden id="newsletter-form" class="flow-nl-form flex flex-col sm:flex-row items-stretch sm:items-end gap-gutter-sm" action="https://wordpress.com/email-subscriptions" method="post">
               <label class="flex-1 flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-md text-light-on-surface">Email address</span>
                 <input id="newsletter-email" name="email" type="email" required placeholder="you@domain.com" inputmode="email" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant border border-light-outline-variant rounded-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
               </label>
               <button type="submit" name="jetpack_subscriptions_widget" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-light-primary-container transition-colors shrink-0">
-                <span class="font-label text-label-lg">See The Future</span>
+                <span class="font-label text-label-lg">Subscribe free</span>
               </button>
             </form>
             <div class="flex items-center justify-between gap-2 mt-gutter-sm">
-              <span class="font-body text-body-sm text-light-on-surface-variant">100% free · Instant 6:00 AM ET edition.</span>
-              <a href="/new-page/" class="font-label text-label-md text-light-primary hover:underline">What's Inside →</a>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Free · Confirm your subscription if prompted.</span>
+              <a href="/subscribe/" class="font-label text-label-md text-light-primary hover:underline">What's Inside →</a>
             </div>
           </div>
         </div>
@@ -1820,10 +1838,10 @@ function buildHomepage(seed) {
 <!-- /wp:html -->
 
 <!-- wp:html -->
-<div id="flow-jp-source" style="display:none" aria-hidden="true">
+<div id="flow-jp-source" style="max-width:680px;margin:24px auto;padding:20px;background:#F7F6F0;color:#202D40;border:1px solid #A9AAA3;border-radius:4px"><p style="font-weight:700;margin-bottom:8px;">The Morning Sentiment — subscribe free</p><p style="margin-bottom:12px;">Confirm your subscription if prompted. Unsubscribe through your emails.</p>
 <!-- /wp:html -->
 
-<!-- wp:jetpack/subscriptions {"submitButtonText":"See The Future","subscribePlaceholder":"you@domain.com","showSubscribersTotal":false} /-->
+<!-- wp:jetpack/subscriptions {"submitButtonText":"Subscribe free","subscribePlaceholder":"you@domain.com","showSubscribersTotal":false} /-->
 
 <!-- wp:html -->
 </div>
@@ -1960,12 +1978,12 @@ function buildArticlePage(seed) {
           <section id="article-newsletter" class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-xl mt-gutter-md flex flex-col gap-gutter-md">
             <div class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-md uppercase tracking-wider text-accent">The Morning Sentiment</span>
-              <h3 class="font-headline text-headline-md text-light-on-surface">Sign up to read the news before it happens</h3>
+              <h3 class="font-headline text-headline-md text-light-on-surface">Know what happened. Understand what might happen next.</h3>
               <p class="font-body text-body-md text-light-on-surface-variant">
-                We use your email address to send the Public Sentiment newsletter — daily probability swings, catalyst timelines, and verified reporting.
+                Get balanced reporting, meaningful probability shifts, and the public conversation in your inbox. Free to subscribe.
               </p>
             </div>
-            <form id="article-newsletter-form" class="flow-nl-form flex flex-col sm:flex-row items-stretch sm:items-end gap-gutter-sm" action="https://wordpress.com/email-subscriptions" method="post">
+            <form hidden id="article-newsletter-form" class="flow-nl-form flex flex-col sm:flex-row items-stretch sm:items-end gap-gutter-sm" action="https://wordpress.com/email-subscriptions" method="post">
               <label class="flex-1 flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-md text-light-on-surface">Email address</span>
                 <input name="email" type="email" required placeholder="you@domain.com" inputmode="email" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant border border-light-outline-variant rounded-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
@@ -2241,7 +2259,7 @@ function buildArticlePage(seed) {
 <!-- /wp:html -->
 
 <!-- wp:html -->
-<div id="flow-jp-source" style="display:none" aria-hidden="true">
+<div id="flow-jp-source" style="max-width:680px;margin:24px auto;padding:20px;background:#F7F6F0;color:#202D40;border:1px solid #A9AAA3;border-radius:4px"><p style="font-weight:700;margin-bottom:8px;">The Morning Sentiment — subscribe free</p><p style="margin-bottom:12px;">Confirm your subscription if prompted. Unsubscribe through your emails.</p>
 <!-- /wp:html -->
 
 <!-- wp:jetpack/subscriptions {"submitButtonText":"Subscribe","subscribePlaceholder":"you@domain.com","showSubscribersTotal":false} /-->
@@ -3481,7 +3499,7 @@ function buildMethodologyPage(seed, focusSection = 'standards') {
       <div class="grid grid-cols-12 gap-gutter-xl items-center">
         <div class="col-span-12 lg:col-span-7 flex flex-col gap-gutter-md">
           <span class="font-label text-label-md uppercase tracking-wider text-accent">About Public Sentiment</span>
-          <h2 class="font-display text-headline-lg text-light-on-surface">The Crowds See The Future. Stop Guessing. Start Predicting.</h2>
+          <h2 class="font-display text-headline-lg text-light-on-surface">The Crowds Subscribe free. Stop Guessing. Start Predicting.</h2>
           <p class="font-body text-body-lg text-light-on-surface">
             Every forecast starts with a question. We follow what people are willing to wager on the answer, then look for the reporting that helps explain the price.
           </p>
@@ -3562,7 +3580,7 @@ function buildMethodologyPage(seed, focusSection = 'standards') {
     comparison: { title: 'Kalshi vs. Polymarket — Public Sentiment', eyebrow: 'Prediction Market Guide', h1: 'Kalshi vs. Polymarket: How to compare odds' },
     wisdom: { title: 'Why It Works · Wisdom of Crowds — Public Sentiment', eyebrow: 'Wisdom of Crowds · Trust The Record', h1: 'Why It Works: Real-Money Consensus Over Solo Pundits' },
     future: { title: 'A New Way To Read The News — Public Sentiment', eyebrow: 'Case Study · 4:11 AM Smoke Alarm', h1: 'A New Way To Read The News' },
-    about: { title: 'About Public Sentiment — The Crowds See The Future', eyebrow: 'About Public Sentiment', h1: 'The Crowds See The Future. Stop Guessing. Start Predicting.' },
+    about: { title: 'About Public Sentiment — The Crowds Subscribe free', eyebrow: 'About Public Sentiment', h1: 'The Crowds Subscribe free. Stop Guessing. Start Predicting.' },
     faq: { title: 'Frequently Asked Questions — Public Sentiment', eyebrow: 'Reader Reference · FAQ', h1: 'Frequently Asked Questions' }
   }[focusSection] || { title: 'Methodology — Public Sentiment', eyebrow: 'Standards', h1: 'How Public Sentiment Works' };
 
@@ -3599,17 +3617,17 @@ function buildMethodologyPage(seed, focusSection = 'standards') {
       <section class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-xl grid grid-cols-12 gap-gutter-lg items-center">
         <div class="col-span-12 lg:col-span-6 flex flex-col gap-gutter-xs">
           <span class="font-label text-label-md uppercase text-accent">Subscribe</span>
-          <h2 class="font-headline text-headline-md text-light-on-surface">Sign up to read the news before it happens.</h2>
-          <p class="font-body text-body-sm text-light-on-surface-variant">We use your email address to send the Public Sentiment newsletter. We never sell your information.</p>
+          <h2 class="font-headline text-headline-md text-light-on-surface">Know what happened. Understand what might happen next.</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Subscribe to receive The Morning Sentiment by email. Confirm your subscription if prompted; unsubscribe through your emails.</p>
         </div>
         <div class="col-span-12 lg:col-span-6">
-          <form class="flow-nl-form flex flex-col sm:flex-row items-stretch sm:items-end gap-gutter-sm" action="https://wordpress.com/email-subscriptions" method="post">
+          <form hidden class="flow-nl-form flex flex-col sm:flex-row items-stretch sm:items-end gap-gutter-sm" action="https://wordpress.com/email-subscriptions" method="post">
             <label class="flex-1 flex flex-col gap-gutter-xs">
               <span class="font-label text-label-md text-light-on-surface">Email address</span>
               <input name="email" type="email" required placeholder="you@domain.com" inputmode="email" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant border border-light-outline-variant rounded-sm font-body text-body-md">
             </label>
             <button type="submit" name="jetpack_subscriptions_widget" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-light-primary-container transition-colors shrink-0">
-              <span class="font-label text-label-lg">See The Future</span>
+              <span class="font-label text-label-lg">Subscribe free</span>
             </button>
           </form>
         </div>
@@ -3624,10 +3642,10 @@ function buildMethodologyPage(seed, focusSection = 'standards') {
 <!-- /wp:html -->
 
 <!-- wp:html -->
-<div id="flow-jp-source" style="display:none" aria-hidden="true">
+<div id="flow-jp-source" style="max-width:680px;margin:24px auto;padding:20px;background:#F7F6F0;color:#202D40;border:1px solid #A9AAA3;border-radius:4px"><p style="font-weight:700;margin-bottom:8px;">The Morning Sentiment — subscribe free</p><p style="margin-bottom:12px;">Confirm your subscription if prompted. Unsubscribe through your emails.</p>
 <!-- /wp:html -->
 
-<!-- wp:jetpack/subscriptions {"submitButtonText":"See The Future","subscribePlaceholder":"you@domain.com","showSubscribersTotal":false} /-->
+<!-- wp:jetpack/subscriptions {"submitButtonText":"Subscribe free","subscribePlaceholder":"you@domain.com","showSubscribersTotal":false} /-->
 
 <!-- wp:html -->
 </div>
@@ -3639,11 +3657,10 @@ function buildMethodologyPage(seed, focusSection = 'standards') {
 function buildSubscribePage(seed) {
   const posts = seed.posts || [];
   const leadPost = posts[0] || {};
-  const markets = (seed.markets || []).slice(0, 3);
-  const issueNum = 140 + posts.length;
+  const markets = (seed.markets || []).filter(m => Number.isFinite(m.yesProb) && m.yesProb >= 0 && m.yesProb <= 1).slice(0, 3);
 
   const numbersHtml = markets.map((m, i) => {
-    const pct = Math.round((m.yesProb ?? 0.5) * 100);
+    const pct = Math.round(m.yesProb * 100);
     const d = Number(m.delta24hPts || 0);
     const cls = d >= 0 ? 'text-market-up' : 'text-market-down';
     const dSign = d >= 0 ? `+${Math.round(d)}` : `${Math.round(d)}`;
@@ -3651,7 +3668,7 @@ function buildSubscribePage(seed) {
     return `
       <div class="flex items-center justify-between gap-4 py-gutter-xs ${borderCls}">
         <a href="${escapeHtml(marketArticlePath(m, seed.posts || []))}" class="font-body text-body-md text-light-on-surface hover:text-light-primary hover:underline">${escapeHtml(m.eventTitle)}${m.outcomeLabel ? ` (${escapeHtml(m.outcomeLabel)})` : ''}</a>
-        <span class="font-mono text-mono-md ${cls} tabular-nums shrink-0">${pct}% (${dSign})</span>
+        <span class="font-mono text-mono-md ${cls} tabular-nums shrink-0">${escapeHtml(m.platform || "Market")} · ${pct}% (${dSign} pts)</span>
       </div>`;
   }).join('\n');
 
@@ -3665,55 +3682,39 @@ function buildSubscribePage(seed) {
     <div class="max-w-7xl mx-auto px-page-margin py-section">
       <div class="grid grid-cols-12 gap-gutter-xl items-start">
 
-        <!-- Left 6 Columns: Pitch + Beat Preferences + Jetpack Signup Form -->
+        <!-- Left 6 Columns: Pitch + Jetpack Signup Form -->
         <section class="col-span-12 lg:col-span-6 flex flex-col gap-gutter-lg">
           <div class="flex flex-col gap-gutter-sm">
             <span class="font-label text-label-md uppercase tracking-wider text-accent">The Morning Sentiment</span>
-            <h1 class="flow-hero-title font-display text-display-lg text-light-on-surface text-balance">Read the news before it happens.</h1>
+            <h1 class="flow-hero-title font-display text-display-lg text-light-on-surface text-balance">Understand the headlines. See what could come next.</h1>
             <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
-              Sign up to read the news before it happens — a five-minute morning briefing on overnight prediction market swings, catalyst calendars, and real-money probabilities across Polymarket and Kalshi.
+              Know what happened. Understand what might happen next. — a five-minute morning briefing on overnight prediction market swings, catalyst calendars, and real-money probabilities across Polymarket and Kalshi.
             </p>
           </div>
 
-          <form id="subscribe-form" class="flow-nl-form bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-xl flex flex-col gap-gutter-lg" action="https://wordpress.com/email-subscriptions" method="post">
+          <form hidden id="subscribe-form" class="flow-nl-form bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-xl flex flex-col gap-gutter-lg" action="https://wordpress.com/email-subscriptions" method="post">
             <label class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-md text-light-on-surface">Email address</span>
               <input name="email" type="email" required placeholder="you@domain.com" inputmode="email" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant border border-light-outline-variant rounded-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
             </label>
 
-            <fieldset class="flex flex-col gap-gutter-sm">
-              <legend class="font-label text-label-md text-light-on-surface mb-gutter-xs">Categories covered in every edition (included free)</legend>
-              <div class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm">
-                <label class="flex items-center gap-gutter-sm p-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-sm cursor-pointer">
-                  <input type="checkbox" checked class="sub-beat rounded-sm border-light-outline text-light-primary focus:ring-light-primary" value="politics">
-                  <span class="font-body text-body-sm text-light-on-surface">Politics</span>
-                </label>
-                <label class="flex items-center gap-gutter-sm p-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-sm cursor-pointer">
-                  <input type="checkbox" checked class="sub-beat rounded-sm border-light-outline text-light-primary focus:ring-light-primary" value="culture">
-                  <span class="font-body text-body-sm text-light-on-surface">Culture</span>
-                </label>
-                <label class="flex items-center gap-gutter-sm p-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-sm cursor-pointer">
-                  <input type="checkbox" checked class="sub-beat rounded-sm border-light-outline text-light-primary focus:ring-light-primary" value="finance">
-                  <span class="font-body text-body-sm text-light-on-surface">Finance</span>
-                </label>
-                <label class="flex items-center gap-gutter-sm p-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-sm cursor-pointer">
-                  <input type="checkbox" checked class="sub-beat rounded-sm border-light-outline text-light-primary focus:ring-light-primary" value="tech">
-                  <span class="font-body text-body-sm text-light-on-surface">Tech</span>
-                </label>
-                <label class="flex items-center gap-gutter-sm p-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-sm cursor-pointer">
-                  <input type="checkbox" checked class="sub-beat rounded-sm border-light-outline text-light-primary focus:ring-light-primary" value="sports">
-                  <span class="font-body text-body-sm text-light-on-surface">Sports</span>
-                </label>
-              </div>
-            </fieldset>
+            <div class="border-t border-light-outline-variant pt-gutter-md">
+              <p class="font-label text-label-md text-light-on-surface mb-gutter-xs">What you'll get</p>
+              <ul class="list-disc pl-5 space-y-2 font-body text-body-sm text-light-on-surface-variant">
+                <li>The lead story and why it matters</li>
+                <li>Probability shifts, with context and source labels</li>
+                <li>Public chatter, clearly separated from verified facts</li>
+                <li>What to watch next across politics, business, tech, culture and sports</li>
+              </ul>
+            </div>
 
             <button type="submit" name="jetpack_subscriptions_widget" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-light-primary-container transition-colors">
               <span class="font-label text-label-lg">Subscribe</span>
             </button>
 
-            <p id="subscribe-status" hidden class="font-body text-body-sm text-market-up">Submitting your subscription to The Morning Sentiment...</p>
+            <p id="subscribe-status" role="status" hidden class="font-body text-body-sm text-light-on-surface-variant">Continuing to the subscription provider. Check your inbox for any confirmation request.</p>
             <p class="font-body text-body-sm text-light-on-surface-variant">
-              We use your email address to send the Public Sentiment newsletter. We never sell your information.
+              Subscribe to receive The Morning Sentiment by email. Confirm your subscription if prompted; unsubscribe through your emails.
             </p>
           </form>
         </section>
@@ -3723,27 +3724,28 @@ function buildSubscribePage(seed) {
           <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden">
             <div class="bg-dark-surface text-dark-on-surface px-gutter-xl py-gutter-lg border-b border-dark-outline-variant flex items-center justify-between">
               <div class="flex flex-col gap-gutter-xs">
-                <span class="font-mono text-mono-sm text-dark-tertiary uppercase">Live Issue Preview · #${issueNum}</span>
+                <span class="font-mono text-mono-sm text-dark-tertiary uppercase">Sample briefing</span>
                 <span class="font-headline text-headline-sm text-dark-on-surface">The Morning Sentiment</span>
               </div>
-              <span class="font-mono text-mono-sm text-dark-on-surface-variant">Daily 6:00 AM ET</span>
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant">${escapeHtml(seed.dateLabel || 'Recent coverage')}</span>
             </div>
 
             <div class="p-gutter-xl flex flex-col gap-gutter-lg">
               <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-md">
-                <span class="font-label text-label-md uppercase text-accent">Today’s Lead Shift · ${escapeHtml(getBeatDisplay(leadPost.category || 'Markets'))}</span>
+                <span class="font-label text-label-md uppercase text-accent">From our newsroom · ${escapeHtml(getBeatDisplay(leadPost.category || 'Markets'))}</span>
                 <h2 class="font-headline text-headline-md text-light-on-surface text-balance">${escapeHtml(leadPost.title || 'Latest Market Dispatch')}</h2>
                 <p class="font-body text-body-md text-light-on-surface-variant">${escapeHtml(leadPost.excerpt || '')}</p>
               </div>
 
               <div class="flex flex-col gap-gutter-sm">
-                <span class="font-label text-label-md uppercase text-light-on-surface-variant">Top 3 Market Moves Right Now</span>
-                ${numbersHtml}
+                <span class="font-label text-label-md uppercase text-light-on-surface-variant">Market snapshot · ${escapeHtml(seed.dateLabel || 'Recent report')}</span>
+                ${numbersHtml || '<p>No verified market snapshot available.</p>'}
+                <p class="font-body text-body-sm text-light-on-surface-variant">Market-implied probabilities are not polls or guarantees. Snapshot figures can change.</p>
               </div>
 
               <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
                 <span class="font-body text-body-sm text-light-on-surface-variant">${escapeHtml(seed.dateLabel)} · ${escapeHtml(leadPost.readTime || '4 min read')}</span>
-                <a href="${escapeHtml(leadPost.link || '/sentiments/')}" class="font-label text-label-lg text-light-primary hover:underline">Read Today’s Lead Issue →</a>
+                <a href="${escapeHtml(leadPost.link || '/sentiments/')}" class="font-label text-label-lg text-light-primary hover:underline">Read the full story →</a>
               </div>
             </div>
           </div>
@@ -3771,10 +3773,10 @@ function buildSubscribePage(seed) {
 <!-- /wp:html -->
 
 <!-- wp:html -->
-<div id="flow-jp-source" style="display:none" aria-hidden="true">
+<div id="flow-jp-source" style="max-width:680px;margin:24px auto;padding:20px;background:#F7F6F0;color:#202D40;border:1px solid #A9AAA3;border-radius:4px"><p style="font-weight:700;margin-bottom:8px;">The Morning Sentiment — subscribe free</p><p style="margin-bottom:12px;">Confirm your subscription if prompted. Unsubscribe through your emails.</p>
 <!-- /wp:html -->
 
-<!-- wp:jetpack/subscriptions {"submitButtonText":"See The Future","subscribePlaceholder":"you@domain.com","showSubscribersTotal":false} /-->
+<!-- wp:jetpack/subscriptions {"submitButtonText":"Subscribe free","subscribePlaceholder":"you@domain.com","showSubscribersTotal":false} /-->
 
 <!-- wp:html -->
 </div>
@@ -3989,7 +3991,7 @@ const pageSeo = {
   future: ['Caracas Case Study | Public Sentiment', 'Explore Public Sentiment’s Caracas case study on reading prediction market signals alongside reporting and evidence.'],
   about: ['About Public Sentiment | Prediction Market News', 'Meet the newsroom covering prediction markets and learn how Public Sentiment reports on what Polymarket and Kalshi odds mean.'],
   'faq-1': ['Prediction Market FAQ | Public Sentiment', 'Find answers to common questions about prediction markets, implied probabilities, and how Public Sentiment reports on Polymarket and Kalshi.'],
-  'subscribe': ['Prediction Market Newsletter | Public Sentiment', 'Subscribe to The Morning Sentiment for news on overnight prediction market moves and what’s driving Polymarket and Kalshi odds.'],
+  'subscribe': ['Prediction Market Newsletter | Public Sentiment', 'Subscribe free to The Morning Sentiment: balanced reporting, prediction market probabilities, public chatter, and what to watch next.'],
   'search-results': ['Search Public Sentiment', 'Search Public Sentiment’s dispatch archive and tracked prediction markets.'],
   'flow-home': ['Public Sentiment | Home', 'Read recent prediction market reporting from Public Sentiment.'],
   'flow-markets': ['Prediction Market Dashboard | Public Sentiment', 'Explore the Public Sentiment dashboard for Polymarket and Kalshi odds.'],

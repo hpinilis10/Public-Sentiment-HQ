@@ -23,6 +23,8 @@ Use the supplied featured-media ID. Credit licensed file photos in the article w
 
 Open articles with the story text. Keep any article chart at its existing placeholder or placement.
 
+Add one clearly labeled free Morning Sentiment subscription callout after source and guide links, pointing to https://publicsentiment.news/subscribe/. Do not send newsletter emails or change subscriber preferences. Treat non-200 public pages as unverified, not evidence of missing metadata.
+
 After publishing, verify the live page status, crawl/index directives, canonical URL, SEO title and description, article structured data, and sitemap membership. Flag warnings in the newsroom report without republishing or changing fact-check decisions. Public article links use permanent WordPress URLs; dynamic reader/search/preview utility pages are excluded from search. Technical checks do not guarantee Google indexing.
 
 ## Code & Abilities
