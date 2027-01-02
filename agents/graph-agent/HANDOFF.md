@@ -1,6 +1,6 @@
 # Graph Agent — Chat Handoff (`graph-agent`)
 
-- **Last Updated:** 2026-12-14 | **Status:** `completed` | **Role:** Live Market Chart & Visual Data Desk
+- **Last Updated:** 2027-01-02 | **Status:** `completed` | **Role:** Live Market Chart & Visual Data Desk
 - **Reports To:** News Researcher (`news-researcher`) | **Direct Reports:** None | **Configured Model:** `Gemini 2.5 Flash`
 
 ## Token-Saving Context Rule
@@ -20,6 +20,10 @@ Read **only** `agents/graph-agent/HANDOFF.md`, `agents/graph-agent/agent.md`, `a
 ## Key Decisions & Guardrails
 - **Interactive HTML charts only** — strictly **no SVG or PNG images**.
 - Each embed includes 3 views (*Top Mover: Polymarket vs. Kalshi*, *Polymarket All Options*, *Kalshi All Options*), 24H/7D/30D toggles, hover tooltips, options filter/search, and direct links to both platforms.
+
+## Editorial chart v2
+- Responsive full-range probability chart, compact editorial header, readable venue quotes and source/status note, payout calculator hidden; historical ranges no longer silently substitute another range.
+- Existing published embeds are not rewritten by this change; next scheduled graph generation uses v2. Review mobile and desktop live embeds after the scheduled run.
 
 ## Recommended Next Steps
 1. Adjust chart styling, WordPress `<iframe>` sizing/responsiveness, or outcome-matching edge cases in targeted sections of `grapher.mjs` as needed.

@@ -611,7 +611,7 @@ function buildInteractiveEmbedHtml({ story, storyIndex, polyData, kalshiData, de
 
 export function renderMarketEmbed(payload) {
   const safeJson = JSON.stringify(payload).replace(/</g, '\\u003c');
-  const accentColor = payload.primaryPlatform === 'Kalshi' ? '#059669' : '#2563EB';
+  const accentColor = '#253C36';
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -1065,13 +1065,50 @@ export function renderMarketEmbed(payload) {
     color: #94A3B8;
     font-style: italic;
   }
+  /* Public Sentiment editorial chart system v2. */
+  .pshq-card { max-width: none; border: 1px solid #D7DEDA; border-top: 3px solid #253C36; border-radius: 3px; box-shadow: none; padding: 17px 18px 13px; }
+  .pshq-brand { color:#253C36; font-size:10px; letter-spacing:1.1px; }
+  .pshq-eyebrow { margin-bottom: 12px; }
+  .pshq-pill-cat { background:transparent; color:#53625C; padding:0; }
+  .pshq-title { font-family:Georgia, 'Times New Roman', serif; font-size:23px; font-weight:600; line-height:1.24; }
+  .pshq-header > div:first-child { flex:1 1 240px; min-width:0; }
+  .pshq-kpis { gap:16px; flex:1 1 190px; justify-content:flex-end; }
+  .pshq-kpi { text-align:left; min-width:0; max-width:100%; }
+  .pshq-kpi-label { font-size:11px; text-transform:none; letter-spacing:0; overflow-wrap:anywhere; }
+  .pshq-prob { font-size:32px; font-variant-numeric:tabular-nums; }
+  .pshq-sub { font-size:12px; color:#52625B; line-height:1.4; }
+  .pshq-controls { gap:8px; border-bottom:1px solid #DCE2DE; }
+  .pshq-mode-tabs, .pshq-tf-tabs { background: #F3F5F3; border-radius:4px; }
+  .pshq-mode-btn, .pshq-tf-btn { border-radius:3px; min-height:32px; }
+  .pshq-mode-btn.active, .pshq-tf-btn.active { color:#fff; background:#253C36; box-shadow:none; }
+  .pshq-mode-btn.active .pshq-count { background:#F3F5F3; color:#253C36; }
+  .pshq-chart-wrap { min-height: 220px; }
+  .pshq-note { font-size:11.5px; line-height:1.45; color:#52625B; margin-top:8px; }
+  .pshq-calc[hidden] { display:none !important; }
+  .pshq-tooltip { max-width: calc(100% - 8px); white-space: normal; overflow-wrap:anywhere; }
+  .pshq-live-pill { color:#52625B; background:#F3F5F3; border-color:#D7DEDA; }
+  .pshq-live-dot { display:none; }
+  .pshq-links a { color:#286455; font-weight:600; }
+  button:focus-visible, a:focus-visible { outline:2px solid #286455; outline-offset:2px; }
+  @media(max-width:520px) {
+    body { padding:2px; }
+    .pshq-card { padding:12px 10px 10px; }
+    .pshq-title { font-size:20px; }
+    .pshq-header { gap:10px; }
+    .pshq-kpis { flex:1 1 100%; justify-content:flex-start; }
+    .pshq-prob { font-size:28px; }
+    .pshq-mode-tabs { width:100%; }
+    .pshq-mode-btn { flex:1 1 auto; padding:5px 7px; font-size:11px; }
+    .pshq-legend { gap:6px 10px; }
+    .pshq-options-grid { grid-template-columns:repeat(auto-fill,minmax(135px,1fr)); }
+  }
 </style>
 </head>
 <body>
 <div class="pshq-card" id="pshq-widget">
   <div class="pshq-eyebrow">
     <div class="pshq-pills" id="pshq-pills"></div>
-    <div class="pshq-brand">PUBLIC SENTIMENT HQ</div>
+    <div class="pshq-brand">PUBLIC SENTIMENT INTELLIGENCE</div>
   </div>
 
   <div class="pshq-header">
@@ -1084,7 +1121,7 @@ export function renderMarketEmbed(payload) {
 
   <div class="pshq-controls">
     <div class="pshq-mode-tabs" id="pshq-mode-tabs">
-      <button class="pshq-mode-btn active" data-mode="compare" id="btn-mode-compare">Top Mover: Poly vs. Kalshi</button>
+      <button class="pshq-mode-btn active" data-mode="compare" id="btn-mode-compare">Market outlook</button>
       <button class="pshq-mode-btn" data-mode="polymarket" id="btn-mode-poly">Polymarket <span class="pshq-count" id="count-poly"></span></button>
       <button class="pshq-mode-btn" data-mode="kalshi" id="btn-mode-kalshi">Kalshi <span class="pshq-count" id="count-kalshi"></span></button>
     </div>
@@ -1098,7 +1135,7 @@ export function renderMarketEmbed(payload) {
   <div class="pshq-subbar" id="pshq-subbar"></div>
 
   <div class="pshq-chart-wrap" id="pshq-chart-wrap">
-    <svg id="pshq-svg" viewBox="0 0 800 265"></svg>
+    <svg id="pshq-svg" viewBox="0 0 800 265" role="img" aria-label="Historical market-implied probability, 0 to 100 percent"></svg>
     <div class="pshq-empty" id="pshq-empty" style="display:none"></div>
     <div class="pshq-tooltip" id="pshq-tooltip"></div>
   </div>
@@ -1116,7 +1153,7 @@ export function renderMarketEmbed(payload) {
     <div class="pshq-options-grid" id="pshq-options-grid"></div>
   </div>
 
-  <div class="pshq-calc" id="pshq-calc">
+  <div class="pshq-calc" id="pshq-calc" hidden>
     <div class="pshq-calc-head">
       <div class="pshq-calc-title">Hypothetical Bet &amp; Payout Calculator</div>
       <div style="display:flex;gap:4px;align-items:center;">
@@ -1139,6 +1176,7 @@ export function renderMarketEmbed(payload) {
     <div class="pshq-payout-grid" id="pshq-payout-grid"></div>
   </div>
 
+  <p class="pshq-note">Market-implied probabilities reflect contract prices, not a representative poll or a guarantee. Chart times are Eastern Time. Historical coverage can vary by exchange.</p>
   <div class="pshq-footer">
     <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
       <span class="pshq-live-pill" id="pshq-live-pill"><span class="pshq-live-dot"></span><span id="pshq-live-text" aria-live="polite">Snapshot</span></span>
@@ -1154,8 +1192,8 @@ export function renderMarketEmbed(payload) {
 <script>
 (function() {
   const DATA = ${safeJson};
-  const POLY_COLOR = '#2563EB';
-  const KALSHI_COLOR = '#059669';
+  const POLY_COLOR = '#397C73';
+  const KALSHI_COLOR = '#4979B8';
   const PALETTE = [
     '#2563EB', '#059669', '#D97706', '#7C3AED', '#E11D48',
     '#0891B2', '#EA580C', '#4F46E5', '#0D9488', '#DB2777',
@@ -1234,21 +1272,23 @@ export function renderMarketEmbed(payload) {
 
   function getPts(outcome, tf) {
     if (!outcome || !outcome.timeframes) return [];
-    const history = [tf, '7d', '30d'].map(key => outcome.timeframes[key]).find(points => points?.length >= 2)
-      || outcome.timeframes['24h'] || [];
+    // Never silently substitute a different historical window for the selected range.
+    const history = outcome.timeframes[tf] || [];
     const lastHistoryTime = history.at(-1)?.t || 0;
     const livePoints = (outcome.livePoints || []).filter(point => point.t > lastHistoryTime);
-    return history.concat(livePoints);
+    const combined = history.concat(livePoints);
+    const last = combined.at(-1)?.t;
+    const duration = ({ '24h': 86400, '7d': 604800, '30d': 2592000 })[tf];
+    return Number.isFinite(last) && duration ? combined.filter(point => point.t >= last - duration) : combined;
   }
 
   // Static header elements
   document.getElementById('pshq-title').textContent = DATA.title;
   const pillsEl = document.getElementById('pshq-pills');
-  pillsEl.innerHTML =
-    '<span class="pshq-pill pshq-pill-cat">' + DATA.category + '</span>' +
-    '<span class="pshq-pill pshq-pill-driver">★ Top Mover: ' + DATA.driverLabel + '</span>' +
-    (DATA.polymarket ? '<span class="pshq-pill pshq-pill-poly"><span class="pshq-dot" style="background:' + POLY_COLOR + '"></span>Polymarket</span>' : '') +
-    (DATA.kalshi ? '<span class="pshq-pill pshq-pill-kalshi"><span class="pshq-dot" style="background:' + KALSHI_COLOR + '"></span>Kalshi</span>' : '');
+  const categoryLabel = document.createElement('span');
+  categoryLabel.className = 'pshq-pill pshq-pill-cat';
+  categoryLabel.textContent = DATA.category;
+  pillsEl.appendChild(categoryLabel);
 
   document.getElementById('count-poly').textContent = DATA.polymarket ? DATA.polymarket.outcomes.length : 'N/A';
   document.getElementById('count-kalshi').textContent = DATA.kalshi ? DATA.kalshi.outcomes.length : 'N/A';
@@ -1366,7 +1406,7 @@ export function renderMarketEmbed(payload) {
   }
 
   function drawChart(seriesList) {
-    const active = seriesList.filter(s => s.pts && s.pts.length >= 1);
+    const active = seriesList.filter(s => s.pts && s.pts.length >= 2);
     if (!active.length) {
       svg.style.display = 'none';
       emptyEl.style.display = 'block';
@@ -1378,30 +1418,15 @@ export function renderMarketEmbed(payload) {
     emptyEl.style.display = 'none';
 
     const allPts = active.flatMap(s => s.pts);
-    const W = 800, H = 265;
-    const pad = { left: 48, right: 64, top: 14, bottom: 30 };
+    const W = Math.max(280, Math.round(wrap.clientWidth || 800));
+    const H = W < 520 ? 235 : 270;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    const pad = { left: 38, right: 62, top: 14, bottom: 30 };
     const pw = W - pad.left - pad.right;
     const ph = H - pad.top - pad.bottom;
 
-    const minV = Math.min(...allPts.map(p => p.p));
-    const maxV = Math.max(...allPts.map(p => p.p));
-    const pPad = Math.max(0.03, (maxV - minV) * 0.14);
-    const rawMin = Math.max(0, minV - pPad);
-    const rawMax = Math.min(1, maxV + pPad);
-    const rawSpan = Math.max(0.12, rawMax - rawMin);
-    const step = [0.05, 0.10, 0.15, 0.20, 0.25].find(s => s * 4 >= rawSpan) || 0.25;
-    const spanY = step * 4;
-    let minY = Math.floor(rawMin / step) * step;
-    if (minY <= step * 0.6) minY = 0;
-    let maxY = minY + spanY;
-    if (maxY < rawMax) {
-      minY = Math.min(1 - spanY, Math.ceil((rawMax - spanY) / step) * step);
-      maxY = minY + spanY;
-    }
-    if (maxY > 1) {
-      maxY = 1;
-      minY = Math.max(0, Number((1 - spanY).toFixed(4)));
-    }
+    // Full probability scale avoids visually exaggerating modest changes.
+    const minY = 0, maxY = 1, step = 0.25;
 
     const minT = Math.min(...allPts.map(p => p.t));
     const maxT = Math.max(...allPts.map(p => p.t));
@@ -1423,10 +1448,11 @@ export function renderMarketEmbed(payload) {
     }
 
     html += '<line x1="' + pad.left + '" y1="' + (pad.top + ph) + '" x2="' + (W - pad.right) + '" y2="' + (pad.top + ph) + '" stroke="#CBD5E1"/>';
-    for (let i = 0; i <= 4; i++) {
-      const ts = Math.round(minT + (spanT * i) / 4);
+    const tickCount = W < 520 ? 2 : 4;
+    for (let i = 0; i <= tickCount; i++) {
+      const ts = Math.round(minT + (spanT * i) / tickCount);
       const x = xOf(ts).toFixed(1);
-      const anc = i === 0 ? 'start' : (i === 4 ? 'end' : 'middle');
+      const anc = i === 0 ? 'start' : (i === tickCount ? 'end' : 'middle');
       html += '<text x="' + x + '" y="' + (H - 8) + '" text-anchor="' + anc + '" font-size="11" fill="#64748B">' + fmtTick(ts, spanT) + '</text>';
     }
 
@@ -1583,8 +1609,8 @@ export function renderMarketEmbed(payload) {
       const both = Boolean(polyDriver && kalshiDriver);
 
       subEl.textContent = both
-        ? 'Main market driver: ' + DATA.driverLabel + ' · Polymarket and Kalshi odds'
-        : 'Main market driver: ' + DATA.driverLabel + ' · Listed on ' + (DATA.polymarket ? 'Polymarket' : 'Kalshi') + ' today';
+        ? 'Outcome: ' + DATA.driverLabel + ' · market-implied probability'
+        : 'Outcome: ' + DATA.driverLabel + ' · Listed on ' + (DATA.polymarket ? 'Polymarket' : 'Kalshi') + ' today';
 
       const series = [];
       if (polyDriver) {
@@ -1607,12 +1633,12 @@ export function renderMarketEmbed(payload) {
       }
 
       if (both) {
-        const spread = Math.abs((polyDriver.currentProb - kalshiDriver.currentProb) * 100).toFixed(1);
+        const spread = Number.isFinite(polyDriver.currentProb) && Number.isFinite(kalshiDriver.currentProb) ? Math.abs((polyDriver.currentProb - kalshiDriver.currentProb) * 100).toFixed(1) : null;
         subbarEl.innerHTML =
           '<div class="pshq-legend">' +
             '<span class="pshq-legend-item"><span class="pshq-dot" style="background:' + POLY_COLOR + '"></span>Polymarket: ' + fmtPct(polyDriver.currentProb) + '</span>' +
             '<span class="pshq-legend-item"><span class="pshq-dot" style="background:' + KALSHI_COLOR + '"></span>Kalshi: ' + fmtPct(kalshiDriver.currentProb) + '</span>' +
-            '<span style="color:#64748B;font-weight:600">Quote difference: ' + spread + ' pts</span>' +
+            (spread === null ? '' : '<span style="color:#64748B;font-weight:600">Quote difference: ' + spread + ' pts</span>') +
           '</div>' +
           '<div style="font-size:11.5px;color:#64748B">Switch tabs above to explore all options</div>';
       } else {
@@ -1989,6 +2015,10 @@ export function renderMarketEmbed(payload) {
   populateBetOutcomes();
   render();
   renderPayout();
+  let lastChartWidth = wrap.clientWidth;
+  if (typeof ResizeObserver === 'function') new ResizeObserver(() => {
+    if (wrap.clientWidth !== lastChartWidth) { lastChartWidth = wrap.clientWidth; render(); }
+  }).observe(wrap);
   if (oddsClient) {
     refreshLiveOdds();
     setInterval(refreshLiveOdds, odds.interval);
