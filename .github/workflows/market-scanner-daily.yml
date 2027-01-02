@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: market-scanner-daily
+  group: newsroom-report-writes-main
   cancel-in-progress: false
 
 jobs:
@@ -45,6 +45,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: main
 
       - name: Set up Node.js 22
         if: steps.time_check.outputs.should_run == 'true'
@@ -68,6 +69,7 @@ jobs:
         run: node agents/graph-agent/grapher.mjs
 
       - name: Save morning brief & live charts to GitHub (so live chart embeds deploy immediately)
+        id: brief_saved
         if: steps.time_check.outputs.should_run == 'true'
         run: |
           git config user.name "Public Sentiment HQ Bot"
@@ -76,7 +78,8 @@ jobs:
           if ! git diff --cached --quiet; then
             TODAY_ET=$(TZ="America/New_York" date +%Y-%m-%d)
             git commit -m "Morning brief & live charts (${TODAY_ET} 6:00 AM ET)"
-            git pull --rebase origin main && git push origin main || (git pull --rebase origin main && git push origin main)
+            git pull --rebase origin main || { git rebase --abort || true; exit 1; }
+            git push origin main
           fi
 
       - name: Run newsroom, select featured images, and publish to WordPress
@@ -92,7 +95,7 @@ jobs:
         run: node scripts/run-morning-newsroom.mjs
 
       - name: Update Public Sentiment WordPress pages with latest dispatches & market data
-        if: (success() || failure()) && steps.time_check.outputs.should_run == 'true' && steps.seo_tests.outcome == 'success'
+        if: (success() || failure()) && steps.time_check.outputs.should_run == 'true' && steps.seo_tests.outcome == 'success' && steps.brief_saved.outcome == 'success'
         env:
           LIVE_ODDS_FEED_URL: ${{ vars.LIVE_ODDS_FEED_URL }}
           WP_SITE_URL: ${{ secrets.WP_SITE_URL }}
@@ -108,7 +111,7 @@ jobs:
         run: node scripts/check-published-seo.mjs
 
       - name: Save morning newsroom publish report & updated WordPress templates to GitHub
-        if: (success() || failure()) && steps.time_check.outputs.should_run == 'true'
+        if: ${{ !cancelled() && steps.time_check.outputs.should_run == 'true' && (steps.newsroom.outcome == 'success' || steps.newsroom.outcome == 'failure') }}
         run: |
           git config user.name "Public Sentiment HQ Bot"
           git config user.email "public-sentiment-hq[bot]@users.noreply.github.com"
@@ -119,4 +122,5 @@ jobs:
           fi
           TODAY_ET=$(TZ="America/New_York" date +%Y-%m-%d)
           git commit -m "Morning newsroom published (${TODAY_ET} 6:00 AM ET)"
-          git pull --rebase origin main && git push origin main || (git pull --rebase origin main && git push origin main)
+          git pull --rebase origin main || { git rebase --abort || true; exit 1; }
+          git push origin main
