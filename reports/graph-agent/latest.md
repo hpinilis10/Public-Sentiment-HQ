@@ -1,6 +1,6 @@
 # Graph Agent — Daily Interactive Article Charts (2027-01-02)
 
-- **Generated:** Jan 2, 2027, 10:55 AM EST
+- **Generated:** Jan 2, 2027, 12:10 PM EST
 - **Source Brief:** `reports/market-scanner/latest.json` (5 stories)
 - **Live Interactive Gallery:** [Preview & Copy All 5 Interactive Charts](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/)
 
@@ -14,7 +14,7 @@ Each chart below is an interactive WordPress-ready graph with **3 toggleable vie
 ## 1. Iran leadership change by...?
 - **Category:** Politics | **Top Mover (Main Driver):** January 31, 2027
 - **Platforms Included:** Polymarket
-- **Polymarket (5 live options):** December 31, 2027 (82.0%), June 30, 2027 (81.0%), March 31, 2027 (79.0%), February 28, 2027 (78.0%), ★ January 31, 2027 (74.2%) — [View on Polymarket](https://polymarket.com/event/iran-leadership-change-by)
+- **Polymarket (5 live options):** June 30, 2027 (82.5%), December 31, 2027 (82.0%), March 31, 2027 (80.5%), February 28, 2027 (78.0%), ★ January 31, 2027 (74.6%) — [View on Polymarket](https://polymarket.com/event/iran-leadership-change-by)
 - **Kalshi:** No direct matching market listed today
 - **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-8114514-embed.html)
 - **WordPress Custom HTML Embed:**
@@ -28,7 +28,7 @@ Each chart below is an interactive WordPress-ready graph with **3 toggleable vie
 - **Category:** Sports | **Top Mover (Main Driver):** New York G
 - **Platforms Included:** Kalshi
 - **Polymarket:** No direct matching market listed today
-- **Kalshi (33 live options):** Retires / No Team (81.0%), ★ New York G (19.0%), Pittsburgh (1.0%), Arizona (0.5%), Atlanta (0.5%), Baltimore (0.5%) — [View on Kalshi](https://kalshi.com/markets/kxnflnextteam)
+- **Kalshi (33 live options):** Retires / No Team (77.0%), ★ New York G (23.0%), Pittsburgh (1.0%), Arizona (0.5%), Atlanta (0.5%), Baltimore (0.5%) — [View on Kalshi](https://kalshi.com/markets/kxnflnextteam)
 - **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNFLNEXTTEAM-27ARODGERS8-NYG-embed.html)
 - **WordPress Custom HTML Embed:**
 ```html
@@ -41,7 +41,7 @@ Each chart below is an interactive WordPress-ready graph with **3 toggleable vie
 - **Category:** Sports | **Top Mover (Main Driver):** Georgia
 - **Platforms Included:** Kalshi
 - **Polymarket:** No direct matching market listed today
-- **Kalshi (5 live options):** ★ Georgia (56.0%), Notre Dame (26.0%), Texas (10.0%), Utah (9.0%), Wake Forest (4.0%) — [View on Kalshi](https://kalshi.com/markets/kxncaaf)
+- **Kalshi (5 live options):** ★ Georgia (55.0%), Notre Dame (26.0%), Texas (10.0%), Utah (9.0%), Wake Forest (4.0%) — [View on Kalshi](https://kalshi.com/markets/kxncaaf)
 - **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNCAAF-27-UGA-embed.html)
 - **WordPress Custom HTML Embed:**
 ```html
@@ -53,7 +53,7 @@ Each chart below is an interactive WordPress-ready graph with **3 toggleable vie
 ## 4. Will the Iranian regime fall by March 31, 2027?
 - **Category:** Politics | **Top Mover (Main Driver):** Yes
 - **Platforms Included:** Polymarket
-- **Polymarket (2 live options):** ★ Yes (6.9%), No (93.2%) — [View on Polymarket](https://polymarket.com/event/will-the-iranian-regime-fall-by-march-31-2027)
+- **Polymarket (2 live options):** ★ Yes (7.0%), No (93.0%) — [View on Polymarket](https://polymarket.com/event/will-the-iranian-regime-fall-by-march-31-2027)
 - **Kalshi:** No direct matching market listed today
 - **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/polymarket-7182826-embed.html)
 - **WordPress Custom HTML Embed:**
@@ -67,16 +67,10 @@ Each chart below is an interactive WordPress-ready graph with **3 toggleable vie
 - **Category:** Culture | **Top Mover (Main Driver):** Above 15
 - **Platforms Included:** Kalshi
 - **Polymarket:** No direct matching market listed today
-- **Kalshi (22 live options):** Above 5 (99.5%), Above 7 (99.5%), Above 10 (99.5%), Above 12 (99.0%), ★ Above 15 (98.0%), Above 17 (75.0%) — [View on Kalshi](https://kalshi.com/markets/kxrt)
+- **Kalshi (22 live options):** Above 5 (99.5%), Above 7 (99.5%), Above 12 (99.5%), Above 10 (99.0%), ★ Above 15 (98.5%), Above 17 (77.0%) — [View on Kalshi](https://kalshi.com/markets/kxrt)
 - **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXRT-PEN-15-embed.html)
 - **WordPress Custom HTML Embed:**
 ```html
 <iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXRT-PEN-15-embed.html" style="width:100%;height:1040px;border:0;border-radius:14px;" loading="lazy" title="Pendulum · Rotten Tomatoes score interactive chart"></iframe>
 ```
 
----
-## Warnings
-- Story #2: removed provisional secondary venue because outcome wording differs. Original primary snapshot preserved.
-- Story #3: removed provisional secondary venue because outcome wording differs. Original primary snapshot preserved.
-- Story #5: removed provisional secondary venue because outcome wording differs. Original primary snapshot preserved.
-- January 2, 2027: existing article embeds re-rendered with editorial chart v2; underlying primary market observations and original report generation timestamp preserved.
