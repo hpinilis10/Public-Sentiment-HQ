@@ -1,7 +1,7 @@
 # Graph Agent — Chat Handoff (`graph-agent`)
 
 - **Last Updated:** 2027-01-02 | **Status:** `completed` | **Role:** Live Market Chart & Visual Data Desk
-- **Reports To:** News Researcher (`news-researcher`) | **Direct Reports:** None | **Configured Model:** `Gemini 2.5 Flash`
+- **Reports To:** Lead Journalist (`lead-journalist`) | **Direct Reports:** None | **Configured Model:** `Gemini 2.5 Flash`
 
 ## Token-Saving Context Rule
 Read **only** `agents/graph-agent/HANDOFF.md`, `agents/graph-agent/agent.md`, `agents/graph-agent/handler.js`, and `"graph-agent"` in `agents.config.json` first. **Critical token warning:** `grapher.mjs` is ~87 KB and `reports/graph-agent/charts/story-1..5-embed.html` are 56–282 KB each — **never** load full chart HTML files into chat, and search `grapher.mjs` by function or line range.
@@ -24,6 +24,9 @@ Read **only** `agents/graph-agent/HANDOFF.md`, `agents/graph-agent/agent.md`, `a
 ## Editorial chart v2
 - Responsive full-range probability chart, compact editorial header, readable venue quotes and source/status note, payout calculator hidden; historical ranges no longer silently substitute another range.
 - Existing published embeds are not rewritten by this change; next scheduled graph generation uses v2. Review mobile and desktop live embeds after the scheduled run.
+
+## Cross-exchange integrity
+- Secondary markets with different exact outcome wording are excluded from generated charts. Same wording is not proof of equivalent settlement rules.
 
 ## Recommended Next Steps
 1. Adjust chart styling, WordPress `<iframe>` sizing/responsiveness, or outcome-matching edge cases in targeted sections of `grapher.mjs` as needed.

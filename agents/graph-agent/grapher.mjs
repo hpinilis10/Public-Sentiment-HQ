@@ -23,7 +23,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createExchangeFetcher, parseJsonArray, safeNum, sleep } from '../market-data.mjs';
+import { createExchangeFetcher, parseJsonArray, safeNum, sleep, hasSameOutcomeWording } from '../market-data.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
@@ -1176,7 +1176,7 @@ export function renderMarketEmbed(payload) {
     <div class="pshq-payout-grid" id="pshq-payout-grid"></div>
   </div>
 
-  <p class="pshq-note">Market-implied probabilities reflect contract prices, not a representative poll or a guarantee. Chart times are Eastern Time. Historical coverage can vary by exchange.</p>
+  <p class="pshq-note">Market-implied probabilities reflect contract prices, not a representative poll or a guarantee. Compare settlement terms before treating exchange quotes as equivalent. Chart times are Eastern Time; history coverage varies.</p>
   <div class="pshq-footer">
     <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
       <span class="pshq-live-pill" id="pshq-live-pill"><span class="pshq-live-dot"></span><span id="pshq-live-text" aria-live="polite">Snapshot</span></span>
@@ -1638,7 +1638,7 @@ export function renderMarketEmbed(payload) {
           '<div class="pshq-legend">' +
             '<span class="pshq-legend-item"><span class="pshq-dot" style="background:' + POLY_COLOR + '"></span>Polymarket: ' + fmtPct(polyDriver.currentProb) + '</span>' +
             '<span class="pshq-legend-item"><span class="pshq-dot" style="background:' + KALSHI_COLOR + '"></span>Kalshi: ' + fmtPct(kalshiDriver.currentProb) + '</span>' +
-            (spread === null ? '' : '<span style="color:#64748B;font-weight:600">Quote difference: ' + spread + ' pts</span>') +
+            (spread === null ? '' : '<span style="color:#64748B;font-weight:600">Quoted price difference: ' + spread + ' pts</span>') +
           '</div>' +
           '<div style="font-size:11.5px;color:#64748B">Switch tabs above to explore all options</div>';
       } else {
@@ -2258,12 +2258,14 @@ export async function runGraphAgent({ writeFiles = true } = {}) {
     const story = topStories[i];
     const storyNum = i + 1;
 
+    const comparable = hasSameOutcomeWording(story);
+    if (story.crossPlatformMatch?.found && !comparable) warnings.push('Story #' + storyNum + ': candidate on another exchange has different outcome wording; comparison withheld.');
     const polyTarget = story.platform === 'Polymarket'
       ? story
-      : (story.crossPlatformMatch?.found && story.crossPlatformMatch.platform === 'Polymarket' ? story.crossPlatformMatch : null);
+      : (comparable && story.crossPlatformMatch.platform === 'Polymarket' ? story.crossPlatformMatch : null);
     const kalshiTarget = story.platform === 'Kalshi'
       ? story
-      : (story.crossPlatformMatch?.found && story.crossPlatformMatch.platform === 'Kalshi' ? story.crossPlatformMatch : null);
+      : (comparable && story.crossPlatformMatch.platform === 'Kalshi' ? story.crossPlatformMatch : null);
 
     const [polyResult, kalshiResult] = await Promise.allSettled([
       polyTarget ? fetchPolymarketEventData(polyTarget) : null,

@@ -15,7 +15,7 @@
   .pshq-card {
     background: #FFFFFF;
     border: 1.5px solid #E2E8F0;
-    border-top: 4px solid #2563EB;
+    border-top: 4px solid #253C36;
     border-radius: 14px;
     padding: 18px 20px 14px;
     max-width: 860px;
@@ -450,13 +450,50 @@
     color: #94A3B8;
     font-style: italic;
   }
+  /* Public Sentiment editorial chart system v2. */
+  .pshq-card { max-width: none; border: 1px solid #D7DEDA; border-top: 3px solid #253C36; border-radius: 3px; box-shadow: none; padding: 17px 18px 13px; }
+  .pshq-brand { color:#253C36; font-size:10px; letter-spacing:1.1px; }
+  .pshq-eyebrow { margin-bottom: 12px; }
+  .pshq-pill-cat { background:transparent; color:#53625C; padding:0; }
+  .pshq-title { font-family:Georgia, 'Times New Roman', serif; font-size:23px; font-weight:600; line-height:1.24; }
+  .pshq-header > div:first-child { flex:1 1 240px; min-width:0; }
+  .pshq-kpis { gap:16px; flex:1 1 190px; justify-content:flex-end; }
+  .pshq-kpi { text-align:left; min-width:0; max-width:100%; }
+  .pshq-kpi-label { font-size:11px; text-transform:none; letter-spacing:0; overflow-wrap:anywhere; }
+  .pshq-prob { font-size:32px; font-variant-numeric:tabular-nums; }
+  .pshq-sub { font-size:12px; color:#52625B; line-height:1.4; }
+  .pshq-controls { gap:8px; border-bottom:1px solid #DCE2DE; }
+  .pshq-mode-tabs, .pshq-tf-tabs { background: #F3F5F3; border-radius:4px; }
+  .pshq-mode-btn, .pshq-tf-btn { border-radius:3px; min-height:32px; }
+  .pshq-mode-btn.active, .pshq-tf-btn.active { color:#fff; background:#253C36; box-shadow:none; }
+  .pshq-mode-btn.active .pshq-count { background:#F3F5F3; color:#253C36; }
+  .pshq-chart-wrap { min-height: 220px; }
+  .pshq-note { font-size:11.5px; line-height:1.45; color:#52625B; margin-top:8px; }
+  .pshq-calc[hidden] { display:none !important; }
+  .pshq-tooltip { max-width: calc(100% - 8px); white-space: normal; overflow-wrap:anywhere; }
+  .pshq-live-pill { color:#52625B; background:#F3F5F3; border-color:#D7DEDA; }
+  .pshq-live-dot { display:none; }
+  .pshq-links a { color:#286455; font-weight:600; }
+  button:focus-visible, a:focus-visible { outline:2px solid #286455; outline-offset:2px; }
+  @media(max-width:520px) {
+    body { padding:2px; }
+    .pshq-card { padding:12px 10px 10px; }
+    .pshq-title { font-size:20px; }
+    .pshq-header { gap:10px; }
+    .pshq-kpis { flex:1 1 100%; justify-content:flex-start; }
+    .pshq-prob { font-size:28px; }
+    .pshq-mode-tabs { width:100%; }
+    .pshq-mode-btn { flex:1 1 auto; padding:5px 7px; font-size:11px; }
+    .pshq-legend { gap:6px 10px; }
+    .pshq-options-grid { grid-template-columns:repeat(auto-fill,minmax(135px,1fr)); }
+  }
 </style>
 </head>
 <body>
 <div class="pshq-card" id="pshq-widget">
   <div class="pshq-eyebrow">
     <div class="pshq-pills" id="pshq-pills"></div>
-    <div class="pshq-brand">PUBLIC SENTIMENT HQ</div>
+    <div class="pshq-brand">PUBLIC SENTIMENT INTELLIGENCE</div>
   </div>
 
   <div class="pshq-header">
@@ -469,7 +506,7 @@
 
   <div class="pshq-controls">
     <div class="pshq-mode-tabs" id="pshq-mode-tabs">
-      <button class="pshq-mode-btn active" data-mode="compare" id="btn-mode-compare">Top Mover: Poly vs. Kalshi</button>
+      <button class="pshq-mode-btn active" data-mode="compare" id="btn-mode-compare">Market outlook</button>
       <button class="pshq-mode-btn" data-mode="polymarket" id="btn-mode-poly">Polymarket <span class="pshq-count" id="count-poly"></span></button>
       <button class="pshq-mode-btn" data-mode="kalshi" id="btn-mode-kalshi">Kalshi <span class="pshq-count" id="count-kalshi"></span></button>
     </div>
@@ -483,7 +520,7 @@
   <div class="pshq-subbar" id="pshq-subbar"></div>
 
   <div class="pshq-chart-wrap" id="pshq-chart-wrap">
-    <svg id="pshq-svg" viewBox="0 0 800 265"></svg>
+    <svg id="pshq-svg" viewBox="0 0 800 265" role="img" aria-label="Historical market-implied probability, 0 to 100 percent"></svg>
     <div class="pshq-empty" id="pshq-empty" style="display:none"></div>
     <div class="pshq-tooltip" id="pshq-tooltip"></div>
   </div>
@@ -501,7 +538,7 @@
     <div class="pshq-options-grid" id="pshq-options-grid"></div>
   </div>
 
-  <div class="pshq-calc" id="pshq-calc">
+  <div class="pshq-calc" id="pshq-calc" hidden>
     <div class="pshq-calc-head">
       <div class="pshq-calc-title">Hypothetical Bet &amp; Payout Calculator</div>
       <div style="display:flex;gap:4px;align-items:center;">
@@ -524,6 +561,7 @@
     <div class="pshq-payout-grid" id="pshq-payout-grid"></div>
   </div>
 
+  <p class="pshq-note">Market-implied probabilities reflect contract prices, not a representative poll or a guarantee. Compare settlement terms before treating exchange quotes as equivalent. Chart times are Eastern Time; history coverage varies.</p>
   <div class="pshq-footer">
     <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
       <span class="pshq-live-pill" id="pshq-live-pill"><span class="pshq-live-dot"></span><span id="pshq-live-text" aria-live="polite">Snapshot</span></span>
@@ -539,8 +577,8 @@
 <script>
 (function() {
   const DATA = {"storyIndex":4,"title":"Will the Iranian regime fall by March 31, 2027?","driverLabel":"Will the Iranian regime fall by March 31, 2027?","category":"Politics","primaryPlatform":"Polymarket","signalType":"Heavy Betting Activity","defaultTimeframe":"7d","updatedET":"Jan 2, 2027, 10:55 AM EST","polymarket":{"eventId":"1427657","eventTitle":"Will the Iranian regime fall by March 31, 2027?","url":"https://polymarket.com/event/will-the-iranian-regime-fall-by-march-31-2027","volumeLabel":"$848.6K","driverOutcomeId":"7182826","driverLabel":"Yes","outcomes":[{"id":"7182826","label":"Yes","isDriver":true,"tokenId":"101226595037175553616811730715209902531855953662995367733252106857295047405287","currentProb":0.0685,"delta24hPts":2.4,"volume24h":848771.194028,"timeframes":{"24h":[{"t":1798819020,"p":0.0445},{"t":1798819080,"p":0.0445},{"t":1798819860,"p":0.0435},{"t":1798821600,"p":0.0425},{"t":1798821840,"p":0.0455},{"t":1798823400,"p":0.0435},{"t":1798823520,"p":0.0455},{"t":1798824000,"p":0.0445},{"t":1798824420,"p":0.052},{"t":1798825920,"p":0.047},{"t":1798827180,"p":0.0565},{"t":1798827600,"p":0.0525},{"t":1798828800,"p":0.048},{"t":1798829460,"p":0.0565},{"t":1798831140,"p":0.0495},{"t":1798831380,"p":0.0505},{"t":1798832940,"p":0.0535},{"t":1798833000,"p":0.055},{"t":1798834380,"p":0.061},{"t":1798835580,"p":0.0665},{"t":1798836060,"p":0.0575},{"t":1798836900,"p":0.057},{"t":1798837680,"p":0.0675},{"t":1798838580,"p":0.0675},{"t":1798840080,"p":0.0615},{"t":1798840440,"p":0.0675},{"t":1798840500,"p":0.0525},{"t":1798842240,"p":0.06},{"t":1798843500,"p":0.0815},{"t":1798844100,"p":0.073},{"t":1798845120,"p":0.107},{"t":1798845720,"p":0.0905},{"t":1798846080,"p":0.0695},{"t":1798847640,"p":0.0775},{"t":1798848060,"p":0.0825},{"t":1798850040,"p":0.079},{"t":1798851000,"p":0.1005},{"t":1798851420,"p":0.101},{"t":1798852500,"p":0.084},{"t":1798853220,"p":0.0905},{"t":1798854360,"p":0.076},{"t":1798855920,"p":0.0905},{"t":1798856460,"p":0.0795},{"t":1798858200,"p":0.084},{"t":1798858680,"p":0.076},{"t":1798858740,"p":0.0775},{"t":1798860600,"p":0.083},{"t":1798860720,"p":0.083},{"t":1798861380,"p":0.0785},{"t":1798862580,"p":0.0785},{"t":1798863480,"p":0.0805},{"t":1798864860,"p":0.0835},{"t":1798864980,"p":0.073},{"t":1798865820,"p":0.077},{"t":1798867560,"p":0.061},{"t":1798867620,"p":0.0585},{"t":1798867740,"p":0.057},{"t":1798870080,"p":0.0565},{"t":1798870380,"p":0.0735},{"t":1798871220,"p":0.0655},{"t":1798872660,"p":0.06},{"t":1798873020,"p":0.06},{"t":1798873680,"p":0.064},{"t":1798875000,"p":0.062},{"t":1798876380,"p":0.0665},{"t":1798876740,"p":0.063},{"t":1798877040,"p":0.07},{"t":1798878660,"p":0.069},{"t":1798880100,"p":0.0785},{"t":1798880460,"p":0.0735},{"t":1798881420,"p":0.0635},{"t":1798882680,"p":0.0635},{"t":1798883460,"p":0.0785},{"t":1798884060,"p":0.08},{"t":1798885740,"p":0.0585},{"t":1798886160,"p":0.055},{"t":1798887600,"p":0.079},{"t":1798887660,"p":0.0725},{"t":1798887900,"p":0.0835},{"t":1798889760,"p":0.076},{"t":1798890780,"p":0.0655},{"t":1798891680,"p":0.0715},{"t":1798893000,"p":0.066},{"t":1798893540,"p":0.0665},{"t":1798894200,"p":0.059},{"t":1798895940,"p":0.069},{"t":1798897200,"p":0.058},{"t":1798897440,"p":0.057},{"t":1798899060,"p":0.067},{"t":1798899420,"p":0.0665},{"t":1798901340,"p":0.06},{"t":1798902420,"p":0.063},{"t":1798902660,"p":0.0665},{"t":1798904100,"p":0.0655},{"t":1798905000,"p":0.0705},{"t":1798905321,"p":0.0685}],"7d":[{"t":1798300800,"p":0.0375},{"t":1798301100,"p":0.0375},{"t":1798301700,"p":0.037},{"t":1798313700,"p":0.037},{"t":1798323600,"p":0.0345},{"t":1798326600,"p":0.0345},{"t":1798339500,"p":0.0345},{"t":1798352400,"p":0.0345},{"t":1798356300,"p":0.035},{"t":1798365300,"p":0.035},{"t":1798368300,"p":0.0245},{"t":1798377900,"p":0.0275},{"t":1798388700,"p":0.0285},{"t":1798392000,"p":0.0295},{"t":1798393200,"p":0.028},{"t":1798404900,"p":0.0295},{"t":1798407900,"p":0.0265},{"t":1798418100,"p":0.029},{"t":1798420200,"p":0.0265},{"t":1798429500,"p":0.027},{"t":1798430700,"p":0.0275},{"t":1798442100,"p":0.0275},{"t":1798453800,"p":0.033},{"t":1798455000,"p":0.033},{"t":1798465800,"p":0.038},{"t":1798467900,"p":0.038},{"t":1798480800,"p":0.038},{"t":1798493700,"p":0.038},{"t":1798497000,"p":0.039},{"t":1798506300,"p":0.039},{"t":1798519200,"p":0.039},{"t":1798532100,"p":0.039},{"t":1798537500,"p":0.04},{"t":1798545000,"p":0.04},{"t":1798557900,"p":0.04},{"t":1798570500,"p":0.04},{"t":1798581900,"p":0.0395},{"t":1798583400,"p":0.0395},{"t":1798585200,"p":0.039},{"t":1798596300,"p":0.039},{"t":1798609200,"p":0.039},{"t":1798622100,"p":0.039},{"t":1798635000,"p":0.039},{"t":1798640100,"p":0.037},{"t":1798647600,"p":0.0375},{"t":1798659600,"p":0.036},{"t":1798661100,"p":0.036},{"t":1798671000,"p":0.0655},{"t":1798673400,"p":0.0645},{"t":1798677600,"p":0.059},{"t":1798686300,"p":0.0605},{"t":1798695300,"p":0.055},{"t":1798699200,"p":0.0555},{"t":1798703100,"p":0.0565},{"t":1798711800,"p":0.0565},{"t":1798723500,"p":0.064},{"t":1798727700,"p":0.061},{"t":1798735800,"p":0.053},{"t":1798737600,"p":0.072},{"t":1798738200,"p":0.0545},{"t":1798750500,"p":0.0555},{"t":1798761600,"p":0.0685},{"t":1798763400,"p":0.07},{"t":1798770000,"p":0.06},{"t":1798779000,"p":0.0635},{"t":1798787700,"p":0.052},{"t":1798793700,"p":0.065},{"t":1798798500,"p":0.0505},{"t":1798803000,"p":0.055},{"t":1798809600,"p":0.044},{"t":1798821600,"p":0.0425},{"t":1798827300,"p":0.0565},{"t":1798828800,"p":0.048},{"t":1798837800,"p":0.0675},{"t":1798840500,"p":0.0525},{"t":1798851000,"p":0.1005},{"t":1798854000,"p":0.0765},{"t":1798855800,"p":0.09},{"t":1798866000,"p":0.0755},{"t":1798868100,"p":0.057},{"t":1798886100,"p":0.0565},{"t":1798887900,"p":0.0835},{"t":1798891800,"p":0.0715},{"t":1798897500,"p":0.0575},{"t":1798905321,"p":0.0685}],"30d":[{"t":1796313600,"p":0.065},{"t":1796315400,"p":0.065},{"t":1796364000,"p":0.065},{"t":1796414400,"p":0.065},{"t":1796464800,"p":0.065},{"t":1796511600,"p":0.075},{"t":1796513400,"p":0.075},{"t":1796563800,"p":0.075},{"t":1796601600,"p":0.065},{"t":1796614200,"p":0.065},{"t":1796639400,"p":0.075},{"t":1796664600,"p":0.075},{"t":1796677200,"p":0.065},{"t":1796713200,"p":0.075},{"t":1796733000,"p":0.065},{"t":1796763600,"p":0.065},{"t":1796814000,"p":0.065},{"t":1796862600,"p":0.065},{"t":1796913000,"p":0.065},{"t":1796963400,"p":0.065},{"t":1796997600,"p":0.055},{"t":1797013800,"p":0.055},{"t":1797062400,"p":0.055},{"t":1797112800,"p":0.055},{"t":1797163200,"p":0.055},{"t":1797213600,"p":0.055},{"t":1797244200,"p":0.045},{"t":1797262200,"p":0.045},{"t":1797267600,"p":0.055},{"t":1797516000,"p":0.035},{"t":1797517800,"p":0.0455},{"t":1797562800,"p":0.045},{"t":1797577200,"p":0.044},{"t":1797600600,"p":0.0445},{"t":1797649200,"p":0.0335},{"t":1797651000,"p":0.035},{"t":1797670800,"p":0.036},{"t":1797706800,"p":0.036},{"t":1797724800,"p":0.0345},{"t":1797751800,"p":0.0345},{"t":1797793200,"p":0.032},{"t":1797800400,"p":0.032},{"t":1797850800,"p":0.032},{"t":1797894000,"p":0.0335},{"t":1797910200,"p":0.034},{"t":1797921000,"p":0.033},{"t":1797960600,"p":0.0335},{"t":1797985800,"p":0.0355},{"t":1798027200,"p":0.036},{"t":1798034400,"p":0.0345},{"t":1798050600,"p":0.0355},{"t":1798151400,"p":0.0365},{"t":1798153200,"p":0.037},{"t":1798196400,"p":0.0365},{"t":1798201800,"p":0.0365},{"t":1798221600,"p":0.037},{"t":1798252200,"p":0.0365},{"t":1798284600,"p":0.0375},{"t":1798302600,"p":0.037},{"t":1798324200,"p":0.0345},{"t":1798356600,"p":0.035},{"t":1798369200,"p":0.0245},{"t":1798408800,"p":0.0265},{"t":1798444800,"p":0.03},{"t":1798452000,"p":0.03},{"t":1798497000,"p":0.039},{"t":1798502400,"p":0.039},{"t":1798538400,"p":0.04},{"t":1798551000,"p":0.04},{"t":1798585200,"p":0.039},{"t":1798601400,"p":0.039},{"t":1798641000,"p":0.037},{"t":1798660800,"p":0.0365},{"t":1798671600,"p":0.0655},{"t":1798723800,"p":0.064},{"t":1798736400,"p":0.0535},{"t":1798763400,"p":0.07},{"t":1798799400,"p":0.0505},{"t":1798821000,"p":0.0435},{"t":1798849800,"p":0.0805},{"t":1798851600,"p":0.0955},{"t":1798867800,"p":0.0575},{"t":1798905321,"p":0.0685}]}},{"id":"7182826-no","label":"No","isDriver":false,"tokenId":"57043084150285875986351390642604119839265722880959010730579684309115443626597","currentProb":0.9315,"delta24hPts":-2.4,"volume24h":848771.194028,"timeframes":{"24h":[{"t":1798819020,"p":0.9555},{"t":1798819080,"p":0.9555},{"t":1798819860,"p":0.9565},{"t":1798821600,"p":0.9575},{"t":1798821840,"p":0.9545},{"t":1798823400,"p":0.9565},{"t":1798823520,"p":0.9545},{"t":1798824000,"p":0.9555},{"t":1798824420,"p":0.948},{"t":1798825920,"p":0.953},{"t":1798827180,"p":0.9435},{"t":1798827600,"p":0.9475},{"t":1798828800,"p":0.952},{"t":1798829460,"p":0.9435},{"t":1798831140,"p":0.9505},{"t":1798831380,"p":0.9495},{"t":1798832940,"p":0.9465},{"t":1798833000,"p":0.945},{"t":1798834380,"p":0.939},{"t":1798835580,"p":0.9335},{"t":1798836060,"p":0.9425},{"t":1798836900,"p":0.943},{"t":1798837680,"p":0.9325},{"t":1798838580,"p":0.9325},{"t":1798840080,"p":0.9385},{"t":1798840440,"p":0.9325},{"t":1798840500,"p":0.9475},{"t":1798842240,"p":0.94},{"t":1798843500,"p":0.9185},{"t":1798844100,"p":0.927},{"t":1798845120,"p":0.893},{"t":1798845720,"p":0.9095},{"t":1798846080,"p":0.9305},{"t":1798847640,"p":0.9225},{"t":1798848060,"p":0.9175},{"t":1798850040,"p":0.921},{"t":1798851000,"p":0.8995},{"t":1798851420,"p":0.899},{"t":1798852500,"p":0.916},{"t":1798853220,"p":0.9095},{"t":1798854360,"p":0.924},{"t":1798855920,"p":0.9095},{"t":1798856460,"p":0.9205},{"t":1798858200,"p":0.916},{"t":1798858680,"p":0.924},{"t":1798858740,"p":0.9225},{"t":1798860600,"p":0.917},{"t":1798860720,"p":0.917},{"t":1798861380,"p":0.9215},{"t":1798862580,"p":0.9215},{"t":1798863480,"p":0.9195},{"t":1798864860,"p":0.9165},{"t":1798864980,"p":0.927},{"t":1798865820,"p":0.923},{"t":1798867560,"p":0.939},{"t":1798867620,"p":0.9415},{"t":1798867740,"p":0.943},{"t":1798870080,"p":0.9435},{"t":1798870380,"p":0.9265},{"t":1798871220,"p":0.9345},{"t":1798872660,"p":0.94},{"t":1798873020,"p":0.94},{"t":1798873680,"p":0.936},{"t":1798875000,"p":0.938},{"t":1798876380,"p":0.9335},{"t":1798876740,"p":0.937},{"t":1798877040,"p":0.93},{"t":1798878660,"p":0.931},{"t":1798880100,"p":0.9215},{"t":1798880460,"p":0.9265},{"t":1798881420,"p":0.9365},{"t":1798882680,"p":0.9365},{"t":1798883460,"p":0.9215},{"t":1798884060,"p":0.92},{"t":1798885740,"p":0.9415},{"t":1798886160,"p":0.945},{"t":1798887600,"p":0.921},{"t":1798887660,"p":0.9275},{"t":1798887900,"p":0.9165},{"t":1798889760,"p":0.924},{"t":1798890780,"p":0.9345},{"t":1798891680,"p":0.9285},{"t":1798893000,"p":0.934},{"t":1798893540,"p":0.9335},{"t":1798894200,"p":0.941},{"t":1798895940,"p":0.931},{"t":1798897200,"p":0.942},{"t":1798897440,"p":0.943},{"t":1798899060,"p":0.933},{"t":1798899420,"p":0.9335},{"t":1798901340,"p":0.94},{"t":1798902420,"p":0.937},{"t":1798902660,"p":0.9335},{"t":1798904100,"p":0.9345},{"t":1798905000,"p":0.9295},{"t":1798905321,"p":0.9315}],"7d":[{"t":1798300800,"p":0.9625},{"t":1798301100,"p":0.9625},{"t":1798301700,"p":0.963},{"t":1798313700,"p":0.963},{"t":1798323600,"p":0.9655},{"t":1798326600,"p":0.9655},{"t":1798339500,"p":0.9655},{"t":1798352400,"p":0.9655},{"t":1798356300,"p":0.965},{"t":1798365300,"p":0.965},{"t":1798368300,"p":0.9755},{"t":1798377900,"p":0.9725},{"t":1798388700,"p":0.9715},{"t":1798392000,"p":0.9705},{"t":1798393200,"p":0.972},{"t":1798404900,"p":0.9705},{"t":1798407900,"p":0.9735},{"t":1798418100,"p":0.971},{"t":1798420200,"p":0.9735},{"t":1798429500,"p":0.973},{"t":1798430700,"p":0.9725},{"t":1798442100,"p":0.9725},{"t":1798453800,"p":0.967},{"t":1798455000,"p":0.967},{"t":1798465800,"p":0.962},{"t":1798467900,"p":0.962},{"t":1798480800,"p":0.962},{"t":1798493700,"p":0.962},{"t":1798497000,"p":0.961},{"t":1798506300,"p":0.961},{"t":1798519200,"p":0.961},{"t":1798532100,"p":0.961},{"t":1798537500,"p":0.96},{"t":1798545000,"p":0.96},{"t":1798557900,"p":0.96},{"t":1798570500,"p":0.96},{"t":1798581900,"p":0.9605},{"t":1798583400,"p":0.9605},{"t":1798585200,"p":0.961},{"t":1798596300,"p":0.961},{"t":1798609200,"p":0.961},{"t":1798622100,"p":0.961},{"t":1798635000,"p":0.961},{"t":1798640100,"p":0.963},{"t":1798647600,"p":0.9625},{"t":1798659600,"p":0.964},{"t":1798661100,"p":0.964},{"t":1798671000,"p":0.9345},{"t":1798673400,"p":0.9355},{"t":1798677600,"p":0.941},{"t":1798686300,"p":0.9395},{"t":1798695300,"p":0.945},{"t":1798699200,"p":0.9445},{"t":1798703100,"p":0.9435},{"t":1798711800,"p":0.9435},{"t":1798723500,"p":0.936},{"t":1798727700,"p":0.939},{"t":1798735800,"p":0.947},{"t":1798737600,"p":0.928},{"t":1798738200,"p":0.9455},{"t":1798750500,"p":0.9445},{"t":1798761600,"p":0.9315},{"t":1798763400,"p":0.93},{"t":1798770000,"p":0.94},{"t":1798779000,"p":0.9365},{"t":1798787700,"p":0.948},{"t":1798793700,"p":0.935},{"t":1798798500,"p":0.9495},{"t":1798803000,"p":0.945},{"t":1798809600,"p":0.956},{"t":1798821600,"p":0.9575},{"t":1798827300,"p":0.9435},{"t":1798828800,"p":0.952},{"t":1798837800,"p":0.9325},{"t":1798840500,"p":0.9475},{"t":1798851000,"p":0.8995},{"t":1798854000,"p":0.9235},{"t":1798855800,"p":0.91},{"t":1798866000,"p":0.9245},{"t":1798868100,"p":0.943},{"t":1798886100,"p":0.9435},{"t":1798887900,"p":0.9165},{"t":1798891800,"p":0.9285},{"t":1798897500,"p":0.9425},{"t":1798905321,"p":0.9315}],"30d":[{"t":1796313600,"p":0.935},{"t":1796315400,"p":0.935},{"t":1796364000,"p":0.935},{"t":1796414400,"p":0.935},{"t":1796464800,"p":0.935},{"t":1796511600,"p":0.925},{"t":1796513400,"p":0.925},{"t":1796563800,"p":0.925},{"t":1796601600,"p":0.935},{"t":1796614200,"p":0.935},{"t":1796639400,"p":0.925},{"t":1796664600,"p":0.925},{"t":1796677200,"p":0.935},{"t":1796713200,"p":0.925},{"t":1796733000,"p":0.935},{"t":1796763600,"p":0.935},{"t":1796814000,"p":0.935},{"t":1796862600,"p":0.935},{"t":1796913000,"p":0.935},{"t":1796963400,"p":0.935},{"t":1796997600,"p":0.945},{"t":1797013800,"p":0.945},{"t":1797062400,"p":0.945},{"t":1797112800,"p":0.945},{"t":1797163200,"p":0.945},{"t":1797213600,"p":0.945},{"t":1797244200,"p":0.955},{"t":1797262200,"p":0.955},{"t":1797267600,"p":0.945},{"t":1797516000,"p":0.965},{"t":1797517800,"p":0.9545},{"t":1797562800,"p":0.955},{"t":1797577200,"p":0.956},{"t":1797600600,"p":0.9555},{"t":1797649200,"p":0.9665},{"t":1797651000,"p":0.965},{"t":1797670800,"p":0.964},{"t":1797706800,"p":0.964},{"t":1797724800,"p":0.9655},{"t":1797751800,"p":0.9655},{"t":1797793200,"p":0.968},{"t":1797800400,"p":0.968},{"t":1797850800,"p":0.968},{"t":1797894000,"p":0.9665},{"t":1797910200,"p":0.966},{"t":1797921000,"p":0.967},{"t":1797960600,"p":0.9665},{"t":1797985800,"p":0.9645},{"t":1798027200,"p":0.964},{"t":1798034400,"p":0.9655},{"t":1798050600,"p":0.9645},{"t":1798151400,"p":0.9635},{"t":1798153200,"p":0.963},{"t":1798196400,"p":0.9635},{"t":1798201800,"p":0.9635},{"t":1798221600,"p":0.963},{"t":1798252200,"p":0.9635},{"t":1798284600,"p":0.9625},{"t":1798302600,"p":0.963},{"t":1798324200,"p":0.9655},{"t":1798356600,"p":0.965},{"t":1798369200,"p":0.9755},{"t":1798408800,"p":0.9735},{"t":1798444800,"p":0.97},{"t":1798452000,"p":0.97},{"t":1798497000,"p":0.961},{"t":1798502400,"p":0.961},{"t":1798538400,"p":0.96},{"t":1798551000,"p":0.96},{"t":1798585200,"p":0.961},{"t":1798601400,"p":0.961},{"t":1798641000,"p":0.963},{"t":1798660800,"p":0.9635},{"t":1798671600,"p":0.9345},{"t":1798723800,"p":0.936},{"t":1798736400,"p":0.9465},{"t":1798763400,"p":0.93},{"t":1798799400,"p":0.9495},{"t":1798821000,"p":0.9565},{"t":1798849800,"p":0.9195},{"t":1798851600,"p":0.9045},{"t":1798867800,"p":0.9425},{"t":1798905321,"p":0.9315}]}}]},"kalshi":null};
-  const POLY_COLOR = '#2563EB';
-  const KALSHI_COLOR = '#059669';
+  const POLY_COLOR = '#397C73';
+  const KALSHI_COLOR = '#4979B8';
   const PALETTE = [
     '#2563EB', '#059669', '#D97706', '#7C3AED', '#E11D48',
     '#0891B2', '#EA580C', '#4F46E5', '#0D9488', '#DB2777',
@@ -619,21 +657,23 @@
 
   function getPts(outcome, tf) {
     if (!outcome || !outcome.timeframes) return [];
-    const history = [tf, '7d', '30d'].map(key => outcome.timeframes[key]).find(points => points?.length >= 2)
-      || outcome.timeframes['24h'] || [];
+    // Never silently substitute a different historical window for the selected range.
+    const history = outcome.timeframes[tf] || [];
     const lastHistoryTime = history.at(-1)?.t || 0;
     const livePoints = (outcome.livePoints || []).filter(point => point.t > lastHistoryTime);
-    return history.concat(livePoints);
+    const combined = history.concat(livePoints);
+    const last = combined.at(-1)?.t;
+    const duration = ({ '24h': 86400, '7d': 604800, '30d': 2592000 })[tf];
+    return Number.isFinite(last) && duration ? combined.filter(point => point.t >= last - duration) : combined;
   }
 
   // Static header elements
   document.getElementById('pshq-title').textContent = DATA.title;
   const pillsEl = document.getElementById('pshq-pills');
-  pillsEl.innerHTML =
-    '<span class="pshq-pill pshq-pill-cat">' + DATA.category + '</span>' +
-    '<span class="pshq-pill pshq-pill-driver">★ Top Mover: ' + DATA.driverLabel + '</span>' +
-    (DATA.polymarket ? '<span class="pshq-pill pshq-pill-poly"><span class="pshq-dot" style="background:' + POLY_COLOR + '"></span>Polymarket</span>' : '') +
-    (DATA.kalshi ? '<span class="pshq-pill pshq-pill-kalshi"><span class="pshq-dot" style="background:' + KALSHI_COLOR + '"></span>Kalshi</span>' : '');
+  const categoryLabel = document.createElement('span');
+  categoryLabel.className = 'pshq-pill pshq-pill-cat';
+  categoryLabel.textContent = DATA.category;
+  pillsEl.appendChild(categoryLabel);
 
   document.getElementById('count-poly').textContent = DATA.polymarket ? DATA.polymarket.outcomes.length : 'N/A';
   document.getElementById('count-kalshi').textContent = DATA.kalshi ? DATA.kalshi.outcomes.length : 'N/A';
@@ -751,7 +791,7 @@
   }
 
   function drawChart(seriesList) {
-    const active = seriesList.filter(s => s.pts && s.pts.length >= 1);
+    const active = seriesList.filter(s => s.pts && s.pts.length >= 2);
     if (!active.length) {
       svg.style.display = 'none';
       emptyEl.style.display = 'block';
@@ -763,30 +803,15 @@
     emptyEl.style.display = 'none';
 
     const allPts = active.flatMap(s => s.pts);
-    const W = 800, H = 265;
-    const pad = { left: 48, right: 64, top: 14, bottom: 30 };
+    const W = Math.max(280, Math.round(wrap.clientWidth || 800));
+    const H = W < 520 ? 235 : 270;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    const pad = { left: 38, right: 62, top: 14, bottom: 30 };
     const pw = W - pad.left - pad.right;
     const ph = H - pad.top - pad.bottom;
 
-    const minV = Math.min(...allPts.map(p => p.p));
-    const maxV = Math.max(...allPts.map(p => p.p));
-    const pPad = Math.max(0.03, (maxV - minV) * 0.14);
-    const rawMin = Math.max(0, minV - pPad);
-    const rawMax = Math.min(1, maxV + pPad);
-    const rawSpan = Math.max(0.12, rawMax - rawMin);
-    const step = [0.05, 0.10, 0.15, 0.20, 0.25].find(s => s * 4 >= rawSpan) || 0.25;
-    const spanY = step * 4;
-    let minY = Math.floor(rawMin / step) * step;
-    if (minY <= step * 0.6) minY = 0;
-    let maxY = minY + spanY;
-    if (maxY < rawMax) {
-      minY = Math.min(1 - spanY, Math.ceil((rawMax - spanY) / step) * step);
-      maxY = minY + spanY;
-    }
-    if (maxY > 1) {
-      maxY = 1;
-      minY = Math.max(0, Number((1 - spanY).toFixed(4)));
-    }
+    // Full probability scale avoids visually exaggerating modest changes.
+    const minY = 0, maxY = 1, step = 0.25;
 
     const minT = Math.min(...allPts.map(p => p.t));
     const maxT = Math.max(...allPts.map(p => p.t));
@@ -808,10 +833,11 @@
     }
 
     html += '<line x1="' + pad.left + '" y1="' + (pad.top + ph) + '" x2="' + (W - pad.right) + '" y2="' + (pad.top + ph) + '" stroke="#CBD5E1"/>';
-    for (let i = 0; i <= 4; i++) {
-      const ts = Math.round(minT + (spanT * i) / 4);
+    const tickCount = W < 520 ? 2 : 4;
+    for (let i = 0; i <= tickCount; i++) {
+      const ts = Math.round(minT + (spanT * i) / tickCount);
       const x = xOf(ts).toFixed(1);
-      const anc = i === 0 ? 'start' : (i === 4 ? 'end' : 'middle');
+      const anc = i === 0 ? 'start' : (i === tickCount ? 'end' : 'middle');
       html += '<text x="' + x + '" y="' + (H - 8) + '" text-anchor="' + anc + '" font-size="11" fill="#64748B">' + fmtTick(ts, spanT) + '</text>';
     }
 
@@ -968,8 +994,8 @@
       const both = Boolean(polyDriver && kalshiDriver);
 
       subEl.textContent = both
-        ? 'Main market driver: ' + DATA.driverLabel + ' · Polymarket and Kalshi odds'
-        : 'Main market driver: ' + DATA.driverLabel + ' · Listed on ' + (DATA.polymarket ? 'Polymarket' : 'Kalshi') + ' today';
+        ? 'Outcome: ' + DATA.driverLabel + ' · market-implied probability'
+        : 'Outcome: ' + DATA.driverLabel + ' · Listed on ' + (DATA.polymarket ? 'Polymarket' : 'Kalshi') + ' today';
 
       const series = [];
       if (polyDriver) {
@@ -992,12 +1018,12 @@
       }
 
       if (both) {
-        const spread = Math.abs((polyDriver.currentProb - kalshiDriver.currentProb) * 100).toFixed(1);
+        const spread = Number.isFinite(polyDriver.currentProb) && Number.isFinite(kalshiDriver.currentProb) ? Math.abs((polyDriver.currentProb - kalshiDriver.currentProb) * 100).toFixed(1) : null;
         subbarEl.innerHTML =
           '<div class="pshq-legend">' +
             '<span class="pshq-legend-item"><span class="pshq-dot" style="background:' + POLY_COLOR + '"></span>Polymarket: ' + fmtPct(polyDriver.currentProb) + '</span>' +
             '<span class="pshq-legend-item"><span class="pshq-dot" style="background:' + KALSHI_COLOR + '"></span>Kalshi: ' + fmtPct(kalshiDriver.currentProb) + '</span>' +
-            '<span style="color:#64748B;font-weight:600">Quote difference: ' + spread + ' pts</span>' +
+            (spread === null ? '' : '<span style="color:#64748B;font-weight:600">Quoted price difference: ' + spread + ' pts</span>') +
           '</div>' +
           '<div style="font-size:11.5px;color:#64748B">Switch tabs above to explore all options</div>';
       } else {
@@ -1374,6 +1400,10 @@
   populateBetOutcomes();
   render();
   renderPayout();
+  let lastChartWidth = wrap.clientWidth;
+  if (typeof ResizeObserver === 'function') new ResizeObserver(() => {
+    if (wrap.clientWidth !== lastChartWidth) { lastChartWidth = wrap.clientWidth; render(); }
+  }).observe(wrap);
   if (oddsClient) {
     refreshLiveOdds();
     setInterval(refreshLiveOdds, odds.interval);

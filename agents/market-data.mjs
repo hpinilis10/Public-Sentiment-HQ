@@ -50,3 +50,12 @@ export function createExchangeFetcher(userAgent) {
     }
   };
 }
+
+// Conservative editorial gate: matching titles or fuzzy scores do not establish the same event.
+// Identical wording is only a research candidate, not proof of identical settlement rules.
+export function hasSameOutcomeWording(story, candidate = story?.crossPlatformMatch) {
+  const norm = value => typeof value === 'string' ? value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim() : '';
+  const q = norm(story?.question), other = norm(candidate?.question);
+  const outcome = norm(story?.outcomeLabel), otherOutcome = norm(candidate?.outcomeLabel);
+  return Boolean(candidate?.found && q && q === other && outcome && outcome === otherOutcome);
+}

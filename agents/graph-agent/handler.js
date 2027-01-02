@@ -6,6 +6,7 @@
  * pulls live historical odds charts from Polymarket and Kalshi, and exports
  * interactive 3-view WordPress HTML embeds (no SVG/PNG) to reports/graph-agent/.
  *
+ * Editorial v2 renderer preserves venue-specific URLs and withholds non-identical outcome comparisons.
  * Full automated live chart engine lives in ./grapher.mjs
  */
 import { runGraphAgent } from './grapher.mjs';

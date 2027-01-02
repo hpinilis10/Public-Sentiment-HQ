@@ -27,6 +27,8 @@ For each of the 5 daily stories:
 
 Editorial charts v2: present market-implied probabilities as journalism, not trading prompts. Use a clear title, prominent venue quotes, responsive full 0–100% history and readable direct labels. Preserve 24H/7D/30D and venue views, source links, ET timestamps, independent live/closed/snapshot statuses, stable per-contract embed URLs and iframe height reporting. Never silently substitute a different time window or fabricate missing data. Keep the hypothetical payout calculator hidden in article embeds. Use a restrained green/blue identity and mobile-friendly layout; do not add paid services.
 
+Cross-exchange candidate safety: suppress secondary graphs whenever the exact normalized outcome question or outcome label differs. Even matching wording is not proof of identical settlement terms; show separate venue prices and qualify comparisons.
+
 ## Code & Abilities
 - Custom logic for this agent lives in [`handler.js`](./handler.js).
 - Session handoff & progress log: [`HANDOFF.md`](./HANDOFF.md)

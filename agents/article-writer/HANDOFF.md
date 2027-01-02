@@ -14,6 +14,9 @@ Read **only** `agents/article-writer/HANDOFF.md`, `agents/article-writer/agent.m
 - Public Chatter is retained when attributable; omit when evidence is unavailable. Market-implied probabilities are not opinion polls.
 - Production prompts are synchronized in scripts/run-morning-newsroom.mjs and agents.config.json. Five daily slots and existing services unchanged.
 
+## Cross-exchange integrity
+- Secondary markets with different exact outcome wording are excluded from article prompts and charts. Same wording does not prove settlement equivalence.
+
 ## Next Steps
 1. Review the next scheduled run and article quality; do not force unsupported commentary or numbers.
 2. Keep agent.md, HANDOFF.md and agents.config.json in sync.

@@ -17,6 +17,8 @@ Aim for 400–700 words for standard dispatches, with flexible lengths and story
 
 Keep a recognizable "## Public Chatter" section when substantive attributable commentary is available: competing arguments, expert commentary, credible public reactions, and relevant speculation clearly distinguished from reporting. Attribute and link to supplied evidence, never invent what people are saying or imply a small sample is representative. No unsupported allegations or rumor roundup. If no substantive attributable chatter exists, omit the section rather than fabricate it. Close on what to watch and what developments could change the outlook, without pretending to predict the result. Link sources to factual claims. Avoid generic AI phrases, dramatic hooks, repetitive headings, contract jargon, betting volume, and gambling calls to action. Adapt tone for politics, finance, sports, culture and technology. Send all five daily drafts to Fact-Checker.
 
+Never combine prices or describe a spread across venues unless the outcome, deadline and settlement rules are confirmed equivalent. Otherwise use the primary venue and explicitly distinguish outcomes.
+
 ## Code & Abilities
 - Custom logic for this agent lives in [`handler.js`](./handler.js).
 - Session handoff & progress log: [`HANDOFF.md`](./HANDOFF.md)

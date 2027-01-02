@@ -26,8 +26,8 @@ Each chart below is an interactive WordPress-ready graph with **3 toggleable vie
 
 ## 2. Aaron Rodgers Next Team
 - **Category:** Sports | **Top Mover (Main Driver):** New York G
-- **Platforms Included:** Polymarket & Kalshi
-- **Polymarket (33 live options):** No Team (50.8%), ★ New York Giants (39.5%), New England Patriots (1.3%), Green Bay Packers (0.4%), Pittsburgh Steelers (0.1%), Arizona Cardinals (0.1%) — [View on Polymarket](https://polymarket.com/event/pro-football-aaron-rodgers-next-team-2026)
+- **Platforms Included:** Kalshi
+- **Polymarket:** No direct matching market listed today
 - **Kalshi (33 live options):** Retires / No Team (81.0%), ★ New York G (19.0%), Pittsburgh (1.0%), Arizona (0.5%), Atlanta (0.5%), Baltimore (0.5%) — [View on Kalshi](https://kalshi.com/markets/kxnflnextteam)
 - **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNFLNEXTTEAM-27ARODGERS8-NYG-embed.html)
 - **WordPress Custom HTML Embed:**
@@ -39,8 +39,8 @@ Each chart below is an interactive WordPress-ready graph with **3 toggleable vie
 
 ## 3. College Football National Championship Winner
 - **Category:** Sports | **Top Mover (Main Driver):** Georgia
-- **Platforms Included:** Polymarket & Kalshi
-- **Polymarket (4 live options):** ★ Georgia (77.5%), Notre Dame (68.5%), Utah (34.1%), Texas (17.0%) — [View on Polymarket](https://polymarket.com/event/ncaa-football-team-to-make-national-championship-20260804160450277)
+- **Platforms Included:** Kalshi
+- **Polymarket:** No direct matching market listed today
 - **Kalshi (5 live options):** ★ Georgia (56.0%), Notre Dame (26.0%), Texas (10.0%), Utah (9.0%), Wake Forest (4.0%) — [View on Kalshi](https://kalshi.com/markets/kxncaaf)
 - **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXNCAAF-27-UGA-embed.html)
 - **WordPress Custom HTML Embed:**
@@ -65,8 +65,8 @@ Each chart below is an interactive WordPress-ready graph with **3 toggleable vie
 
 ## 5. Pendulum · Rotten Tomatoes score
 - **Category:** Culture | **Top Mover (Main Driver):** Above 15
-- **Platforms Included:** Polymarket & Kalshi
-- **Polymarket (8 live options):** ★ 82+ (99.7%), 84+ (98.4%), 86+ (97.0%), 88+ (82.5%), 90+ (59.5%), 92+ (15.1%) — [View on Polymarket](https://polymarket.com/event/artificial-rotten-tomatoes-score-20270111)
+- **Platforms Included:** Kalshi
+- **Polymarket:** No direct matching market listed today
 - **Kalshi (22 live options):** Above 5 (99.5%), Above 7 (99.5%), Above 10 (99.5%), Above 12 (99.0%), ★ Above 15 (98.0%), Above 17 (75.0%) — [View on Kalshi](https://kalshi.com/markets/kxrt)
 - **Interactive Chart Link:** [Open Live Interactive Chart](https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXRT-PEN-15-embed.html)
 - **WordPress Custom HTML Embed:**
@@ -74,3 +74,9 @@ Each chart below is an interactive WordPress-ready graph with **3 toggleable vie
 <iframe src="https://hpinilis10.github.io/Public-Sentiment-HQ/reports/graph-agent/charts/kalshi-KXRT-PEN-15-embed.html" style="width:100%;height:1040px;border:0;border-radius:14px;" loading="lazy" title="Pendulum · Rotten Tomatoes score interactive chart"></iframe>
 ```
 
+---
+## Warnings
+- Story #2: removed provisional secondary venue because outcome wording differs. Original primary snapshot preserved.
+- Story #3: removed provisional secondary venue because outcome wording differs. Original primary snapshot preserved.
+- Story #5: removed provisional secondary venue because outcome wording differs. Original primary snapshot preserved.
+- January 2, 2027: existing article embeds re-rendered with editorial chart v2; underlying primary market observations and original report generation timestamp preserved.
