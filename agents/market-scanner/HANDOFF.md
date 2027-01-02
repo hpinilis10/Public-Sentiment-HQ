@@ -1,6 +1,6 @@
 # Market Scanner — Chat Handoff (`market-scanner`)
 
-- **Last Updated:** 2026-12-14 | **Status:** `completed` | **Role:** Prediction Market & Real-Time Signal Desk
+- **Last Updated:** 2027-01-02 | **Status:** `completed` | **Role:** Prediction Market & Real-Time Signal Desk
 - **Reports To:** Lead Journalist (`lead-journalist`) | **Direct Reports:** None | **Configured Model:** `Gemini 2.5 Flash`
 
 ## Token-Saving Context Rule
@@ -19,8 +19,8 @@ Read **only** `agents/market-scanner/HANDOFF.md`, `agents/market-scanner/agent.m
 
 ## Key Decisions & Guardrails
 - Picks **Top 5 distinct moving markets** across Politics, Culture, Finance, Tech, and Sports (`categories.json`: max 2/category, min 2/platform), flagging unusual 24h volume or 7+ pt odds swings while skipping live in-progress sports games.
-- Calls out the Top Mover option plus **all active options**, and attaches a side-by-side Polymarket ↔ Kalshi comparison only when a High-confidence direct match (`crossPlatformMinScore: 0.65`) exists.
+- Calls out the Top Mover option plus **all active options**, and attaches a side-by-side Polymarket ↔ Kalshi comparison only when normalized question/outcome and known UTC end-day match, with valid prices. Fuzzy similarity alone cannot establish equivalence. Matches are explicitly provisional until settlement terms are verified.
 
 ## Recommended Next Steps
-1. Tune `categories.json` keywords, volume/swing thresholds, or cross-platform matching heuristics as new market categories or edge cases appear.
+1. Review the next scheduled run; inspect withheld and accepted candidates before relaxing the conservative gate. Test threshold operators, deadlines, differing subjects and invalid quotes.
 2. Optionally implement `Social Sentiment Pulse` (currently OFF) if social signal weighting is desired; update `agents.config.json`, `agent.md`, and this `HANDOFF.md` before pushing.

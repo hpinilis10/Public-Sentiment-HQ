@@ -18,7 +18,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createExchangeFetcher, parseJsonArray, safeNum, sleep } from '../market-data.mjs';
+import { createExchangeFetcher, parseJsonArray, safeNum, sleep, isComparableMarketCandidate } from '../market-data.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
@@ -834,13 +834,14 @@ async function findCrossPlatformMatch(sourceMarket, { polyMarkets, kalshiMarkets
     existingIds.add(market.marketId);
   }
 
-  // Require at least 2 shared core topic tokens and a High similarity score (>= 0.65)
-  // so only genuinely equivalent markets are shown as cross-platform matches.
+  // Similarity ranks candidates, but exact outcome wording, label and known end day are mandatory.
+  // Even identical wording is not proof of equivalent settlement terms.
   let best = null;
   let bestScore = 0;
 
   const sourceTerms = prepareMatchSource(sourceMarket);
   for (const cand of candidates) {
+    if (!isComparableMarketCandidate(sourceMarket, cand)) continue;
     const { score, sharedCount } = computeMarketSimilarity(sourceMarket, cand, sourceTerms);
     if (sharedCount < 2) continue;
     if (score > bestScore) {
@@ -854,7 +855,7 @@ async function findCrossPlatformMatch(sourceMarket, { polyMarkets, kalshiMarkets
     return {
       found: false,
       searchedPlatform: targetPlatform,
-      note: `No direct equivalent market found on ${targetPlatform} today.`
+      note: `No counterpart passed the conservative wording, outcome and end-date screen on ${targetPlatform} today.`
     };
   }
 
@@ -875,7 +876,10 @@ async function findCrossPlatformMatch(sourceMarket, { polyMarkets, kalshiMarkets
     oddsSpreadPts,
     absSpreadPts: Number(Math.abs(oddsSpreadPts).toFixed(1)),
     similarityScore: bestScore,
-    matchConfidence: 'High'
+    endDate: best.endDate,
+    matchConfidence: 'Wording and end-date match',
+    settlementVerified: false,
+    note: 'Candidate only: settlement conditions are not independently verified. Do not present the quoted prices as equivalent unless the rules are confirmed.'
   };
 }
 
@@ -1134,7 +1138,7 @@ function buildMarkdownReport(report) {
   // Quick Newsroom Summary Table
   lines.push('## At-a-Glance: Today\'s 5 Stories');
   lines.push('');
-  lines.push('| # | Category | Story (Top-Moving Option) | Primary Platform Odds | Options Tracked | Other Platform Equivalent | Odds Spread |');
+  lines.push('| # | Category | Story (Top-Moving Option) | Primary Platform Odds | Options Tracked | Other Platform Candidate | Quoted Difference |');
   lines.push('| ---: | --- | --- | --- | ---: | --- | ---: |');
   report.topStories.forEach((m, idx) => {
     const label = m.outcomeLabel && m.outcomeLabel !== 'Yes'
@@ -1169,12 +1173,12 @@ function buildMarkdownReport(report) {
     const match = m.crossPlatformMatch;
     if (match && match.found) {
       const matchOutcome = match.outcomeLabel && match.outcomeLabel !== 'Yes' ? ` — _${match.outcomeLabel}_` : '';
-      lines.push(`- **Equivalent on ${match.platform}:** ${match.eventTitle}${matchOutcome} (${match.matchConfidence} match)`);
+      lines.push(`- **Potential counterpart on ${match.platform}:** ${match.eventTitle}${matchOutcome} (${match.matchConfidence}; settlement terms unverified)`);
       lines.push(`  - **${match.platform} Odds:** ${formatPct(match.yesProb)} (**24h Move:** ${formatDeltaPts(match.delta24hPts)}) | **24h Activity:** ${formatVolumeLabel(match)}`);
-      lines.push(`  - **Cross-Platform Spread:** ${m.platform} ${formatPct(m.yesProb)} vs. ${match.platform} ${formatPct(match.yesProb)} (**${match.absSpreadPts.toFixed(1)} pt difference**)`);
+      lines.push(`  - **Quoted price difference (not verified equivalence):** ${m.platform} ${formatPct(m.yesProb)} vs. ${match.platform} ${formatPct(match.yesProb)} (**${match.absSpreadPts.toFixed(1)} pt difference**)`);
       lines.push(`  - **${match.platform} Link:** ${match.url}`);
     } else {
-      lines.push(`- **Equivalent on ${match?.searchedPlatform || 'Other Platform'}:** _${match?.note || 'No direct equivalent market found today.'}_`);
+      lines.push(`- **Counterpart on ${match?.searchedPlatform || 'Other Platform'}:** _${match?.note || 'No direct equivalent market found today.'}_`);
     }
 
     // Full Option Breakdown for Primary Platform
@@ -1285,7 +1289,7 @@ export async function runMarketScan({ writeFiles = true } = {}) {
 
   // Enrich all 5 stories with:
   //   1. All active options/outcomes in the primary event (for charts & full context)
-  //   2. High-confidence equivalent market on the opposite platform + all its options
+  //   2. Conservatively screened wording candidate on the opposite platform + its options
   const topStories = [];
   for (const story of selectedStories) {
     const allOptions = await fetchAllOptionsForEvent(story, {

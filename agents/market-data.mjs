@@ -54,8 +54,18 @@ export function createExchangeFetcher(userAgent) {
 // Conservative editorial gate: matching titles or fuzzy scores do not establish the same event.
 // Identical wording is only a research candidate, not proof of identical settlement rules.
 export function hasSameOutcomeWording(story, candidate = story?.crossPlatformMatch) {
-  const norm = value => typeof value === 'string' ? value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim() : '';
+  const norm = value => typeof value === 'string' ? value.normalize('NFKC').toLowerCase().replace(/[‘’]/g, "'").trim().replace(/\?$/, '').trim().replace(/\s+/g, ' ') : '';
   const q = norm(story?.question), other = norm(candidate?.question);
   const outcome = norm(story?.outcomeLabel), otherOutcome = norm(candidate?.outcomeLabel);
   return Boolean(candidate?.found && q && q === other && outcome && outcome === otherOutcome);
+}
+
+// A conservative scanner gate: explicitly similar questions are not enough. Require a matching known end day and validity of both prices. Even a pass is a wording candidate, not verified settlement equivalence.
+export function isComparableMarketCandidate(source, candidate) {
+  if (!source?.platform || !candidate?.platform || source.platform === candidate.platform) return false;
+  if (!hasSameOutcomeWording(source, { ...candidate, found: true })) return false;
+  const day = value => { const ts = typeof value === 'string' ? Date.parse(value) : NaN; return Number.isFinite(ts) ? new Date(ts).toISOString().slice(0,10) : null; };
+  const sourceEnd = day(source.endDate), candidateEnd = day(candidate.endDate);
+  const validPrice = n => Number.isFinite(n) && n >= 0 && n <= 1;
+  return Boolean(sourceEnd && sourceEnd === candidateEnd && validPrice(source.yesProb) && validPrice(candidate.yesProb));
 }
