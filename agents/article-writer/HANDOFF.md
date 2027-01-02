@@ -1,6 +1,6 @@
 # Article Writer — Chat Handoff (`article-writer`)
 
-- **Last Updated:** 2026-12-29 | **Status:** `completed` | **Role:** Journalist
+- **Last Updated:** 2027-01-02 | **Status:** `completed` | **Role:** Journalist
 - **Reports To:** Fact-Checker (`fact-checker`) | **Direct Reports:** None | **Configured Model:** `Gemini 4 Neon (Medium)`
 
 ## Token-Saving Context Rule
@@ -8,12 +8,12 @@ Read **only** `agents/article-writer/HANDOFF.md`, `agents/article-writer/agent.m
 
 ## What Is Already Built & Working
 - Runs live every morning in `scripts/run-morning-newsroom.mjs`, defaulting to `gemini-4-neon` at `medium` thinking effort (with automatic fallback if unavailable on a free-tier key or temporarily busy), paired with `agents/article-writer/agent.md`.
-- **Editorial style (updated 2026-12-28):** Narrative-first WSJ/Morning Brew style using prediction markets as a lens for "reading the future" (at least one market reference per article + `[CHART]` embed), prioritizing the real-world timeline and context leading up to the current state and flowing into `## Public Chatter`.
 
-## Key Decisions & Guardrails
-- Do not lead headlines or opening paragraphs with contract tickers, betting volume, or raw percentage-point swings.
-- Keep `[CHART]` right after the opening paragraph and close responsibly without pushing gambling.
+## Editorial Playbook v2 — approved 2027-01-02
+- Narrative-first, 400–700 words typically, flexible headings, two to four meaningful sourced market references.
+- Public Chatter is retained when attributable; omit when evidence is unavailable. Market-implied probabilities are not opinion polls.
+- Production prompts are synchronized in scripts/run-morning-newsroom.mjs and agents.config.json. Five daily slots and existing services unchanged.
 
 ## Next Steps
-1. Monitor the next 6:00 AM ET run of `scripts/run-morning-newsroom.mjs` to review the new narrative-first articles.
-2. Keep `agents.config.json`, `agents/article-writer/agent.md`, and this `HANDOFF.md` updated (under ~35 lines) before pushing to GitHub.
+1. Review the next scheduled run and article quality; do not force unsupported commentary or numbers.
+2. Keep agent.md, HANDOFF.md and agents.config.json in sync.

@@ -1,6 +1,6 @@
 # Fact-Checker — Chat Handoff (`fact-checker`)
 
-- **Last Updated:** 2026-12-29 | **Status:** `completed` | **Role:** Standards & Verification Editor
+- **Last Updated:** 2027-01-02 | **Status:** `completed` | **Role:** Standards & Verification Editor
 - **Reports To:** Lead Journalist (`lead-journalist`) | **Direct Reports:** News Researcher (`news-researcher`), Article Writer (`article-writer`) | **Configured Model:** `Gemini 4 Neon (Medium)`
 
 ## Token-Saving Context Rule
@@ -16,10 +16,11 @@ Read **only** `agents/fact-checker/HANDOFF.md`, `agents/fact-checker/agent.md`, 
 - **Upstream data to cross-check:** `reports/market-scanner/latest.json`, `reports/graph-agent/latest.json`, and drafted articles/dossiers from `lead-journalist` / `news-researcher`.
 - **Downstream gate:** `wordpress-publisher` will only publish items carrying an `APPROVED` verdict from this agent.
 
-## Key Decisions & Guardrails
-- Must audit every number, percentage, date, ticker, and verbatim quote against primary filings or official market payloads.
-- Output a Verification Scorecard listing **Passed Checks**, **Minor Corrections**, and **Blocking Issues**; flag `NEEDS REVIEW` whenever any figure lacks primary attribution.
+## Editorial Playbook v2 — approved 2027-01-02
+- Audit sourced figures, market framing, commentary and chart placeholder; keep approval gate.
+- Public Chatter is retained when attributable; omit when evidence is unavailable. Market-implied probabilities are not opinion polls.
+- Production prompts are synchronized in scripts/run-morning-newsroom.mjs and agents.config.json. Five daily slots and existing services unchanged.
 
-## Recommended Next Steps
-1. Build an automated verification script (e.g., `agents/fact-checker/checker.mjs` wired into `handler.js`) that cross-checks drafted copy against `reports/market-scanner/latest.json` and `News Researcher` source tags, outputting `APPROVED` or `NEEDS_REVIEW` verdicts to `reports/fact-checker/latest.json` & `latest.md`.
-2. Update `agents.config.json`, `agent.md`, and this `HANDOFF.md` (plus status when ready) before pushing.
+## Next Steps
+1. Review the next scheduled run and article quality; do not force unsupported commentary or numbers.
+2. Keep agent.md, HANDOFF.md and agents.config.json in sync.
